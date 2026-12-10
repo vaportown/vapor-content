@@ -175,8 +175,8 @@ export const CodeBlock: React.FC<{
   lines,
   focusRange = null,
   focusColor = VAPOR_COLORS.accent,
-  fontSize = 22,
-  width = 1420,
+  fontSize = 25,
+  width = 1740,
 }) => {
   return (
     <div
@@ -194,14 +194,14 @@ export const CodeBlock: React.FC<{
       {title && (
         <div
           style={{
-            padding: "13px 26px",
+            padding: "14px 28px",
             borderBottom: "1px solid rgba(242, 242, 240, 0.10)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            fontSize: 16,
-            color: "rgba(242, 242, 240, 0.56)",
-            letterSpacing: "0.06em",
+            fontSize: 20,
+            color: "rgba(242, 242, 240, 0.62)",
+            letterSpacing: "0.05em",
           }}
         >
           <span>{title}</span>
@@ -211,7 +211,7 @@ export const CodeBlock: React.FC<{
         </div>
       )}
 
-      <div style={{ padding: "22px 0", display: "flex", flexDirection: "column" }}>
+      <div style={{ padding: "18px 0", display: "flex", flexDirection: "column" }}>
         {lines.map((line, idx) => {
           const lineNo = idx + 1;
           const inFocus =

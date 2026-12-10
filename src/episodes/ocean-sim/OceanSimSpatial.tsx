@@ -39,7 +39,9 @@ import {
 import { LiveOceanShader } from "./LiveOceanShader";
 import {
   GpuPipelineDiagram,
+  LearningRoadmap,
   OptimizationPanel,
+  PipelineRecap,
   WaterOpticsDiagram,
   WavePhysicsDiagram,
 } from "./OceanDiagrams";
@@ -56,18 +58,21 @@ export const OCEAN_SIM_FRAMES = NARRATION.totalFrames;
 
 const STATIONS: readonly SpatialStationSpec[] = [
   { id: "hook", x: 0, y: 0, mood: MOOD_COLORS.ocean },
-  { id: "history", x: 2350, y: 0, mood: MOOD_COLORS.amberSun },
-  { id: "waves", x: 4700, y: 0, mood: MOOD_COLORS.ocean },
-  { id: "gpu_pipeline", x: 4700, y: 1400, mood: MOOD_COLORS.accent },
-  { id: "live_shader", x: 2350, y: 1400, mood: MOOD_COLORS.ocean },
-  { id: "glsl_code", x: 0, y: 1400, mood: MOOD_COLORS.ok },
-  { id: "optics", x: 0, y: 2800, mood: MOOD_COLORS.amberSun },
-  { id: "optimizations", x: 2350, y: 2800, mood: MOOD_COLORS.ok },
+  { id: "roadmap", x: 2350, y: 0, mood: MOOD_COLORS.accent },
+  { id: "history", x: 4700, y: 0, mood: MOOD_COLORS.amberSun },
+  { id: "waves", x: 7050, y: 0, mood: MOOD_COLORS.ocean },
+  { id: "gpu_pipeline", x: 7050, y: 1400, mood: MOOD_COLORS.accent },
+  { id: "live_shader", x: 4700, y: 1400, mood: MOOD_COLORS.ocean },
+  { id: "glsl_code", x: 2350, y: 1400, mood: MOOD_COLORS.ok },
+  { id: "optics", x: 0, y: 1400, mood: MOOD_COLORS.amberSun },
+  { id: "optimizations", x: 0, y: 2800, mood: MOOD_COLORS.ok },
+  { id: "recap", x: 2350, y: 2800, mood: MOOD_COLORS.ocean },
   { id: "outro", x: 4700, y: 2800, mood: MOOD_COLORS.ivory },
 ];
 
 type StationId =
   | "hook"
+  | "roadmap"
   | "history"
   | "waves"
   | "gpu_pipeline"
@@ -75,18 +80,21 @@ type StationId =
   | "glsl_code"
   | "optics"
   | "optimizations"
+  | "recap"
   | "outro";
 
 const BY_ID: Record<StationId, SpatialStationSpec> = {
   hook: STATIONS[0]!,
-  history: STATIONS[1]!,
-  waves: STATIONS[2]!,
-  gpu_pipeline: STATIONS[3]!,
-  live_shader: STATIONS[4]!,
-  glsl_code: STATIONS[5]!,
-  optics: STATIONS[6]!,
-  optimizations: STATIONS[7]!,
-  outro: STATIONS[8]!,
+  roadmap: STATIONS[1]!,
+  history: STATIONS[2]!,
+  waves: STATIONS[3]!,
+  gpu_pipeline: STATIONS[4]!,
+  live_shader: STATIONS[5]!,
+  glsl_code: STATIONS[6]!,
+  optics: STATIONS[7]!,
+  optimizations: STATIONS[8]!,
+  recap: STATIONS[9]!,
+  outro: STATIONS[10]!,
 };
 
 const VAPOR_OCEAN_GLSL_LINES = [
@@ -111,14 +119,24 @@ const VAPOR_OCEAN_GLSL_LINES = [
   "vec3  col  = acesFilm(mix(deepWater + sssGlow, skyRefl, fres) + glit);",
 ] as const;
 
-// ─── Station 1: Hook — Live WebGL2 Pacific Ocean Morph ─────────────────────
+// Helper for smooth piecewise keyframe interpolation across sizzle reel regimes
+function sizzleInterp(t: number, times: readonly number[], vals: readonly number[]): number {
+  return interpolate(t, [...times], [...vals], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+}
+
+// ─── Station 1: Hook — Full Diurnal & Weather Live Ocean Sizzle Reel ───────
 const HookStation: React.FC<{
   timeSec: number;
   fps: number;
   visible: boolean;
 }> = ({ timeSec, fps, visible }) => {
-  const tRolls = getWordTime(NARRATION, "hook", "pacific", 3.2);
-  const tGpu = getWordTime(NARRATION, "hook", "gpu", 16.0);
+  const tMidday = getWordTime(NARRATION, "hook", "midday", 5.2);
+  const tStorm = getWordTime(NARRATION, "hook", "storms", 8.2);
+  const tNight = getWordTime(NARRATION, "hook", "midnight", 10.6);
+  const tEnd = getStationStart(NARRATION, "roadmap");
 
   const enter = spring({
     frame: Math.max(0, timeSec * fps),
@@ -126,24 +144,76 @@ const HookStation: React.FC<{
     config: VAPOR_SPRINGS.calm,
   });
 
-  // Start as glowing triangle mesh wireframe, then morph rapidly into full Pacific beauty
-  const revealBeauty = interpolate(timeSec, [0.4, tRolls + 1.8], [0, 4], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  // Strictly monotonic 4-regime sizzle reel timeline synced to narration:
+  //   0.0 -> tMidday : Golden Hour Sunset
+  //   tMidday -> tStorm : Crisp Midday Trade Winds & Cumulus
+  //   tStorm -> tNight : Storm Squall + Live Rain Rings + Whitecaps
+  //   tNight -> 13.6s : Starry Moonlit Bioluminescent Midnight
+  //   14.4s -> tEnd : Radiant Golden Hour Finale
+  const t1 = Math.max(1.2, tMidday - 0.45);
+  const t2 = t1 + 0.55;
+  const t3 = Math.max(t2 + 0.4, tStorm - 0.45);
+  const t4 = t3 + 0.55;
+  const t5 = Math.max(t4 + 0.4, tNight - 0.45);
+  const t6 = t5 + 0.55;
+  const t7 = Math.max(t6 + 3.2, Math.min(tEnd - 6.5, 13.4));
+  const t8 = t7 + 1.4;
+  const kTimes = [0.0, t1, t2, t3, t4, t5, t6, t7, t8];
 
-  const badgePop = spring({
-    frame: Math.max(0, (timeSec - (tGpu - 0.3)) * fps),
-    fps,
-    config: VAPOR_SPRINGS.snappy,
-  });
+  const sunElev = sizzleInterp(timeSec, kTimes, [
+    0.068, 0.068, 0.41, 0.41, 0.14, 0.14, -0.22, -0.22, 0.072,
+  ]);
+  const cloudCover = sizzleInterp(timeSec, kTimes, [
+    0.36, 0.36, 0.44, 0.44, 0.94, 0.94, 0.24, 0.24, 0.38,
+  ]);
+  const wind = sizzleInterp(timeSec, kTimes, [
+    0.92, 0.92, 1.05, 1.05, 1.66, 1.66, 1.02, 1.02, 0.96,
+  ]);
+  const rain = sizzleInterp(timeSec, kTimes, [
+    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0,
+  ]);
+  const storm = sizzleInterp(timeSec, kTimes, [
+    0.0, 0.0, 0.0, 0.0, 0.92, 0.92, 0.0, 0.0, 0.0,
+  ]);
+  const bio = sizzleInterp(timeSec, kTimes, [
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0,
+  ]);
 
-  const modeText =
-    revealBeauty < 0.8
-      ? "MESH WIREFRAME  ·  FLAT TRIANGLE GRID"
-      : revealBeauty < 2.2
-        ? "EVALUATING WAVE HEIGHT & 3D NORMALS"
-        : "LIVE WEBGL2 FRAGMENT SHADER  ·  vapor.town/ocean-deck.ts";
+  const activeRegime =
+    timeSec >= t7 + 0.6
+      ? 0
+      : timeSec >= t5 + 0.2
+        ? 3
+        : timeSec >= t3 + 0.2
+          ? 2
+          : timeSec >= t1 + 0.2
+            ? 1
+            : 0;
+
+  const regimes = [
+    {
+      name: "Golden Hour",
+      hud: "GOLDEN HOUR  ·  18:10  ·  LOW SUN + SSS GLOW",
+      color: VAPOR_COLORS.accent,
+    },
+    {
+      name: "Midday Trade Winds",
+      hud: "MIDDAY PACIFIC  ·  12:30  ·  CERULEAN SKY + CUMULUS",
+      color: OCEAN_CYAN,
+    },
+    {
+      name: "Storm Squall + Rain",
+      hud: "STORM SQUALL  ·  16:40  ·  OVERCAST + RAIN RINGS",
+      color: VAPOR_COLORS.warn,
+    },
+    {
+      name: "Bioluminescent Night",
+      hud: "MIDNIGHT  ·  00:45  ·  MOONLIGHT + BIOLUMINESCENCE",
+      color: OCEAN_TEAL,
+    },
+  ];
+
+  const cur = regimes[activeRegime]!;
 
   return (
     <div
@@ -151,61 +221,88 @@ const HookStation: React.FC<{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 20,
+        gap: 18,
         opacity: enter,
       }}
     >
       {visible ? (
         <LiveOceanShader
-          width={1460}
-          height={640}
-          timeSec={timeSec * 0.95 + 1.4}
-          passMode={revealBeauty}
-          sunElevation={0.088}
-          windStrength={0.96}
-          borderColor={
-            revealBeauty > 3.2
-              ? "rgba(232, 93, 42, 0.42)"
-              : "rgba(56, 189, 248, 0.42)"
-          }
-          label={modeText}
+          width={1760}
+          height={700}
+          timeSec={timeSec * 1.05 + 1.8}
+          passMode={4.0}
+          sunElevation={sunElev}
+          windStrength={wind}
+          cloudCover={cloudCover}
+          rain={rain}
+          storm={storm}
+          bioluminescence={bio}
+          borderColor={cur.color}
+          label={cur.hud}
         />
       ) : (
         <div
           style={{
-            width: 1460,
-            height: 640,
+            width: 1760,
+            height: 700,
             borderRadius: 18,
             background: "#10141a",
           }}
         />
       )}
 
-      {/* Minimal real-time telemetry strip */}
+      {/* Clean 4-regime sizzle reel indicator bar */}
       <div
         style={{
-          display: "flex",
-          gap: 36,
-          fontSize: 16,
-          color: VAPOR_COLORS.inkLightMuted,
-          opacity: 0.45 + badgePop * 0.55,
+          width: 1760,
+          display: "grid",
+          gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+          gap: 20,
         }}
       >
-        <span>
-          <strong style={{ color: OCEAN_CYAN }}>0</strong> ocean textures
-        </span>
-        <span>
-          <strong style={{ color: VAPOR_COLORS.ok }}>60 fps</strong> procedural GLSL
-        </span>
-        <span>
-          <strong style={{ color: VAPOR_COLORS.warn }}>220 yrs</strong> ocean wave physics
-        </span>
+        {regimes.map((r, idx) => {
+          const isCur = idx === activeRegime;
+          return (
+            <div
+              key={r.name}
+              style={{
+                borderRadius: 13,
+                background: "#151515",
+                border: `2px solid ${isCur ? r.color : "rgba(242,242,240,0.12)"}`,
+                padding: "14px 20px",
+                opacity: isCur ? 1 : 0.44,
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
+              <span
+                style={{
+                  width: 11,
+                  height: 11,
+                  borderRadius: "50%",
+                  background: r.color,
+                  flexShrink: 0,
+                }}
+              />
+              <span
+                style={{
+                  fontSize: 20,
+                  fontWeight: 700,
+                  color: isCur ? VAPOR_COLORS.inkLight : VAPOR_COLORS.inkLightMuted,
+                }}
+              >
+                {r.name}
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 };
 
-// ─── Station 5: Live Shader Diagnostic Pass Breakdown ──────────────────────
+// ─── Station 6: Live Shader Diagnostic Pass Breakdown ──────────────────────
 const LiveShaderStation: React.FC<{
   timeSec: number;
   fps: number;
@@ -288,20 +385,21 @@ const LiveShaderStation: React.FC<{
     >
       {visible ? (
         <LiveOceanShader
-          width={1460}
-          height={570}
+          width={1760}
+          height={660}
           timeSec={timeSec * 0.9}
           passMode={passMode}
           sunElevation={0.078}
           windStrength={0.98}
+          cloudCover={0.34}
           borderColor={activePass.color}
           label={`${activePass.num}  ·  ${activePass.name}  (${activePass.expr})`}
         />
       ) : (
         <div
           style={{
-            width: 1460,
-            height: 570,
+            width: 1760,
+            height: 660,
             borderRadius: 18,
             background: "#10141a",
           }}
@@ -311,10 +409,10 @@ const LiveShaderStation: React.FC<{
       {/* 4-pass live selector bar */}
       <div
         style={{
-          width: 1460,
+          width: 1760,
           display: "grid",
           gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-          gap: 18,
+          gap: 20,
         }}
       >
         {passes.map((p, idx) => {
@@ -324,20 +422,20 @@ const LiveShaderStation: React.FC<{
             <div
               key={p.num}
               style={{
-                borderRadius: 12,
+                borderRadius: 14,
                 background: "#151515",
-                border: `1.5px solid ${isCur ? p.color : "rgba(242,242,240,0.14)"}`,
-                padding: "12px 16px",
+                border: `2px solid ${isCur ? p.color : "rgba(242,242,240,0.14)"}`,
+                padding: "15px 20px",
                 opacity: isCur ? 1 : isDone ? 0.52 : 0.35,
                 display: "flex",
                 flexDirection: "column",
-                gap: 4,
+                gap: 6,
               }}
             >
-              <div style={{ fontSize: 12, fontWeight: 700, color: p.color }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: p.color }}>
                 {p.num}
               </div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: VAPOR_COLORS.inkLight }}>
+              <div style={{ fontSize: 21, fontWeight: 700, color: VAPOR_COLORS.inkLight }}>
                 {p.name}
               </div>
             </div>
@@ -348,7 +446,7 @@ const LiveShaderStation: React.FC<{
   );
 };
 
-// ─── Station 9: Quiet Outro ────────────────────────────────────────────────
+// ─── Station 11: Quiet Outro ───────────────────────────────────────────────
 const OutroStation: React.FC<{ timeSec: number; fps: number }> = ({
   timeSec,
   fps,
@@ -360,7 +458,6 @@ const OutroStation: React.FC<{ timeSec: number; fps: number }> = ({
     config: VAPOR_SPRINGS.calm,
   });
 
-  // Subtle animated trochoidal wave hairline beneath vapor.town
   const wavePts: string[] = [];
   for (let i = 0; i <= 80; i++) {
     const u = i / 80;
@@ -425,30 +522,30 @@ export const OceanSimSpatial: React.FC = () => {
   const pulses = useMemo<DotPulseEvent[]>(
     () => [
       {
-        triggerSec: getWordTime(NARRATION, "hook", "pacific", 3.5),
+        triggerSec: getWordTime(NARRATION, "hook", "ocean", 1.8),
         x: BY_ID.hook.x + STAGE_W * 0.5,
         y: BY_ID.hook.y + STAGE_H * 0.55,
         color: MOOD_COLORS.ocean,
         strength: 1.0,
       },
       {
-        triggerSec: getWordTime(NARRATION, "gpu_pipeline", "fragment", 85.0),
+        triggerSec: getWordTime(NARRATION, "gpu_pipeline", "fragment", 125.0),
         x: BY_ID.gpu_pipeline.x + STAGE_W * 0.5,
         y: BY_ID.gpu_pipeline.y + STAGE_H * 0.55,
         color: MOOD_COLORS.accent,
         strength: 1.0,
       },
       {
-        triggerSec: getWordTime(NARRATION, "live_shader", "aces", 118.0),
+        triggerSec: getWordTime(NARRATION, "live_shader", "aces", 160.0),
         x: BY_ID.live_shader.x + STAGE_W * 0.5,
         y: BY_ID.live_shader.y + STAGE_H * 0.55,
         color: MOOD_COLORS.amberSun,
         strength: 1.15,
       },
       {
-        triggerSec: getWordTime(NARRATION, "optimizations", "detailatten", 172.0),
-        x: BY_ID.optimizations.x + STAGE_W * 0.5,
-        y: BY_ID.optimizations.y + STAGE_H * 0.55,
+        triggerSec: getWordTime(NARRATION, "recap", "sixty", 275.0),
+        x: BY_ID.recap.x + STAGE_W * 0.5,
+        y: BY_ID.recap.y + STAGE_H * 0.55,
         color: MOOD_COLORS.ok,
         strength: 1.05,
       },
@@ -457,6 +554,7 @@ export const OceanSimSpatial: React.FC = () => {
   );
 
   // History station milestones with real Wikimedia Commons portraits
+  const histStart = getStationStart(NARRATION, "history");
   const historyMilestones = useMemo<TimelineMilestone[]>(
     () => [
       {
@@ -467,7 +565,7 @@ export const OceanSimSpatial: React.FC = () => {
         color: OCEAN_CYAN,
         image: "media/ocean-sim/gerstner.jpg",
         objectPosition: "50% 24%",
-        startSec: getStationStart(NARRATION, "history") + 0.4,
+        startSec: histStart + 0.4,
       },
       {
         year: "1823",
@@ -477,7 +575,7 @@ export const OceanSimSpatial: React.FC = () => {
         color: VAPOR_COLORS.warn,
         image: "media/ocean-sim/fresnel.jpg",
         objectPosition: "50% 22%",
-        startSec: getWordTime(NARRATION, "history", "1823", 31.5),
+        startSec: getWordTime(NARRATION, "history", "1823", histStart + 9.0),
       },
       {
         year: "1954",
@@ -487,7 +585,7 @@ export const OceanSimSpatial: React.FC = () => {
         color: VAPOR_COLORS.accent,
         image: "media/ocean-sim/munk.jpg",
         objectPosition: "50% 22%",
-        startSec: getWordTime(NARRATION, "history", "1954", 42.0),
+        startSec: getWordTime(NARRATION, "history", "1954", histStart + 19.0),
       },
       {
         year: "1999",
@@ -497,10 +595,10 @@ export const OceanSimSpatial: React.FC = () => {
         color: OCEAN_TEAL,
         image: "media/ocean-sim/ocean-wave.jpg",
         objectPosition: "50% 42%",
-        startSec: getWordTime(NARRATION, "history", "1999", 52.0),
+        startSec: getWordTime(NARRATION, "history", "1999", histStart + 29.0),
       },
     ],
-    [],
+    [histStart],
   );
 
   // Synchronized GLSL code spotlighting
@@ -528,6 +626,8 @@ export const OceanSimSpatial: React.FC = () => {
   const liveShaderVisible =
     Math.abs(camX - BY_ID.live_shader.x) < 1850 &&
     Math.abs(camY - BY_ID.live_shader.y) < 1200;
+  const recapVisible =
+    Math.abs(camX - BY_ID.recap.x) < 1850 && Math.abs(camY - BY_ID.recap.y) < 1200;
 
   const worldStyle: React.CSSProperties = {
     position: "absolute",
@@ -543,8 +643,8 @@ export const OceanSimSpatial: React.FC = () => {
     top: BY_ID[id].y,
     width: STAGE_W,
     height: STAGE_H,
-    paddingTop: 224,
-    paddingBottom: 48,
+    paddingTop: 158,
+    paddingBottom: 34,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -566,6 +666,13 @@ export const OceanSimSpatial: React.FC = () => {
       })),
     [fps],
   );
+
+  const roadmapStart = getStationStart(NARRATION, "roadmap");
+  const wavesStart = getStationStart(NARRATION, "waves");
+  const gpuStart = getStationStart(NARRATION, "gpu_pipeline");
+  const opticsStart = getStationStart(NARRATION, "optics");
+  const optStart = getStationStart(NARRATION, "optimizations");
+  const recapStart = getStationStart(NARRATION, "recap");
 
   return (
     <AbsoluteFill
@@ -601,45 +708,58 @@ export const OceanSimSpatial: React.FC = () => {
 
       {/* Spatial Canvas World */}
       <div style={worldStyle}>
-        {/* 1. Hook */}
+        {/* 1. Hook — Diurnal & Weather Ocean Sizzle Reel */}
         <div style={stationShell("hook")}>
           <HookStation timeSec={timeSec} fps={fps} visible={hookVisible} />
         </div>
 
-        {/* 2. History Timeline with Wikimedia Commons Portraits */}
+        {/* 2. L&D Advance Organizer — 4-Act Breakdown Roadmap */}
+        <div style={stationShell("roadmap")}>
+          <LearningRoadmap
+            timeSec={timeSec}
+            fps={fps}
+            startSec={roadmapStart}
+            tAct1={getWordTime(NARRATION, "roadmap", "first,", roadmapStart + 5.5)}
+            tAct2={getWordTime(NARRATION, "roadmap", "second,", roadmapStart + 11.0)}
+            tAct3={getWordTime(NARRATION, "roadmap", "third,", roadmapStart + 18.0)}
+            tAct4={getWordTime(NARRATION, "roadmap", "finally,", roadmapStart + 24.5)}
+          />
+        </div>
+
+        {/* 3. History Timeline with Wikimedia Commons Portraits */}
         <div style={stationShell("history")}>
           <EditorialTimeline
             milestones={historyMilestones}
             timeSec={timeSec}
             fps={fps}
-            width={1540}
+            width={1760}
           />
         </div>
 
-        {/* 3. Wave Physics: Gerstner Trochoid + Multi-Octave Sum */}
+        {/* 4. Wave Physics: Gerstner Trochoid + Multi-Octave Sum */}
         <div style={stationShell("waves")}>
           <WavePhysicsDiagram
             timeSec={timeSec}
             fps={fps}
-            startSec={getStationStart(NARRATION, "waves")}
-            tTrochoid={getWordTime(NARRATION, "waves", "trochoidal", 68.0)}
-            tOctaves={getWordTime(NARRATION, "waves", "vapor.town", 76.0)}
+            startSec={wavesStart}
+            tTrochoid={getWordTime(NARRATION, "waves", "trochoidal", wavesStart + 6.5)}
+            tOctaves={getWordTime(NARRATION, "waves", "shader", wavesStart + 15.0)}
           />
         </div>
 
-        {/* 4. GPU Shader Pipeline + Finite-Difference Normals */}
+        {/* 5. GPU Shader Pipeline + Finite-Difference Normals */}
         <div style={stationShell("gpu_pipeline")}>
           <GpuPipelineDiagram
             timeSec={timeSec}
             fps={fps}
-            startSec={getStationStart(NARRATION, "gpu_pipeline")}
-            tVertex={getWordTime(NARRATION, "gpu_pipeline", "vertex", 89.0)}
-            tFragment={getWordTime(NARRATION, "gpu_pipeline", "fragment", 96.0)}
-            tNormals={getWordTime(NARRATION, "gpu_pipeline", "normal", 104.0)}
+            startSec={gpuStart}
+            tVertex={getWordTime(NARRATION, "gpu_pipeline", "vertex", gpuStart + 6.5)}
+            tFragment={getWordTime(NARRATION, "gpu_pipeline", "fragment", gpuStart + 14.0)}
+            tNormals={getWordTime(NARRATION, "gpu_pipeline", "normal", gpuStart + 21.5)}
           />
         </div>
 
-        {/* 5. Live WebGL2 Shader 4-Pass Breakdown */}
+        {/* 6. Live WebGL2 Shader 4-Pass Breakdown */}
         <div style={stationShell("live_shader")}>
           <LiveShaderStation
             timeSec={timeSec}
@@ -648,7 +768,7 @@ export const OceanSimSpatial: React.FC = () => {
           />
         </div>
 
-        {/* 6. Real vapor.town GLSL Code */}
+        {/* 7. Real Production GLSL Code */}
         <div style={stationShell("glsl_code")}>
           <CodeBlock
             title="water-foundation.ts + ocean-deck.ts"
@@ -656,36 +776,73 @@ export const OceanSimSpatial: React.FC = () => {
             lines={VAPOR_OCEAN_GLSL_LINES}
             focusRange={codeHighlight}
             focusColor={codeColor}
-            fontSize={20}
-            width={1420}
+            fontSize={24}
+            width={1740}
           />
         </div>
 
-        {/* 7. Physical Water Optics */}
+        {/* 8. Physical Water Optics */}
         <div style={stationShell("optics")}>
           <WaterOpticsDiagram
             timeSec={timeSec}
             fps={fps}
-            startSec={getStationStart(NARRATION, "optics")}
-            tFresnel={getWordTime(NARRATION, "optics", "fresnel", 148.0)}
-            tSss={getWordTime(NARRATION, "optics", "subsurface", 157.0)}
-            tGlitter={getWordTime(NARRATION, "optics", "cox-munk", 165.0)}
+            startSec={opticsStart}
+            tFresnel={getWordTime(NARRATION, "optics", "fresnel", opticsStart + 4.8)}
+            tSss={getWordTime(NARRATION, "optics", "subsurface", opticsStart + 13.0)}
+            tGlitter={getWordTime(NARRATION, "optics", "cox-munk", opticsStart + 20.0)}
           />
         </div>
 
-        {/* 8. GPU Optimizations: Distance LOD + fwidth AA + Instancing */}
+        {/* 9. GPU Optimizations: Distance LOD + fwidth AA + Instancing */}
         <div style={stationShell("optimizations")}>
           <OptimizationPanel
             timeSec={timeSec}
             fps={fps}
-            startSec={getStationStart(NARRATION, "optimizations")}
-            tLod={getWordTime(NARRATION, "optimizations", "detailatten", 180.0)}
-            tAa={getWordTime(NARRATION, "optimizations", "fwidth", 190.0)}
-            tArch={getWordTime(NARRATION, "optimizations", "instanced", 199.0)}
+            startSec={optStart}
+            tLod={getWordTime(NARRATION, "optimizations", "detailatten", optStart + 8.5)}
+            tAa={getWordTime(NARRATION, "optimizations", "fwidth", optStart + 18.0)}
+            tArch={getWordTime(NARRATION, "optimizations", "instanced", optStart + 26.5)}
           />
         </div>
 
-        {/* 9. Quiet Outro */}
+        {/* 10. L&D Synthesis & Recap — Unified Pipeline Mental Model */}
+        <div style={stationShell("recap")}>
+          <PipelineRecap
+            timeSec={timeSec}
+            fps={fps}
+            startSec={recapStart}
+            tStep1={getWordTime(NARRATION, "recap", "trochoids", recapStart + 4.2)}
+            tStep2={getWordTime(NARRATION, "recap", "fragment", recapStart + 10.5)}
+            tStep3={getWordTime(NARRATION, "recap", "fresnel", recapStart + 17.5)}
+            tStep4={getWordTime(NARRATION, "recap", "distance", recapStart + 23.0)}
+            renderPreview={
+              recapVisible ? (
+                <LiveOceanShader
+                  width={660}
+                  height={560}
+                  timeSec={timeSec * 0.95}
+                  passMode={4.0}
+                  sunElevation={0.075}
+                  windStrength={0.96}
+                  cloudCover={0.38}
+                  borderColor={VAPOR_COLORS.ok}
+                  label="LIVE OUTPUT  ·  60 FPS"
+                />
+              ) : (
+                <div
+                  style={{
+                    width: 660,
+                    height: 560,
+                    borderRadius: 18,
+                    background: "#10141a",
+                  }}
+                />
+              )
+            }
+          />
+        </div>
+
+        {/* 11. Quiet Outro */}
         <div style={stationShell("outro")}>
           <OutroStation timeSec={timeSec} fps={fps} />
         </div>

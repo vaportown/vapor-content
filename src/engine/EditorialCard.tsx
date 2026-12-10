@@ -21,7 +21,7 @@ export const EditorialTimeline: React.FC<{
   timeSec: number;
   fps: number;
   width?: number;
-}> = ({ milestones, timeSec, fps, width = 1520 }) => {
+}> = ({ milestones, timeSec, fps, width = 1760 }) => {
   const firstT = milestones[0]?.startSec ?? 0;
   const lastT = milestones[milestones.length - 1]?.startSec ?? 1;
 
@@ -136,7 +136,7 @@ export const EditorialTimeline: React.FC<{
               <div
                 style={{
                   position: "relative",
-                  height: 230,
+                  height: 310,
                   overflow: "hidden",
                   background: "#101010",
                 }}
@@ -165,9 +165,9 @@ export const EditorialTimeline: React.FC<{
                 <div
                   style={{
                     position: "absolute",
-                    left: 20,
-                    bottom: 10,
-                    fontSize: 40,
+                    left: 22,
+                    bottom: 12,
+                    fontSize: 48,
                     fontWeight: 700,
                     color: m.color,
                     letterSpacing: "-0.03em",
@@ -181,19 +181,19 @@ export const EditorialTimeline: React.FC<{
 
               <div
                 style={{
-                  padding: "14px 24px 24px",
+                  padding: "18px 26px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 10,
+                  gap: 12,
                 }}
               >
-                <div style={{ fontSize: 23, fontWeight: 700, color: VAPOR_COLORS.inkLight }}>
+                <div style={{ fontSize: 28, fontWeight: 700, color: VAPOR_COLORS.inkLight, lineHeight: 1.2 }}>
                   {m.title}
                 </div>
                 <div
                   style={{
-                    fontSize: 17,
-                    lineHeight: 1.48,
+                    fontSize: 21,
+                    lineHeight: 1.46,
                     color: VAPOR_COLORS.inkLightMuted,
                   }}
                 >

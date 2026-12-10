@@ -118,8 +118,8 @@ export const TemporalCaptions: React.FC<{
     prevMetric.lenCh + (curMetric.lenCh - prevMetric.lenCh) * glide;
 
   // Gentle horizontal centering pan ONLY if phrase exceeds comfortable single-line width
-  const fontSize = portrait ? 27 : 28;
-  const maxVisibleCh = portrait ? 34 : 66;
+  const fontSize = portrait ? 32 : 38;
+  const maxVisibleCh = portrait ? 28 : 62;
   let scrollShiftCh = 0;
   if (totalCh > maxVisibleCh) {
     const activeCenterCh = barStartCh + barWidthCh / 2;
@@ -135,7 +135,7 @@ export const TemporalCaptions: React.FC<{
     <div
       style={{
         position: "absolute",
-        top: portrait ? 68 : 40,
+        top: portrait ? 54 : 26,
         left: 0,
         right: 0,
         display: "flex",
@@ -150,16 +150,16 @@ export const TemporalCaptions: React.FC<{
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 16,
-          maxWidth: portrait ? 940 : 1560,
-          padding: "0 24px",
+          gap: 18,
+          maxWidth: portrait ? 980 : 1780,
+          padding: "0 20px",
         }}
       >
         {/* Minimal acoustic presence dot */}
         <div
           style={{
-            width: 7,
-            height: 7,
+            width: 9,
+            height: 9,
             borderRadius: "50%",
             background: activeAccent,
             opacity: isSpeakingNow ? 0.95 : 0.3,
@@ -250,7 +250,7 @@ export const TemporalCaptions: React.FC<{
                 bottom: -6,
                 left: `${barStartCh}ch`,
                 width: `${barWidthCh}ch`,
-                height: 2.5,
+                height: 3.5,
                 borderRadius: 2,
                 background: activeAccent,
                 opacity: timeSec >= words[0]!.startSec - 0.04 ? 0.95 : 0,

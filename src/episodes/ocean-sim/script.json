@@ -3,6 +3,8 @@
   "title": "Real-Time Ocean Simulation — Physics, Shaders & GPU Optimization",
   "fps": 30,
   "semanticTones": {
+    "ocean": "ok",
+    "simulation": "accent",
     "vapor.town": "accent",
     "gpu": "accent",
     "gpus": "accent",
@@ -25,6 +27,7 @@
     "normal": "ok",
     "normals": "ok",
     "trochoidal": "ok",
+    "trochoids": "ok",
     "subsurface": "ok",
     "scattering": "ok",
     "detailatten": "ok",
@@ -32,6 +35,7 @@
     "fwidth": "warn",
     "anti-aliasing": "ok",
     "instanced": "ok",
+    "bioluminescent": "ok",
     "shimmer": "err",
     "plastic": "err",
     "sixty": "ok",
@@ -40,21 +44,49 @@
   "stations": [
     {
       "id": "hook",
-      "pause_before": 0.4,
+      "pause_before": 0.35,
       "cues": [
         {
-          "display": "Scroll to the bottom of vapor.town, and a live Pacific ocean rolls across your browser at sixty frames per second.",
-          "speak": "Scroll to the bottom of vapor dot town, and a live Pacific ocean rolls across your browser at sixty frames per second.",
-          "pause_after": 0.42
+          "display": "This is a simulation of the ocean.",
+          "pause_after": 0.55
         },
         {
-          "display": "There is no looping video, no pre-baked fluid cache, and not a single ocean texture file.",
-          "pause_after": 0.42
+          "display": "From golden sunsets and bright midday trade winds, to rain-swept storms and bioluminescent midnight—every wave, cloud, and reflection is computed live on your GPU.",
+          "speak": "From golden sunsets and bright midday trade winds, to rain-swept storms and bioluminescent midnight, every wave, cloud, and reflection is computed live on your G P U.",
+          "pause_after": 0.45
         },
         {
-          "display": "Every wave crest, sky reflection, and golden sunbeam is computed live on your GPU—built on two centuries of ocean physics.",
-          "speak": "Every wave crest, sky reflection, and golden sunbeam is computed live on your G P U, built on two centuries of ocean physics.",
+          "display": "There is no pre-rendered video and no ocean texture file—just math, real-time shaders, and two centuries of physics.",
           "pause_after": 0.85
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "In this breakdown, we're going to unpack exactly how a real-time ocean like this is built from scratch.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "First, we'll trace the wave physics and history that give swells their sharp, organic shape.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Second, we'll demystify GPU vertex and fragment shaders—seeing how three height samples build crisp 3D normals per pixel.",
+          "speak": "Second, we'll demystify G P U vertex and fragment shaders, seeing how three height samples build crisp three D normals per pixel.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Third, we'll inspect the live shader pass by pass alongside the real GLSL code and physical water optics.",
+          "speak": "Third, we'll inspect the live shader pass by pass alongside the real G L S L code and physical water optics.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "And finally, we'll explore the GPU optimizations that keep all of this locked at sixty frames per second—before tying the entire pipeline together.",
+          "speak": "And finally, we'll explore the G P U optimizations that keep all of this locked at sixty frames per second, before tying the entire pipeline together.",
+          "pause_after": 0.88
         }
       ]
     },
@@ -97,8 +129,7 @@
           "pause_after": 0.42
         },
         {
-          "display": "In vapor.town, we recreate that profile cheaply by phase-warping layered waves—summing groundswell, cross-swell, and domain-warped wind chop.",
-          "speak": "In vapor dot town, we recreate that profile cheaply by phase-warping layered waves, summing groundswell, cross-swell, and domain-warped wind chop.",
+          "display": "In our shader, we recreate that profile cheaply by phase-warping layered waves—summing groundswell, cross-swell, and domain-warped wind chop.",
           "pause_after": 0.88
         }
       ]
@@ -131,8 +162,8 @@
       "pause_before": 0.4,
       "cues": [
         {
-          "display": "Watch vapor.town's actual WebGL shader assemble the Pacific one pass at a time—completely live on the GPU.",
-          "speak": "Watch vapor dot town's actual Web G L shader assemble the Pacific one pass at a time, completely live on the G P U.",
+          "display": "Watch the WebGL shader assemble the ocean one pass at a time—completely live on the GPU.",
+          "speak": "Watch the Web G L shader assemble the ocean one pass at a time, completely live on the G P U.",
           "pause_after": 0.42
         },
         {
@@ -156,8 +187,8 @@
       "pause_before": 0.38,
       "cues": [
         {
-          "display": "Here is the real GLSL powering vapor.town inside water-foundation and ocean-deck.",
-          "speak": "Here is the real G L S L powering vapor dot town inside water foundation and ocean deck.",
+          "display": "Here is the real production GLSL powering this ocean inside water-foundation and ocean-deck.",
+          "speak": "Here is the real production G L S L powering this ocean inside water foundation and ocean deck.",
           "pause_after": 0.42
         },
         {
@@ -227,12 +258,36 @@
       ]
     },
     {
+      "id": "recap",
+      "pause_before": 0.4,
+      "cues": [
+        {
+          "display": "Let's step back and see the entire pipeline working as one system.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Phase-warped trochoids and multi-octave chop give swells sharp crests without a heavy fluid solver.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "A fragment shader samples three nearby heights per pixel to tilt crisp 3D normals across a coarse mesh.",
+          "speak": "A fragment shader samples three nearby heights per pixel to tilt crisp three D normals across a coarse mesh.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Fresnel reflections, subsurface crest glow, and Cox-Munk glitter turn those normals into realistic light—while distance branches and fwidth anti-aliasing lock performance at sixty frames per second.",
+          "speak": "Frennel reflections, subsurface crest glow, and Cox Munk glitter turn those normals into realistic light, while distance branches and f width anti-aliasing lock performance at sixty frames per second.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
       "id": "outro",
       "pause_before": 0.35,
       "cues": [
         {
-          "display": "Two centuries of ocean physics. One live fragment shader. Watch the tide roll at vapor.town.",
-          "speak": "Two centuries of ocean physics. One live fragment shader. Watch the tide roll at vapor dot town.",
+          "display": "Two centuries of ocean physics—running live in a single fragment shader. Explore the interactive ocean at vapor.town.",
+          "speak": "Two centuries of ocean physics, running live in a single fragment shader. Explore the interactive ocean at vapor dot town.",
           "pause_after": 1.6
         }
       ]

@@ -11,15 +11,20 @@ Use this skill whenever creating or iterating on an animated engineering tutoria
 
 Every video follows **Spatial Canvas + Learning & Development (L&D)** principles:
 - **Zero webpage or slide-deck chrome**: Never add fake top navbars, episode header ribbons, bottom chapter scrubbers, repeated section headings, or marketing metric chips.
-- **One continuous 2D Spatial Canvas**: Lay out 6–9 conceptual stations on a spacious 2D plane (`2300px` horizontal, `1360px` vertical spacing) and pan/zoom smoothly between them via `computeSpatialCamera()` in `src/engine/SpatialCamera.tsx`.
+- **One continuous 2D Spatial Canvas**: Lay out 8–11 conceptual stations on a spacious 2D plane (`2350px` horizontal, `1400px` vertical spacing) and pan/zoom smoothly between them via `computeSpatialCamera()` in `src/engine/SpatialCamera.tsx`.
 - **Living Dot-Matrix Backdrop**: Always mount `<LivingDotField />` (`src/engine/LivingDotField.tsx`) behind the spatial canvas so subtle oozing FBM light pools, spiral interference waves, aurora sweeps, and narrative-triggered ripples keep the background alive without ever competing with foreground readability.
-- **Concrete-Before-Abstract (Mayer's Principles)**:
-  - Open with a visceral engineering tension or visual hook — never a textbook definition.
-  - Ground every concept in real history (with real portraits/photos), plain-English intuition, live interactive-style shader/3D visualization, and real production code from the Vapor ecosystem.
-  - Drive every animation directly off spoken word timestamps (`getWordTime(manifest, stationId, "keyword")`), never hardcoded frame guesses.
+- **High-Craft L&D Narrative Arc (Mayer + Ausubel Instructional Design)**:
+  1. **Visceral Sizzle Hook** — Open directly on the finished artifact at its absolute peak visual richness (e.g., a live sizzle reel cycling times of day, weather, clouds, or live system states) with a crisp statement of what it is (*"This is a simulation of the ocean."*). Never waste the opening hook explaining where to find it on a website.
+  2. **Advance Organizer / Learning Roadmap** — Immediately frame the video as a breakdown of how it was built, previewing the 3–4 connected pillars visually so the viewer holds a clean mental scaffold before diving into technical details.
+  3. **Concrete-Before-Abstract Deep Dive** — Ground every concept in real history (with Wikimedia Commons portraits/photos), plain-English intuition, live WebGL2/Three.js pass-by-pass visualization, real production syntax-highlighted code, and concrete engineering optimizations.
+  4. **Synthesis & Recap** — Before the sign-off, zoom back out to consolidate all layers into one unified end-to-end mental model alongside the live finished output.
+  5. **Spoken-Word Synchronization** — Drive every visual reveal directly off spoken word timestamps (`getWordTime(manifest, stationId, "keyword")`), never hardcoded frame guesses.
 - **Top-Anchored Captions**: Always use `<TemporalCaptions />` (`src/engine/TemporalCaptions.tsx`) at the top center (progressive 2-word parafoveal horizon + exact monospace `ch`-calibrated sliding vermilion focus underline + semantic term highlighting).
 - **Vapor Brand Tokens**: Strictly use `VAPOR_COLORS` (`#121212` obsidian, `#f2f2f0` ivory, `#e85d2a` vermilion, `#2fa36b` emerald, `#d49b27` amber, `#d94b3d` crimson), self-hosted `OpenMono Nerd` WOFF2 (`useVaporFonts()`), verified `NERD_GLYPHS`, and the quiet Euler Spiral `<VaporMark />` sign-off.
 - **Opaque Cards Over Living Dots**: Any foreground card/vault positioned over `<LivingDotField />` must use an opaque dark fill (`#151515`, `#161616`, `#1c1512`, `#1f1414`) so ambient light ripples flow *behind* the card with clean physical depth.
+- **Full-Bleed Framing & Mobile-Readable Typography (1920×1080)**:
+  - Keep side margins tight (`80px` left/right → **`1760px`** stage width, ~92% of the frame) and vertical safe zone compact (`paddingTop: 158px`, `paddingBottom: 34px` → **`888px`** content height below the top captions).
+  - Never use tiny web-sized copy that vanishes on phone YouTube embeds: target **`38px`** captions, **`28–32px`** card titles, **`20–22px`** body copy, **`24–25px`** code blocks, and **`18–21px`** minimum SVG labels/formulas.
 
 ## 2. Standard Episode Directory Layout
 
