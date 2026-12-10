@@ -1,0 +1,239 @@
+{
+  "episode": "tla101",
+  "title": "TLA+ 101 — Formal Verification & State-Space Checking",
+  "fps": 30,
+  "semanticTones": {
+    "tla+": "accent",
+    "tla": "accent",
+    "tlc": "accent",
+    "lamport": "accent",
+    "pnueli": "accent",
+    "aws": "accent",
+    "dynamodb": "accent",
+    "poollease.tla": "accent",
+    "spec": "accent",
+    "acquirelease": "accent",
+    "counterexample": "accent",
+    "vapor.town": "accent",
+    "vapor": "accent",
+    "pluscal": "accent",
+    "apalache": "accent",
+    "green": "ok",
+    "init": "ok",
+    "nodoublelease": "ok",
+    "invariant": "ok",
+    "safety": "ok",
+    "liveness": "ok",
+    "fairness": "ok",
+    "refinement": "ok",
+    "rejectstaletoken": "ok",
+    "breaks": "err",
+    "bug": "err",
+    "collision": "err",
+    "next_token": "warn",
+    "behavior": "warn",
+    "prime": "warn",
+    "stuttering": "warn",
+    "fencing": "warn",
+    "ttl": "warn",
+    "ci": "warn"
+  },
+  "stations": [
+    {
+      "id": "hook",
+      "pause_before": 0.4,
+      "cues": [
+        {
+          "display": "Your test suite is completely green, yet production still breaks at three in the morning.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "That happens because unit tests only walk the few paths you remembered to write.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "TLA+ flips that around—it checks every reachable state your design can ever enter.",
+          "speak": "T L A plus flips that around. It checks every reachable state your design can ever enter.",
+          "pause_after": 0.85
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "The roots of TLA+ go back to 1977, when Amir Pnueli brought temporal logic into computer science.",
+          "speak": "The roots of T L A plus go back to 1977, when Amir Pnueli brought temporal logic into computer science.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "In 1994, Turing Award winner Leslie Lamport distilled that into TLA—the Temporal Logic of Actions.",
+          "speak": "In 1994, Turing Award winner Leslie Lamport distilled that into T L A, the Temporal Logic of Actions.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "By 1999, the TLC model checker let engineers run exhaustive state searches on real protocols.",
+          "speak": "By 1999, the T L C model checker let engineers run exhaustive state searches on real protocols.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Then in 2014, AWS published how TLA+ caught a 35-step DynamoDB bug before it ever shipped.",
+          "speak": "Then in 2014, A W S published how T L A plus caught a 35 step Dynamo D B bug before it ever shipped.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "behaviors",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "So what is TLA+ actually doing under the hood?",
+          "speak": "So what is T L A plus actually doing under the hood?",
+          "pause_after": 0.38
+        },
+        {
+          "display": "It models your system as a behavior—a step-by-step sequence of states over time.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Each state is simply a snapshot of your variables, like clock time, tokens, and active leases.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "And a prime symbol, like next_token prime, describes how those variables change in the very next step.",
+          "speak": "And a prime symbol, like next token prime, describes how those variables change in the very next step.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "vapor_spec",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Let's look at a real specification straight from Vapor: PoolLease.tla.",
+          "speak": "Let's look at a real specification straight from Vapor: Pool Lease dot T L A.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Init sets the starting snapshot: zero active leases, and next_token starting at one.",
+          "speak": "Init sets the starting snapshot: zero active leases, and next token starting at one.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "AcquireLease guards the transition—requiring a ready account—then increments next_token prime and adds the lease.",
+          "speak": "Acquire Lease guards the transition, requiring a ready account, then increments next token prime and adds the lease.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Spec ties it together with box Next sub vars, allowing either a valid action or a quiet stuttering step.",
+          "speak": "Spec ties it together with box Next sub vars, allowing either a valid action or a quiet stuttering step.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Finally, NoDoubleLease is our safety invariant: no two active leases can ever share a session or fencing token.",
+          "speak": "Finally, No Double Lease is our safety invariant: no two active leases can ever share a session or fencing token.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "state_machine",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Visually, a TLA+ spec forms a guarded state-transition machine.",
+          "speak": "Visually, a T L A plus spec forms a guarded state transition machine.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "A session acquires a fresh fencing token, renews before expiry, or gets reaped when the clock ticks past TTL.",
+          "speak": "A session acquires a fresh fencing token, renews before expiry, or gets reaped when the clock ticks past T T L.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "And if a delayed host sends back an old token, RejectStaleToken blocks it with zero state mutation.",
+          "speak": "And if a delayed host sends back an old token, Reject Stale Token blocks it with zero state mutation.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "explorer3d",
+      "pause_before": 0.4,
+      "cues": [
+        {
+          "display": "When you run TLC, it explores every interleaving across sessions, hosts, and clock ticks simultaneously.",
+          "speak": "When you run T L C, it explores every interleaving across sessions, hosts, and clock ticks simultaneously.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Drop a single fencing guard, and TLC instantly catches the exact collision that breaks NoDoubleLease.",
+          "speak": "Drop a single fencing guard, and T L C instantly catches the exact collision that breaks No Double Lease.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Handing you the shortest step-by-step counterexample trace before you ever ship the bug.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "In practice, TLA+ never replaces your test suite—it sits right above it.",
+          "speak": "In practice, T L A plus never replaces your test suite. It sits right above it.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "In Vapor, unit and property tests keep local iteration under five seconds.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Deterministic simulation replays thousands of fault-injected runs, emitting real execution traces.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "And a trace validator checks those Rust traces directly against the TLA+ spec in CI, so code and design never drift.",
+          "speak": "And a trace validator checks those Rust traces directly against the T L A plus spec in C I, so code and design never drift.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Once safety invariants click, TLA+ opens up even deeper tools.",
+          "speak": "Once safety invariants click, T L A plus opens up even deeper tools.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Liveness and fairness prove that good things eventually happen—like a stalled session always recovering.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Refinement proves a complex protocol implements a simple spec, while PlusCal and Apalache bring imperative syntax and symbolic solving.",
+          "speak": "Refinement proves a complex protocol implements a simple spec, while Plus Cal and Apalache bring imperative syntax and symbolic solving.",
+          "pause_after": 0.85
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "pause_before": 0.35,
+      "cues": [
+        {
+          "display": "Think in states. Verify the design. Explore Vapor at vapor.town.",
+          "speak": "Think in states. Verify the design. Explore Vapor at vapor dot town.",
+          "pause_after": 1.6
+        }
+      ]
+    }
+  ]
+}

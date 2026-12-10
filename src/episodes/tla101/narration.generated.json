@@ -1,0 +1,2511 @@
+{
+  "engine": "qwen3-tts-1.7b-mlx",
+  "voice": "ref-uk-4310",
+  "sampleRate": 24000,
+  "fps": 30,
+  "totalDurationSec": 196.392,
+  "totalFrames": 5892,
+  "audioFile": "audio/tla101-narration.wav",
+  "stations": [
+    {
+      "id": "hook",
+      "startSec": 0.0,
+      "endSec": 15.709
+    },
+    {
+      "id": "history",
+      "startSec": 15.709,
+      "endSec": 47.663
+    },
+    {
+      "id": "behaviors",
+      "startSec": 47.663,
+      "endSec": 69.874
+    },
+    {
+      "id": "vapor_spec",
+      "startSec": 69.874,
+      "endSec": 104.427
+    },
+    {
+      "id": "state_machine",
+      "startSec": 104.427,
+      "endSec": 123.705
+    },
+    {
+      "id": "explorer3d",
+      "startSec": 123.705,
+      "endSec": 142.369
+    },
+    {
+      "id": "practice",
+      "startSec": 142.369,
+      "endSec": 169.095
+    },
+    {
+      "id": "advanced",
+      "startSec": 169.095,
+      "endSec": 189.506
+    },
+    {
+      "id": "outro",
+      "startSec": 189.506,
+      "endSec": 196.392
+    }
+  ],
+  "phrases": [
+    {
+      "stationId": "hook",
+      "text": "Your test suite is completely green, yet production still breaks at three in the morning.",
+      "startSec": 0.4,
+      "endSec": 4.56,
+      "words": [
+        {
+          "text": "Your",
+          "startSec": 0.4,
+          "endSec": 0.56
+        },
+        {
+          "text": "test",
+          "startSec": 0.56,
+          "endSec": 0.76
+        },
+        {
+          "text": "suite",
+          "startSec": 0.76,
+          "endSec": 1.02
+        },
+        {
+          "text": "is",
+          "startSec": 1.02,
+          "endSec": 1.2
+        },
+        {
+          "text": "completely",
+          "startSec": 1.2,
+          "endSec": 1.64
+        },
+        {
+          "text": "green,",
+          "startSec": 1.64,
+          "endSec": 2.06,
+          "tone": "ok"
+        },
+        {
+          "text": "yet",
+          "startSec": 2.28,
+          "endSec": 2.6
+        },
+        {
+          "text": "production",
+          "startSec": 2.6,
+          "endSec": 3.04
+        },
+        {
+          "text": "still",
+          "startSec": 3.04,
+          "endSec": 3.36
+        },
+        {
+          "text": "breaks",
+          "startSec": 3.36,
+          "endSec": 3.72,
+          "tone": "err"
+        },
+        {
+          "text": "at",
+          "startSec": 3.72,
+          "endSec": 3.92
+        },
+        {
+          "text": "three",
+          "startSec": 3.92,
+          "endSec": 4.08
+        },
+        {
+          "text": "in",
+          "startSec": 4.08,
+          "endSec": 4.26
+        },
+        {
+          "text": "the",
+          "startSec": 4.26,
+          "endSec": 4.34
+        },
+        {
+          "text": "morning.",
+          "startSec": 4.34,
+          "endSec": 4.56
+        }
+      ]
+    },
+    {
+      "stationId": "hook",
+      "text": "That happens because unit tests only walk the few paths you remembered to write.",
+      "startSec": 5.24,
+      "endSec": 9.06,
+      "words": [
+        {
+          "text": "That",
+          "startSec": 5.24,
+          "endSec": 5.4
+        },
+        {
+          "text": "happens",
+          "startSec": 5.4,
+          "endSec": 5.74
+        },
+        {
+          "text": "because",
+          "startSec": 5.74,
+          "endSec": 6.02
+        },
+        {
+          "text": "unit",
+          "startSec": 6.02,
+          "endSec": 6.38
+        },
+        {
+          "text": "tests",
+          "startSec": 6.38,
+          "endSec": 6.74
+        },
+        {
+          "text": "only",
+          "startSec": 6.74,
+          "endSec": 7.06
+        },
+        {
+          "text": "walk",
+          "startSec": 7.06,
+          "endSec": 7.36
+        },
+        {
+          "text": "the",
+          "startSec": 7.36,
+          "endSec": 7.52
+        },
+        {
+          "text": "few",
+          "startSec": 7.52,
+          "endSec": 7.72
+        },
+        {
+          "text": "paths",
+          "startSec": 7.72,
+          "endSec": 8.06
+        },
+        {
+          "text": "you",
+          "startSec": 8.06,
+          "endSec": 8.24
+        },
+        {
+          "text": "remembered",
+          "startSec": 8.24,
+          "endSec": 8.6
+        },
+        {
+          "text": "to",
+          "startSec": 8.6,
+          "endSec": 8.8
+        },
+        {
+          "text": "write.",
+          "startSec": 8.8,
+          "endSec": 9.06
+        }
+      ]
+    },
+    {
+      "stationId": "hook",
+      "text": "TLA+ flips that around\u2014it checks every reachable state your design can ever enter.",
+      "startSec": 9.684,
+      "endSec": 14.644,
+      "words": [
+        {
+          "text": "TLA+",
+          "startSec": 9.684,
+          "endSec": 10.304,
+          "tone": "accent"
+        },
+        {
+          "text": "flips",
+          "startSec": 10.644,
+          "endSec": 11.004
+        },
+        {
+          "text": "that",
+          "startSec": 11.004,
+          "endSec": 11.184
+        },
+        {
+          "text": "around\u2014it",
+          "startSec": 11.184,
+          "endSec": 12.004
+        },
+        {
+          "text": "checks",
+          "startSec": 12.004,
+          "endSec": 12.264
+        },
+        {
+          "text": "every",
+          "startSec": 12.264,
+          "endSec": 12.644
+        },
+        {
+          "text": "reachable",
+          "startSec": 12.644,
+          "endSec": 13.084
+        },
+        {
+          "text": "state",
+          "startSec": 13.084,
+          "endSec": 13.364
+        },
+        {
+          "text": "your",
+          "startSec": 13.364,
+          "endSec": 13.584
+        },
+        {
+          "text": "design",
+          "startSec": 13.584,
+          "endSec": 13.944
+        },
+        {
+          "text": "can",
+          "startSec": 13.944,
+          "endSec": 14.144
+        },
+        {
+          "text": "ever",
+          "startSec": 14.144,
+          "endSec": 14.364
+        },
+        {
+          "text": "enter.",
+          "startSec": 14.364,
+          "endSec": 14.644
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "The roots of TLA+ go back to 1977, when Amir Pnueli brought temporal logic into computer science.",
+      "startSec": 16.089,
+      "endSec": 23.229,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 16.089,
+          "endSec": 16.229
+        },
+        {
+          "text": "roots",
+          "startSec": 16.229,
+          "endSec": 16.489
+        },
+        {
+          "text": "of",
+          "startSec": 16.489,
+          "endSec": 16.629
+        },
+        {
+          "text": "TLA+",
+          "startSec": 16.629,
+          "endSec": 17.089,
+          "tone": "accent"
+        },
+        {
+          "text": "go",
+          "startSec": 17.369,
+          "endSec": 18.069
+        },
+        {
+          "text": "back",
+          "startSec": 18.069,
+          "endSec": 18.229
+        },
+        {
+          "text": "to",
+          "startSec": 18.229,
+          "endSec": 18.389
+        },
+        {
+          "text": "1977,",
+          "startSec": 18.389,
+          "endSec": 19.249
+        },
+        {
+          "text": "when",
+          "startSec": 19.249,
+          "endSec": 20.109
+        },
+        {
+          "text": "Amir",
+          "startSec": 20.109,
+          "endSec": 20.429
+        },
+        {
+          "text": "Pnueli",
+          "startSec": 20.429,
+          "endSec": 21.029,
+          "tone": "accent"
+        },
+        {
+          "text": "brought",
+          "startSec": 21.029,
+          "endSec": 21.289
+        },
+        {
+          "text": "temporal",
+          "startSec": 21.289,
+          "endSec": 21.709
+        },
+        {
+          "text": "logic",
+          "startSec": 21.709,
+          "endSec": 22.129
+        },
+        {
+          "text": "into",
+          "startSec": 22.129,
+          "endSec": 22.429
+        },
+        {
+          "text": "computer",
+          "startSec": 22.429,
+          "endSec": 22.829
+        },
+        {
+          "text": "science.",
+          "startSec": 22.829,
+          "endSec": 23.229
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "In 1994, Turing Award winner Leslie Lamport distilled that into TLA\u2014the Temporal Logic of Actions.",
+      "startSec": 23.955,
+      "endSec": 30.735,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 23.955,
+          "endSec": 24.115
+        },
+        {
+          "text": "1994,",
+          "startSec": 24.115,
+          "endSec": 24.755
+        },
+        {
+          "text": "Turing",
+          "startSec": 25.295,
+          "endSec": 25.855
+        },
+        {
+          "text": "Award",
+          "startSec": 25.855,
+          "endSec": 26.195
+        },
+        {
+          "text": "winner",
+          "startSec": 26.195,
+          "endSec": 26.415
+        },
+        {
+          "text": "Leslie",
+          "startSec": 26.415,
+          "endSec": 26.795
+        },
+        {
+          "text": "Lamport",
+          "startSec": 26.795,
+          "endSec": 27.315,
+          "tone": "accent"
+        },
+        {
+          "text": "distilled",
+          "startSec": 27.315,
+          "endSec": 27.755
+        },
+        {
+          "text": "that",
+          "startSec": 27.755,
+          "endSec": 27.915
+        },
+        {
+          "text": "into",
+          "startSec": 27.915,
+          "endSec": 28.135
+        },
+        {
+          "text": "TLA\u2014the",
+          "startSec": 28.135,
+          "endSec": 29.215,
+          "tone": "accent"
+        },
+        {
+          "text": "Temporal",
+          "startSec": 29.215,
+          "endSec": 29.875
+        },
+        {
+          "text": "Logic",
+          "startSec": 29.875,
+          "endSec": 30.195
+        },
+        {
+          "text": "of",
+          "startSec": 30.195,
+          "endSec": 30.395
+        },
+        {
+          "text": "Actions.",
+          "startSec": 30.395,
+          "endSec": 30.735
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "By 1999, the TLC model checker let engineers run exhaustive state searches on real protocols.",
+      "startSec": 31.405,
+      "endSec": 37.925,
+      "words": [
+        {
+          "text": "By",
+          "startSec": 31.405,
+          "endSec": 31.565
+        },
+        {
+          "text": "1999,",
+          "startSec": 31.565,
+          "endSec": 32.185
+        },
+        {
+          "text": "the",
+          "startSec": 33.025,
+          "endSec": 33.105
+        },
+        {
+          "text": "TLC",
+          "startSec": 33.105,
+          "endSec": 33.705,
+          "tone": "accent"
+        },
+        {
+          "text": "model",
+          "startSec": 33.705,
+          "endSec": 34.005
+        },
+        {
+          "text": "checker",
+          "startSec": 34.005,
+          "endSec": 34.545
+        },
+        {
+          "text": "let",
+          "startSec": 34.545,
+          "endSec": 34.965
+        },
+        {
+          "text": "engineers",
+          "startSec": 34.965,
+          "endSec": 35.425
+        },
+        {
+          "text": "run",
+          "startSec": 35.425,
+          "endSec": 35.765
+        },
+        {
+          "text": "exhaustive",
+          "startSec": 35.765,
+          "endSec": 36.365
+        },
+        {
+          "text": "state",
+          "startSec": 36.365,
+          "endSec": 36.585
+        },
+        {
+          "text": "searches",
+          "startSec": 36.585,
+          "endSec": 37.005
+        },
+        {
+          "text": "on",
+          "startSec": 37.005,
+          "endSec": 37.225
+        },
+        {
+          "text": "real",
+          "startSec": 37.225,
+          "endSec": 37.445
+        },
+        {
+          "text": "protocols.",
+          "startSec": 37.445,
+          "endSec": 37.925
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "Then in 2014, AWS published how TLA+ caught a 35-step DynamoDB bug before it ever shipped.",
+      "startSec": 38.721,
+      "endSec": 46.601,
+      "words": [
+        {
+          "text": "Then",
+          "startSec": 38.721,
+          "endSec": 38.981
+        },
+        {
+          "text": "in",
+          "startSec": 38.981,
+          "endSec": 39.161
+        },
+        {
+          "text": "2014,",
+          "startSec": 39.161,
+          "endSec": 39.761
+        },
+        {
+          "text": "AWS",
+          "startSec": 40.181,
+          "endSec": 40.661,
+          "tone": "accent"
+        },
+        {
+          "text": "published",
+          "startSec": 40.661,
+          "endSec": 41.661
+        },
+        {
+          "text": "how",
+          "startSec": 41.661,
+          "endSec": 41.881
+        },
+        {
+          "text": "TLA+",
+          "startSec": 41.881,
+          "endSec": 42.421,
+          "tone": "accent"
+        },
+        {
+          "text": "caught",
+          "startSec": 42.801,
+          "endSec": 43.121
+        },
+        {
+          "text": "a",
+          "startSec": 43.121,
+          "endSec": 43.261
+        },
+        {
+          "text": "35-step",
+          "startSec": 43.261,
+          "endSec": 44.121
+        },
+        {
+          "text": "DynamoDB",
+          "startSec": 44.121,
+          "endSec": 44.861,
+          "tone": "accent"
+        },
+        {
+          "text": "bug",
+          "startSec": 44.861,
+          "endSec": 45.301,
+          "tone": "err"
+        },
+        {
+          "text": "before",
+          "startSec": 45.301,
+          "endSec": 45.881
+        },
+        {
+          "text": "it",
+          "startSec": 45.881,
+          "endSec": 46.081
+        },
+        {
+          "text": "ever",
+          "startSec": 46.081,
+          "endSec": 46.261
+        },
+        {
+          "text": "shipped.",
+          "startSec": 46.261,
+          "endSec": 46.601
+        }
+      ]
+    },
+    {
+      "stationId": "behaviors",
+      "text": "So what is TLA+ actually doing under the hood?",
+      "startSec": 48.043,
+      "endSec": 50.923,
+      "words": [
+        {
+          "text": "So",
+          "startSec": 48.043,
+          "endSec": 48.243
+        },
+        {
+          "text": "what",
+          "startSec": 48.243,
+          "endSec": 48.443
+        },
+        {
+          "text": "is",
+          "startSec": 48.443,
+          "endSec": 48.603
+        },
+        {
+          "text": "TLA+",
+          "startSec": 48.603,
+          "endSec": 49.163,
+          "tone": "accent"
+        },
+        {
+          "text": "actually",
+          "startSec": 49.443,
+          "endSec": 50.023
+        },
+        {
+          "text": "doing",
+          "startSec": 50.023,
+          "endSec": 50.323
+        },
+        {
+          "text": "under",
+          "startSec": 50.323,
+          "endSec": 50.583
+        },
+        {
+          "text": "the",
+          "startSec": 50.583,
+          "endSec": 50.723
+        },
+        {
+          "text": "hood?",
+          "startSec": 50.723,
+          "endSec": 50.923
+        }
+      ]
+    },
+    {
+      "stationId": "behaviors",
+      "text": "It models your system as a behavior\u2014a step-by-step sequence of states over time.",
+      "startSec": 51.496,
+      "endSec": 56.156,
+      "words": [
+        {
+          "text": "It",
+          "startSec": 51.496,
+          "endSec": 51.676
+        },
+        {
+          "text": "models",
+          "startSec": 51.676,
+          "endSec": 51.976
+        },
+        {
+          "text": "your",
+          "startSec": 51.976,
+          "endSec": 52.216
+        },
+        {
+          "text": "system",
+          "startSec": 52.216,
+          "endSec": 52.536
+        },
+        {
+          "text": "as",
+          "startSec": 52.536,
+          "endSec": 52.716
+        },
+        {
+          "text": "a",
+          "startSec": 52.716,
+          "endSec": 52.816
+        },
+        {
+          "text": "behavior\u2014a",
+          "startSec": 52.816,
+          "endSec": 53.602,
+          "tone": "warn"
+        },
+        {
+          "text": "step-by-step",
+          "startSec": 53.602,
+          "endSec": 54.476
+        },
+        {
+          "text": "sequence",
+          "startSec": 54.476,
+          "endSec": 54.916
+        },
+        {
+          "text": "of",
+          "startSec": 54.916,
+          "endSec": 55.136
+        },
+        {
+          "text": "states",
+          "startSec": 55.136,
+          "endSec": 55.496
+        },
+        {
+          "text": "over",
+          "startSec": 55.496,
+          "endSec": 55.896
+        },
+        {
+          "text": "time.",
+          "startSec": 55.896,
+          "endSec": 56.156
+        }
+      ]
+    },
+    {
+      "stationId": "behaviors",
+      "text": "Each state is simply a snapshot of your variables, like clock time, tokens, and active leases.",
+      "startSec": 56.758,
+      "endSec": 62.458,
+      "words": [
+        {
+          "text": "Each",
+          "startSec": 56.758,
+          "endSec": 57.018
+        },
+        {
+          "text": "state",
+          "startSec": 57.018,
+          "endSec": 57.298
+        },
+        {
+          "text": "is",
+          "startSec": 57.298,
+          "endSec": 57.538
+        },
+        {
+          "text": "simply",
+          "startSec": 57.538,
+          "endSec": 57.858
+        },
+        {
+          "text": "a",
+          "startSec": 57.858,
+          "endSec": 57.998
+        },
+        {
+          "text": "snapshot",
+          "startSec": 57.998,
+          "endSec": 58.358
+        },
+        {
+          "text": "of",
+          "startSec": 58.358,
+          "endSec": 58.658
+        },
+        {
+          "text": "your",
+          "startSec": 58.658,
+          "endSec": 58.778
+        },
+        {
+          "text": "variables,",
+          "startSec": 58.778,
+          "endSec": 59.278
+        },
+        {
+          "text": "like",
+          "startSec": 59.618,
+          "endSec": 59.918
+        },
+        {
+          "text": "clock",
+          "startSec": 59.918,
+          "endSec": 60.138
+        },
+        {
+          "text": "time,",
+          "startSec": 60.138,
+          "endSec": 60.498
+        },
+        {
+          "text": "tokens,",
+          "startSec": 60.778,
+          "endSec": 61.438
+        },
+        {
+          "text": "and",
+          "startSec": 61.438,
+          "endSec": 61.738
+        },
+        {
+          "text": "active",
+          "startSec": 61.738,
+          "endSec": 62.098
+        },
+        {
+          "text": "leases.",
+          "startSec": 62.098,
+          "endSec": 62.458
+        }
+      ]
+    },
+    {
+      "stationId": "behaviors",
+      "text": "And a prime symbol, like next_token prime, describes how those variables change in the very next step.",
+      "startSec": 63.087,
+      "endSec": 68.827,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 63.087,
+          "endSec": 63.227
+        },
+        {
+          "text": "a",
+          "startSec": 63.227,
+          "endSec": 63.347
+        },
+        {
+          "text": "prime",
+          "startSec": 63.347,
+          "endSec": 63.607,
+          "tone": "warn"
+        },
+        {
+          "text": "symbol,",
+          "startSec": 63.607,
+          "endSec": 64.067
+        },
+        {
+          "text": "like",
+          "startSec": 64.067,
+          "endSec": 64.407
+        },
+        {
+          "text": "next_token",
+          "startSec": 64.407,
+          "endSec": 65.14,
+          "tone": "warn"
+        },
+        {
+          "text": "prime,",
+          "startSec": 65.14,
+          "endSec": 65.547,
+          "tone": "warn"
+        },
+        {
+          "text": "describes",
+          "startSec": 65.547,
+          "endSec": 66.047
+        },
+        {
+          "text": "how",
+          "startSec": 66.047,
+          "endSec": 66.507
+        },
+        {
+          "text": "those",
+          "startSec": 66.507,
+          "endSec": 66.767
+        },
+        {
+          "text": "variables",
+          "startSec": 66.767,
+          "endSec": 67.227
+        },
+        {
+          "text": "change",
+          "startSec": 67.227,
+          "endSec": 67.667
+        },
+        {
+          "text": "in",
+          "startSec": 67.667,
+          "endSec": 67.947
+        },
+        {
+          "text": "the",
+          "startSec": 67.947,
+          "endSec": 68.047
+        },
+        {
+          "text": "very",
+          "startSec": 68.047,
+          "endSec": 68.287
+        },
+        {
+          "text": "next",
+          "startSec": 68.287,
+          "endSec": 68.527
+        },
+        {
+          "text": "step.",
+          "startSec": 68.527,
+          "endSec": 68.827
+        }
+      ]
+    },
+    {
+      "stationId": "vapor_spec",
+      "text": "Let's look at a real specification straight from Vapor: PoolLease.tla.",
+      "startSec": 70.254,
+      "endSec": 74.974,
+      "words": [
+        {
+          "text": "Let's",
+          "startSec": 70.254,
+          "endSec": 70.474
+        },
+        {
+          "text": "look",
+          "startSec": 70.474,
+          "endSec": 70.634
+        },
+        {
+          "text": "at",
+          "startSec": 70.634,
+          "endSec": 70.734
+        },
+        {
+          "text": "a",
+          "startSec": 70.734,
+          "endSec": 70.834
+        },
+        {
+          "text": "real",
+          "startSec": 70.834,
+          "endSec": 71.074
+        },
+        {
+          "text": "specification",
+          "startSec": 71.074,
+          "endSec": 71.714
+        },
+        {
+          "text": "straight",
+          "startSec": 71.714,
+          "endSec": 72.254
+        },
+        {
+          "text": "from",
+          "startSec": 72.254,
+          "endSec": 72.514
+        },
+        {
+          "text": "Vapor:",
+          "startSec": 72.514,
+          "endSec": 72.914,
+          "tone": "accent"
+        },
+        {
+          "text": "PoolLease.tla.",
+          "startSec": 73.394,
+          "endSec": 74.974,
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "stationId": "vapor_spec",
+      "text": "Init sets the starting snapshot: zero active leases, and next_token starting at one.",
+      "startSec": 75.647,
+      "endSec": 81.207,
+      "words": [
+        {
+          "text": "Init",
+          "startSec": 75.647,
+          "endSec": 75.947,
+          "tone": "ok"
+        },
+        {
+          "text": "sets",
+          "startSec": 75.947,
+          "endSec": 76.187
+        },
+        {
+          "text": "the",
+          "startSec": 76.187,
+          "endSec": 76.347
+        },
+        {
+          "text": "starting",
+          "startSec": 76.347,
+          "endSec": 76.687
+        },
+        {
+          "text": "snapshot:",
+          "startSec": 76.687,
+          "endSec": 77.227
+        },
+        {
+          "text": "zero",
+          "startSec": 77.927,
+          "endSec": 78.367
+        },
+        {
+          "text": "active",
+          "startSec": 78.367,
+          "endSec": 78.787
+        },
+        {
+          "text": "leases,",
+          "startSec": 78.787,
+          "endSec": 79.287
+        },
+        {
+          "text": "and",
+          "startSec": 79.507,
+          "endSec": 79.747
+        },
+        {
+          "text": "next_token",
+          "startSec": 79.747,
+          "endSec": 80.407,
+          "tone": "warn"
+        },
+        {
+          "text": "starting",
+          "startSec": 80.407,
+          "endSec": 80.807
+        },
+        {
+          "text": "at",
+          "startSec": 80.807,
+          "endSec": 80.987
+        },
+        {
+          "text": "one.",
+          "startSec": 80.987,
+          "endSec": 81.207
+        }
+      ]
+    },
+    {
+      "stationId": "vapor_spec",
+      "text": "AcquireLease guards the transition\u2014requiring a ready account\u2014then increments next_token prime and adds the lease.",
+      "startSec": 81.817,
+      "endSec": 88.217,
+      "words": [
+        {
+          "text": "AcquireLease",
+          "startSec": 81.817,
+          "endSec": 82.537,
+          "tone": "accent"
+        },
+        {
+          "text": "guards",
+          "startSec": 82.537,
+          "endSec": 82.837
+        },
+        {
+          "text": "the",
+          "startSec": 82.837,
+          "endSec": 82.997
+        },
+        {
+          "text": "transition\u2014requiring",
+          "startSec": 82.997,
+          "endSec": 84.377
+        },
+        {
+          "text": "a",
+          "startSec": 84.377,
+          "endSec": 84.597
+        },
+        {
+          "text": "ready",
+          "startSec": 84.597,
+          "endSec": 84.737
+        },
+        {
+          "text": "account\u2014then",
+          "startSec": 84.737,
+          "endSec": 85.717
+        },
+        {
+          "text": "increments",
+          "startSec": 85.717,
+          "endSec": 86.277
+        },
+        {
+          "text": "next_token",
+          "startSec": 86.277,
+          "endSec": 86.971,
+          "tone": "warn"
+        },
+        {
+          "text": "prime",
+          "startSec": 86.971,
+          "endSec": 87.357,
+          "tone": "warn"
+        },
+        {
+          "text": "and",
+          "startSec": 87.357,
+          "endSec": 87.537
+        },
+        {
+          "text": "adds",
+          "startSec": 87.537,
+          "endSec": 87.777
+        },
+        {
+          "text": "the",
+          "startSec": 87.777,
+          "endSec": 87.937
+        },
+        {
+          "text": "lease.",
+          "startSec": 87.937,
+          "endSec": 88.217
+        }
+      ]
+    },
+    {
+      "stationId": "vapor_spec",
+      "text": "Spec ties it together with box Next sub vars, allowing either a valid action or a quiet stuttering step.",
+      "startSec": 88.862,
+      "endSec": 95.662,
+      "words": [
+        {
+          "text": "Spec",
+          "startSec": 88.862,
+          "endSec": 89.142,
+          "tone": "accent"
+        },
+        {
+          "text": "ties",
+          "startSec": 89.142,
+          "endSec": 89.542
+        },
+        {
+          "text": "it",
+          "startSec": 89.542,
+          "endSec": 89.662
+        },
+        {
+          "text": "together",
+          "startSec": 89.662,
+          "endSec": 89.982
+        },
+        {
+          "text": "with",
+          "startSec": 89.982,
+          "endSec": 90.302
+        },
+        {
+          "text": "box",
+          "startSec": 90.302,
+          "endSec": 90.642
+        },
+        {
+          "text": "Next",
+          "startSec": 90.642,
+          "endSec": 91.042
+        },
+        {
+          "text": "sub",
+          "startSec": 91.042,
+          "endSec": 91.482
+        },
+        {
+          "text": "vars,",
+          "startSec": 91.482,
+          "endSec": 91.862
+        },
+        {
+          "text": "allowing",
+          "startSec": 92.002,
+          "endSec": 92.542
+        },
+        {
+          "text": "either",
+          "startSec": 92.542,
+          "endSec": 92.902
+        },
+        {
+          "text": "a",
+          "startSec": 92.902,
+          "endSec": 93.082
+        },
+        {
+          "text": "valid",
+          "startSec": 93.082,
+          "endSec": 93.382
+        },
+        {
+          "text": "action",
+          "startSec": 93.382,
+          "endSec": 93.802
+        },
+        {
+          "text": "or",
+          "startSec": 93.802,
+          "endSec": 94.362
+        },
+        {
+          "text": "a",
+          "startSec": 94.362,
+          "endSec": 94.482
+        },
+        {
+          "text": "quiet",
+          "startSec": 94.482,
+          "endSec": 94.842
+        },
+        {
+          "text": "stuttering",
+          "startSec": 94.842,
+          "endSec": 95.322,
+          "tone": "warn"
+        },
+        {
+          "text": "step.",
+          "startSec": 95.322,
+          "endSec": 95.662
+        }
+      ]
+    },
+    {
+      "stationId": "vapor_spec",
+      "text": "Finally, NoDoubleLease is our safety invariant: no two active leases can ever share a session or fencing token.",
+      "startSec": 96.303,
+      "endSec": 103.283,
+      "words": [
+        {
+          "text": "Finally,",
+          "startSec": 96.303,
+          "endSec": 96.803
+        },
+        {
+          "text": "NoDoubleLease",
+          "startSec": 97.323,
+          "endSec": 98.023,
+          "tone": "ok"
+        },
+        {
+          "text": "is",
+          "startSec": 98.023,
+          "endSec": 98.203
+        },
+        {
+          "text": "our",
+          "startSec": 98.203,
+          "endSec": 98.363
+        },
+        {
+          "text": "safety",
+          "startSec": 98.363,
+          "endSec": 98.723,
+          "tone": "ok"
+        },
+        {
+          "text": "invariant:",
+          "startSec": 98.723,
+          "endSec": 99.383,
+          "tone": "ok"
+        },
+        {
+          "text": "no",
+          "startSec": 99.623,
+          "endSec": 100.163
+        },
+        {
+          "text": "two",
+          "startSec": 100.163,
+          "endSec": 100.403
+        },
+        {
+          "text": "active",
+          "startSec": 100.403,
+          "endSec": 100.763
+        },
+        {
+          "text": "leases",
+          "startSec": 100.763,
+          "endSec": 101.103
+        },
+        {
+          "text": "can",
+          "startSec": 101.103,
+          "endSec": 101.343
+        },
+        {
+          "text": "ever",
+          "startSec": 101.343,
+          "endSec": 101.563
+        },
+        {
+          "text": "share",
+          "startSec": 101.563,
+          "endSec": 101.843
+        },
+        {
+          "text": "a",
+          "startSec": 101.843,
+          "endSec": 102.063
+        },
+        {
+          "text": "session",
+          "startSec": 102.063,
+          "endSec": 102.343
+        },
+        {
+          "text": "or",
+          "startSec": 102.343,
+          "endSec": 102.583
+        },
+        {
+          "text": "fencing",
+          "startSec": 102.583,
+          "endSec": 103.003,
+          "tone": "warn"
+        },
+        {
+          "text": "token.",
+          "startSec": 103.003,
+          "endSec": 103.283
+        }
+      ]
+    },
+    {
+      "stationId": "state_machine",
+      "text": "Visually, a TLA+ spec forms a guarded state-transition machine.",
+      "startSec": 104.807,
+      "endSec": 108.667,
+      "words": [
+        {
+          "text": "Visually,",
+          "startSec": 104.807,
+          "endSec": 105.267
+        },
+        {
+          "text": "a",
+          "startSec": 105.447,
+          "endSec": 105.727
+        },
+        {
+          "text": "TLA+",
+          "startSec": 105.727,
+          "endSec": 106.107,
+          "tone": "accent"
+        },
+        {
+          "text": "spec",
+          "startSec": 106.367,
+          "endSec": 106.667,
+          "tone": "accent"
+        },
+        {
+          "text": "forms",
+          "startSec": 106.667,
+          "endSec": 107.107
+        },
+        {
+          "text": "a",
+          "startSec": 107.107,
+          "endSec": 107.247
+        },
+        {
+          "text": "guarded",
+          "startSec": 107.247,
+          "endSec": 107.527
+        },
+        {
+          "text": "state-transition",
+          "startSec": 107.527,
+          "endSec": 108.307
+        },
+        {
+          "text": "machine.",
+          "startSec": 108.307,
+          "endSec": 108.667
+        }
+      ]
+    },
+    {
+      "stationId": "state_machine",
+      "text": "A session acquires a fresh fencing token, renews before expiry, or gets reaped when the clock ticks past TTL.",
+      "startSec": 109.347,
+      "endSec": 116.267,
+      "words": [
+        {
+          "text": "A",
+          "startSec": 109.347,
+          "endSec": 109.507
+        },
+        {
+          "text": "session",
+          "startSec": 109.507,
+          "endSec": 109.747
+        },
+        {
+          "text": "acquires",
+          "startSec": 109.747,
+          "endSec": 110.167
+        },
+        {
+          "text": "a",
+          "startSec": 110.167,
+          "endSec": 110.267
+        },
+        {
+          "text": "fresh",
+          "startSec": 110.267,
+          "endSec": 110.547
+        },
+        {
+          "text": "fencing",
+          "startSec": 110.547,
+          "endSec": 110.987,
+          "tone": "warn"
+        },
+        {
+          "text": "token,",
+          "startSec": 110.987,
+          "endSec": 111.407
+        },
+        {
+          "text": "renews",
+          "startSec": 111.687,
+          "endSec": 112.227
+        },
+        {
+          "text": "before",
+          "startSec": 112.227,
+          "endSec": 112.467
+        },
+        {
+          "text": "expiry,",
+          "startSec": 112.467,
+          "endSec": 113.127
+        },
+        {
+          "text": "or",
+          "startSec": 113.127,
+          "endSec": 113.527
+        },
+        {
+          "text": "gets",
+          "startSec": 113.527,
+          "endSec": 113.787
+        },
+        {
+          "text": "reaped",
+          "startSec": 113.787,
+          "endSec": 114.147
+        },
+        {
+          "text": "when",
+          "startSec": 114.147,
+          "endSec": 114.327
+        },
+        {
+          "text": "the",
+          "startSec": 114.327,
+          "endSec": 114.427
+        },
+        {
+          "text": "clock",
+          "startSec": 114.427,
+          "endSec": 114.667
+        },
+        {
+          "text": "ticks",
+          "startSec": 114.667,
+          "endSec": 115.007
+        },
+        {
+          "text": "past",
+          "startSec": 115.007,
+          "endSec": 115.467
+        },
+        {
+          "text": "TTL.",
+          "startSec": 115.467,
+          "endSec": 116.267,
+          "tone": "warn"
+        }
+      ]
+    },
+    {
+      "stationId": "state_machine",
+      "text": "And if a delayed host sends back an old token, RejectStaleToken blocks it with zero state mutation.",
+      "startSec": 116.799,
+      "endSec": 122.519,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 116.799,
+          "endSec": 116.919
+        },
+        {
+          "text": "if",
+          "startSec": 116.919,
+          "endSec": 117.039
+        },
+        {
+          "text": "a",
+          "startSec": 117.039,
+          "endSec": 117.119
+        },
+        {
+          "text": "delayed",
+          "startSec": 117.119,
+          "endSec": 117.419
+        },
+        {
+          "text": "host",
+          "startSec": 117.419,
+          "endSec": 117.839
+        },
+        {
+          "text": "sends",
+          "startSec": 117.839,
+          "endSec": 118.199
+        },
+        {
+          "text": "back",
+          "startSec": 118.199,
+          "endSec": 118.419
+        },
+        {
+          "text": "an",
+          "startSec": 118.419,
+          "endSec": 118.579
+        },
+        {
+          "text": "old",
+          "startSec": 118.579,
+          "endSec": 118.819
+        },
+        {
+          "text": "token,",
+          "startSec": 118.819,
+          "endSec": 119.259
+        },
+        {
+          "text": "RejectStaleToken",
+          "startSec": 119.659,
+          "endSec": 120.719,
+          "tone": "ok"
+        },
+        {
+          "text": "blocks",
+          "startSec": 120.719,
+          "endSec": 121.139
+        },
+        {
+          "text": "it",
+          "startSec": 121.139,
+          "endSec": 121.319
+        },
+        {
+          "text": "with",
+          "startSec": 121.319,
+          "endSec": 121.459
+        },
+        {
+          "text": "zero",
+          "startSec": 121.459,
+          "endSec": 121.739
+        },
+        {
+          "text": "state",
+          "startSec": 121.739,
+          "endSec": 122.139
+        },
+        {
+          "text": "mutation.",
+          "startSec": 122.139,
+          "endSec": 122.519
+        }
+      ]
+    },
+    {
+      "stationId": "explorer3d",
+      "text": "When you run TLC, it explores every interleaving across sessions, hosts, and clock ticks simultaneously.",
+      "startSec": 124.105,
+      "endSec": 129.625,
+      "words": [
+        {
+          "text": "When",
+          "startSec": 124.105,
+          "endSec": 124.265
+        },
+        {
+          "text": "you",
+          "startSec": 124.265,
+          "endSec": 124.345
+        },
+        {
+          "text": "run",
+          "startSec": 124.345,
+          "endSec": 124.565
+        },
+        {
+          "text": "TLC,",
+          "startSec": 124.565,
+          "endSec": 125.105,
+          "tone": "accent"
+        },
+        {
+          "text": "it",
+          "startSec": 125.405,
+          "endSec": 125.645
+        },
+        {
+          "text": "explores",
+          "startSec": 125.645,
+          "endSec": 126.065
+        },
+        {
+          "text": "every",
+          "startSec": 126.065,
+          "endSec": 126.425
+        },
+        {
+          "text": "interleaving",
+          "startSec": 126.425,
+          "endSec": 126.985
+        },
+        {
+          "text": "across",
+          "startSec": 126.985,
+          "endSec": 127.245
+        },
+        {
+          "text": "sessions,",
+          "startSec": 127.245,
+          "endSec": 127.745
+        },
+        {
+          "text": "hosts,",
+          "startSec": 128.005,
+          "endSec": 128.465
+        },
+        {
+          "text": "and",
+          "startSec": 128.625,
+          "endSec": 128.705
+        },
+        {
+          "text": "clock",
+          "startSec": 128.705,
+          "endSec": 128.925
+        },
+        {
+          "text": "ticks",
+          "startSec": 128.925,
+          "endSec": 129.205
+        },
+        {
+          "text": "simultaneously.",
+          "startSec": 129.205,
+          "endSec": 129.625
+        }
+      ]
+    },
+    {
+      "stationId": "explorer3d",
+      "text": "Drop a single fencing guard, and TLC instantly catches the exact collision that breaks NoDoubleLease.",
+      "startSec": 130.679,
+      "endSec": 136.359,
+      "words": [
+        {
+          "text": "Drop",
+          "startSec": 130.679,
+          "endSec": 130.919
+        },
+        {
+          "text": "a",
+          "startSec": 130.919,
+          "endSec": 131.059
+        },
+        {
+          "text": "single",
+          "startSec": 131.059,
+          "endSec": 131.359
+        },
+        {
+          "text": "fencing",
+          "startSec": 131.359,
+          "endSec": 131.819,
+          "tone": "warn"
+        },
+        {
+          "text": "guard,",
+          "startSec": 131.819,
+          "endSec": 132.199
+        },
+        {
+          "text": "and",
+          "startSec": 132.199,
+          "endSec": 132.639
+        },
+        {
+          "text": "TLC",
+          "startSec": 132.639,
+          "endSec": 133.159,
+          "tone": "accent"
+        },
+        {
+          "text": "instantly",
+          "startSec": 133.159,
+          "endSec": 133.779
+        },
+        {
+          "text": "catches",
+          "startSec": 133.779,
+          "endSec": 134.139
+        },
+        {
+          "text": "the",
+          "startSec": 134.139,
+          "endSec": 134.339
+        },
+        {
+          "text": "exact",
+          "startSec": 134.339,
+          "endSec": 134.639
+        },
+        {
+          "text": "collision",
+          "startSec": 134.639,
+          "endSec": 135.039,
+          "tone": "err"
+        },
+        {
+          "text": "that",
+          "startSec": 135.039,
+          "endSec": 135.239
+        },
+        {
+          "text": "breaks",
+          "startSec": 135.239,
+          "endSec": 135.539,
+          "tone": "err"
+        },
+        {
+          "text": "NoDoubleLease.",
+          "startSec": 135.539,
+          "endSec": 136.359,
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "stationId": "explorer3d",
+      "text": "Handing you the shortest step-by-step counterexample trace before you ever ship the bug.",
+      "startSec": 136.997,
+      "endSec": 141.297,
+      "words": [
+        {
+          "text": "Handing",
+          "startSec": 136.997,
+          "endSec": 137.337
+        },
+        {
+          "text": "you",
+          "startSec": 137.337,
+          "endSec": 137.557
+        },
+        {
+          "text": "the",
+          "startSec": 137.557,
+          "endSec": 137.717
+        },
+        {
+          "text": "shortest",
+          "startSec": 137.717,
+          "endSec": 138.097
+        },
+        {
+          "text": "step-by-step",
+          "startSec": 138.097,
+          "endSec": 138.705
+        },
+        {
+          "text": "counterexample",
+          "startSec": 138.705,
+          "endSec": 139.557,
+          "tone": "accent"
+        },
+        {
+          "text": "trace",
+          "startSec": 139.557,
+          "endSec": 139.997
+        },
+        {
+          "text": "before",
+          "startSec": 139.997,
+          "endSec": 140.297
+        },
+        {
+          "text": "you",
+          "startSec": 140.297,
+          "endSec": 140.517
+        },
+        {
+          "text": "ever",
+          "startSec": 140.517,
+          "endSec": 140.757
+        },
+        {
+          "text": "ship",
+          "startSec": 140.757,
+          "endSec": 140.957
+        },
+        {
+          "text": "the",
+          "startSec": 140.957,
+          "endSec": 141.097
+        },
+        {
+          "text": "bug.",
+          "startSec": 141.097,
+          "endSec": 141.297,
+          "tone": "err"
+        }
+      ]
+    },
+    {
+      "stationId": "practice",
+      "text": "In practice, TLA+ never replaces your test suite\u2014it sits right above it.",
+      "startSec": 142.749,
+      "endSec": 147.629,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 142.749,
+          "endSec": 142.969
+        },
+        {
+          "text": "practice,",
+          "startSec": 142.969,
+          "endSec": 143.269
+        },
+        {
+          "text": "TLA+",
+          "startSec": 143.869,
+          "endSec": 144.249,
+          "tone": "accent"
+        },
+        {
+          "text": "never",
+          "startSec": 144.529,
+          "endSec": 144.909
+        },
+        {
+          "text": "replaces",
+          "startSec": 144.909,
+          "endSec": 145.429
+        },
+        {
+          "text": "your",
+          "startSec": 145.429,
+          "endSec": 145.669
+        },
+        {
+          "text": "test",
+          "startSec": 145.669,
+          "endSec": 145.869
+        },
+        {
+          "text": "suite\u2014it",
+          "startSec": 145.869,
+          "endSec": 146.729
+        },
+        {
+          "text": "sits",
+          "startSec": 146.729,
+          "endSec": 146.969
+        },
+        {
+          "text": "right",
+          "startSec": 146.969,
+          "endSec": 147.189
+        },
+        {
+          "text": "above",
+          "startSec": 147.189,
+          "endSec": 147.409
+        },
+        {
+          "text": "it.",
+          "startSec": 147.409,
+          "endSec": 147.629
+        }
+      ]
+    },
+    {
+      "stationId": "practice",
+      "text": "In Vapor, unit and property tests keep local iteration under five seconds.",
+      "startSec": 148.127,
+      "endSec": 153.347,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 148.127,
+          "endSec": 148.347
+        },
+        {
+          "text": "Vapor,",
+          "startSec": 148.347,
+          "endSec": 148.727,
+          "tone": "accent"
+        },
+        {
+          "text": "unit",
+          "startSec": 148.927,
+          "endSec": 149.467
+        },
+        {
+          "text": "and",
+          "startSec": 149.467,
+          "endSec": 150.047
+        },
+        {
+          "text": "property",
+          "startSec": 150.047,
+          "endSec": 150.407
+        },
+        {
+          "text": "tests",
+          "startSec": 150.407,
+          "endSec": 150.827
+        },
+        {
+          "text": "keep",
+          "startSec": 151.127,
+          "endSec": 151.427
+        },
+        {
+          "text": "local",
+          "startSec": 151.427,
+          "endSec": 151.767
+        },
+        {
+          "text": "iteration",
+          "startSec": 151.767,
+          "endSec": 152.207
+        },
+        {
+          "text": "under",
+          "startSec": 152.207,
+          "endSec": 152.667
+        },
+        {
+          "text": "five",
+          "startSec": 152.667,
+          "endSec": 152.987
+        },
+        {
+          "text": "seconds.",
+          "startSec": 152.987,
+          "endSec": 153.347
+        }
+      ]
+    },
+    {
+      "stationId": "practice",
+      "text": "Deterministic simulation replays thousands of fault-injected runs, emitting real execution traces.",
+      "startSec": 154.106,
+      "endSec": 159.726,
+      "words": [
+        {
+          "text": "Deterministic",
+          "startSec": 154.106,
+          "endSec": 154.786
+        },
+        {
+          "text": "simulation",
+          "startSec": 154.786,
+          "endSec": 155.266
+        },
+        {
+          "text": "replays",
+          "startSec": 155.266,
+          "endSec": 156.086
+        },
+        {
+          "text": "thousands",
+          "startSec": 156.086,
+          "endSec": 156.706
+        },
+        {
+          "text": "of",
+          "startSec": 156.706,
+          "endSec": 156.946
+        },
+        {
+          "text": "fault-injected",
+          "startSec": 156.946,
+          "endSec": 157.666
+        },
+        {
+          "text": "runs,",
+          "startSec": 157.666,
+          "endSec": 157.986
+        },
+        {
+          "text": "emitting",
+          "startSec": 157.986,
+          "endSec": 158.466
+        },
+        {
+          "text": "real",
+          "startSec": 158.466,
+          "endSec": 158.746
+        },
+        {
+          "text": "execution",
+          "startSec": 158.746,
+          "endSec": 159.306
+        },
+        {
+          "text": "traces.",
+          "startSec": 159.306,
+          "endSec": 159.726
+        }
+      ]
+    },
+    {
+      "stationId": "practice",
+      "text": "And a trace validator checks those Rust traces directly against the TLA+ spec in CI, so code and design never drift.",
+      "startSec": 160.435,
+      "endSec": 168.015,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 160.435,
+          "endSec": 160.555
+        },
+        {
+          "text": "a",
+          "startSec": 160.555,
+          "endSec": 160.675
+        },
+        {
+          "text": "trace",
+          "startSec": 160.675,
+          "endSec": 160.915
+        },
+        {
+          "text": "validator",
+          "startSec": 160.915,
+          "endSec": 161.495
+        },
+        {
+          "text": "checks",
+          "startSec": 161.495,
+          "endSec": 161.855
+        },
+        {
+          "text": "those",
+          "startSec": 161.855,
+          "endSec": 162.075
+        },
+        {
+          "text": "Rust",
+          "startSec": 162.075,
+          "endSec": 162.395
+        },
+        {
+          "text": "traces",
+          "startSec": 162.395,
+          "endSec": 162.775
+        },
+        {
+          "text": "directly",
+          "startSec": 162.775,
+          "endSec": 163.255
+        },
+        {
+          "text": "against",
+          "startSec": 163.255,
+          "endSec": 163.675
+        },
+        {
+          "text": "the",
+          "startSec": 163.675,
+          "endSec": 163.855
+        },
+        {
+          "text": "TLA+",
+          "startSec": 163.855,
+          "endSec": 164.235,
+          "tone": "accent"
+        },
+        {
+          "text": "spec",
+          "startSec": 164.515,
+          "endSec": 164.835,
+          "tone": "accent"
+        },
+        {
+          "text": "in",
+          "startSec": 164.835,
+          "endSec": 165.155
+        },
+        {
+          "text": "CI,",
+          "startSec": 165.155,
+          "endSec": 165.475,
+          "tone": "warn"
+        },
+        {
+          "text": "so",
+          "startSec": 165.895,
+          "endSec": 166.395
+        },
+        {
+          "text": "code",
+          "startSec": 166.395,
+          "endSec": 166.755
+        },
+        {
+          "text": "and",
+          "startSec": 166.755,
+          "endSec": 166.875
+        },
+        {
+          "text": "design",
+          "startSec": 166.875,
+          "endSec": 167.275
+        },
+        {
+          "text": "never",
+          "startSec": 167.275,
+          "endSec": 167.735
+        },
+        {
+          "text": "drift.",
+          "startSec": 167.735,
+          "endSec": 168.015
+        }
+      ]
+    },
+    {
+      "stationId": "advanced",
+      "text": "Once safety invariants click, TLA+ opens up even deeper tools.",
+      "startSec": 169.475,
+      "endSec": 173.875,
+      "words": [
+        {
+          "text": "Once",
+          "startSec": 169.475,
+          "endSec": 169.735
+        },
+        {
+          "text": "safety",
+          "startSec": 169.735,
+          "endSec": 170.035,
+          "tone": "ok"
+        },
+        {
+          "text": "invariants",
+          "startSec": 170.035,
+          "endSec": 170.655
+        },
+        {
+          "text": "click,",
+          "startSec": 170.655,
+          "endSec": 170.995
+        },
+        {
+          "text": "TLA+",
+          "startSec": 171.295,
+          "endSec": 171.995,
+          "tone": "accent"
+        },
+        {
+          "text": "opens",
+          "startSec": 172.275,
+          "endSec": 172.795
+        },
+        {
+          "text": "up",
+          "startSec": 172.795,
+          "endSec": 172.975
+        },
+        {
+          "text": "even",
+          "startSec": 172.975,
+          "endSec": 173.235
+        },
+        {
+          "text": "deeper",
+          "startSec": 173.235,
+          "endSec": 173.555
+        },
+        {
+          "text": "tools.",
+          "startSec": 173.555,
+          "endSec": 173.875
+        }
+      ]
+    },
+    {
+      "stationId": "advanced",
+      "text": "Liveness and fairness prove that good things eventually happen\u2014like a stalled session always recovering.",
+      "startSec": 174.594,
+      "endSec": 179.754,
+      "words": [
+        {
+          "text": "Liveness",
+          "startSec": 174.594,
+          "endSec": 174.994,
+          "tone": "ok"
+        },
+        {
+          "text": "and",
+          "startSec": 174.994,
+          "endSec": 175.254
+        },
+        {
+          "text": "fairness",
+          "startSec": 175.254,
+          "endSec": 175.614,
+          "tone": "ok"
+        },
+        {
+          "text": "prove",
+          "startSec": 175.614,
+          "endSec": 176.134
+        },
+        {
+          "text": "that",
+          "startSec": 176.134,
+          "endSec": 176.274
+        },
+        {
+          "text": "good",
+          "startSec": 176.274,
+          "endSec": 176.494
+        },
+        {
+          "text": "things",
+          "startSec": 176.494,
+          "endSec": 176.754
+        },
+        {
+          "text": "eventually",
+          "startSec": 176.754,
+          "endSec": 177.134
+        },
+        {
+          "text": "happen\u2014like",
+          "startSec": 177.134,
+          "endSec": 178.134
+        },
+        {
+          "text": "a",
+          "startSec": 178.134,
+          "endSec": 178.234
+        },
+        {
+          "text": "stalled",
+          "startSec": 178.234,
+          "endSec": 178.554
+        },
+        {
+          "text": "session",
+          "startSec": 178.554,
+          "endSec": 178.914
+        },
+        {
+          "text": "always",
+          "startSec": 178.914,
+          "endSec": 179.314
+        },
+        {
+          "text": "recovering.",
+          "startSec": 179.314,
+          "endSec": 179.754
+        }
+      ]
+    },
+    {
+      "stationId": "advanced",
+      "text": "Refinement proves a complex protocol implements a simple spec, while PlusCal and Apalache bring imperative syntax and symbolic solving.",
+      "startSec": 180.449,
+      "endSec": 188.449,
+      "words": [
+        {
+          "text": "Refinement",
+          "startSec": 180.449,
+          "endSec": 180.929,
+          "tone": "ok"
+        },
+        {
+          "text": "proves",
+          "startSec": 180.929,
+          "endSec": 181.229
+        },
+        {
+          "text": "a",
+          "startSec": 181.229,
+          "endSec": 181.389
+        },
+        {
+          "text": "complex",
+          "startSec": 181.389,
+          "endSec": 181.789
+        },
+        {
+          "text": "protocol",
+          "startSec": 181.789,
+          "endSec": 182.389
+        },
+        {
+          "text": "implements",
+          "startSec": 182.529,
+          "endSec": 183.209
+        },
+        {
+          "text": "a",
+          "startSec": 183.209,
+          "endSec": 183.329
+        },
+        {
+          "text": "simple",
+          "startSec": 183.329,
+          "endSec": 183.649
+        },
+        {
+          "text": "spec,",
+          "startSec": 183.649,
+          "endSec": 183.969,
+          "tone": "accent"
+        },
+        {
+          "text": "while",
+          "startSec": 184.309,
+          "endSec": 184.469
+        },
+        {
+          "text": "PlusCal",
+          "startSec": 184.469,
+          "endSec": 185.069,
+          "tone": "accent"
+        },
+        {
+          "text": "and",
+          "startSec": 185.069,
+          "endSec": 185.249
+        },
+        {
+          "text": "Apalache",
+          "startSec": 185.249,
+          "endSec": 185.709,
+          "tone": "accent"
+        },
+        {
+          "text": "bring",
+          "startSec": 185.709,
+          "endSec": 186.269
+        },
+        {
+          "text": "imperative",
+          "startSec": 186.269,
+          "endSec": 186.769
+        },
+        {
+          "text": "syntax",
+          "startSec": 186.769,
+          "endSec": 187.269
+        },
+        {
+          "text": "and",
+          "startSec": 187.269,
+          "endSec": 187.649
+        },
+        {
+          "text": "symbolic",
+          "startSec": 187.649,
+          "endSec": 188.049
+        },
+        {
+          "text": "solving.",
+          "startSec": 188.049,
+          "endSec": 188.449
+        }
+      ]
+    },
+    {
+      "stationId": "outro",
+      "text": "Think in states. Verify the design. Explore Vapor at vapor.town.",
+      "startSec": 189.856,
+      "endSec": 194.576,
+      "words": [
+        {
+          "text": "Think",
+          "startSec": 189.856,
+          "endSec": 190.156
+        },
+        {
+          "text": "in",
+          "startSec": 190.156,
+          "endSec": 190.336
+        },
+        {
+          "text": "states.",
+          "startSec": 190.336,
+          "endSec": 190.676
+        },
+        {
+          "text": "Verify",
+          "startSec": 190.876,
+          "endSec": 191.356
+        },
+        {
+          "text": "the",
+          "startSec": 191.356,
+          "endSec": 191.616
+        },
+        {
+          "text": "design.",
+          "startSec": 191.616,
+          "endSec": 192.016
+        },
+        {
+          "text": "Explore",
+          "startSec": 192.396,
+          "endSec": 193.076
+        },
+        {
+          "text": "Vapor",
+          "startSec": 193.076,
+          "endSec": 193.416,
+          "tone": "accent"
+        },
+        {
+          "text": "at",
+          "startSec": 193.416,
+          "endSec": 193.756
+        },
+        {
+          "text": "vapor.town.",
+          "startSec": 193.756,
+          "endSec": 194.576,
+          "tone": "accent"
+        }
+      ]
+    }
+  ]
+}

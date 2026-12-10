@@ -1,0 +1,30 @@
+{
+  "gerstner": {
+    "path": "media/ocean-sim/gerstner.jpg",
+    "sourceTitle": "File:Franz Joseph Gerstner (1756–1832) (cropped).jpg",
+    "license": "Public domain",
+    "artist": "Johann Nepomuk Passini",
+    "url": "https://commons.wikimedia.org/wiki/File:Franz_Joseph_Gerstner_(1756%E2%80%931832)_(cropped).jpg"
+  },
+  "fresnel": {
+    "path": "media/ocean-sim/fresnel.jpg",
+    "sourceTitle": "File:Augustin Fresnel.jpg",
+    "license": "Public domain",
+    "artist": "E Rosette after a painting by A Tardieu",
+    "url": "https://commons.wikimedia.org/wiki/File:Augustin_Fresnel.jpg"
+  },
+  "munk": {
+    "path": "media/ocean-sim/munk.jpg",
+    "sourceTitle": "File:Crafoordprize 2010-10.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Prolineserver (talk)",
+    "url": "https://commons.wikimedia.org/wiki/File:Crafoordprize_2010-10.jpg"
+  },
+  "oceanWave": {
+    "path": "media/ocean-sim/ocean-wave.jpg",
+    "sourceTitle": "File:Porto Covo Outubro 2014-3.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Alvesgaspar",
+    "url": "https://commons.wikimedia.org/wiki/File:Porto_Covo_Outubro_2014-3.jpg"
+  }
+}

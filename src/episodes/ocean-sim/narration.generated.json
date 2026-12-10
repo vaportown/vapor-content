@@ -1,0 +1,3228 @@
+{
+  "engine": "qwen3-tts-1.7b-mlx",
+  "voice": "openslr83-uk-southern-male-4310",
+  "sampleRate": 24000,
+  "fps": 30,
+  "totalDurationSec": 257.171,
+  "totalFrames": 7716,
+  "audioFile": "audio/ocean-sim-narration.wav",
+  "stations": [
+    {
+      "id": "hook",
+      "startSec": 0.0,
+      "endSec": 22.163
+    },
+    {
+      "id": "history",
+      "startSec": 22.163,
+      "endSec": 62.94
+    },
+    {
+      "id": "waves",
+      "startSec": 62.94,
+      "endSec": 88.209
+    },
+    {
+      "id": "gpu_pipeline",
+      "startSec": 88.209,
+      "endSec": 118.921
+    },
+    {
+      "id": "live_shader",
+      "startSec": 118.921,
+      "endSec": 150.602
+    },
+    {
+      "id": "glsl_code",
+      "startSec": 150.602,
+      "endSec": 181.154
+    },
+    {
+      "id": "optics",
+      "startSec": 181.154,
+      "endSec": 209.963
+    },
+    {
+      "id": "optimizations",
+      "startSec": 209.963,
+      "endSec": 249.38
+    },
+    {
+      "id": "outro",
+      "startSec": 249.38,
+      "endSec": 257.171
+    }
+  ],
+  "phrases": [
+    {
+      "stationId": "hook",
+      "text": "Scroll to the bottom of vapor.town, and a live Pacific ocean rolls across your browser at sixty frames per second.",
+      "startSec": 0.4,
+      "endSec": 6.9,
+      "words": [
+        {
+          "text": "Scroll",
+          "startSec": 0.4,
+          "endSec": 0.78
+        },
+        {
+          "text": "to",
+          "startSec": 0.78,
+          "endSec": 1.02
+        },
+        {
+          "text": "the",
+          "startSec": 1.02,
+          "endSec": 1.12
+        },
+        {
+          "text": "bottom",
+          "startSec": 1.12,
+          "endSec": 1.38
+        },
+        {
+          "text": "of",
+          "startSec": 1.38,
+          "endSec": 1.58
+        },
+        {
+          "text": "vapor.town,",
+          "startSec": 1.58,
+          "endSec": 2.42,
+          "tone": "accent"
+        },
+        {
+          "text": "and",
+          "startSec": 2.42,
+          "endSec": 2.92
+        },
+        {
+          "text": "a",
+          "startSec": 2.92,
+          "endSec": 3.06
+        },
+        {
+          "text": "live",
+          "startSec": 3.06,
+          "endSec": 3.3
+        },
+        {
+          "text": "Pacific",
+          "startSec": 3.3,
+          "endSec": 3.68,
+          "tone": "ok"
+        },
+        {
+          "text": "ocean",
+          "startSec": 3.68,
+          "endSec": 4.1
+        },
+        {
+          "text": "rolls",
+          "startSec": 4.1,
+          "endSec": 4.46
+        },
+        {
+          "text": "across",
+          "startSec": 4.46,
+          "endSec": 4.68
+        },
+        {
+          "text": "your",
+          "startSec": 4.68,
+          "endSec": 4.9
+        },
+        {
+          "text": "browser",
+          "startSec": 4.9,
+          "endSec": 5.32
+        },
+        {
+          "text": "at",
+          "startSec": 5.32,
+          "endSec": 5.58
+        },
+        {
+          "text": "sixty",
+          "startSec": 5.58,
+          "endSec": 5.98,
+          "tone": "ok"
+        },
+        {
+          "text": "frames",
+          "startSec": 5.98,
+          "endSec": 6.22
+        },
+        {
+          "text": "per",
+          "startSec": 6.22,
+          "endSec": 6.6
+        },
+        {
+          "text": "second.",
+          "startSec": 6.6,
+          "endSec": 6.9
+        }
+      ]
+    },
+    {
+      "stationId": "hook",
+      "text": "There is no looping video, no pre-baked fluid cache, and not a single ocean texture file.",
+      "startSec": 7.583,
+      "endSec": 12.783,
+      "words": [
+        {
+          "text": "There",
+          "startSec": 7.583,
+          "endSec": 7.723
+        },
+        {
+          "text": "is",
+          "startSec": 7.723,
+          "endSec": 7.823
+        },
+        {
+          "text": "no",
+          "startSec": 7.823,
+          "endSec": 8.003
+        },
+        {
+          "text": "looping",
+          "startSec": 8.003,
+          "endSec": 8.443
+        },
+        {
+          "text": "video,",
+          "startSec": 8.443,
+          "endSec": 8.783
+        },
+        {
+          "text": "no",
+          "startSec": 9.083,
+          "endSec": 9.403
+        },
+        {
+          "text": "pre-baked",
+          "startSec": 9.403,
+          "endSec": 10.103
+        },
+        {
+          "text": "fluid",
+          "startSec": 10.103,
+          "endSec": 10.403
+        },
+        {
+          "text": "cache,",
+          "startSec": 10.403,
+          "endSec": 10.843
+        },
+        {
+          "text": "and",
+          "startSec": 10.843,
+          "endSec": 11.083
+        },
+        {
+          "text": "not",
+          "startSec": 11.083,
+          "endSec": 11.203
+        },
+        {
+          "text": "a",
+          "startSec": 11.203,
+          "endSec": 11.343
+        },
+        {
+          "text": "single",
+          "startSec": 11.343,
+          "endSec": 11.663
+        },
+        {
+          "text": "ocean",
+          "startSec": 11.663,
+          "endSec": 12.023
+        },
+        {
+          "text": "texture",
+          "startSec": 12.023,
+          "endSec": 12.423
+        },
+        {
+          "text": "file.",
+          "startSec": 12.423,
+          "endSec": 12.783
+        }
+      ]
+    },
+    {
+      "stationId": "hook",
+      "text": "Every wave crest, sky reflection, and golden sunbeam is computed live on your GPU\u2014built on two centuries of ocean physics.",
+      "startSec": 13.364,
+      "endSec": 20.984,
+      "words": [
+        {
+          "text": "Every",
+          "startSec": 13.364,
+          "endSec": 13.624
+        },
+        {
+          "text": "wave",
+          "startSec": 13.624,
+          "endSec": 13.864
+        },
+        {
+          "text": "crest,",
+          "startSec": 13.864,
+          "endSec": 14.224
+        },
+        {
+          "text": "sky",
+          "startSec": 14.524,
+          "endSec": 14.864
+        },
+        {
+          "text": "reflection,",
+          "startSec": 14.864,
+          "endSec": 15.344
+        },
+        {
+          "text": "and",
+          "startSec": 15.344,
+          "endSec": 15.864
+        },
+        {
+          "text": "golden",
+          "startSec": 15.864,
+          "endSec": 16.184
+        },
+        {
+          "text": "sunbeam",
+          "startSec": 16.184,
+          "endSec": 16.784
+        },
+        {
+          "text": "is",
+          "startSec": 16.784,
+          "endSec": 16.924
+        },
+        {
+          "text": "computed",
+          "startSec": 16.924,
+          "endSec": 17.344
+        },
+        {
+          "text": "live",
+          "startSec": 17.344,
+          "endSec": 17.704
+        },
+        {
+          "text": "on",
+          "startSec": 17.704,
+          "endSec": 17.984
+        },
+        {
+          "text": "your",
+          "startSec": 17.984,
+          "endSec": 18.144
+        },
+        {
+          "text": "GPU\u2014built",
+          "startSec": 18.144,
+          "endSec": 19.344,
+          "tone": "accent"
+        },
+        {
+          "text": "on",
+          "startSec": 19.344,
+          "endSec": 19.524
+        },
+        {
+          "text": "two",
+          "startSec": 19.524,
+          "endSec": 19.724
+        },
+        {
+          "text": "centuries",
+          "startSec": 19.724,
+          "endSec": 20.144
+        },
+        {
+          "text": "of",
+          "startSec": 20.144,
+          "endSec": 20.404
+        },
+        {
+          "text": "ocean",
+          "startSec": 20.404,
+          "endSec": 20.644
+        },
+        {
+          "text": "physics.",
+          "startSec": 20.644,
+          "endSec": 20.984
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "Ocean wave math began in 1802, when Franz Josef von Gerstner proved water particles orbit in circles\u2014sharpening crests and widening troughs.",
+      "startSec": 22.543,
+      "endSec": 31.123,
+      "words": [
+        {
+          "text": "Ocean",
+          "startSec": 22.543,
+          "endSec": 22.863
+        },
+        {
+          "text": "wave",
+          "startSec": 22.863,
+          "endSec": 23.103
+        },
+        {
+          "text": "math",
+          "startSec": 23.103,
+          "endSec": 23.343
+        },
+        {
+          "text": "began",
+          "startSec": 23.343,
+          "endSec": 23.683
+        },
+        {
+          "text": "in",
+          "startSec": 23.683,
+          "endSec": 23.863
+        },
+        {
+          "text": "1802,",
+          "startSec": 23.863,
+          "endSec": 24.683
+        },
+        {
+          "text": "when",
+          "startSec": 24.783,
+          "endSec": 25.143
+        },
+        {
+          "text": "Franz",
+          "startSec": 25.143,
+          "endSec": 25.503
+        },
+        {
+          "text": "Josef",
+          "startSec": 25.503,
+          "endSec": 26.003
+        },
+        {
+          "text": "von",
+          "startSec": 26.003,
+          "endSec": 26.223
+        },
+        {
+          "text": "Gerstner",
+          "startSec": 26.223,
+          "endSec": 26.683,
+          "tone": "accent"
+        },
+        {
+          "text": "proved",
+          "startSec": 26.683,
+          "endSec": 27.043
+        },
+        {
+          "text": "water",
+          "startSec": 27.043,
+          "endSec": 27.343
+        },
+        {
+          "text": "particles",
+          "startSec": 27.343,
+          "endSec": 27.863
+        },
+        {
+          "text": "orbit",
+          "startSec": 27.863,
+          "endSec": 28.223
+        },
+        {
+          "text": "in",
+          "startSec": 28.223,
+          "endSec": 28.443
+        },
+        {
+          "text": "circles\u2014sharpening",
+          "startSec": 28.443,
+          "endSec": 29.683
+        },
+        {
+          "text": "crests",
+          "startSec": 29.683,
+          "endSec": 30.183
+        },
+        {
+          "text": "and",
+          "startSec": 30.183,
+          "endSec": 30.283
+        },
+        {
+          "text": "widening",
+          "startSec": 30.283,
+          "endSec": 30.763
+        },
+        {
+          "text": "troughs.",
+          "startSec": 30.763,
+          "endSec": 31.123
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "In 1823, Augustin-Jean Fresnel derived the optical law explaining why water acts like a mirror at low angles, yet deep teal from above.",
+      "startSec": 31.756,
+      "endSec": 41.656,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 31.756,
+          "endSec": 31.976
+        },
+        {
+          "text": "1823,",
+          "startSec": 31.976,
+          "endSec": 32.806
+        },
+        {
+          "text": "Augustin-Jean",
+          "startSec": 32.806,
+          "endSec": 35.296
+        },
+        {
+          "text": "Fresnel",
+          "startSec": 35.296,
+          "endSec": 35.776,
+          "tone": "accent"
+        },
+        {
+          "text": "derived",
+          "startSec": 35.776,
+          "endSec": 36.176
+        },
+        {
+          "text": "the",
+          "startSec": 36.176,
+          "endSec": 36.356
+        },
+        {
+          "text": "optical",
+          "startSec": 36.356,
+          "endSec": 36.716
+        },
+        {
+          "text": "law",
+          "startSec": 36.716,
+          "endSec": 37.056
+        },
+        {
+          "text": "explaining",
+          "startSec": 37.056,
+          "endSec": 37.616
+        },
+        {
+          "text": "why",
+          "startSec": 37.616,
+          "endSec": 37.876
+        },
+        {
+          "text": "water",
+          "startSec": 37.876,
+          "endSec": 38.196
+        },
+        {
+          "text": "acts",
+          "startSec": 38.196,
+          "endSec": 38.536
+        },
+        {
+          "text": "like",
+          "startSec": 38.536,
+          "endSec": 38.696
+        },
+        {
+          "text": "a",
+          "startSec": 38.696,
+          "endSec": 38.816
+        },
+        {
+          "text": "mirror",
+          "startSec": 38.816,
+          "endSec": 39.076
+        },
+        {
+          "text": "at",
+          "startSec": 39.076,
+          "endSec": 39.336
+        },
+        {
+          "text": "low",
+          "startSec": 39.336,
+          "endSec": 39.536
+        },
+        {
+          "text": "angles,",
+          "startSec": 39.536,
+          "endSec": 40.036
+        },
+        {
+          "text": "yet",
+          "startSec": 40.196,
+          "endSec": 40.536
+        },
+        {
+          "text": "deep",
+          "startSec": 40.536,
+          "endSec": 40.816
+        },
+        {
+          "text": "teal",
+          "startSec": 40.816,
+          "endSec": 41.196
+        },
+        {
+          "text": "from",
+          "startSec": 41.196,
+          "endSec": 41.376
+        },
+        {
+          "text": "above.",
+          "startSec": 41.376,
+          "endSec": 41.656
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "In 1954, Charles Cox and Walter Munk flew a B-17 over Maui, photographing sun glitter to measure how wind tilts ocean slopes.",
+      "startSec": 42.3,
+      "endSec": 51.54,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 42.3,
+          "endSec": 42.5
+        },
+        {
+          "text": "1954,",
+          "startSec": 42.5,
+          "endSec": 43.22
+        },
+        {
+          "text": "Charles",
+          "startSec": 43.64,
+          "endSec": 43.94
+        },
+        {
+          "text": "Cox",
+          "startSec": 43.94,
+          "endSec": 44.3,
+          "tone": "accent"
+        },
+        {
+          "text": "and",
+          "startSec": 44.3,
+          "endSec": 44.54
+        },
+        {
+          "text": "Walter",
+          "startSec": 44.54,
+          "endSec": 44.82
+        },
+        {
+          "text": "Munk",
+          "startSec": 44.82,
+          "endSec": 45.18,
+          "tone": "accent"
+        },
+        {
+          "text": "flew",
+          "startSec": 45.18,
+          "endSec": 45.66
+        },
+        {
+          "text": "a",
+          "startSec": 45.66,
+          "endSec": 45.84
+        },
+        {
+          "text": "B-17",
+          "startSec": 45.84,
+          "endSec": 46.58
+        },
+        {
+          "text": "over",
+          "startSec": 46.58,
+          "endSec": 46.96
+        },
+        {
+          "text": "Maui,",
+          "startSec": 46.96,
+          "endSec": 47.48
+        },
+        {
+          "text": "photographing",
+          "startSec": 47.64,
+          "endSec": 48.38
+        },
+        {
+          "text": "sun",
+          "startSec": 48.38,
+          "endSec": 48.66
+        },
+        {
+          "text": "glitter",
+          "startSec": 48.66,
+          "endSec": 48.98
+        },
+        {
+          "text": "to",
+          "startSec": 48.98,
+          "endSec": 49.4
+        },
+        {
+          "text": "measure",
+          "startSec": 49.4,
+          "endSec": 49.64
+        },
+        {
+          "text": "how",
+          "startSec": 49.64,
+          "endSec": 49.88
+        },
+        {
+          "text": "wind",
+          "startSec": 49.88,
+          "endSec": 50.24
+        },
+        {
+          "text": "tilts",
+          "startSec": 50.24,
+          "endSec": 50.72
+        },
+        {
+          "text": "ocean",
+          "startSec": 50.72,
+          "endSec": 51.1
+        },
+        {
+          "text": "slopes.",
+          "startSec": 51.1,
+          "endSec": 51.54
+        }
+      ]
+    },
+    {
+      "stationId": "history",
+      "text": "Then in 1999, Jerry Tessendorf combined wave spectra with Fast Fourier Transforms for film\u2014kickstarting the real-time GPU oceans we run in browsers today.",
+      "startSec": 52.16,
+      "endSec": 61.78,
+      "words": [
+        {
+          "text": "Then",
+          "startSec": 52.16,
+          "endSec": 52.34
+        },
+        {
+          "text": "in",
+          "startSec": 52.34,
+          "endSec": 52.48
+        },
+        {
+          "text": "1999,",
+          "startSec": 52.48,
+          "endSec": 53.18
+        },
+        {
+          "text": "Jerry",
+          "startSec": 53.84,
+          "endSec": 54.02
+        },
+        {
+          "text": "Tessendorf",
+          "startSec": 54.02,
+          "endSec": 54.6,
+          "tone": "accent"
+        },
+        {
+          "text": "combined",
+          "startSec": 54.6,
+          "endSec": 55.04
+        },
+        {
+          "text": "wave",
+          "startSec": 55.04,
+          "endSec": 55.32
+        },
+        {
+          "text": "spectra",
+          "startSec": 55.32,
+          "endSec": 55.84
+        },
+        {
+          "text": "with",
+          "startSec": 55.84,
+          "endSec": 56.04
+        },
+        {
+          "text": "Fast",
+          "startSec": 56.04,
+          "endSec": 56.44
+        },
+        {
+          "text": "Fourier",
+          "startSec": 56.44,
+          "endSec": 56.76
+        },
+        {
+          "text": "Transforms",
+          "startSec": 56.76,
+          "endSec": 57.38
+        },
+        {
+          "text": "for",
+          "startSec": 57.38,
+          "endSec": 57.7
+        },
+        {
+          "text": "film\u2014kickstarting",
+          "startSec": 57.7,
+          "endSec": 59.12
+        },
+        {
+          "text": "the",
+          "startSec": 59.12,
+          "endSec": 59.22
+        },
+        {
+          "text": "real-time",
+          "startSec": 59.22,
+          "endSec": 59.66
+        },
+        {
+          "text": "GPU",
+          "startSec": 59.66,
+          "endSec": 60.12,
+          "tone": "accent"
+        },
+        {
+          "text": "oceans",
+          "startSec": 60.12,
+          "endSec": 60.66
+        },
+        {
+          "text": "we",
+          "startSec": 60.66,
+          "endSec": 60.88
+        },
+        {
+          "text": "run",
+          "startSec": 60.88,
+          "endSec": 61.04
+        },
+        {
+          "text": "in",
+          "startSec": 61.04,
+          "endSec": 61.16
+        },
+        {
+          "text": "browsers",
+          "startSec": 61.16,
+          "endSec": 61.5
+        },
+        {
+          "text": "today.",
+          "startSec": 61.5,
+          "endSec": 61.78
+        }
+      ]
+    },
+    {
+      "stationId": "waves",
+      "text": "If you animate a plain sine wave, water looks like rolling plastic\u2014its peaks are far too round and symmetric.",
+      "startSec": 63.32,
+      "endSec": 69.08,
+      "words": [
+        {
+          "text": "If",
+          "startSec": 63.32,
+          "endSec": 63.48
+        },
+        {
+          "text": "you",
+          "startSec": 63.48,
+          "endSec": 63.56
+        },
+        {
+          "text": "animate",
+          "startSec": 63.56,
+          "endSec": 63.9
+        },
+        {
+          "text": "a",
+          "startSec": 63.9,
+          "endSec": 64.08
+        },
+        {
+          "text": "plain",
+          "startSec": 64.08,
+          "endSec": 64.32
+        },
+        {
+          "text": "sine",
+          "startSec": 64.32,
+          "endSec": 64.66
+        },
+        {
+          "text": "wave,",
+          "startSec": 64.66,
+          "endSec": 65.04
+        },
+        {
+          "text": "water",
+          "startSec": 65.2,
+          "endSec": 65.68
+        },
+        {
+          "text": "looks",
+          "startSec": 65.68,
+          "endSec": 65.9
+        },
+        {
+          "text": "like",
+          "startSec": 65.9,
+          "endSec": 66.08
+        },
+        {
+          "text": "rolling",
+          "startSec": 66.08,
+          "endSec": 66.36
+        },
+        {
+          "text": "plastic\u2014its",
+          "startSec": 66.36,
+          "endSec": 67.38,
+          "tone": "err"
+        },
+        {
+          "text": "peaks",
+          "startSec": 67.38,
+          "endSec": 67.68
+        },
+        {
+          "text": "are",
+          "startSec": 67.68,
+          "endSec": 67.9
+        },
+        {
+          "text": "far",
+          "startSec": 67.9,
+          "endSec": 68.12
+        },
+        {
+          "text": "too",
+          "startSec": 68.12,
+          "endSec": 68.32
+        },
+        {
+          "text": "round",
+          "startSec": 68.32,
+          "endSec": 68.58
+        },
+        {
+          "text": "and",
+          "startSec": 68.58,
+          "endSec": 68.74
+        },
+        {
+          "text": "symmetric.",
+          "startSec": 68.74,
+          "endSec": 69.08
+        }
+      ]
+    },
+    {
+      "stationId": "waves",
+      "text": "Real swells are trochoidal: particles trace circular orbits, pinching each crest into a sharp ridge above a wide, gentle trough.",
+      "startSec": 69.834,
+      "endSec": 78.134,
+      "words": [
+        {
+          "text": "Real",
+          "startSec": 69.834,
+          "endSec": 70.094
+        },
+        {
+          "text": "swells",
+          "startSec": 70.094,
+          "endSec": 70.574
+        },
+        {
+          "text": "are",
+          "startSec": 70.574,
+          "endSec": 70.654
+        },
+        {
+          "text": "trochoidal:",
+          "startSec": 70.654,
+          "endSec": 71.334,
+          "tone": "ok"
+        },
+        {
+          "text": "particles",
+          "startSec": 71.874,
+          "endSec": 72.514
+        },
+        {
+          "text": "trace",
+          "startSec": 72.514,
+          "endSec": 72.834
+        },
+        {
+          "text": "circular",
+          "startSec": 72.834,
+          "endSec": 73.374
+        },
+        {
+          "text": "orbits,",
+          "startSec": 73.374,
+          "endSec": 73.914
+        },
+        {
+          "text": "pinching",
+          "startSec": 74.134,
+          "endSec": 74.774
+        },
+        {
+          "text": "each",
+          "startSec": 74.774,
+          "endSec": 75.014
+        },
+        {
+          "text": "crest",
+          "startSec": 75.014,
+          "endSec": 75.414
+        },
+        {
+          "text": "into",
+          "startSec": 75.414,
+          "endSec": 75.674
+        },
+        {
+          "text": "a",
+          "startSec": 75.674,
+          "endSec": 75.834
+        },
+        {
+          "text": "sharp",
+          "startSec": 75.834,
+          "endSec": 76.154
+        },
+        {
+          "text": "ridge",
+          "startSec": 76.154,
+          "endSec": 76.474
+        },
+        {
+          "text": "above",
+          "startSec": 76.474,
+          "endSec": 76.734
+        },
+        {
+          "text": "a",
+          "startSec": 76.734,
+          "endSec": 76.914
+        },
+        {
+          "text": "wide,",
+          "startSec": 76.914,
+          "endSec": 77.274
+        },
+        {
+          "text": "gentle",
+          "startSec": 77.274,
+          "endSec": 77.734
+        },
+        {
+          "text": "trough.",
+          "startSec": 77.734,
+          "endSec": 78.134
+        }
+      ]
+    },
+    {
+      "stationId": "waves",
+      "text": "In vapor.town, we recreate that profile cheaply by phase-warping layered waves\u2014summing groundswell, cross-swell, and domain-warped wind chop.",
+      "startSec": 78.575,
+      "endSec": 87.115,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 78.575,
+          "endSec": 78.775
+        },
+        {
+          "text": "vapor.town,",
+          "startSec": 78.775,
+          "endSec": 79.555,
+          "tone": "accent"
+        },
+        {
+          "text": "we",
+          "startSec": 79.555,
+          "endSec": 79.795
+        },
+        {
+          "text": "recreate",
+          "startSec": 79.795,
+          "endSec": 80.255
+        },
+        {
+          "text": "that",
+          "startSec": 80.255,
+          "endSec": 80.455
+        },
+        {
+          "text": "profile",
+          "startSec": 80.455,
+          "endSec": 80.895
+        },
+        {
+          "text": "cheaply",
+          "startSec": 80.895,
+          "endSec": 81.375
+        },
+        {
+          "text": "by",
+          "startSec": 81.375,
+          "endSec": 81.615
+        },
+        {
+          "text": "phase-warping",
+          "startSec": 81.615,
+          "endSec": 82.415
+        },
+        {
+          "text": "layered",
+          "startSec": 82.415,
+          "endSec": 82.735
+        },
+        {
+          "text": "waves\u2014summing",
+          "startSec": 82.735,
+          "endSec": 83.659
+        },
+        {
+          "text": "groundswell,",
+          "startSec": 83.659,
+          "endSec": 84.505
+        },
+        {
+          "text": "cross-swell,",
+          "startSec": 84.505,
+          "endSec": 85.275
+        },
+        {
+          "text": "and",
+          "startSec": 85.275,
+          "endSec": 85.755
+        },
+        {
+          "text": "domain-warped",
+          "startSec": 85.755,
+          "endSec": 86.535
+        },
+        {
+          "text": "wind",
+          "startSec": 86.535,
+          "endSec": 86.795
+        },
+        {
+          "text": "chop.",
+          "startSec": 86.795,
+          "endSec": 87.115
+        }
+      ]
+    },
+    {
+      "stationId": "gpu_pipeline",
+      "text": "To render this at sixty frames per second, the browser leans on two tiny GPU programs called shaders.",
+      "startSec": 88.589,
+      "endSec": 94.669,
+      "words": [
+        {
+          "text": "To",
+          "startSec": 88.589,
+          "endSec": 88.729
+        },
+        {
+          "text": "render",
+          "startSec": 88.729,
+          "endSec": 88.969
+        },
+        {
+          "text": "this",
+          "startSec": 88.969,
+          "endSec": 89.209
+        },
+        {
+          "text": "at",
+          "startSec": 89.209,
+          "endSec": 89.349
+        },
+        {
+          "text": "sixty",
+          "startSec": 89.349,
+          "endSec": 89.709,
+          "tone": "ok"
+        },
+        {
+          "text": "frames",
+          "startSec": 89.709,
+          "endSec": 89.969
+        },
+        {
+          "text": "per",
+          "startSec": 89.969,
+          "endSec": 90.249
+        },
+        {
+          "text": "second,",
+          "startSec": 90.249,
+          "endSec": 90.649
+        },
+        {
+          "text": "the",
+          "startSec": 90.949,
+          "endSec": 91.149
+        },
+        {
+          "text": "browser",
+          "startSec": 91.149,
+          "endSec": 91.509
+        },
+        {
+          "text": "leans",
+          "startSec": 91.509,
+          "endSec": 91.849
+        },
+        {
+          "text": "on",
+          "startSec": 91.849,
+          "endSec": 92.009
+        },
+        {
+          "text": "two",
+          "startSec": 92.009,
+          "endSec": 92.229
+        },
+        {
+          "text": "tiny",
+          "startSec": 92.229,
+          "endSec": 92.629
+        },
+        {
+          "text": "GPU",
+          "startSec": 92.629,
+          "endSec": 93.149,
+          "tone": "accent"
+        },
+        {
+          "text": "programs",
+          "startSec": 93.149,
+          "endSec": 93.789
+        },
+        {
+          "text": "called",
+          "startSec": 93.789,
+          "endSec": 94.129
+        },
+        {
+          "text": "shaders.",
+          "startSec": 94.129,
+          "endSec": 94.669,
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "stationId": "gpu_pipeline",
+      "text": "First, the vertex shader runs on each corner of a flat triangle grid, lifting vertices to sculpt the broad horizon silhouette.",
+      "startSec": 95.229,
+      "endSec": 101.869,
+      "words": [
+        {
+          "text": "First,",
+          "startSec": 95.229,
+          "endSec": 95.529
+        },
+        {
+          "text": "the",
+          "startSec": 95.529,
+          "endSec": 95.709
+        },
+        {
+          "text": "vertex",
+          "startSec": 95.709,
+          "endSec": 96.029,
+          "tone": "warn"
+        },
+        {
+          "text": "shader",
+          "startSec": 96.029,
+          "endSec": 96.509,
+          "tone": "accent"
+        },
+        {
+          "text": "runs",
+          "startSec": 96.509,
+          "endSec": 96.789
+        },
+        {
+          "text": "on",
+          "startSec": 96.789,
+          "endSec": 96.909
+        },
+        {
+          "text": "each",
+          "startSec": 96.909,
+          "endSec": 97.169
+        },
+        {
+          "text": "corner",
+          "startSec": 97.169,
+          "endSec": 97.509
+        },
+        {
+          "text": "of",
+          "startSec": 97.509,
+          "endSec": 97.689
+        },
+        {
+          "text": "a",
+          "startSec": 97.689,
+          "endSec": 97.789
+        },
+        {
+          "text": "flat",
+          "startSec": 97.789,
+          "endSec": 98.029
+        },
+        {
+          "text": "triangle",
+          "startSec": 98.029,
+          "endSec": 98.429
+        },
+        {
+          "text": "grid,",
+          "startSec": 98.429,
+          "endSec": 98.849
+        },
+        {
+          "text": "lifting",
+          "startSec": 99.029,
+          "endSec": 99.489
+        },
+        {
+          "text": "vertices",
+          "startSec": 99.489,
+          "endSec": 99.909
+        },
+        {
+          "text": "to",
+          "startSec": 99.909,
+          "endSec": 100.209
+        },
+        {
+          "text": "sculpt",
+          "startSec": 100.209,
+          "endSec": 100.529
+        },
+        {
+          "text": "the",
+          "startSec": 100.529,
+          "endSec": 100.729
+        },
+        {
+          "text": "broad",
+          "startSec": 100.729,
+          "endSec": 101.029
+        },
+        {
+          "text": "horizon",
+          "startSec": 101.029,
+          "endSec": 101.509
+        },
+        {
+          "text": "silhouette.",
+          "startSec": 101.509,
+          "endSec": 101.869
+        }
+      ]
+    },
+    {
+      "stationId": "gpu_pipeline",
+      "text": "Then the fragment shader executes across two million pixels in parallel\u2014computing each pixel's exact color independently.",
+      "startSec": 102.656,
+      "endSec": 108.856,
+      "words": [
+        {
+          "text": "Then",
+          "startSec": 102.656,
+          "endSec": 102.796
+        },
+        {
+          "text": "the",
+          "startSec": 102.796,
+          "endSec": 102.916
+        },
+        {
+          "text": "fragment",
+          "startSec": 102.916,
+          "endSec": 103.276,
+          "tone": "accent"
+        },
+        {
+          "text": "shader",
+          "startSec": 103.276,
+          "endSec": 103.776,
+          "tone": "accent"
+        },
+        {
+          "text": "executes",
+          "startSec": 103.776,
+          "endSec": 104.396
+        },
+        {
+          "text": "across",
+          "startSec": 104.396,
+          "endSec": 104.616
+        },
+        {
+          "text": "two",
+          "startSec": 104.616,
+          "endSec": 104.916
+        },
+        {
+          "text": "million",
+          "startSec": 104.916,
+          "endSec": 105.196
+        },
+        {
+          "text": "pixels",
+          "startSec": 105.196,
+          "endSec": 105.636
+        },
+        {
+          "text": "in",
+          "startSec": 105.636,
+          "endSec": 105.816
+        },
+        {
+          "text": "parallel\u2014computing",
+          "startSec": 105.816,
+          "endSec": 106.956
+        },
+        {
+          "text": "each",
+          "startSec": 106.956,
+          "endSec": 107.316
+        },
+        {
+          "text": "pixel's",
+          "startSec": 107.316,
+          "endSec": 107.716
+        },
+        {
+          "text": "exact",
+          "startSec": 107.716,
+          "endSec": 108.216
+        },
+        {
+          "text": "color",
+          "startSec": 108.216,
+          "endSec": 108.536
+        },
+        {
+          "text": "independently.",
+          "startSec": 108.536,
+          "endSec": 108.856
+        }
+      ]
+    },
+    {
+      "stationId": "gpu_pipeline",
+      "text": "Because the mesh is coarse, the fragment shader samples wave height at three nearby points to tilt a razor-sharp surface normal at every pixel.",
+      "startSec": 109.843,
+      "endSec": 117.823,
+      "words": [
+        {
+          "text": "Because",
+          "startSec": 109.843,
+          "endSec": 110.063
+        },
+        {
+          "text": "the",
+          "startSec": 110.063,
+          "endSec": 110.223
+        },
+        {
+          "text": "mesh",
+          "startSec": 110.223,
+          "endSec": 110.423
+        },
+        {
+          "text": "is",
+          "startSec": 110.423,
+          "endSec": 110.603
+        },
+        {
+          "text": "coarse,",
+          "startSec": 110.603,
+          "endSec": 110.983
+        },
+        {
+          "text": "the",
+          "startSec": 111.243,
+          "endSec": 111.483
+        },
+        {
+          "text": "fragment",
+          "startSec": 111.483,
+          "endSec": 111.863,
+          "tone": "accent"
+        },
+        {
+          "text": "shader",
+          "startSec": 111.863,
+          "endSec": 112.223,
+          "tone": "accent"
+        },
+        {
+          "text": "samples",
+          "startSec": 112.223,
+          "endSec": 112.643
+        },
+        {
+          "text": "wave",
+          "startSec": 112.643,
+          "endSec": 113.043
+        },
+        {
+          "text": "height",
+          "startSec": 113.043,
+          "endSec": 113.323
+        },
+        {
+          "text": "at",
+          "startSec": 113.323,
+          "endSec": 113.783
+        },
+        {
+          "text": "three",
+          "startSec": 113.783,
+          "endSec": 114.023
+        },
+        {
+          "text": "nearby",
+          "startSec": 114.023,
+          "endSec": 114.403
+        },
+        {
+          "text": "points",
+          "startSec": 114.403,
+          "endSec": 114.863
+        },
+        {
+          "text": "to",
+          "startSec": 114.863,
+          "endSec": 115.083
+        },
+        {
+          "text": "tilt",
+          "startSec": 115.083,
+          "endSec": 115.363
+        },
+        {
+          "text": "a",
+          "startSec": 115.363,
+          "endSec": 115.563
+        },
+        {
+          "text": "razor-sharp",
+          "startSec": 115.563,
+          "endSec": 116.103
+        },
+        {
+          "text": "surface",
+          "startSec": 116.103,
+          "endSec": 116.523
+        },
+        {
+          "text": "normal",
+          "startSec": 116.523,
+          "endSec": 116.923,
+          "tone": "ok"
+        },
+        {
+          "text": "at",
+          "startSec": 116.923,
+          "endSec": 117.223
+        },
+        {
+          "text": "every",
+          "startSec": 117.223,
+          "endSec": 117.463
+        },
+        {
+          "text": "pixel.",
+          "startSec": 117.463,
+          "endSec": 117.823
+        }
+      ]
+    },
+    {
+      "stationId": "live_shader",
+      "text": "Watch vapor.town's actual WebGL shader assemble the Pacific one pass at a time\u2014completely live on the GPU.",
+      "startSec": 119.321,
+      "endSec": 125.981,
+      "words": [
+        {
+          "text": "Watch",
+          "startSec": 119.321,
+          "endSec": 119.601
+        },
+        {
+          "text": "vapor.town's",
+          "startSec": 119.601,
+          "endSec": 120.781
+        },
+        {
+          "text": "actual",
+          "startSec": 120.781,
+          "endSec": 121.221
+        },
+        {
+          "text": "WebGL",
+          "startSec": 121.221,
+          "endSec": 121.801,
+          "tone": "accent"
+        },
+        {
+          "text": "shader",
+          "startSec": 121.801,
+          "endSec": 122.241,
+          "tone": "accent"
+        },
+        {
+          "text": "assemble",
+          "startSec": 122.241,
+          "endSec": 122.621
+        },
+        {
+          "text": "the",
+          "startSec": 122.621,
+          "endSec": 122.781
+        },
+        {
+          "text": "Pacific",
+          "startSec": 122.781,
+          "endSec": 123.161,
+          "tone": "ok"
+        },
+        {
+          "text": "one",
+          "startSec": 123.161,
+          "endSec": 123.481
+        },
+        {
+          "text": "pass",
+          "startSec": 123.481,
+          "endSec": 123.841
+        },
+        {
+          "text": "at",
+          "startSec": 123.841,
+          "endSec": 124.001
+        },
+        {
+          "text": "a",
+          "startSec": 124.001,
+          "endSec": 124.071
+        },
+        {
+          "text": "time\u2014completely",
+          "startSec": 124.041,
+          "endSec": 125.101
+        },
+        {
+          "text": "live",
+          "startSec": 125.101,
+          "endSec": 125.421
+        },
+        {
+          "text": "on",
+          "startSec": 125.421,
+          "endSec": 125.561
+        },
+        {
+          "text": "the",
+          "startSec": 125.561,
+          "endSec": 125.641
+        },
+        {
+          "text": "GPU.",
+          "startSec": 125.641,
+          "endSec": 125.981,
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "stationId": "live_shader",
+      "text": "Pass one evaluates the height field: layered Pacific groundswells and oblique wind chop across world coordinates.",
+      "startSec": 126.843,
+      "endSec": 132.563,
+      "words": [
+        {
+          "text": "Pass",
+          "startSec": 126.843,
+          "endSec": 127.163
+        },
+        {
+          "text": "one",
+          "startSec": 127.163,
+          "endSec": 127.383
+        },
+        {
+          "text": "evaluates",
+          "startSec": 127.383,
+          "endSec": 127.943
+        },
+        {
+          "text": "the",
+          "startSec": 127.943,
+          "endSec": 128.063
+        },
+        {
+          "text": "height",
+          "startSec": 128.063,
+          "endSec": 128.263
+        },
+        {
+          "text": "field:",
+          "startSec": 128.263,
+          "endSec": 128.583
+        },
+        {
+          "text": "layered",
+          "startSec": 128.863,
+          "endSec": 129.363
+        },
+        {
+          "text": "Pacific",
+          "startSec": 129.363,
+          "endSec": 129.763,
+          "tone": "ok"
+        },
+        {
+          "text": "groundswells",
+          "startSec": 129.763,
+          "endSec": 130.503
+        },
+        {
+          "text": "and",
+          "startSec": 130.503,
+          "endSec": 130.623
+        },
+        {
+          "text": "oblique",
+          "startSec": 130.623,
+          "endSec": 131.023
+        },
+        {
+          "text": "wind",
+          "startSec": 131.023,
+          "endSec": 131.273
+        },
+        {
+          "text": "chop",
+          "startSec": 131.273,
+          "endSec": 131.523
+        },
+        {
+          "text": "across",
+          "startSec": 131.523,
+          "endSec": 131.883
+        },
+        {
+          "text": "world",
+          "startSec": 131.883,
+          "endSec": 132.203
+        },
+        {
+          "text": "coordinates.",
+          "startSec": 132.203,
+          "endSec": 132.563
+        }
+      ]
+    },
+    {
+      "stationId": "live_shader",
+      "text": "Pass two takes finite differences across neighboring points, turning heights into tilted 3D surface normals.",
+      "startSec": 133.404,
+      "endSec": 140.044,
+      "words": [
+        {
+          "text": "Pass",
+          "startSec": 133.404,
+          "endSec": 133.784
+        },
+        {
+          "text": "two",
+          "startSec": 133.784,
+          "endSec": 134.044
+        },
+        {
+          "text": "takes",
+          "startSec": 134.044,
+          "endSec": 134.444
+        },
+        {
+          "text": "finite",
+          "startSec": 134.444,
+          "endSec": 134.804
+        },
+        {
+          "text": "differences",
+          "startSec": 134.804,
+          "endSec": 135.304
+        },
+        {
+          "text": "across",
+          "startSec": 135.304,
+          "endSec": 135.664
+        },
+        {
+          "text": "neighboring",
+          "startSec": 135.664,
+          "endSec": 136.224
+        },
+        {
+          "text": "points,",
+          "startSec": 136.224,
+          "endSec": 136.584
+        },
+        {
+          "text": "turning",
+          "startSec": 136.804,
+          "endSec": 137.324
+        },
+        {
+          "text": "heights",
+          "startSec": 137.324,
+          "endSec": 137.664
+        },
+        {
+          "text": "into",
+          "startSec": 137.664,
+          "endSec": 137.924
+        },
+        {
+          "text": "tilted",
+          "startSec": 137.924,
+          "endSec": 138.544
+        },
+        {
+          "text": "3D",
+          "startSec": 138.544,
+          "endSec": 139.084
+        },
+        {
+          "text": "surface",
+          "startSec": 139.084,
+          "endSec": 139.484
+        },
+        {
+          "text": "normals.",
+          "startSec": 139.484,
+          "endSec": 140.044,
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "stationId": "live_shader",
+      "text": "Pass three blends rough-sea Fresnel sky reflections, subsurface crest glow, and Cox-Munk glitter\u2014finished with ACES filmic tone mapping.",
+      "startSec": 140.608,
+      "endSec": 149.388,
+      "words": [
+        {
+          "text": "Pass",
+          "startSec": 140.608,
+          "endSec": 140.908
+        },
+        {
+          "text": "three",
+          "startSec": 140.908,
+          "endSec": 141.148
+        },
+        {
+          "text": "blends",
+          "startSec": 141.148,
+          "endSec": 141.588
+        },
+        {
+          "text": "rough-sea",
+          "startSec": 141.588,
+          "endSec": 142.1
+        },
+        {
+          "text": "Fresnel",
+          "startSec": 142.1,
+          "endSec": 142.548,
+          "tone": "accent"
+        },
+        {
+          "text": "sky",
+          "startSec": 142.548,
+          "endSec": 142.808
+        },
+        {
+          "text": "reflections,",
+          "startSec": 142.808,
+          "endSec": 143.428
+        },
+        {
+          "text": "subsurface",
+          "startSec": 144.028,
+          "endSec": 144.888,
+          "tone": "ok"
+        },
+        {
+          "text": "crest",
+          "startSec": 144.888,
+          "endSec": 145.168
+        },
+        {
+          "text": "glow,",
+          "startSec": 145.168,
+          "endSec": 145.548
+        },
+        {
+          "text": "and",
+          "startSec": 145.548,
+          "endSec": 145.928
+        },
+        {
+          "text": "Cox-Munk",
+          "startSec": 145.928,
+          "endSec": 146.507,
+          "tone": "accent"
+        },
+        {
+          "text": "glitter\u2014finished",
+          "startSec": 146.507,
+          "endSec": 147.748
+        },
+        {
+          "text": "with",
+          "startSec": 147.748,
+          "endSec": 147.968
+        },
+        {
+          "text": "ACES",
+          "startSec": 147.968,
+          "endSec": 148.428,
+          "tone": "accent"
+        },
+        {
+          "text": "filmic",
+          "startSec": 148.428,
+          "endSec": 148.908
+        },
+        {
+          "text": "tone",
+          "startSec": 148.908,
+          "endSec": 149.128
+        },
+        {
+          "text": "mapping.",
+          "startSec": 149.128,
+          "endSec": 149.388
+        }
+      ]
+    },
+    {
+      "stationId": "glsl_code",
+      "text": "Here is the real GLSL powering vapor.town inside water-foundation and ocean-deck.",
+      "startSec": 150.982,
+      "endSec": 155.862,
+      "words": [
+        {
+          "text": "Here",
+          "startSec": 150.982,
+          "endSec": 151.202
+        },
+        {
+          "text": "is",
+          "startSec": 151.202,
+          "endSec": 151.342
+        },
+        {
+          "text": "the",
+          "startSec": 151.342,
+          "endSec": 151.462
+        },
+        {
+          "text": "real",
+          "startSec": 151.462,
+          "endSec": 151.722
+        },
+        {
+          "text": "GLSL",
+          "startSec": 151.722,
+          "endSec": 152.382,
+          "tone": "accent"
+        },
+        {
+          "text": "powering",
+          "startSec": 152.382,
+          "endSec": 152.922
+        },
+        {
+          "text": "vapor.town",
+          "startSec": 152.922,
+          "endSec": 153.802,
+          "tone": "accent"
+        },
+        {
+          "text": "inside",
+          "startSec": 153.802,
+          "endSec": 154.142
+        },
+        {
+          "text": "water-foundation",
+          "startSec": 154.142,
+          "endSec": 154.982
+        },
+        {
+          "text": "and",
+          "startSec": 154.982,
+          "endSec": 155.302
+        },
+        {
+          "text": "ocean-deck.",
+          "startSec": 155.302,
+          "endSec": 155.862
+        }
+      ]
+    },
+    {
+      "stationId": "glsl_code",
+      "text": "oceanWaveHeight sharpens the main swell with a phase-warped power curve, then guards expensive noise octaves behind detailAtten.",
+      "startSec": 156.509,
+      "endSec": 164.389,
+      "words": [
+        {
+          "text": "oceanWaveHeight",
+          "startSec": 156.509,
+          "endSec": 157.469,
+          "tone": "accent"
+        },
+        {
+          "text": "sharpens",
+          "startSec": 157.469,
+          "endSec": 158.089
+        },
+        {
+          "text": "the",
+          "startSec": 158.089,
+          "endSec": 158.209
+        },
+        {
+          "text": "main",
+          "startSec": 158.209,
+          "endSec": 158.409
+        },
+        {
+          "text": "swell",
+          "startSec": 158.409,
+          "endSec": 158.789
+        },
+        {
+          "text": "with",
+          "startSec": 158.789,
+          "endSec": 159.249
+        },
+        {
+          "text": "a",
+          "startSec": 159.249,
+          "endSec": 159.369
+        },
+        {
+          "text": "phase-warped",
+          "startSec": 159.369,
+          "endSec": 160.069
+        },
+        {
+          "text": "power",
+          "startSec": 160.069,
+          "endSec": 160.389
+        },
+        {
+          "text": "curve,",
+          "startSec": 160.389,
+          "endSec": 160.789
+        },
+        {
+          "text": "then",
+          "startSec": 160.789,
+          "endSec": 161.329
+        },
+        {
+          "text": "guards",
+          "startSec": 161.329,
+          "endSec": 161.769
+        },
+        {
+          "text": "expensive",
+          "startSec": 161.769,
+          "endSec": 162.329
+        },
+        {
+          "text": "noise",
+          "startSec": 162.329,
+          "endSec": 162.669
+        },
+        {
+          "text": "octaves",
+          "startSec": 162.669,
+          "endSec": 163.189
+        },
+        {
+          "text": "behind",
+          "startSec": 163.189,
+          "endSec": 163.529
+        },
+        {
+          "text": "detailAtten.",
+          "startSec": 163.529,
+          "endSec": 164.389,
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "stationId": "glsl_code",
+      "text": "Three height taps compute the normal vector\u2014widening the step epsilon with distance so fine ripples never alias.",
+      "startSec": 164.967,
+      "endSec": 171.707,
+      "words": [
+        {
+          "text": "Three",
+          "startSec": 164.967,
+          "endSec": 165.207
+        },
+        {
+          "text": "height",
+          "startSec": 165.207,
+          "endSec": 165.487
+        },
+        {
+          "text": "taps",
+          "startSec": 165.487,
+          "endSec": 165.787
+        },
+        {
+          "text": "compute",
+          "startSec": 165.787,
+          "endSec": 166.267
+        },
+        {
+          "text": "the",
+          "startSec": 166.267,
+          "endSec": 166.427
+        },
+        {
+          "text": "normal",
+          "startSec": 166.427,
+          "endSec": 166.667,
+          "tone": "ok"
+        },
+        {
+          "text": "vector\u2014widening",
+          "startSec": 166.667,
+          "endSec": 168.067
+        },
+        {
+          "text": "the",
+          "startSec": 168.067,
+          "endSec": 168.167
+        },
+        {
+          "text": "step",
+          "startSec": 168.167,
+          "endSec": 168.427
+        },
+        {
+          "text": "epsilon",
+          "startSec": 168.427,
+          "endSec": 168.887,
+          "tone": "warn"
+        },
+        {
+          "text": "with",
+          "startSec": 168.887,
+          "endSec": 169.347
+        },
+        {
+          "text": "distance",
+          "startSec": 169.347,
+          "endSec": 169.727
+        },
+        {
+          "text": "so",
+          "startSec": 169.727,
+          "endSec": 170.027
+        },
+        {
+          "text": "fine",
+          "startSec": 170.027,
+          "endSec": 170.387
+        },
+        {
+          "text": "ripples",
+          "startSec": 170.387,
+          "endSec": 170.787
+        },
+        {
+          "text": "never",
+          "startSec": 170.787,
+          "endSec": 171.167
+        },
+        {
+          "text": "alias.",
+          "startSec": 171.167,
+          "endSec": 171.707
+        }
+      ]
+    },
+    {
+      "stationId": "glsl_code",
+      "text": "Then roughSeaFresnel blends sky reflection over deep water, while coxMunkGlitterLobe paints the shimmering sun path.",
+      "startSec": 172.348,
+      "endSec": 180.008,
+      "words": [
+        {
+          "text": "Then",
+          "startSec": 172.348,
+          "endSec": 172.528
+        },
+        {
+          "text": "roughSeaFresnel",
+          "startSec": 172.528,
+          "endSec": 173.988,
+          "tone": "accent"
+        },
+        {
+          "text": "blends",
+          "startSec": 173.988,
+          "endSec": 174.468
+        },
+        {
+          "text": "sky",
+          "startSec": 174.468,
+          "endSec": 174.868
+        },
+        {
+          "text": "reflection",
+          "startSec": 174.868,
+          "endSec": 175.328
+        },
+        {
+          "text": "over",
+          "startSec": 175.328,
+          "endSec": 175.608
+        },
+        {
+          "text": "deep",
+          "startSec": 175.608,
+          "endSec": 175.868
+        },
+        {
+          "text": "water,",
+          "startSec": 175.868,
+          "endSec": 176.328
+        },
+        {
+          "text": "while",
+          "startSec": 176.568,
+          "endSec": 176.948
+        },
+        {
+          "text": "coxMunkGlitterLobe",
+          "startSec": 176.948,
+          "endSec": 178.448,
+          "tone": "accent"
+        },
+        {
+          "text": "paints",
+          "startSec": 178.448,
+          "endSec": 178.808
+        },
+        {
+          "text": "the",
+          "startSec": 178.808,
+          "endSec": 178.988
+        },
+        {
+          "text": "shimmering",
+          "startSec": 178.988,
+          "endSec": 179.448
+        },
+        {
+          "text": "sun",
+          "startSec": 179.448,
+          "endSec": 179.708
+        },
+        {
+          "text": "path.",
+          "startSec": 179.708,
+          "endSec": 180.008
+        }
+      ]
+    },
+    {
+      "stationId": "optics",
+      "text": "Convincing water shading comes down to three physical optics tricks working together.",
+      "startSec": 181.534,
+      "endSec": 185.574,
+      "words": [
+        {
+          "text": "Convincing",
+          "startSec": 181.534,
+          "endSec": 182.074
+        },
+        {
+          "text": "water",
+          "startSec": 182.074,
+          "endSec": 182.314
+        },
+        {
+          "text": "shading",
+          "startSec": 182.314,
+          "endSec": 182.694
+        },
+        {
+          "text": "comes",
+          "startSec": 182.694,
+          "endSec": 183.074
+        },
+        {
+          "text": "down",
+          "startSec": 183.074,
+          "endSec": 183.274
+        },
+        {
+          "text": "to",
+          "startSec": 183.274,
+          "endSec": 183.434
+        },
+        {
+          "text": "three",
+          "startSec": 183.434,
+          "endSec": 183.674
+        },
+        {
+          "text": "physical",
+          "startSec": 183.674,
+          "endSec": 184.094
+        },
+        {
+          "text": "optics",
+          "startSec": 184.094,
+          "endSec": 184.494
+        },
+        {
+          "text": "tricks",
+          "startSec": 184.494,
+          "endSec": 184.894
+        },
+        {
+          "text": "working",
+          "startSec": 184.894,
+          "endSec": 185.334
+        },
+        {
+          "text": "together.",
+          "startSec": 185.334,
+          "endSec": 185.574
+        }
+      ]
+    },
+    {
+      "stationId": "optics",
+      "text": "Fresnel reflectance makes water act like tinted glass from straight above\u2014absorbing red light first\u2014yet mirror the sky toward the horizon.",
+      "startSec": 186.334,
+      "endSec": 194.054,
+      "words": [
+        {
+          "text": "Fresnel",
+          "startSec": 186.334,
+          "endSec": 186.674,
+          "tone": "accent"
+        },
+        {
+          "text": "reflectance",
+          "startSec": 186.674,
+          "endSec": 187.274
+        },
+        {
+          "text": "makes",
+          "startSec": 187.274,
+          "endSec": 187.514
+        },
+        {
+          "text": "water",
+          "startSec": 187.514,
+          "endSec": 187.834
+        },
+        {
+          "text": "act",
+          "startSec": 187.834,
+          "endSec": 188.154
+        },
+        {
+          "text": "like",
+          "startSec": 188.154,
+          "endSec": 188.374
+        },
+        {
+          "text": "tinted",
+          "startSec": 188.374,
+          "endSec": 188.774
+        },
+        {
+          "text": "glass",
+          "startSec": 188.774,
+          "endSec": 189.094
+        },
+        {
+          "text": "from",
+          "startSec": 189.094,
+          "endSec": 189.354
+        },
+        {
+          "text": "straight",
+          "startSec": 189.354,
+          "endSec": 189.614
+        },
+        {
+          "text": "above\u2014absorbing",
+          "startSec": 189.614,
+          "endSec": 190.894
+        },
+        {
+          "text": "red",
+          "startSec": 190.894,
+          "endSec": 191.174
+        },
+        {
+          "text": "light",
+          "startSec": 191.174,
+          "endSec": 191.414
+        },
+        {
+          "text": "first\u2014yet",
+          "startSec": 191.414,
+          "endSec": 192.414
+        },
+        {
+          "text": "mirror",
+          "startSec": 192.414,
+          "endSec": 192.714
+        },
+        {
+          "text": "the",
+          "startSec": 192.714,
+          "endSec": 192.874
+        },
+        {
+          "text": "sky",
+          "startSec": 192.874,
+          "endSec": 193.154
+        },
+        {
+          "text": "toward",
+          "startSec": 193.154,
+          "endSec": 193.414
+        },
+        {
+          "text": "the",
+          "startSec": 193.414,
+          "endSec": 193.654
+        },
+        {
+          "text": "horizon.",
+          "startSec": 193.654,
+          "endSec": 194.054
+        }
+      ]
+    },
+    {
+      "stationId": "optics",
+      "text": "When sunlight backlights a thin wave peak, subsurface scattering lights the crest from within in glowing turquoise.",
+      "startSec": 194.729,
+      "endSec": 201.009,
+      "words": [
+        {
+          "text": "When",
+          "startSec": 194.729,
+          "endSec": 194.889
+        },
+        {
+          "text": "sunlight",
+          "startSec": 194.889,
+          "endSec": 195.369
+        },
+        {
+          "text": "backlights",
+          "startSec": 195.369,
+          "endSec": 195.949
+        },
+        {
+          "text": "a",
+          "startSec": 195.949,
+          "endSec": 196.109
+        },
+        {
+          "text": "thin",
+          "startSec": 196.109,
+          "endSec": 196.329
+        },
+        {
+          "text": "wave",
+          "startSec": 196.329,
+          "endSec": 196.629
+        },
+        {
+          "text": "peak,",
+          "startSec": 196.629,
+          "endSec": 197.049
+        },
+        {
+          "text": "subsurface",
+          "startSec": 197.389,
+          "endSec": 198.189,
+          "tone": "ok"
+        },
+        {
+          "text": "scattering",
+          "startSec": 198.189,
+          "endSec": 198.549,
+          "tone": "ok"
+        },
+        {
+          "text": "lights",
+          "startSec": 198.549,
+          "endSec": 198.949
+        },
+        {
+          "text": "the",
+          "startSec": 198.949,
+          "endSec": 199.129
+        },
+        {
+          "text": "crest",
+          "startSec": 199.129,
+          "endSec": 199.389
+        },
+        {
+          "text": "from",
+          "startSec": 199.389,
+          "endSec": 199.609
+        },
+        {
+          "text": "within",
+          "startSec": 199.609,
+          "endSec": 199.889
+        },
+        {
+          "text": "in",
+          "startSec": 199.889,
+          "endSec": 200.169
+        },
+        {
+          "text": "glowing",
+          "startSec": 200.169,
+          "endSec": 200.409
+        },
+        {
+          "text": "turquoise.",
+          "startSec": 200.409,
+          "endSec": 201.009
+        }
+      ]
+    },
+    {
+      "stationId": "optics",
+      "text": "And Cox-Munk slope statistics turn millions of wind-tilted facets into a dancing glitter column stretching straight toward you.",
+      "startSec": 201.628,
+      "endSec": 208.928,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 201.628,
+          "endSec": 201.808
+        },
+        {
+          "text": "Cox-Munk",
+          "startSec": 201.808,
+          "endSec": 202.448,
+          "tone": "accent"
+        },
+        {
+          "text": "slope",
+          "startSec": 202.448,
+          "endSec": 202.788
+        },
+        {
+          "text": "statistics",
+          "startSec": 202.788,
+          "endSec": 203.388
+        },
+        {
+          "text": "turn",
+          "startSec": 203.388,
+          "endSec": 203.928
+        },
+        {
+          "text": "millions",
+          "startSec": 203.928,
+          "endSec": 204.368
+        },
+        {
+          "text": "of",
+          "startSec": 204.368,
+          "endSec": 204.568
+        },
+        {
+          "text": "wind-tilted",
+          "startSec": 204.568,
+          "endSec": 205.308
+        },
+        {
+          "text": "facets",
+          "startSec": 205.308,
+          "endSec": 205.648
+        },
+        {
+          "text": "into",
+          "startSec": 205.648,
+          "endSec": 206.268
+        },
+        {
+          "text": "a",
+          "startSec": 206.268,
+          "endSec": 206.428
+        },
+        {
+          "text": "dancing",
+          "startSec": 206.428,
+          "endSec": 206.848
+        },
+        {
+          "text": "glitter",
+          "startSec": 206.848,
+          "endSec": 207.188
+        },
+        {
+          "text": "column",
+          "startSec": 207.188,
+          "endSec": 207.548
+        },
+        {
+          "text": "stretching",
+          "startSec": 207.548,
+          "endSec": 207.968
+        },
+        {
+          "text": "straight",
+          "startSec": 207.968,
+          "endSec": 208.348
+        },
+        {
+          "text": "toward",
+          "startSec": 208.348,
+          "endSec": 208.608
+        },
+        {
+          "text": "you.",
+          "startSec": 208.608,
+          "endSec": 208.928
+        }
+      ]
+    },
+    {
+      "stationId": "optimizations",
+      "text": "Looking realistic is only half the engineering\u2014holding sixty frames per second on every laptop demands ruthless GPU optimization.",
+      "startSec": 210.343,
+      "endSec": 218.363,
+      "words": [
+        {
+          "text": "Looking",
+          "startSec": 210.343,
+          "endSec": 210.643
+        },
+        {
+          "text": "realistic",
+          "startSec": 210.643,
+          "endSec": 211.103
+        },
+        {
+          "text": "is",
+          "startSec": 211.103,
+          "endSec": 211.423
+        },
+        {
+          "text": "only",
+          "startSec": 211.423,
+          "endSec": 211.623
+        },
+        {
+          "text": "half",
+          "startSec": 211.623,
+          "endSec": 211.923
+        },
+        {
+          "text": "the",
+          "startSec": 211.923,
+          "endSec": 212.143
+        },
+        {
+          "text": "engineering\u2014holding",
+          "startSec": 212.143,
+          "endSec": 213.661
+        },
+        {
+          "text": "sixty",
+          "startSec": 213.661,
+          "endSec": 214.083,
+          "tone": "ok"
+        },
+        {
+          "text": "frames",
+          "startSec": 214.083,
+          "endSec": 214.323
+        },
+        {
+          "text": "per",
+          "startSec": 214.323,
+          "endSec": 214.603
+        },
+        {
+          "text": "second",
+          "startSec": 214.603,
+          "endSec": 214.983
+        },
+        {
+          "text": "on",
+          "startSec": 214.983,
+          "endSec": 215.163
+        },
+        {
+          "text": "every",
+          "startSec": 215.163,
+          "endSec": 215.483
+        },
+        {
+          "text": "laptop",
+          "startSec": 215.483,
+          "endSec": 215.863
+        },
+        {
+          "text": "demands",
+          "startSec": 215.863,
+          "endSec": 216.483
+        },
+        {
+          "text": "ruthless",
+          "startSec": 216.483,
+          "endSec": 216.963
+        },
+        {
+          "text": "GPU",
+          "startSec": 216.963,
+          "endSec": 217.503,
+          "tone": "accent"
+        },
+        {
+          "text": "optimization.",
+          "startSec": 217.503,
+          "endSec": 218.363
+        }
+      ]
+    },
+    {
+      "stationId": "optimizations",
+      "text": "First, distance level of detail: past a few hundred meters, detailAtten fades to zero, and a dynamic branch skips expensive noise octaves entirely.",
+      "startSec": 219.054,
+      "endSec": 227.334,
+      "words": [
+        {
+          "text": "First,",
+          "startSec": 219.054,
+          "endSec": 219.354
+        },
+        {
+          "text": "distance",
+          "startSec": 219.354,
+          "endSec": 219.654
+        },
+        {
+          "text": "level",
+          "startSec": 219.654,
+          "endSec": 219.934
+        },
+        {
+          "text": "of",
+          "startSec": 219.934,
+          "endSec": 220.134
+        },
+        {
+          "text": "detail:",
+          "startSec": 220.134,
+          "endSec": 220.474
+        },
+        {
+          "text": "past",
+          "startSec": 220.774,
+          "endSec": 221.234
+        },
+        {
+          "text": "a",
+          "startSec": 221.234,
+          "endSec": 221.374
+        },
+        {
+          "text": "few",
+          "startSec": 221.374,
+          "endSec": 221.534
+        },
+        {
+          "text": "hundred",
+          "startSec": 221.534,
+          "endSec": 221.774
+        },
+        {
+          "text": "meters,",
+          "startSec": 221.774,
+          "endSec": 222.194
+        },
+        {
+          "text": "detailAtten",
+          "startSec": 222.554,
+          "endSec": 223.154,
+          "tone": "ok"
+        },
+        {
+          "text": "fades",
+          "startSec": 223.154,
+          "endSec": 223.534
+        },
+        {
+          "text": "to",
+          "startSec": 223.534,
+          "endSec": 223.694
+        },
+        {
+          "text": "zero,",
+          "startSec": 223.694,
+          "endSec": 224.014
+        },
+        {
+          "text": "and",
+          "startSec": 224.014,
+          "endSec": 224.494
+        },
+        {
+          "text": "a",
+          "startSec": 224.494,
+          "endSec": 224.574
+        },
+        {
+          "text": "dynamic",
+          "startSec": 224.574,
+          "endSec": 224.914
+        },
+        {
+          "text": "branch",
+          "startSec": 224.914,
+          "endSec": 225.294
+        },
+        {
+          "text": "skips",
+          "startSec": 225.294,
+          "endSec": 225.754
+        },
+        {
+          "text": "expensive",
+          "startSec": 225.754,
+          "endSec": 226.214
+        },
+        {
+          "text": "noise",
+          "startSec": 226.214,
+          "endSec": 226.534
+        },
+        {
+          "text": "octaves",
+          "startSec": 226.534,
+          "endSec": 227.014
+        },
+        {
+          "text": "entirely.",
+          "startSec": 227.014,
+          "endSec": 227.334
+        }
+      ]
+    },
+    {
+      "stationId": "optimizations",
+      "text": "Second, anti-aliasing: widening epsilon and measuring pixel footprints with fwidth fades sub-pixel ripples before they can shimmer.",
+      "startSec": 228.106,
+      "endSec": 235.806,
+      "words": [
+        {
+          "text": "Second,",
+          "startSec": 228.106,
+          "endSec": 228.426
+        },
+        {
+          "text": "anti-aliasing:",
+          "startSec": 228.946,
+          "endSec": 229.726,
+          "tone": "ok"
+        },
+        {
+          "text": "widening",
+          "startSec": 229.866,
+          "endSec": 230.386
+        },
+        {
+          "text": "epsilon",
+          "startSec": 230.386,
+          "endSec": 230.746,
+          "tone": "warn"
+        },
+        {
+          "text": "and",
+          "startSec": 230.746,
+          "endSec": 231.346
+        },
+        {
+          "text": "measuring",
+          "startSec": 231.346,
+          "endSec": 231.726
+        },
+        {
+          "text": "pixel",
+          "startSec": 231.726,
+          "endSec": 232.166
+        },
+        {
+          "text": "footprints",
+          "startSec": 232.166,
+          "endSec": 232.626
+        },
+        {
+          "text": "with",
+          "startSec": 232.626,
+          "endSec": 232.906
+        },
+        {
+          "text": "fwidth",
+          "startSec": 232.906,
+          "endSec": 233.418,
+          "tone": "warn"
+        },
+        {
+          "text": "fades",
+          "startSec": 233.418,
+          "endSec": 233.844
+        },
+        {
+          "text": "sub-pixel",
+          "startSec": 233.844,
+          "endSec": 234.526
+        },
+        {
+          "text": "ripples",
+          "startSec": 234.526,
+          "endSec": 234.926
+        },
+        {
+          "text": "before",
+          "startSec": 234.926,
+          "endSec": 235.206
+        },
+        {
+          "text": "they",
+          "startSec": 235.206,
+          "endSec": 235.406
+        },
+        {
+          "text": "can",
+          "startSec": 235.406,
+          "endSec": 235.566
+        },
+        {
+          "text": "shimmer.",
+          "startSec": 235.566,
+          "endSec": 235.806,
+          "tone": "err"
+        }
+      ]
+    },
+    {
+      "stationId": "optimizations",
+      "text": "Finally, zero ocean textures eliminate memory bandwidth bottlenecks, instanced meshes batch coastal trees into one draw call, and adaptive quality tiers scale down automatically on slower GPUs.",
+      "startSec": 236.421,
+      "endSec": 248.301,
+      "words": [
+        {
+          "text": "Finally,",
+          "startSec": 236.421,
+          "endSec": 236.881
+        },
+        {
+          "text": "zero",
+          "startSec": 237.341,
+          "endSec": 237.601
+        },
+        {
+          "text": "ocean",
+          "startSec": 237.601,
+          "endSec": 238.001
+        },
+        {
+          "text": "textures",
+          "startSec": 238.001,
+          "endSec": 238.461
+        },
+        {
+          "text": "eliminate",
+          "startSec": 238.461,
+          "endSec": 238.981
+        },
+        {
+          "text": "memory",
+          "startSec": 238.981,
+          "endSec": 239.381
+        },
+        {
+          "text": "bandwidth",
+          "startSec": 239.381,
+          "endSec": 239.801
+        },
+        {
+          "text": "bottlenecks,",
+          "startSec": 239.801,
+          "endSec": 240.621
+        },
+        {
+          "text": "instanced",
+          "startSec": 240.861,
+          "endSec": 241.521,
+          "tone": "ok"
+        },
+        {
+          "text": "meshes",
+          "startSec": 241.521,
+          "endSec": 241.941
+        },
+        {
+          "text": "batch",
+          "startSec": 241.941,
+          "endSec": 242.201
+        },
+        {
+          "text": "coastal",
+          "startSec": 242.201,
+          "endSec": 242.681
+        },
+        {
+          "text": "trees",
+          "startSec": 242.681,
+          "endSec": 243.001
+        },
+        {
+          "text": "into",
+          "startSec": 243.001,
+          "endSec": 243.241
+        },
+        {
+          "text": "one",
+          "startSec": 243.241,
+          "endSec": 243.501
+        },
+        {
+          "text": "draw",
+          "startSec": 243.501,
+          "endSec": 243.741
+        },
+        {
+          "text": "call,",
+          "startSec": 243.741,
+          "endSec": 244.121
+        },
+        {
+          "text": "and",
+          "startSec": 244.421,
+          "endSec": 244.581
+        },
+        {
+          "text": "adaptive",
+          "startSec": 244.581,
+          "endSec": 244.921
+        },
+        {
+          "text": "quality",
+          "startSec": 244.921,
+          "endSec": 245.361
+        },
+        {
+          "text": "tiers",
+          "startSec": 245.361,
+          "endSec": 245.721
+        },
+        {
+          "text": "scale",
+          "startSec": 245.721,
+          "endSec": 246.101
+        },
+        {
+          "text": "down",
+          "startSec": 246.101,
+          "endSec": 246.301
+        },
+        {
+          "text": "automatically",
+          "startSec": 246.301,
+          "endSec": 246.901
+        },
+        {
+          "text": "on",
+          "startSec": 246.901,
+          "endSec": 247.161
+        },
+        {
+          "text": "slower",
+          "startSec": 247.161,
+          "endSec": 247.481
+        },
+        {
+          "text": "GPUs.",
+          "startSec": 247.481,
+          "endSec": 248.301,
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "stationId": "outro",
+      "text": "Two centuries of ocean physics. One live fragment shader. Watch the tide roll at vapor.town.",
+      "startSec": 249.73,
+      "endSec": 255.31,
+      "words": [
+        {
+          "text": "Two",
+          "startSec": 249.73,
+          "endSec": 249.95
+        },
+        {
+          "text": "centuries",
+          "startSec": 249.95,
+          "endSec": 250.35
+        },
+        {
+          "text": "of",
+          "startSec": 250.35,
+          "endSec": 250.63
+        },
+        {
+          "text": "ocean",
+          "startSec": 250.63,
+          "endSec": 250.95
+        },
+        {
+          "text": "physics.",
+          "startSec": 250.95,
+          "endSec": 251.31
+        },
+        {
+          "text": "One",
+          "startSec": 251.45,
+          "endSec": 251.71
+        },
+        {
+          "text": "live",
+          "startSec": 251.71,
+          "endSec": 252.03
+        },
+        {
+          "text": "fragment",
+          "startSec": 252.03,
+          "endSec": 252.41,
+          "tone": "accent"
+        },
+        {
+          "text": "shader.",
+          "startSec": 252.41,
+          "endSec": 252.93,
+          "tone": "accent"
+        },
+        {
+          "text": "Watch",
+          "startSec": 253.13,
+          "endSec": 253.57
+        },
+        {
+          "text": "the",
+          "startSec": 253.57,
+          "endSec": 253.71
+        },
+        {
+          "text": "tide",
+          "startSec": 253.71,
+          "endSec": 254.01
+        },
+        {
+          "text": "roll",
+          "startSec": 254.01,
+          "endSec": 254.31
+        },
+        {
+          "text": "at",
+          "startSec": 254.31,
+          "endSec": 254.55
+        },
+        {
+          "text": "vapor.town.",
+          "startSec": 254.55,
+          "endSec": 255.31,
+          "tone": "accent"
+        }
+      ]
+    }
+  ]
+}

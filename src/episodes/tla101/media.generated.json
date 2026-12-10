@@ -1,0 +1,30 @@
+{
+  "amir-pnueli": {
+    "path": "media/amir-pnueli.jpg",
+    "sourceTitle": "File:Amir Pnueli FLoC 2006 (cropped).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Dennis Hamilton",
+    "url": "https://commons.wikimedia.org/wiki/File:Amir_Pnueli_FLoC_2006_(cropped).jpg"
+  },
+  "leslie-lamport": {
+    "path": "media/leslie-lamport.jpg",
+    "sourceTitle": "File:Leslie Lamport September 2006.jpg",
+    "license": "CC BY-SA 2.5 si",
+    "artist": "Andrej Bauer",
+    "url": "https://commons.wikimedia.org/wiki/File:Leslie_Lamport_September_2006.jpg"
+  },
+  "server-datacenter": {
+    "path": "media/server-datacenter.jpg",
+    "sourceTitle": "File:Wikimedia Foundation Servers-8055 35.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Victor Grigas",
+    "url": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_35.jpg"
+  },
+  "early-computer": {
+    "path": "media/early-computer.jpg",
+    "sourceTitle": "File:CERN Server 03.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Florian Hirzinger - www.fh-ap.com",
+    "url": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg"
+  }
+}

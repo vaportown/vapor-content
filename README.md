@@ -1,0 +1,45 @@
+# vapor-content
+
+Open-source **Spatial Canvas video engine**, agent skill, and episode library for [Vapor Town](https://vapor.town) engineering explainers.
+
+Built on **Remotion 4**, **React 19**, **TypeScript**, **Three.js / GLSL WebGL2**, self-hosted **OpenMono Nerd** typography, **Wikimedia Commons** documentary media, and on-device **Qwen3-TTS 1.7B + `mlx-whisper`** narration on Apple Silicon.
+
+## Core Engine (`src/engine/`)
+
+| Module | Role |
+| :--- | :--- |
+| `SpatialCamera.tsx` | Continuous 2D infinite canvas with damped spring camera pans, transit pull-back zoom, and ambient mood interpolation |
+| `LivingDotField.tsx` | Custom GLSL WebGL2 micro-LED dot-matrix shader (oozing FBM pools, counter-rotating spiral interference, aurora sweeps, narrative-synced ripples) |
+| `TemporalCaptions.tsx` | Top-anchored **Temporal Focus Ribbon** captions with 2-word parafoveal preview horizon and exact monospace `ch`-calibrated sliding focus underline |
+| `CodeBlock.tsx` | Multi-language syntax highlighter (`TLA+`, `GLSL`, `TypeScript`, `Rust`) with `OpenMono Nerd` ligatures and live line-range spotlighting |
+| `EditorialCard.tsx` | Wikimedia Commons portrait & documentary photography timeline with Vapor monochrome-to-color Ken Burns treatment |
+| `StateSpace3D.tsx` | Deterministic Three.js WebGL 3D state-space lattice with 3D-projected vector HUD labels |
+| `timing.ts` | Spoken-word timestamp lookup (`getStationStart`, `getWordTime`) locking every visual beat to the exact spoken syllable |
+
+## Episodes (`src/episodes/`)
+
+1. **`tla101`** (`TLA-101-Comprehensive-16x9`) — Comprehensive TLA+ 101: history (Pnueli → Lamport → TLC → AWS), canonical behaviors & primed variables, real syntax-highlighted `vapor/specs/PoolLease.tla`, guarded state-transition automaton, 3D WebGL state-space explorer, practical CI trace validation, and advanced TLA+ teasers.
+2. **`ocean-sim`** (`OceanSim-DeepDive-16x9`) — Deep dive into how `vapor.town` simulates a live diurnal 3D Pacific ocean in the browser: history (Gerstner 1802 → Cox & Munk 1954 → Tessendorf 1999), GPU vertex/fragment shaders, live real-time GLSL WebGL2 ocean visualizer morphing across height/normals/Fresnel/beauty passes, real `water-foundation.ts` & `ocean-deck.ts` GLSL code, and high-level + low-level GPU optimization techniques.
+
+## Quick Start
+
+```sh
+npm install
+npm run fetch-media -- --episode=ocean-sim
+npm run narrate -- --episode=ocean-sim
+npm run render -- --episode=ocean-sim --composition=OceanSim-DeepDive-16x9
+```
+
+Interactive preview in Remotion Studio:
+
+```sh
+npm run studio
+```
+
+## Agent Skill
+
+Reusable authoring instructions live in [skills/vapor-video-explainer/SKILL.md](skills/vapor-video-explainer/SKILL.md) and [AGENTS.md](AGENTS.md).
+
+## License
+
+[FSL-1.1-MIT](LICENSE) · Self-hosted `OpenMono Nerd` fonts under SIL OFL 1.1 (`public/fonts/OFL.txt`).

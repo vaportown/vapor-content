@@ -1,0 +1,241 @@
+{
+  "episode": "ocean-sim",
+  "title": "Real-Time Ocean Simulation — Physics, Shaders & GPU Optimization",
+  "fps": 30,
+  "semanticTones": {
+    "vapor.town": "accent",
+    "gpu": "accent",
+    "gpus": "accent",
+    "webgl": "accent",
+    "glsl": "accent",
+    "shader": "accent",
+    "shaders": "accent",
+    "gerstner": "accent",
+    "fresnel": "accent",
+    "cox": "accent",
+    "munk": "accent",
+    "cox-munk": "accent",
+    "tessendorf": "accent",
+    "aces": "accent",
+    "oceanwaveheight": "accent",
+    "roughseafresnel": "accent",
+    "coxmunkglitterlobe": "accent",
+    "vertex": "warn",
+    "fragment": "accent",
+    "normal": "ok",
+    "normals": "ok",
+    "trochoidal": "ok",
+    "subsurface": "ok",
+    "scattering": "ok",
+    "detailatten": "ok",
+    "epsilon": "warn",
+    "fwidth": "warn",
+    "anti-aliasing": "ok",
+    "instanced": "ok",
+    "shimmer": "err",
+    "plastic": "err",
+    "sixty": "ok",
+    "pacific": "ok"
+  },
+  "stations": [
+    {
+      "id": "hook",
+      "pause_before": 0.4,
+      "cues": [
+        {
+          "display": "Scroll to the bottom of vapor.town, and a live Pacific ocean rolls across your browser at sixty frames per second.",
+          "speak": "Scroll to the bottom of vapor dot town, and a live Pacific ocean rolls across your browser at sixty frames per second.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "There is no looping video, no pre-baked fluid cache, and not a single ocean texture file.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Every wave crest, sky reflection, and golden sunbeam is computed live on your GPU—built on two centuries of ocean physics.",
+          "speak": "Every wave crest, sky reflection, and golden sunbeam is computed live on your G P U, built on two centuries of ocean physics.",
+          "pause_after": 0.85
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Ocean wave math began in 1802, when Franz Josef von Gerstner proved water particles orbit in circles—sharpening crests and widening troughs.",
+          "speak": "Ocean wave math began in 1802, when Franz Josef von Gurstner proved water particles orbit in circles, sharpening crests and widening troughs.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "In 1823, Augustin-Jean Fresnel derived the optical law explaining why water acts like a mirror at low angles, yet deep teal from above.",
+          "speak": "In 1823, Augustin Jean Frennel derived the optical law explaining why water acts like a mirror at low angles, yet deep teal from above.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "In 1954, Charles Cox and Walter Munk flew a B-17 over Maui, photographing sun glitter to measure how wind tilts ocean slopes.",
+          "speak": "In 1954, Charles Cox and Walter Munk flew a B seventeen over Maui, photographing sun glitter to measure how wind tilts ocean slopes.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Then in 1999, Jerry Tessendorf combined wave spectra with Fast Fourier Transforms for film—kickstarting the real-time GPU oceans we run in browsers today.",
+          "speak": "Then in 1999, Jerry Tessendorf combined wave spectra with Fast Fourier Transforms for film, kickstarting the real-time G P U oceans we run in browsers today.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "waves",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "If you animate a plain sine wave, water looks like rolling plastic—its peaks are far too round and symmetric.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Real swells are trochoidal: particles trace circular orbits, pinching each crest into a sharp ridge above a wide, gentle trough.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "In vapor.town, we recreate that profile cheaply by phase-warping layered waves—summing groundswell, cross-swell, and domain-warped wind chop.",
+          "speak": "In vapor dot town, we recreate that profile cheaply by phase-warping layered waves, summing groundswell, cross-swell, and domain-warped wind chop.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "gpu_pipeline",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "To render this at sixty frames per second, the browser leans on two tiny GPU programs called shaders.",
+          "speak": "To render this at sixty frames per second, the browser leans on two tiny G P U programs called shaders.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "First, the vertex shader runs on each corner of a flat triangle grid, lifting vertices to sculpt the broad horizon silhouette.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Then the fragment shader executes across two million pixels in parallel—computing each pixel's exact color independently.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Because the mesh is coarse, the fragment shader samples wave height at three nearby points to tilt a razor-sharp surface normal at every pixel.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "live_shader",
+      "pause_before": 0.4,
+      "cues": [
+        {
+          "display": "Watch vapor.town's actual WebGL shader assemble the Pacific one pass at a time—completely live on the GPU.",
+          "speak": "Watch vapor dot town's actual Web G L shader assemble the Pacific one pass at a time, completely live on the G P U.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Pass one evaluates the height field: layered Pacific groundswells and oblique wind chop across world coordinates.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Pass two takes finite differences across neighboring points, turning heights into tilted 3D surface normals.",
+          "speak": "Pass two takes finite differences across neighboring points, turning heights into tilted three D surface normals.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Pass three blends rough-sea Fresnel sky reflections, subsurface crest glow, and Cox-Munk glitter—finished with ACES filmic tone mapping.",
+          "speak": "Pass three blends rough-sea Frennel sky reflections, subsurface crest glow, and Cox Munk glitter, finished with aces filmic tone mapping.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "glsl_code",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Here is the real GLSL powering vapor.town inside water-foundation and ocean-deck.",
+          "speak": "Here is the real G L S L powering vapor dot town inside water foundation and ocean deck.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "oceanWaveHeight sharpens the main swell with a phase-warped power curve, then guards expensive noise octaves behind detailAtten.",
+          "speak": "Ocean wave height sharpens the main swell with a phase-warped power curve, then guards expensive noise octaves behind detail atten.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Three height taps compute the normal vector—widening the step epsilon with distance so fine ripples never alias.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Then roughSeaFresnel blends sky reflection over deep water, while coxMunkGlitterLobe paints the shimmering sun path.",
+          "speak": "Then rough sea Frennel blends sky reflection over deep water, while Cox Munk glitter lobe paints the shimmering sun path.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "optics",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Convincing water shading comes down to three physical optics tricks working together.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Fresnel reflectance makes water act like tinted glass from straight above—absorbing red light first—yet mirror the sky toward the horizon.",
+          "speak": "Frennel reflectance makes water act like tinted glass from straight above, absorbing red light first, yet mirror the sky toward the horizon.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "When sunlight backlights a thin wave peak, subsurface scattering lights the crest from within in glowing turquoise.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "And Cox-Munk slope statistics turn millions of wind-tilted facets into a dancing glitter column stretching straight toward you.",
+          "speak": "And Cox Munk slope statistics turn millions of wind-tilted facets into a dancing glitter column stretching straight toward you.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "optimizations",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Looking realistic is only half the engineering—holding sixty frames per second on every laptop demands ruthless GPU optimization.",
+          "speak": "Looking realistic is only half the engineering. Holding sixty frames per second on every laptop demands ruthless G P U optimization.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "First, distance level of detail: past a few hundred meters, detailAtten fades to zero, and a dynamic branch skips expensive noise octaves entirely.",
+          "speak": "First, distance level of detail: past a few hundred meters, detail atten fades to zero, and a dynamic branch skips expensive noise octaves entirely.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Second, anti-aliasing: widening epsilon and measuring pixel footprints with fwidth fades sub-pixel ripples before they can shimmer.",
+          "speak": "Second, anti-aliasing: widening epsilon and measuring pixel footprints with f width fades sub-pixel ripples before they can shimmer.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Finally, zero ocean textures eliminate memory bandwidth bottlenecks, instanced meshes batch coastal trees into one draw call, and adaptive quality tiers scale down automatically on slower GPUs.",
+          "speak": "Finally, zero ocean textures eliminate memory bandwidth bottlenecks, instanced meshes batch coastal trees into one draw call, and adaptive quality tiers scale down automatically on slower G P Us.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "pause_before": 0.35,
+      "cues": [
+        {
+          "display": "Two centuries of ocean physics. One live fragment shader. Watch the tide roll at vapor.town.",
+          "speak": "Two centuries of ocean physics. One live fragment shader. Watch the tide roll at vapor dot town.",
+          "pause_after": 1.6
+        }
+      ]
+    }
+  ]
+}

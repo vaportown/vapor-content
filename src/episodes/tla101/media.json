@@ -1,0 +1,39 @@
+[
+  {
+    "id": "amir-pnueli",
+    "file": "amir-pnueli.jpg",
+    "titles": [
+      "File:Amir Pnueli FLoC 2006 (cropped).jpg",
+      "File:Amir Pnueli.jpg"
+    ],
+    "width": 640
+  },
+  {
+    "id": "leslie-lamport",
+    "file": "leslie-lamport.jpg",
+    "titles": [
+      "File:Leslie Lamport September 2006.jpg",
+      "File:Leslie Lamport.jpg"
+    ],
+    "width": 640
+  },
+  {
+    "id": "server-datacenter",
+    "file": "server-datacenter.jpg",
+    "titles": [
+      "File:Wikimedia Foundation Servers-8055 35.jpg",
+      "File:CERN Server 03.jpg"
+    ],
+    "width": 960
+  },
+  {
+    "id": "early-computer",
+    "file": "early-computer.jpg",
+    "titles": [
+      "File:DEC VAX 11-780.jpg",
+      "File:PDP-11-40.jpg",
+      "File:CERN Server 03.jpg"
+    ],
+    "width": 800
+  }
+]

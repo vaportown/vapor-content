@@ -1,0 +1,38 @@
+{
+  "name": "@vaportown/vapor-content",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Open-source Spatial Canvas video engine & agentic pipeline for Vapor Town engineering explainers (Remotion + React 19 + Three.js/WebGL2 + Qwen3-TTS MLX)",
+  "license": "FSL-1.1-MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "sfx": "node scripts/generate-sfx.mjs",
+    "studio": "npm run sfx && remotion studio src/index.ts",
+    "render": "npm run sfx && node scripts/render-episode.mjs",
+    "narrate": "uv run --python 3.12 --with mlx-audio --with mlx-whisper --with soundfile python scripts/narrate.py",
+    "fetch-media": "node scripts/fetch-media.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549",
+    "three": "0.176.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "0.176.0",
+    "typescript": "5.9.3"
+  }
+}
