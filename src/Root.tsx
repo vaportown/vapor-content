@@ -11,6 +11,15 @@ import {
   Synth101Spatial,
 } from "./episodes/synth-101/Synth101Spatial";
 import {
+  DEFAULT_HOMEPAGE_OG_PROPS,
+  OG_FPS,
+  OG_HEIGHT,
+  OG_LOOP_FRAMES,
+  OG_WIDTH,
+  OgSeascapeBanner,
+  ogSeascapeSchema,
+} from "./og/OgSeascapeBanner";
+import {
   TLA101_FPS,
   TLA101_FRAMES,
   Tla101SpatialComposition,
@@ -19,6 +28,16 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="OgSeascape-1200x630"
+        component={OgSeascapeBanner}
+        schema={ogSeascapeSchema}
+        defaultProps={DEFAULT_HOMEPAGE_OG_PROPS}
+        durationInFrames={OG_LOOP_FRAMES}
+        fps={OG_FPS}
+        width={OG_WIDTH}
+        height={OG_HEIGHT}
+      />
       <Composition
         id="Synth101-DeepDive-16x9"
         component={Synth101Spatial}

@@ -12,6 +12,7 @@
     "sfx": "node scripts/generate-sfx.mjs",
     "studio": "npm run sfx && remotion studio src/index.ts",
     "render": "npm run sfx && node scripts/render-episode.mjs",
+    "render:og": "node scripts/render-og.mjs",
     "narrate": "uv run --python 3.12 --with mlx-audio --with mlx-whisper --with soundfile python scripts/narrate.py",
     "fetch-media": "node scripts/fetch-media.mjs",
     "typecheck": "tsc --noEmit"
