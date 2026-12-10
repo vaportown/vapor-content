@@ -35,7 +35,9 @@ const compositionId =
   argVal("--composition=") ??
   (episode === "tla101"
     ? "TLA-101-Comprehensive-16x9"
-    : "OceanSim-DeepDive-16x9");
+    : episode === "synth-101"
+      ? "Synth101-DeepDive-16x9"
+      : "OceanSim-DeepDive-16x9");
 const stillsOnly = process.argv.includes("--stills-only");
 const videosOnly = process.argv.includes("--videos-only");
 

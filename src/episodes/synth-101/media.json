@@ -1,0 +1,34 @@
+[
+  {
+    "id": "fourier",
+    "file": "fourier.jpg",
+    "width": 640,
+    "titles": [
+      "File:Fourier2 - restoration1.jpg"
+    ]
+  },
+  {
+    "id": "moog",
+    "file": "moog.jpg",
+    "width": 640,
+    "titles": [
+      "File:Bob Moog3.jpg"
+    ]
+  },
+  {
+    "id": "chowning",
+    "file": "chowning.jpg",
+    "width": 640,
+    "titles": [
+      "File:Chowning.jpg"
+    ]
+  },
+  {
+    "id": "modular",
+    "file": "modular.jpg",
+    "width": 800,
+    "titles": [
+      "File:Moog Modular 55 img2.jpg"
+    ]
+  }
+]

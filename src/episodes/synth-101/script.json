@@ -1,0 +1,270 @@
+{
+  "episode": "synth-101",
+  "title": "Electronic Music Synthesis — Oscillators, Filters, FM & Real-Time DSP",
+  "fps": 30,
+  "semanticTones": {
+    "mathematics": "accent",
+    "sound": "ok",
+    "synthesizer": "accent",
+    "synthesizers": "accent",
+    "vapor-music": "accent",
+    "fourier": "accent",
+    "moog": "accent",
+    "chowning": "accent",
+    "oscillator": "accent",
+    "oscillators": "accent",
+    "harmonics": "ok",
+    "overtones": "ok",
+    "sine": "ok",
+    "triangle": "warn",
+    "square": "warn",
+    "sawtooth": "accent",
+    "polyblep": "ok",
+    "aliasing": "err",
+    "subtractive": "accent",
+    "filter": "warn",
+    "cutoff": "warn",
+    "resonance": "accent",
+    "svf": "ok",
+    "adsr": "warn",
+    "attack": "ok",
+    "decay": "warn",
+    "sustain": "ok",
+    "release": "accent",
+    "fm": "accent",
+    "sidebands": "ok",
+    "carrier": "warn",
+    "modulator": "accent",
+    "dsp": "accent",
+    "spectrogram": "ok",
+    "vapor.town": "accent"
+  },
+  "stations": [
+    {
+      "id": "hook",
+      "pause_before": 0.35,
+      "cues": [
+        {
+          "display": "This is pure mathematics turned into sound.",
+          "pause_after": 0.55
+        },
+        {
+          "display": "From warm analog pads and resonant acid sweeps, to glassy FM keys and full electronic grooves—every single sample you're hearing is synthesized live from arithmetic.",
+          "speak": "From warm analog pads and resonant acid sweeps, to glassy F M keys and full electronic grooves, every single sample you're hearing is synthesized live from arithmetic.",
+          "pause_after": 0.45
+        },
+        {
+          "display": "There are no recorded audio samples here—just oscillators, filters, envelopes, and real-time DSP code.",
+          "speak": "There are no recorded audio samples here. Just oscillators, filters, envelopes, and real-time D S P code.",
+          "pause_after": 0.85
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "In this breakdown, we'll unpack how electronic synthesizers actually turn equations into expressive music.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "First, we'll trace how harmonics give raw waveforms their distinct color—from Joseph Fourier to Bob Moog and John Chowning.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Second, we'll explore subtractive synthesis: sculpting rich sawtooth and pulse waves with resonant filters and ADSR envelopes.",
+          "speak": "Second, we'll explore subtractive synthesis, sculpting rich sawtooth and pulse waves with resonant filters and A D S R envelopes.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Third, we'll see how FM synthesis bends phase at audio rate to conjure metallic bells and electric pianos from just two sine waves.",
+          "speak": "Third, we'll see how F M synthesis bends phase at audio rate to conjure metallic bells and electric pianos from just two sine waves.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Finally, we'll inspect real zero-dependency DSP code inside vapor-music—then tie the entire signal chain back together.",
+          "speak": "Finally, we'll inspect real zero-dependency D S P code inside vapor music, then tie the entire signal chain back together.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Sound synthesis rests on an 1822 discovery by Joseph Fourier: any repeating waveform can be built by adding pure sine waves called harmonics.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "In 1964, Robert Moog turned that math into an instrument—pairing voltage-controlled oscillators with his famous resonant lowpass ladder filter.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Then in 1973, John Chowning discovered FM synthesis at Stanford, proving two digital sine waves could create shimmering bells and iconic electric pianos.",
+          "speak": "Then in 1973, John Chowning discovered F M synthesis at Stanford, proving two digital sine waves could create shimmering bells and iconic electric pianos.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Today, those exact analog circuits and digital algorithms run in plain JavaScript—powering whole bands directly in a browser tab.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "waveforms",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Every subtractive synthesizer starts with an oscillator—a looping waveform whose shape determines its harmonic fingerprint.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "A pure sine wave has only one frequency—smooth and hollow—while a triangle adds soft odd harmonics that fade quickly.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "A square wave packs punchy odd harmonics, giving clarinets and chiptune leads their hollow buzz.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "And a sawtooth wave contains every integer harmonic—bright, brassy, and ideal raw clay for a filter to sculpt.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "subtractive",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Subtractive synthesis works just like carving marble: start with a bright sawtooth wave, then shave away upper harmonics with a lowpass filter.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Lower the cutoff frequency, and the sharp corners melt smoothly into a warm, rounded bass.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Turn up resonance, and the filter feeds energy back right at the cutoff—creating that unmistakable vocal squelch as it sweeps.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "envelopes",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "A static tone quickly sounds lifeless—real instruments evolve every millisecond through an ADSR envelope.",
+          "speak": "A static tone quickly sounds lifeless. Real instruments evolve every millisecond through an A D S R envelope.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Attack sets how fast a note blooms, decay drops to a held sustain level, and release lets it fade cleanly after key-off.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Route a second snappy envelope to filter cutoff instead of volume, and one sawtooth transforms into a percussive pluck or swelling synth brass.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "fm_synthesis",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "FM synthesis flips the script: instead of carving harmonics away, you generate them by modulating one oscillator's phase with another.",
+          "speak": "F M synthesis flips the script. Instead of carving harmonics away, you generate them by modulating one oscillator's phase with another.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "As you raise the modulation index, rich pairs of sidebands bloom outward across the spectrum.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Whole-number ratios like one to two produce warm electric pianos, while non-integer ratios like one to two point seven six ring like struck bronze bells.",
+          "pause_after": 0.88
+        }
+      ]
+    },
+    {
+      "id": "dsp_code",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Here is the actual zero-dependency DSP code inside vapor-music powering every visualization you've been watching.",
+          "speak": "Here is the actual zero-dependency D S P code inside vapor music powering every visualization you've been watching.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "sawWave applies a tiny PolyBLEP polynomial right across each sharp jump, eliminating harsh digital aliasing without oversampling.",
+          "speak": "Saw wave applies a tiny poly blep polynomial right across each sharp jump, eliminating harsh digital aliasing without oversampling.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "svf implements a zero-delay trapezoidal state-variable filter—staying mathematically stable even during fast resonant sweeps.",
+          "speak": "S V F implements a zero-delay trapezoidal state-variable filter, staying mathematically stable even during fast resonant sweeps.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "And render turns a compact text score straight into stereo Float32Audio—with oscilloscope, harmonics, and filter curves built right into the SDK.",
+          "speak": "And render turns a compact text score straight into stereo float thirty-two audio, with oscilloscope, harmonics, and filter curves built right into the S D K.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "live_track",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Put all of those engines together—subtractive bass, detuned supersaw chords, glassy FM keys, and synthesized drums—and a complete track emerges from plain code.",
+          "speak": "Put all of those engines together—subtractive bass, detuned supersaw chords, glassy F M keys, and synthesized drums—and a complete track emerges from plain code.",
+          "pause_after": 0.42
+        },
+        {
+          "display": "Every bright band climbing this live spectrogram is computed deterministically by vapor-music at over fourteen times real-time speed.",
+          "speak": "Every bright band climbing this live spectrogram is computed deterministically by vapor music at over fourteen times real-time speed.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "pause_before": 0.38,
+      "cues": [
+        {
+          "display": "Let's step back and see the complete synthesis chain as one unified instrument.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Band-limited oscillators supply rich harmonic raw material with zero aliasing.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Resonant state-variable filters sculpt timbre, while ADSR envelopes and FM modulation bring motion and metallic shimmer.",
+          "speak": "Resonant state-variable filters sculpt timbre, while A D S R envelopes and F M modulation bring motion and metallic shimmer.",
+          "pause_after": 0.4
+        },
+        {
+          "display": "Together, a few dozen lines of deterministic arithmetic can synthesize an entire electronic studio anywhere JavaScript runs.",
+          "pause_after": 0.9
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "pause_before": 0.35,
+      "cues": [
+        {
+          "display": "Oscillators, filters, envelopes, and code. Play with every interactive synth lab from this video at vapor.town.",
+          "speak": "Oscillators, filters, envelopes, and code. Play with every interactive synth lab from this video at vapor dot town.",
+          "pause_after": 1.6
+        }
+      ]
+    }
+  ]
+}

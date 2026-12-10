@@ -26,6 +26,7 @@
     "react-dom": "^19.0.0",
     "remotion": "4.0.549",
     "three": "0.176.0",
+    "vapor-music": "github:vaportown/vapor-music#3d03e1b",
     "zod": "4.6.7"
   },
   "devDependencies": {

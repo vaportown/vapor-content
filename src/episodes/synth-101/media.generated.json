@@ -1,0 +1,30 @@
+{
+  "fourier": {
+    "path": "media/synth-101/fourier.jpg",
+    "sourceTitle": "File:Fourier2 - restoration1.jpg",
+    "license": "Public domain",
+    "artist": "Julien-Léopold Boilly",
+    "url": "https://commons.wikimedia.org/wiki/File:Fourier2_-_restoration1.jpg"
+  },
+  "moog": {
+    "path": "media/synth-101/moog.jpg",
+    "sourceTitle": "File:Bob Moog3.jpg",
+    "license": "Public domain",
+    "artist": "Moog Music / Norlin",
+    "url": "https://commons.wikimedia.org/wiki/File:Bob_Moog3.jpg"
+  },
+  "chowning": {
+    "path": "media/synth-101/chowning.jpg",
+    "sourceTitle": "File:Chowning.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Chowning.jpg"
+  },
+  "modular": {
+    "path": "media/synth-101/modular.jpg",
+    "sourceTitle": "File:Moog Modular 55 img2.jpg",
+    "license": "CC BY 3.0",
+    "artist": ". The original uploader was Kimi95 at Italian Wikipedia.",
+    "url": "https://commons.wikimedia.org/wiki/File:Moog_Modular_55_img2.jpg"
+  }
+}
