@@ -52,13 +52,13 @@ const OG_MANIFEST = [
   {
     id: "vapor-default",
     variant: "hero",
-    eyebrow: "Mac app · Linux CLI · WebKit browser",
+    eyebrow: "Apps · TUI · Browser",
     title: "Keep coding agents running across every subscription",
     subtitle:
       "Pool Claude Code, Codex, and Antigravity logins, swap stalled sessions in the same pane, and share WebKit sign-ins.",
     pathLabel: "vapor.town",
     footerLeft: "Claude Code · Codex · Antigravity",
-    footerRight: "macOS 14+ & Linux · FSL-1.1-MIT",
+    footerRight: "macOS · iOS · Linux · Open Source",
     // Homepage ALWAYS uses Blue Hour + Cumulus + No Rain!
     moodOverride: "blue-hour",
     moodSeed: "vapor.town",

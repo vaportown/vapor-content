@@ -20,7 +20,7 @@ export const OG_LOOP_FRAMES = 180;
 export const ogSeascapeSchema = z.object({
   /** "hero" for vapor.town homepage (prominent centered Vapor icon + VAPOR + tagline); "page" for landing/blog cards */
   variant: z.enum(["hero", "page"]).default("hero"),
-  eyebrow: z.string().default("Mac app · Linux CLI · WebKit browser"),
+  eyebrow: z.string().default("Apps · TUI · Browser"),
   title: z.string().default("Keep coding agents running across every subscription"),
   subtitle: z
     .string()
@@ -29,7 +29,7 @@ export const ogSeascapeSchema = z.object({
     ),
   pathLabel: z.string().default("vapor.town"),
   footerLeft: z.string().default("Claude Code · Codex · Antigravity"),
-  footerRight: z.string().default("macOS 14+ & Linux · FSL-1.1-MIT"),
+  footerRight: z.string().default("macOS · iOS · Linux · Open Source"),
   /** Optional explicit mood override ("auto" hashes title/slug; homepage pins "blue-hour"). */
   moodOverride: z
     .enum([
@@ -50,13 +50,13 @@ export type OgSeascapeProps = z.infer<typeof ogSeascapeSchema>;
 
 export const DEFAULT_HOMEPAGE_OG_PROPS: OgSeascapeProps = {
   variant: "hero",
-  eyebrow: "Mac app · Linux CLI · WebKit browser",
+  eyebrow: "Apps · TUI · Browser",
   title: "Keep coding agents running across every subscription",
   subtitle:
     "Pool Claude Code, Codex, and Antigravity logins, swap stalled sessions in the same pane, and share WebKit sign-ins.",
   pathLabel: "vapor.town",
   footerLeft: "Claude Code · Codex · Antigravity",
-  footerRight: "macOS 14+ & Linux · FSL-1.1-MIT",
+  footerRight: "macOS · iOS · Linux · Open Source",
   moodOverride: "blue-hour",
   moodSeed: "vapor.town",
 };
@@ -134,29 +134,31 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
         }}
       />
 
-      {/* 3. Subtle architectural perimeter hairline frame */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 28,
-          borderRadius: 16,
-          border: `1px solid ${mood.rimTint}`,
-          boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.14)",
-          pointerEvents: "none",
-        }}
-      />
+      {/* 3. Subtle architectural perimeter hairline frame (landing cards only; hero stays full-bleed airy) */}
+      {!isHero ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: 28,
+            borderRadius: 16,
+            border: `1px solid ${mood.rimTint}`,
+            boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+            pointerEvents: "none",
+          }}
+        />
+      ) : null}
 
       {isHero ? (
         /* ── HOMEPAGE HERO LOCKUP (Blue Hour · Cumulus · No Rain) ── */
         <AbsoluteFill
           style={{
-            padding: "50px 64px 48px",
+            padding: "46px 56px 42px",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
           }}
         >
-          {/* Top quiet utility bar */}
+          {/* Top quiet bar (clean, airy, no distracting orange dot) */}
           <div
             style={{
               display: "flex",
@@ -166,115 +168,86 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
           >
             <div
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 10,
-                padding: "8px 16px",
+                padding: "7px 16px",
                 borderRadius: 999,
-                background: `rgba(${mood.scrimRgb}, 0.52)`,
-                border: "1px solid rgba(242, 242, 240, 0.18)",
+                background: `rgba(${mood.scrimRgb}, 0.42)`,
+                border: "1px solid rgba(242, 242, 240, 0.14)",
                 fontSize: 16,
                 fontWeight: 700,
                 letterSpacing: "0.04em",
-                color: "#f2f2f0",
+                color: "rgba(245, 245, 242, 0.94)",
               }}
             >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 999,
-                  backgroundColor: VAPOR_COLORS.accent,
-                  boxShadow: "0 0 10px rgba(232, 93, 42, 0.85)",
-                }}
-              />
               {eyebrow}
             </div>
 
             <div
               style={{
-                padding: "8px 16px",
+                padding: "7px 16px",
                 borderRadius: 999,
-                background: `rgba(${mood.scrimRgb}, 0.52)`,
-                border: "1px solid rgba(242, 242, 240, 0.18)",
-                fontSize: 17,
+                background: `rgba(${mood.scrimRgb}, 0.42)`,
+                border: "1px solid rgba(242, 242, 240, 0.14)",
+                fontSize: 16,
                 fontWeight: 700,
                 letterSpacing: "0.04em",
-                color: "rgba(242, 242, 240, 0.92)",
+                color: "rgba(245, 245, 242, 0.90)",
               }}
             >
               {pathLabel}
             </div>
           </div>
 
-          {/* Monumental Vapor Euler Spiral + VAPOR wordmark + crisp 1-line positioning */}
+          {/* Monumental Vapor Euler Spiral + VAPOR wordmark */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               textAlign: "center",
-              gap: 20,
-              marginTop: -6,
+              gap: 18,
             }}
           >
             <div
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 24,
-                filter: "drop-shadow(0 10px 28px rgba(4, 8, 18, 0.65))",
+                gap: 28,
+                filter: "drop-shadow(0 12px 32px rgba(4, 8, 18, 0.68))",
               }}
             >
               <VaporMark
-                size={112}
+                size={122}
                 color="#f7f7f4"
                 maskIdPrefix="og-hero-mark"
               />
               <span
                 style={{
-                  fontSize: 94,
+                  fontSize: 104,
                   fontWeight: 700,
                   letterSpacing: "0.14em",
                   lineHeight: 1,
                   color: "#f7f7f4",
-                  textShadow: "0 6px 28px rgba(4, 8, 18, 0.62)",
+                  textShadow: "0 6px 32px rgba(4, 8, 18, 0.65)",
                 }}
               >
                 VAPOR
               </span>
             </div>
-
-            <div
-              style={{
-                maxWidth: 920,
-                fontSize: 28,
-                fontWeight: 700,
-                lineHeight: 1.32,
-                letterSpacing: "-0.01em",
-                color: "#f5f5f2",
-                textShadow: "0 3px 18px rgba(4, 8, 18, 0.82)",
-              }}
-            >
-              {title}
-            </div>
           </div>
 
-          {/* Bottom bar */}
+          {/* Quiet floating footer over deep blue swells */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              paddingTop: 18,
-              borderTop: "1px solid rgba(242, 242, 240, 0.18)",
-              fontSize: 18,
+              fontSize: 17,
             }}
           >
             <span
               style={{
-                color: "rgba(242, 242, 240, 0.84)",
-                textShadow: "0 2px 10px rgba(4, 8, 18, 0.85)",
+                color: "rgba(242, 242, 240, 0.86)",
+                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
               }}
             >
               {footerLeft}
@@ -282,8 +255,8 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
             <span
               style={{
                 fontWeight: 700,
-                color: "#f2f2f0",
-                textShadow: "0 2px 10px rgba(4, 8, 18, 0.85)",
+                color: "#f5f5f2",
+                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
               }}
             >
               {footerRight}
