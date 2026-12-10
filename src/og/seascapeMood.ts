@@ -1,48 +1,55 @@
 /**
- * Deterministic seascape mood selection for Vapor Open Graph videos & images.
+ * Deterministic 12-scene Pacific seascape mood library for Vapor Open Graph videos & images.
  *
- * - Homepage ("/") is pinned to the signature "blue-hour" mood:
- *   peak Chappuis cobalt twilight, sculpted cumulus clouds, calm Pacific swells, zero rain.
- * - Landing pages & blog posts deterministically hash their title/slug into
- *   a curated pool of photogenic Pacific seascape moods (all rain-free and tuned
- *   for crisp contrast behind Vapor typography).
+ * - Homepage ("/") is ALWAYS pinned to the flagship "blue-hour" mood:
+ *   Chappuis cobalt twilight, sculpted cumulus clouds, calm Pacific swells, zero rain.
+ * - Every other landing page, docs guide, tool, comparison, and blog essay deterministically
+ *   maps its title/route via FNV-1a into these 12 distinct Pacific scenes.
  */
 
 export type SeascapeMoodId =
   | "blue-hour"
-  | "golden-hour"
-  | "dawn-rose"
-  | "midday-pacific"
-  | "crescent-dusk"
-  | "coastal-clearing";
+  | "golden-sunset"
+  | "cerulean-midday"
+  | "rose-dawn"
+  | "amber-dusk"
+  | "moonlit-bio"
+  | "silver-clearing"
+  | "tropical-lagoon"
+  | "indigo-moonrise"
+  | "apricot-morning"
+  | "pacific-gale"
+  | "violet-afterglow";
 
 export interface SeascapeMoodPreset {
   readonly id: SeascapeMoodId;
   readonly label: string;
-  /** Solar elevation in shader space (-0.22 midnight .. -0.025 blue hour .. 0.06 golden .. 0.38 midday) */
+  /** Solar elevation (-0.22 midnight .. -0.025 blue hour .. 0.06 golden .. 0.48 high noon) */
   readonly sunElevation: number;
-  /** Horizontal solar azimuth offset (-0.55..0.55) */
+  /** Horizontal solar azimuth (-0.42 left .. +0.42 right) */
   readonly sunAzimuth: number;
-  /** Wind/chop intensity (0.72 calm .. 1.18 brisk) */
+  /** Wind/chop intensity (0.70 calm .. 1.35 brisk gale) */
   readonly windStrength: number;
-  /** Cumulus cloud coverage (0.25..0.68) */
+  /** Swell travel angle in radians (varies wave orientation across scenes) */
+  readonly waveAngle: number;
+  /** Cumulus cloud coverage (0.24..0.68) */
   readonly cloudCover: number;
-  /** Cumulus sculptural loft / puffiness (0.6..1.35) */
+  /** Cumulus sculptural loft (0.7..1.35) */
   readonly cloudSculpt: number;
-  /** Rain amount (0.0 for all clean OG presets) */
-  readonly rain: number;
-  /** Storm darkening (0.0..0.35) */
+  /** Storm atmospheric darkening (0.0..0.30; zero rain on clean OG banners) */
   readonly storm: number;
-  /** Subtle bioluminescent crest glow at twilight/dusk (0.0..0.55) */
+  /** Bioluminescent wave crest intensity (0.0..0.95) */
   readonly bioluminescence: number;
-  /** Blue-hour cobalt Chappuis boost (0.0..1.0) */
+  /** Chappuis ozone cobalt blue-hour boost (0.0..1.0) */
   readonly blueHourBoost: number;
-  /** Horizon warmth tint multiplier */
+  /** Horizon warmth multiplier (0.4..1.35) */
   readonly horizonWarmth: number;
-  /** Scrim base RGB for harmonious readable gradient behind typography */
+  /** Emerald/turquoise water scattering boost (0.0..1.0) */
+  readonly waterTealBoost: number;
+  /** Subtle violet-magenta twilight sky tint (0.0..1.0) */
+  readonly violetSkyBoost: number;
+  /** Scrim base RGB for harmonious readable contrast behind Vapor typography */
   readonly scrimRgb: string;
-  /** Accent highlight tint for subtle hairline/rule accents */
-  readonly rimTint: string;
 }
 
 export const SEASCAPE_MOODS: Readonly<Record<SeascapeMoodId, SeascapeMoodPreset>> = {
@@ -52,105 +59,219 @@ export const SEASCAPE_MOODS: Readonly<Record<SeascapeMoodId, SeascapeMoodPreset>
     sunElevation: -0.022,
     sunAzimuth: 0.14,
     windStrength: 0.84,
+    waveAngle: 0.33,
     cloudCover: 0.54,
     cloudSculpt: 1.24,
-    rain: 0.0,
     storm: 0.0,
     bioluminescence: 0.08,
     blueHourBoost: 1.0,
     horizonWarmth: 0.88,
+    waterTealBoost: 0.15,
+    violetSkyBoost: 0.12,
     scrimRgb: "7, 13, 28",
-    rimTint: "rgba(148, 188, 255, 0.34)",
   },
-  "golden-hour": {
-    id: "golden-hour",
+  "golden-sunset": {
+    id: "golden-sunset",
     label: "Golden Hour · Trade Cumulus",
-    sunElevation: 0.064,
-    sunAzimuth: 0.18,
-    windStrength: 0.92,
+    sunElevation: 0.056,
+    sunAzimuth: 0.28,
+    windStrength: 0.94,
+    waveAngle: -0.28,
     cloudCover: 0.48,
-    cloudSculpt: 1.18,
-    rain: 0.0,
+    cloudSculpt: 1.22,
     storm: 0.0,
     bioluminescence: 0.0,
     blueHourBoost: 0.0,
-    horizonWarmth: 1.15,
-    scrimRgb: "16, 13, 18",
-    rimTint: "rgba(248, 178, 114, 0.34)",
+    horizonWarmth: 1.28,
+    waterTealBoost: 0.72,
+    violetSkyBoost: 0.08,
+    scrimRgb: "18, 13, 18",
   },
-  "dawn-rose": {
-    id: "dawn-rose",
-    label: "First Light · Rose Cumulus",
-    sunElevation: 0.022,
-    sunAzimuth: -0.22,
-    windStrength: 0.78,
+  "cerulean-midday": {
+    id: "cerulean-midday",
+    label: "Pacific Midday · Trade Winds",
+    sunElevation: 0.40,
+    sunAzimuth: 0.18,
+    windStrength: 1.04,
+    waveAngle: 0.52,
+    cloudCover: 0.48,
+    cloudSculpt: 1.32,
+    storm: 0.0,
+    bioluminescence: 0.0,
+    blueHourBoost: 0.0,
+    horizonWarmth: 0.58,
+    waterTealBoost: 0.65,
+    violetSkyBoost: 0.0,
+    scrimRgb: "7, 19, 36",
+  },
+  "rose-dawn": {
+    id: "rose-dawn",
+    label: "First Light · Rose Alpenglow",
+    sunElevation: 0.024,
+    sunAzimuth: -0.32,
+    windStrength: 0.76,
+    waveAngle: -0.44,
     cloudCover: 0.44,
     cloudSculpt: 1.12,
-    rain: 0.0,
     storm: 0.0,
     bioluminescence: 0.0,
-    blueHourBoost: 0.38,
-    horizonWarmth: 1.04,
-    scrimRgb: "15, 13, 24",
-    rimTint: "rgba(236, 166, 168, 0.32)",
+    blueHourBoost: 0.36,
+    horizonWarmth: 1.12,
+    waterTealBoost: 0.35,
+    violetSkyBoost: 0.48,
+    scrimRgb: "17, 13, 26",
   },
-  "midday-pacific": {
-    id: "midday-pacific",
-    label: "Pacific Midday · Fair Cumulus",
-    sunElevation: 0.34,
-    sunAzimuth: 0.16,
-    windStrength: 0.98,
-    cloudCover: 0.46,
+  "amber-dusk": {
+    id: "amber-dusk",
+    label: "Copper Dusk · Sculpted Cumulus",
+    sunElevation: -0.008,
+    sunAzimuth: 0.34,
+    windStrength: 0.90,
+    waveAngle: 0.18,
+    cloudCover: 0.58,
     cloudSculpt: 1.26,
-    rain: 0.0,
+    storm: 0.04,
+    bioluminescence: 0.0,
+    blueHourBoost: 0.28,
+    horizonWarmth: 1.32,
+    waterTealBoost: 0.25,
+    violetSkyBoost: 0.34,
+    scrimRgb: "18, 12, 22",
+  },
+  "moonlit-bio": {
+    id: "moonlit-bio",
+    label: "Starry Midnight · Bioluminescence",
+    sunElevation: -0.185,
+    sunAzimuth: -0.14,
+    windStrength: 0.92,
+    waveAngle: -0.16,
+    cloudCover: 0.26,
+    cloudSculpt: 1.0,
+    storm: 0.0,
+    bioluminescence: 0.92,
+    blueHourBoost: 0.22,
+    horizonWarmth: 0.25,
+    waterTealBoost: 0.45,
+    violetSkyBoost: 0.06,
+    scrimRgb: "4, 9, 20",
+  },
+  "silver-clearing": {
+    id: "silver-clearing",
+    label: "Coastal Clearing · Silver Swell",
+    sunElevation: 0.16,
+    sunAzimuth: -0.24,
+    windStrength: 1.12,
+    waveAngle: 0.62,
+    cloudCover: 0.64,
+    cloudSculpt: 1.34,
+    storm: 0.24,
+    bioluminescence: 0.0,
+    blueHourBoost: 0.22,
+    horizonWarmth: 0.68,
+    waterTealBoost: 0.30,
+    violetSkyBoost: 0.0,
+    scrimRgb: "10, 15, 22",
+  },
+  "tropical-lagoon": {
+    id: "tropical-lagoon",
+    label: "High Noon · Emerald Reef",
+    sunElevation: 0.48,
+    sunAzimuth: -0.16,
+    windStrength: 0.88,
+    waveAngle: -0.52,
+    cloudCover: 0.32,
+    cloudSculpt: 1.28,
     storm: 0.0,
     bioluminescence: 0.0,
     blueHourBoost: 0.0,
-    horizonWarmth: 0.6,
-    scrimRgb: "8, 18, 32",
-    rimTint: "rgba(156, 214, 248, 0.36)",
+    horizonWarmth: 0.52,
+    waterTealBoost: 1.0,
+    violetSkyBoost: 0.0,
+    scrimRgb: "5, 22, 34",
   },
-  "crescent-dusk": {
-    id: "crescent-dusk",
-    label: "Crescent Dusk · Bioluminescence",
-    sunElevation: -0.095,
-    sunAzimuth: -0.14,
-    windStrength: 0.86,
-    cloudCover: 0.42,
+  "indigo-moonrise": {
+    id: "indigo-moonrise",
+    label: "Velvet Moonrise · Twilight Swell",
+    sunElevation: -0.105,
+    sunAzimuth: 0.22,
+    windStrength: 0.80,
+    waveAngle: 0.42,
+    cloudCover: 0.38,
     cloudSculpt: 1.08,
-    rain: 0.0,
     storm: 0.0,
-    bioluminescence: 0.48,
-    blueHourBoost: 0.72,
-    horizonWarmth: 0.42,
-    scrimRgb: "6, 11, 22",
-    rimTint: "rgba(126, 206, 242, 0.32)",
+    bioluminescence: 0.36,
+    blueHourBoost: 0.68,
+    horizonWarmth: 0.44,
+    waterTealBoost: 0.20,
+    violetSkyBoost: 0.32,
+    scrimRgb: "6, 11, 24",
   },
-  "coastal-clearing": {
-    id: "coastal-clearing",
-    label: "Coastal Clearing · Silver Swell",
-    sunElevation: 0.145,
-    sunAzimuth: -0.18,
-    windStrength: 1.06,
-    cloudCover: 0.62,
-    cloudSculpt: 1.32,
-    rain: 0.0,
+  "apricot-morning": {
+    id: "apricot-morning",
+    label: "Golden Morning · Glassy Swell",
+    sunElevation: 0.115,
+    sunAzimuth: -0.28,
+    windStrength: 0.72,
+    waveAngle: -0.10,
+    cloudCover: 0.36,
+    cloudSculpt: 1.14,
+    storm: 0.0,
+    bioluminescence: 0.0,
+    blueHourBoost: 0.0,
+    horizonWarmth: 1.14,
+    waterTealBoost: 0.55,
+    violetSkyBoost: 0.10,
+    scrimRgb: "15, 16, 22",
+  },
+  "pacific-gale": {
+    id: "pacific-gale",
+    label: "Deep Swell · Trade Gale",
+    sunElevation: 0.22,
+    sunAzimuth: 0.24,
+    windStrength: 1.34,
+    waveAngle: -0.60,
+    cloudCover: 0.66,
+    cloudSculpt: 1.35,
     storm: 0.18,
     bioluminescence: 0.0,
-    blueHourBoost: 0.25,
-    horizonWarmth: 0.75,
-    scrimRgb: "10, 15, 22",
-    rimTint: "rgba(182, 206, 228, 0.32)",
+    blueHourBoost: 0.10,
+    horizonWarmth: 0.76,
+    waterTealBoost: 0.62,
+    violetSkyBoost: 0.0,
+    scrimRgb: "8, 16, 26",
+  },
+  "violet-afterglow": {
+    id: "violet-afterglow",
+    label: "Violet Afterglow · Calm Sea",
+    sunElevation: -0.044,
+    sunAzimuth: -0.26,
+    windStrength: 0.74,
+    waveAngle: 0.10,
+    cloudCover: 0.46,
+    cloudSculpt: 1.18,
+    storm: 0.0,
+    bioluminescence: 0.12,
+    blueHourBoost: 0.72,
+    horizonWarmth: 0.96,
+    waterTealBoost: 0.12,
+    violetSkyBoost: 0.88,
+    scrimRgb: "14, 10, 28",
   },
 };
 
-const DETERMINISTIC_POOL: readonly SeascapeMoodId[] = [
+export const SEASCAPE_SCENE_IDS: readonly SeascapeMoodId[] = [
   "blue-hour",
-  "golden-hour",
-  "dawn-rose",
-  "midday-pacific",
-  "crescent-dusk",
-  "coastal-clearing",
+  "golden-sunset",
+  "cerulean-midday",
+  "rose-dawn",
+  "amber-dusk",
+  "moonlit-bio",
+  "silver-clearing",
+  "tropical-lagoon",
+  "indigo-moonrise",
+  "apricot-morning",
+  "pacific-gale",
+  "violet-afterglow",
 ];
 
 /**
@@ -178,8 +299,7 @@ export function pickSeascapeMood(
     return SEASCAPE_MOODS[overrideMood];
   }
   const h = fnv1a32(seed);
-  const moodId =
-    DETERMINISTIC_POOL[h % DETERMINISTIC_POOL.length] ?? "blue-hour";
+  const moodId = SEASCAPE_SCENE_IDS[h % SEASCAPE_SCENE_IDS.length] ?? "blue-hour";
   return SEASCAPE_MOODS[moodId];
 }
 

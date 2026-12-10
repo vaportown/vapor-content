@@ -17,9 +17,29 @@ export const OG_FPS = 30;
 /** 6.0-second exact seamless loop (180 frames @ 30fps) */
 export const OG_LOOP_FRAMES = 180;
 
+const MOOD_ENUM = z.enum([
+  "auto",
+  "blue-hour",
+  "golden-sunset",
+  "cerulean-midday",
+  "rose-dawn",
+  "amber-dusk",
+  "moonlit-bio",
+  "silver-clearing",
+  "tropical-lagoon",
+  "indigo-moonrise",
+  "apricot-morning",
+  "pacific-gale",
+  "violet-afterglow",
+]);
+
 export const ogSeascapeSchema = z.object({
-  /** "hero" for vapor.town homepage (prominent centered Vapor icon + VAPOR + tagline); "page" for landing/blog cards */
-  variant: z.enum(["hero", "page"]).default("hero"),
+  /**
+   * "hero": full-bleed airy Vapor Euler Spiral + VAPOR centerpiece (homepage & reusable scene loops)
+   * "page": full-bleed airy page-title banner (flagship landing pages & essays)
+   * "backdrop": pure full-bleed seascape with atmospheric readability scrim only (for compositing 100+ static OG PNGs)
+   */
+  variant: z.enum(["hero", "page", "backdrop"]).default("hero"),
   eyebrow: z.string().default("Apps · TUI · Browser"),
   title: z.string().default("Keep coding agents running across every subscription"),
   subtitle: z
@@ -31,17 +51,7 @@ export const ogSeascapeSchema = z.object({
   footerLeft: z.string().default("Claude Code · Codex · Antigravity"),
   footerRight: z.string().default("macOS · iOS · Linux · Open Source"),
   /** Optional explicit mood override ("auto" hashes title/slug; homepage pins "blue-hour"). */
-  moodOverride: z
-    .enum([
-      "auto",
-      "blue-hour",
-      "golden-hour",
-      "dawn-rose",
-      "midday-pacific",
-      "crescent-dusk",
-      "coastal-clearing",
-    ])
-    .default("auto"),
+  moodOverride: MOOD_ENUM.default("auto"),
   /** Optional custom seed string for deterministic mood selection (empty string defaults to title). */
   moodSeed: z.string().default(""),
 });
@@ -62,13 +72,8 @@ export const DEFAULT_HOMEPAGE_OG_PROPS: OgSeascapeProps = {
 };
 
 /**
- * Strategic Open Graph Seascape Banner Composition (1200x630).
- * Renders BOTH:
- * - Seamless looping og:video MP4 (6.0s @ 30fps, H.264 yuv420p)
- * - Exact 1:1 matching poster og:image PNG (frame 0)
- *
- * Typography and branding remain rock-steady across the loop so the seascape
- * rolls serenely behind crisp Vapor Town typography with zero poster-to-video jump.
+ * Airy, full-bleed Open Graph Seascape Banner Composition (1200x630).
+ * Zero outer border boxes, zero distracting dots — pure Pacific seascape + crisp Vapor typography.
  */
 export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
   variant = "hero",
@@ -98,10 +103,10 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
       : pickSeascapeSeedOffset(seed);
 
   const isHero = variant === "hero";
+  const isBackdrop = variant === "backdrop";
 
-  // Adaptive title sizing for landing pages so 1..3 lines stay crisp at social thumbnail scale
   const titleFontSize =
-    title.length > 56 ? 40 : title.length > 44 ? 44 : 48;
+    title.length > 56 ? 42 : title.length > 42 ? 46 : 52;
 
   return (
     <AbsoluteFill
@@ -123,33 +128,19 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
         seedOffset={seedOffset}
       />
 
-      {/* 2. Atmospheric cinema scrim: keeps sky, cumulus & ocean alive while guaranteeing AAA text contrast */}
+      {/* 2. Atmospheric cinema scrim: keeps sky, cumulus & ocean alive while ensuring crisp text readability */}
       <AbsoluteFill
         style={{
           background: isHero
-            ? `radial-gradient(ellipse 76% 68% at 50% 48%, rgba(${mood.scrimRgb}, 0.50) 0%, rgba(${mood.scrimRgb}, 0.18) 62%, rgba(${mood.scrimRgb}, 0.56) 100%),
-               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.24) 0%, rgba(${mood.scrimRgb}, 0.14) 36%, rgba(${mood.scrimRgb}, 0.44) 68%, rgba(${mood.scrimRgb}, 0.78) 100%)`
-            : `linear-gradient(104deg, rgba(${mood.scrimRgb}, 0.80) 0%, rgba(${mood.scrimRgb}, 0.64) 48%, rgba(${mood.scrimRgb}, 0.24) 84%, rgba(${mood.scrimRgb}, 0.18) 100%),
-               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.36) 0%, rgba(${mood.scrimRgb}, 0.10) 34%, rgba(${mood.scrimRgb}, 0.32) 72%, rgba(${mood.scrimRgb}, 0.76) 100%)`,
+            ? `radial-gradient(ellipse 74% 66% at 50% 48%, rgba(${mood.scrimRgb}, 0.44) 0%, rgba(${mood.scrimRgb}, 0.14) 62%, rgba(${mood.scrimRgb}, 0.50) 100%),
+               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.22) 0%, rgba(${mood.scrimRgb}, 0.10) 36%, rgba(${mood.scrimRgb}, 0.36) 70%, rgba(${mood.scrimRgb}, 0.72) 100%)`
+            : `linear-gradient(102deg, rgba(${mood.scrimRgb}, 0.74) 0%, rgba(${mood.scrimRgb}, 0.54) 50%, rgba(${mood.scrimRgb}, 0.18) 84%, rgba(${mood.scrimRgb}, 0.12) 100%),
+               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.26) 0%, rgba(${mood.scrimRgb}, 0.08) 36%, rgba(${mood.scrimRgb}, 0.28) 72%, rgba(${mood.scrimRgb}, 0.70) 100%)`,
         }}
       />
 
-      {/* 3. Subtle architectural perimeter hairline frame (landing cards only; hero stays full-bleed airy) */}
-      {!isHero ? (
-        <div
-          style={{
-            position: "absolute",
-            inset: 28,
-            borderRadius: 16,
-            border: `1px solid ${mood.rimTint}`,
-            boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.14)",
-            pointerEvents: "none",
-          }}
-        />
-      ) : null}
-
-      {isHero ? (
-        /* ── HOMEPAGE HERO LOCKUP (Blue Hour · Cumulus · No Rain) ── */
+      {isBackdrop ? null : isHero ? (
+        /* ── AIRY FULL-BLEED HERO LOCKUP (Homepage & Reusable Scene Loops) ── */
         <AbsoluteFill
           style={{
             padding: "46px 56px 42px",
@@ -158,7 +149,6 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
             justifyContent: "space-between",
           }}
         >
-          {/* Top quiet bar (clean, airy, no distracting orange dot) */}
           <div
             style={{
               display: "flex",
@@ -197,14 +187,12 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
             </div>
           </div>
 
-          {/* Monumental Vapor Euler Spiral + VAPOR wordmark */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               textAlign: "center",
-              gap: 18,
             }}
           >
             <div
@@ -235,7 +223,6 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
             </div>
           </div>
 
-          {/* Quiet floating footer over deep blue swells */}
           <div
             style={{
               display: "flex",
@@ -264,23 +251,21 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
           </div>
         </AbsoluteFill>
       ) : (
-        /* ── KEY LANDING / ESSAY CARD OVER DETERMINISTIC SEASCAPE ── */
+        /* ── AIRY FULL-BLEED LANDING / ESSAY BANNER (Zero Border Box, Zero Orange Dot) ── */
         <AbsoluteFill
           style={{
-            padding: "52px 66px 48px",
+            padding: "46px 56px 42px",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
           }}
         >
-          {/* Top brand header */}
+          {/* Quiet floating top bar */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              paddingBottom: 20,
-              borderBottom: "1px solid rgba(242, 242, 240, 0.18)",
             }}
           >
             <div
@@ -288,7 +273,7 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 14,
-                filter: "drop-shadow(0 4px 12px rgba(4, 8, 18, 0.55))",
+                filter: "drop-shadow(0 4px 14px rgba(4, 8, 18, 0.62))",
               }}
             >
               <VaporMark
@@ -298,9 +283,9 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
               />
               <span
                 style={{
-                  fontSize: 25,
+                  fontSize: 24,
                   fontWeight: 700,
-                  letterSpacing: "0.12em",
+                  letterSpacing: "0.14em",
                   color: "#f7f7f4",
                 }}
               >
@@ -312,48 +297,40 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
               style={{
                 padding: "7px 16px",
                 borderRadius: 999,
-                background: `rgba(${mood.scrimRgb}, 0.56)`,
-                border: "1px solid rgba(242, 242, 240, 0.2)",
-                fontSize: 17,
+                background: `rgba(${mood.scrimRgb}, 0.44)`,
+                border: "1px solid rgba(242, 242, 240, 0.16)",
+                fontSize: 16,
                 fontWeight: 700,
                 letterSpacing: "0.02em",
-                color: "rgba(242, 242, 240, 0.94)",
+                color: "rgba(245, 245, 242, 0.92)",
               }}
             >
               {pathLabel}
             </div>
           </div>
 
-          {/* Center headline & subtitle block */}
+          {/* Spacious focal headline + quiet eyebrow pill */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: 18,
-              maxWidth: 940,
+              alignItems: "flex-start",
+              gap: 16,
+              maxWidth: 920,
             }}
           >
             <div
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 10,
-                fontSize: 19,
+                padding: "5px 14px",
+                borderRadius: 999,
+                background: `rgba(${mood.scrimRgb}, 0.44)`,
+                border: "1px solid rgba(242, 242, 240, 0.16)",
+                fontSize: 15,
                 fontWeight: 700,
-                letterSpacing: "0.03em",
-                color: "#ff7e4d",
-                textShadow: "0 2px 12px rgba(4, 8, 18, 0.85)",
+                letterSpacing: "0.04em",
+                color: "rgba(245, 245, 242, 0.90)",
               }}
             >
-              <span
-                style={{
-                  width: 9,
-                  height: 9,
-                  borderRadius: 999,
-                  backgroundColor: VAPOR_COLORS.accent,
-                  boxShadow: "0 0 10px rgba(232, 93, 42, 0.85)",
-                }}
-              />
               {eyebrow}
             </div>
 
@@ -361,43 +338,43 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
               style={{
                 fontSize: titleFontSize,
                 fontWeight: 700,
-                lineHeight: 1.16,
+                lineHeight: 1.14,
                 letterSpacing: "-0.015em",
-                color: "#f7f7f4",
-                textShadow: "0 4px 24px rgba(4, 8, 18, 0.78)",
+                color: "#f8f8f5",
+                textShadow: "0 4px 26px rgba(4, 8, 18, 0.80)",
               }}
             >
               {title}
             </div>
 
-            <div
-              style={{
-                fontSize: 22,
-                lineHeight: 1.42,
-                maxWidth: 860,
-                color: "rgba(244, 244, 240, 0.90)",
-                textShadow: "0 2px 16px rgba(4, 8, 18, 0.88)",
-              }}
-            >
-              {subtitle}
-            </div>
+            {subtitle ? (
+              <div
+                style={{
+                  fontSize: 21,
+                  lineHeight: 1.4,
+                  maxWidth: 820,
+                  color: "rgba(245, 245, 242, 0.86)",
+                  textShadow: "0 2px 16px rgba(4, 8, 18, 0.88)",
+                }}
+              >
+                {subtitle}
+              </div>
+            ) : null}
           </div>
 
-          {/* Bottom bar */}
+          {/* Quiet floating bottom rail */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              paddingTop: 18,
-              borderTop: "1px solid rgba(242, 242, 240, 0.18)",
-              fontSize: 18,
+              fontSize: 17,
             }}
           >
             <span
               style={{
-                color: "rgba(242, 242, 240, 0.84)",
-                textShadow: "0 2px 10px rgba(4, 8, 18, 0.85)",
+                color: "rgba(242, 242, 240, 0.86)",
+                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
               }}
             >
               {footerLeft}
@@ -405,8 +382,8 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
             <span
               style={{
                 fontWeight: 700,
-                color: "#f4f4f0",
-                textShadow: "0 2px 10px rgba(4, 8, 18, 0.85)",
+                color: "#f5f5f2",
+                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
               }}
             >
               {footerRight}

@@ -33,12 +33,15 @@ uniform float uSeedOffset;   // [0.0 .. 1.0) deterministic spatial offset per pa
 uniform float uSunElev;
 uniform float uSunAzimuth;
 uniform float uWind;
+uniform float uWaveAngle;
 uniform float uCloudCover;
 uniform float uCloudSculpt;
 uniform float uStorm;
 uniform float uBio;
 uniform float uBlueHourBoost;
 uniform float uHorizonWarmth;
+uniform float uWaterTealBoost;
+uniform float uVioletSkyBoost;
 
 const float TAU = 6.28318530718;
 
@@ -213,6 +216,13 @@ vec3 sampleSeascapeSky(vec3 dir, vec3 sunDir, vec3 moonDir, float includeDisks) 
   // Explicit Chappuis ozone blue-hour boost for crisp cobalt-indigo twilight
   col = mix(col, blueHourCol, uBlueHourBoost * 0.78);
 
+  // Violet-amethyst alpenglow tint for rose-dawn & violet-afterglow scenes
+  if (uVioletSkyBoost > 0.02) {
+    vec3 violetMid = mix(vec3(0.28, 0.14, 0.38), vec3(0.74, 0.34, 0.44), pow(sunAzimuth, 1.3));
+    float band = smoothstep(0.01, 0.24, upT) * (1.0 - smoothstep(0.26, 0.76, upT));
+    col = mix(col, col * 0.72 + violetMid * 0.58, band * uVioletSkyBoost * 0.75);
+  }
+
   // Subtle clearing storm tone
   vec3 stormSky = mix(vec3(0.16, 0.20, 0.27), vec3(0.05, 0.08, 0.13), smoothstep(0.0, 0.65, upT));
   col = mix(col, stormSky, uStorm * 0.75);
@@ -356,7 +366,7 @@ void main() {
   float dist = clamp(tPlane, 2.0, 1200.0);
   vec3 p0 = ro + rd * dist;
 
-  vec2 wDir = normalize(vec2(0.32, 0.94));
+  vec2 wDir = normalize(vec2(sin(uWaveAngle), cos(uWaveAngle)));
   float swellScale = 1.04 + uStorm * 0.24;
   float turb = uWind;
 
@@ -392,14 +402,16 @@ void main() {
   vec3 deepBody = mix(deepGold, deepDay, daylight);
   deepBody = mix(deepBody, deepNight, nightAmt);
   deepBody = mix(deepBody, deepBh, uBlueHourBoost * 0.78);
+  deepBody = mix(deepBody, vec3(0.006, 0.115, 0.155), uWaterTealBoost * 0.55 * (1.0 - nightAmt * 0.7));
 
   // Subsurface scattering through backlit wave crests
   float sunVis = smoothstep(-0.04, 0.04, sunDir.y) * (1.0 - uStorm * 0.65);
   float sssMask = pow(clamp(dot(V, -sunDir + N * 0.46), 0.0, 1.0), 3.0) *
                   smoothstep(0.48, 1.44, hC) * (1.0 - horizonFade * 0.75) * max(sunVis, uBlueHourBoost * 0.25);
   vec3 sssTint = mix(vec3(0.04, 0.46, 0.44), vec3(0.03, 0.48, 0.54), daylight);
+  sssTint = mix(sssTint, vec3(0.02, 0.64, 0.58), uWaterTealBoost * 0.75);
   sssTint = mix(sssTint, vec3(0.04, 0.24, 0.44), uBlueHourBoost * 0.65);
-  vec3 sssGlow = sssTint * sssMask * 1.15;
+  vec3 sssGlow = sssTint * sssMask * (1.15 + uWaterTealBoost * 0.55);
 
   // Cox-Munk glitter column
   float sigma2 = sigma * sigma * (1.0 + horizonFade * 2.2);
@@ -468,12 +480,15 @@ interface GlState {
   uSunElev: WebGLUniformLocation | null;
   uSunAzimuth: WebGLUniformLocation | null;
   uWind: WebGLUniformLocation | null;
+  uWaveAngle: WebGLUniformLocation | null;
   uCloudCover: WebGLUniformLocation | null;
   uCloudSculpt: WebGLUniformLocation | null;
   uStorm: WebGLUniformLocation | null;
   uBio: WebGLUniformLocation | null;
   uBlueHourBoost: WebGLUniformLocation | null;
   uHorizonWarmth: WebGLUniformLocation | null;
+  uWaterTealBoost: WebGLUniformLocation | null;
+  uVioletSkyBoost: WebGLUniformLocation | null;
 }
 
 export interface SeamlessOceanShaderProps {
@@ -545,12 +560,15 @@ export const SeamlessOceanShader: React.FC<SeamlessOceanShaderProps> = ({
         uSunElev: gl.getUniformLocation(prog, "uSunElev"),
         uSunAzimuth: gl.getUniformLocation(prog, "uSunAzimuth"),
         uWind: gl.getUniformLocation(prog, "uWind"),
+        uWaveAngle: gl.getUniformLocation(prog, "uWaveAngle"),
         uCloudCover: gl.getUniformLocation(prog, "uCloudCover"),
         uCloudSculpt: gl.getUniformLocation(prog, "uCloudSculpt"),
         uStorm: gl.getUniformLocation(prog, "uStorm"),
         uBio: gl.getUniformLocation(prog, "uBio"),
         uBlueHourBoost: gl.getUniformLocation(prog, "uBlueHourBoost"),
         uHorizonWarmth: gl.getUniformLocation(prog, "uHorizonWarmth"),
+        uWaterTealBoost: gl.getUniformLocation(prog, "uWaterTealBoost"),
+        uVioletSkyBoost: gl.getUniformLocation(prog, "uVioletSkyBoost"),
       };
     }
 
@@ -571,12 +589,15 @@ export const SeamlessOceanShader: React.FC<SeamlessOceanShaderProps> = ({
     gl.uniform1f(st.uSunElev, mood.sunElevation);
     gl.uniform1f(st.uSunAzimuth, mood.sunAzimuth);
     gl.uniform1f(st.uWind, mood.windStrength);
+    gl.uniform1f(st.uWaveAngle, mood.waveAngle);
     gl.uniform1f(st.uCloudCover, mood.cloudCover);
     gl.uniform1f(st.uCloudSculpt, mood.cloudSculpt);
     gl.uniform1f(st.uStorm, mood.storm);
     gl.uniform1f(st.uBio, mood.bioluminescence);
     gl.uniform1f(st.uBlueHourBoost, mood.blueHourBoost);
     gl.uniform1f(st.uHorizonWarmth, mood.horizonWarmth);
+    gl.uniform1f(st.uWaterTealBoost, mood.waterTealBoost);
+    gl.uniform1f(st.uVioletSkyBoost, mood.violetSkyBoost);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }, [width, height, loopT, mood, seedOffset]);
 
