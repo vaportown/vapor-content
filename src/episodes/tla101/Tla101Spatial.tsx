@@ -23,6 +23,7 @@ import {
   computeSpatialCamera,
   type SpatialStationSpec,
 } from "../../engine/SpatialCamera";
+import { explorerClock, explorerLabels } from "./explorerClock";
 import { StateSpace3D } from "../../engine/StateSpace3D";
 import { TemporalCaptions } from "../../engine/TemporalCaptions";
 import { VaporMark } from "../../engine/brand";
@@ -257,7 +258,7 @@ export const Tla101SpatialComposition: React.FC = () => {
   );
 
   const tStateMachine = getStationStart(NARRATION, "state_machine");
-  const tExplorer3d = getStationStart(NARRATION, "explorer3d");
+  const explorer = explorerClock(NARRATION, timeSec);
   const tPractice = getStationStart(NARRATION, "practice");
   const tOutro = getStationStart(NARRATION, "outro");
 
@@ -282,10 +283,7 @@ export const Tla101SpatialComposition: React.FC = () => {
     codeFocusColor = VAPOR_COLORS.ok;
   }
 
-  const t3dExplore = getWordTime(NARRATION, "explorer3d", "explores", 1.5);
-  const t3dCollision = getWordTime(NARRATION, "explorer3d", "collision", 8.5);
-  const t3dTrace = getWordTime(NARRATION, "explorer3d", "counterexample", 13.0);
-  const show3D = timeSec >= tExplorer3d - 1.2 && timeSec <= tPractice + 1.4;
+  const t3dCollision = explorer.collisionWordSec;
 
   const historyMilestones: readonly TimelineMilestone[] = useMemo(
     () => [
@@ -450,23 +448,16 @@ export const Tla101SpatialComposition: React.FC = () => {
         </div>
 
         <div style={{ position: "absolute", left: BY_ID.explorer3d!.x, top: BY_ID.explorer3d!.y, width: STAGE_W, height: STAGE_H, paddingTop: 100, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          {show3D && (
+          {explorer.mounted && (
             <StateSpace3D
               width={STAGE_W}
               height={STAGE_H - 100}
-              localSec={Math.max(0, timeSec - tExplorer3d)}
-              exploreStartSec={Math.max(0.4, t3dExplore - tExplorer3d)}
-              collisionSec={Math.max(3.5, t3dCollision - tExplorer3d)}
-              traceSec={Math.max(6.8, t3dTrace - tExplorer3d)}
+              localSec={explorer.localSec}
+              exploreStartSec={explorer.exploreStartSec}
+              collisionSec={explorer.collisionSec}
+              traceSec={explorer.traceSec}
               fps={fps}
-              labels={{
-                root: "leases = {}",
-                step1: "Acquire(s1, tok=1)",
-                step2: "stale host retry",
-                bug: "DOUBLE LEASE  ✗",
-                okStatus: "checking NoDoubleLease",
-                errStatus: "NoDoubleLease violated · trace found",
-              }}
+              labels={explorerLabels}
             />
           )}
         </div>

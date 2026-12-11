@@ -43,3 +43,15 @@ Reusable authoring instructions live in [skills/vapor-video-explainer/SKILL.md](
 ## License
 
 [FSL-1.1-MIT](LICENSE) · Self-hosted `OpenMono Nerd` fonts under SIL OFL 1.1 (`public/fonts/OFL.txt`).
+
+## Inspect a diagram frame
+
+Read the explorer diagram in the TLA+ episode from a terminal with Node 24 or later. Frame numbers are zero-based in the 30 fps episode. The text and JSON use the same narration times, callouts, explored-state count and invariant status as the WebGL view. A frame outside the station returns its identity and mounting state.
+
+```sh
+node scripts/scene-frame.mjs 4037
+node scripts/scene-frame.mjs 4037 --json
+node --test scripts/scene-frame.test.mjs
+```
+
+A saved link to a published frame also needs the content revision. This episode's callouts describe its illustrative trace. The checked model and proof artifacts live in the core repository.
