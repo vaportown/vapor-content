@@ -67,3 +67,15 @@ node scripts/scene-frame.mjs 260 --forum --episode=synth-101
 ```
 
 The card captures a single frame. Include the content repository revision when someone needs to reproduce the same moment after an episode changes. Readers with structured-post support can choose **Show source** to see the exact post.
+
+### Scrub the recorded explorer
+
+Open a self-contained interactive chart from the TLA+ episode. The slider follows the original composition clock. Arrow keys move one frame at a time. The explored-state count, invariant and callouts follow that frame. The page reads the recording offline.
+
+```sh
+node scripts/explorer-panel.mjs --html > explorer.html
+node scripts/explorer-panel.mjs --plugin > explorer.ts
+node --test scripts/explorer-panel.test.mjs
+```
+
+The second command emits the same panel as a Vapor workspace plugin. Its page requires the existing `workspace.pages` and `web.surface` permissions. Package and approve it through the normal plugin installation flow. Its sibling result card remains readable on text-only surfaces. The example uses recorded data, with no host query, background timer or network permission.

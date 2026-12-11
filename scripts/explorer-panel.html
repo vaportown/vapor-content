@@ -1,0 +1,125 @@
+<style>
+  .explorer {
+    --paper-panel: #e3e1da;
+    --paper-ink: #171614;
+    --paper-muted: #4e4b45;
+    --paper-accent: #aa3910;
+    --chart-accent: var(--vapor-accent, var(--accent, var(--paper-accent)));
+    container-type: inline-size;
+    box-sizing: border-box;
+    max-width: 58rem;
+    margin: auto;
+    padding: clamp(.8rem, 3vw, 2rem);
+    color: var(--vapor-ink-primary, var(--ink, var(--paper-ink)));
+    background: var(--vapor-surface-panel, var(--panel, var(--paper-panel)));
+    font: 1rem/1.45 var(--vapor-font-ui, system-ui, sans-serif);
+  }
+  @media (prefers-color-scheme: dark) {
+    .explorer { --paper-panel: #131312; --paper-ink: #f2f0ec; --paper-muted: #b2aea5; --paper-accent: #f2784b; }
+  }
+  .explorer h1 { font-size: clamp(1.45rem,4cqi,2.1rem); line-height: 1.15; margin: 0 0 .4rem; }
+  .explorer p { margin: .35rem 0; }
+  .explorer figure { margin: .85rem 0; }
+  .explorer canvas { display: block; width: 100%; height: 5rem; }
+  .explorer figcaption, .explorer small { color: var(--vapor-ink-secondary, var(--ink-muted, var(--paper-muted))); font-size: .85rem; }
+  .explorer input { box-sizing: border-box; display: block; width: 100%; margin: .45rem 0; accent-color: var(--chart-accent); }
+  .explorer output { font-variant-numeric: tabular-nums; }
+  .explorer ol { padding-inline-start: 1.6rem; margin: .4rem 0 0; }
+  .explorer li { overflow-wrap: anywhere; }
+  @container (min-width: 38rem) { .explorer ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+</style>
+<section class="explorer" aria-labelledby="explorer-title">
+  <h1 id="explorer-title">State-space explorer</h1>
+  <p><output id="checked"></output> · <span id="invariant"></span></p>
+  <figure>
+    <canvas id="plot" aria-hidden="true"></canvas>
+    <figcaption>States explored by composition frame</figcaption>
+  </figure>
+  <label for="frame">Recorded frame <output id="position" for="frame"></output></label>
+  <input id="frame" type="range" step="1">
+  <small id="clock"></small>
+  <ol id="trace" aria-label="Trace at the selected frame"></ol>
+</section>
+<!-- recorded frames -->
+<script>
+(() => {
+  const {first, last, fps, stops} = JSON.parse(document.getElementById("recording").textContent);
+  const frame = document.getElementById("frame");
+  const canvas = document.getElementById("plot");
+  const trace = document.getElementById("trace");
+  const context = canvas.getContext("2d");
+  const maxStates = Math.max(1, ...stops.map(stop => stop.checkedStates));
+  frame.min = String(first);
+  frame.max = String(last);
+  frame.value = String(stops.at(-1).frame);
+  let current;
+
+  function drawChart() {
+    if (!context || !current) return;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    const pixels = Math.round(width * scale);
+    const lines = Math.round(height * scale);
+    if (canvas.width !== pixels) canvas.width = pixels;
+    if (canvas.height !== lines) canvas.height = lines;
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const x = value => 4 + (width - 8) * (value - first) / Math.max(1, last - first);
+    const y = count => height - 5 - (height - 10) * count / maxStates;
+    const style = getComputedStyle(canvas);
+    context.strokeStyle = style.color;
+    context.lineWidth = 2;
+    context.beginPath();
+    let previous = stops[0].checkedStates;
+    context.moveTo(x(first), y(previous));
+    for (const stop of stops) {
+      context.lineTo(x(stop.frame), y(previous));
+      context.lineTo(x(stop.frame), y(stop.checkedStates));
+      previous = stop.checkedStates;
+    }
+    context.lineTo(x(last), y(previous));
+    context.stroke();
+    const cursor = x(Number(frame.value));
+    const accent = style.getPropertyValue("--chart-accent").trim();
+    context.strokeStyle = accent;
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(cursor, 0);
+    context.lineTo(cursor, height);
+    context.stroke();
+    context.fillStyle = accent;
+    context.beginPath();
+    context.arc(cursor, y(current.checkedStates), 4, 0, Math.PI * 2);
+    context.fill();
+  }
+
+  function selectFrame() {
+    const chosen = Number(frame.value);
+    const next = stops.findLast(stop => stop.frame <= chosen);
+    if (current !== next) {
+      current = next;
+      document.getElementById("checked").textContent = current.checkedStates + " states explored";
+      document.getElementById("invariant").textContent = current.status;
+      trace.replaceChildren(...current.callouts.map(callout => {
+        const item = document.createElement("li");
+        item.textContent = callout.text;
+        return item;
+      }));
+    }
+    document.getElementById("position").value = String(chosen);
+    frame.setAttribute("aria-valuetext", "Frame " + chosen + ", " + current.checkedStates + " states explored");
+    const ms = Math.round(chosen * 1000 / fps);
+    const seconds = String(Math.floor(ms / 1000) % 60).padStart(2, "0");
+    const time = Math.floor(ms / 60000) + ":" + seconds + "." + String(ms % 1000).padStart(3, "0");
+    document.getElementById("clock").textContent = time + " in the composition · " + fps + " fps";
+    drawChart();
+  }
+  frame.addEventListener("input", selectFrame);
+  new ResizeObserver(drawChart).observe(canvas);
+  new MutationObserver(drawChart).observe(document.head, {subtree: true, childList: true, characterData: true});
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawChart);
+  selectFrame();
+})();
+</script>
