@@ -3,74 +3,8 @@ import * as THREE from "three";
 import { interpolate, spring } from "remotion";
 import { VAPOR_COLORS, VAPOR_FONT_FAMILY } from "./tokens";
 
-interface Node3D {
-  readonly id: string;
-  readonly label: string;
-  readonly pos: readonly [number, number, number];
-  readonly wave: number; // BFS depth 0..3
-  readonly isBug?: boolean;
-  readonly onTrace?: boolean;
-}
-
-interface Edge3D {
-  readonly from: string;
-  readonly to: string;
-  readonly wave: number;
-  readonly onTrace?: boolean;
-}
-
-// 3D State-Space Lattice for the Two-ATM $50 account model
-const NODES_3D: readonly Node3D[] = [
-  // Wave 0: Root state
-  { id: "root", label: "$50", pos: [0, 2.3, 0], wave: 0, onTrace: true },
-
-  // Wave 1: First action (A checks, B checks, A idle, B idle)
-  { id: "a_chk", label: "A reads $50", pos: [-2.4, 0.9, 0.9], wave: 1, onTrace: true },
-  { id: "b_chk", label: "B reads $50", pos: [2.4, 0.9, 0.9], wave: 1 },
-  { id: "a_wait", label: "A waits", pos: [-1.6, 0.9, -1.8], wave: 1 },
-  { id: "b_wait", label: "B waits", pos: [1.6, 0.9, -1.8], wave: 1 },
-
-  // Wave 2: Second interleaved action
-  { id: "a_ok", label: "$0 ✓", pos: [-3.8, -0.7, 0.4], wave: 2 },
-  { id: "ab_chk", label: "A & B read $50", pos: [0.0, -0.5, 1.8], wave: 2, onTrace: true },
-  { id: "b_ok", label: "$0 ✓", pos: [3.8, -0.7, 0.4], wave: 2 },
-  { id: "s_back1", label: "$50", pos: [-2.4, -0.7, -2.3], wave: 2 },
-  { id: "s_back2", label: "$50", pos: [0.0, -0.7, -2.6], wave: 2 },
-  { id: "s_back3", label: "$50", pos: [2.4, -0.7, -2.3], wave: 2 },
-
-  // Wave 3: Terminal / outcome states (including the -$50 invariant violation!)
-  { id: "done_a", label: "done", pos: [-4.4, -2.2, -0.3], wave: 3 },
-  { id: "safe_mid", label: "$0 ✓", pos: [-1.8, -2.1, 1.3], wave: 3 },
-  { id: "bug", label: "-$50  ✗", pos: [0.6, -2.1, 2.4], wave: 3, isBug: true, onTrace: true },
-  { id: "done_b", label: "done", pos: [4.4, -2.2, -0.3], wave: 3 },
-  { id: "safe_b1", label: "$0 ✓", pos: [-2.1, -2.2, -2.5], wave: 3 },
-  { id: "safe_b2", label: "$0 ✓", pos: [2.1, -2.2, -2.5], wave: 3 },
-];
-
-const EDGES_3D: readonly Edge3D[] = [
-  { from: "root", to: "a_chk", wave: 1, onTrace: true },
-  { from: "root", to: "b_chk", wave: 1 },
-  { from: "root", to: "a_wait", wave: 1 },
-  { from: "root", to: "b_wait", wave: 1 },
-
-  { from: "a_chk", to: "a_ok", wave: 2 },
-  { from: "a_chk", to: "ab_chk", wave: 2, onTrace: true },
-  { from: "b_chk", to: "ab_chk", wave: 2 },
-  { from: "b_chk", to: "b_ok", wave: 2 },
-  { from: "a_wait", to: "s_back1", wave: 2 },
-  { from: "a_wait", to: "s_back2", wave: 2 },
-  { from: "b_wait", to: "s_back2", wave: 2 },
-  { from: "b_wait", to: "s_back3", wave: 2 },
-
-  { from: "a_ok", to: "done_a", wave: 3 },
-  { from: "ab_chk", to: "safe_mid", wave: 3 },
-  { from: "ab_chk", to: "bug", wave: 3, onTrace: true },
-  { from: "b_ok", to: "done_b", wave: 3 },
-  { from: "s_back1", to: "safe_b1", wave: 3 },
-  { from: "s_back2", to: "safe_b1", wave: 3 },
-  { from: "s_back2", to: "safe_b2", wave: 3 },
-  { from: "s_back3", to: "safe_b2", wave: 3 },
-];
+import { DEFAULT_3D_LABELS, EDGES_3D, NODES_3D, stateSpaceFrame, type Edge3D, type StateSpace3DLabels } from "./stateSpaceFrame";
+export type { StateSpace3DLabels } from "./stateSpaceFrame";
 
 interface ThreeHandles {
   renderer: THREE.WebGLRenderer;
@@ -81,24 +15,6 @@ interface ThreeHandles {
   bugRing: THREE.Mesh;
   bugRingMat: THREE.MeshBasicMaterial;
 }
-
-export interface StateSpace3DLabels {
-  readonly root: string;
-  readonly step1: string;
-  readonly step2: string;
-  readonly bug: string;
-  readonly okStatus: string;
-  readonly errStatus: string;
-}
-
-const DEFAULT_3D_LABELS: StateSpace3DLabels = {
-  root: "$50",
-  step1: "A reads $50",
-  step2: "A & B read $50",
-  bug: "-$50  ✗",
-  okStatus: "checking balance >= 0",
-  errStatus: "violation caught: balance = -$50",
-};
 
 /**
  * Deterministic Three.js WebGL 3D State-Space Lattice rendered synchronously
@@ -263,12 +179,9 @@ export const StateSpace3D: React.FC<{
   }, [width, height, nodeById]);
 
   // Compute deterministic camera pose for current frame (used by BOTH WebGL and projected labels)
-  const waveTimes = [
-    Math.max(0, exploreStartSec - 0.5),
-    exploreStartSec + 0.1,
-    exploreStartSec + 1.1,
-    Math.max(exploreStartSec + 2.1, collisionSec - 0.5),
-  ] as const;
+  const sceneFrame = useMemo(() => stateSpaceFrame(localSec, exploreStartSec, collisionSec, labels),
+    [localSec, exploreStartSec, collisionSec, labels]);
+  const { waveTimes, checkedStates, foundBug } = sceneFrame;
 
   const traceBlend = interpolate(
     localSec,
@@ -317,7 +230,7 @@ export const StateSpace3D: React.FC<{
     for (const n of NODES_3D) {
       const entry = h.nodeMeshes.get(n.id);
       if (!entry) continue;
-      const startT = n.isBug ? collisionSec - 0.25 : waveTimes[n.wave]!;
+      const startT = sceneFrame.nodeStart(n);
       const pop = spring({
         frame: Math.max(0, (localSec - startT) * fps),
         fps,
@@ -414,6 +327,7 @@ export const StateSpace3D: React.FC<{
     lookTarget,
     traceBlend,
     bugReveal,
+    sceneFrame,
   ]);
 
   // Project key counterexample node positions from 3D -> 2D for razor-sharp OpenMono Nerd labels
@@ -424,43 +338,23 @@ export const StateSpace3D: React.FC<{
     cam.updateMatrixWorld();
     cam.updateProjectionMatrix();
 
-    const keyIds = ["root", "a_chk", "ab_chk", "bug"] as const;
-    return keyIds
-      .map((id) => {
-        const n = nodeById.get(id);
-        if (!n) return null;
-        const startT = n.isBug ? collisionSec - 0.2 : waveTimes[n.wave]!;
-        if (localSec < startT) return null;
-
-        const v = new THREE.Vector3(n.pos[0], n.pos[1], n.pos[2]);
-        v.project(cam);
-        const sx = (v.x * 0.5 + 0.5) * width;
-        const sy = (-v.y * 0.5 + 0.5) * height;
-        const opacity = interpolate(localSec, [startT, startT + 0.3], [0, 1], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        });
-        const labelMap: Record<string, string> = {
-          root: labels.root,
-          a_chk: labels.step1,
-          ab_chk: labels.step2,
-          bug: labels.bug,
-        };
-        return {
-          node: { ...n, label: labelMap[n.id] ?? n.label },
-          x: sx,
-          y: sy,
-          opacity,
-        };
-      })
-      .filter((x): x is NonNullable<typeof x> => x !== null);
-  }, [width, height, camPos, lookTarget, nodeById, localSec, collisionSec, waveTimes, labels]);
-
-  const checkedStates = NODES_3D.filter((n) => {
-    const startT = n.isBug ? collisionSec - 0.25 : waveTimes[n.wave]!;
-    return localSec >= startT;
-  }).length;
-  const foundBug = localSec >= collisionSec - 0.1;
+    return sceneFrame.callouts.map(({ node: n, text, startSec: startT }) => {
+      const v = new THREE.Vector3(n.pos[0], n.pos[1], n.pos[2]);
+      v.project(cam);
+      const sx = (v.x * 0.5 + 0.5) * width;
+      const sy = (-v.y * 0.5 + 0.5) * height;
+      const opacity = interpolate(localSec, [startT, startT + 0.3], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
+      return {
+        node: { ...n, label: text },
+        x: sx,
+        y: sy,
+        opacity,
+      };
+    });
+  }, [width, height, camPos, lookTarget, localSec, sceneFrame]);
 
   return (
     <div style={{ position: "relative", width, height }}>
@@ -530,7 +424,7 @@ export const StateSpace3D: React.FC<{
             color: foundBug ? VAPOR_COLORS.err : VAPOR_COLORS.ok,
           }}
         >
-          {foundBug ? labels.errStatus : labels.okStatus}
+          {sceneFrame.status}
         </span>
       </div>
     </div>
