@@ -55,3 +55,15 @@ node --test scripts/scene-frame.test.mjs
 ```
 
 A saved link to a published frame also needs the content revision. This episode's callouts describe its illustrative trace. The checked model and proof artifacts live in the core repository.
+
+### Share an episode frame in Forum
+
+Use the same zero-based frame number as Remotion Studio. The command writes one complete `vapor-view-v1` block to standard output. Paste it into a Forum post to share the episode, position, station and caption cue. The TLA+ explorer also includes its illustrated invariant and trace at frames where the diagram is mounted.
+
+```sh
+node scripts/scene-frame.mjs 4037 --forum
+node scripts/scene-frame.mjs 100 --forum --episode=ocean-sim
+node scripts/scene-frame.mjs 260 --forum --episode=synth-101
+```
+
+The card captures a single frame. Include the content repository revision when someone needs to reproduce the same moment after an episode changes. Readers with structured-post support can choose **Show source** to see the exact post.

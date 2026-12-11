@@ -1,4 +1,5 @@
 import React from "react";
+import { CAPTION_LEAD_SEC, CAPTION_TAIL_SEC, captionAtTime } from "./timing";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   VAPOR_COLORS,
@@ -42,35 +43,21 @@ export const TemporalCaptions: React.FC<{
   const { fps } = useVideoConfig();
   const timeSec = frame / fps;
 
-  // Find active phrase (hold briefly 0.32s after phrase ends so the final word settles cleanly)
-  const HOLD_TAIL = 0.32;
-  const LEAD_IN = 0.14;
-
-  let activePhrase: TimedPhrase | null = null;
-  for (let i = 0; i < phrases.length; i++) {
-    const p = phrases[i]!;
-    const nextStart = phrases[i + 1]?.startSec ?? Infinity;
-    const effectiveEnd = Math.min(p.endSec + HOLD_TAIL, nextStart - 0.08);
-    if (timeSec >= p.startSec - LEAD_IN && timeSec <= effectiveEnd) {
-      activePhrase = p;
-      break;
-    }
-  }
-
-  if (!activePhrase || activePhrase.words.length === 0) return null;
+  const activePhrase = captionAtTime(phrases, timeSec);
+  if (!activePhrase) return null;
 
   const words = activePhrase.words;
 
   // Phrase-level smooth enter / exit
   const phraseEnter = interpolate(
     timeSec,
-    [activePhrase.startSec - LEAD_IN, activePhrase.startSec + 0.12],
+    [activePhrase.startSec - CAPTION_LEAD_SEC, activePhrase.startSec + 0.12],
     [0, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const phraseExit = interpolate(
     timeSec,
-    [activePhrase.endSec + 0.08, activePhrase.endSec + HOLD_TAIL],
+    [activePhrase.endSec + 0.08, activePhrase.endSec + CAPTION_TAIL_SEC],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
