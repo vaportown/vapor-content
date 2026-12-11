@@ -18,6 +18,31 @@ export interface NarrationManifest {
   readonly phrases: readonly TimedPhrase[];
 }
 
+/** A zero-based position in this particular composition clock. */
+export function timeAtFrame(frame: number, manifest: Pick<NarrationManifest, "fps" | "totalFrames">): number {
+  if (!Number.isSafeInteger(frame) || frame < 0 || frame >= manifest.totalFrames) {
+    throw new RangeError(`Frame must be an integer between 0 and ${manifest.totalFrames - 1}.`);
+  }
+  return frame / manifest.fps;
+}
+
+// Captions fade in ahead of speech and settle after it ends. The first matching
+// cue wins during the short transition where two cue windows can overlap.
+export const CAPTION_LEAD_SEC = 0.14;
+export const CAPTION_TAIL_SEC = 0.32;
+
+export function captionAtTime(phrases: readonly TimedPhrase[], timeSec: number): TimedPhrase | null {
+  for (let i = 0; i < phrases.length; i++) {
+    const phrase = phrases[i]!;
+    const nextStart = phrases[i + 1]?.startSec ?? Infinity;
+    const end = Math.min(phrase.endSec + CAPTION_TAIL_SEC, nextStart - 0.08);
+    if (timeSec >= phrase.startSec - CAPTION_LEAD_SEC && timeSec <= end) {
+      return phrase.words.length ? phrase : null;
+    }
+  }
+  return null;
+}
+
 export function getStationStart(
   manifest: NarrationManifest,
   id: string,
