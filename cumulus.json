@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "documents": [
+    "src/episodes/tla101/script.json"
+  ],
+  "claims": {
+    "tla101.pool.model": {
+      "statement": "The episode uses Vapor’s PoolLease model.",
+      "review": "Confirm the module name and compare the model with the opening cue.",
+      "sources": [
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "MODULE PoolLease "
+        }
+      ],
+      "targets": [
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "straight from Vapor: PoolLease.tla."
+        },
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "straight from Vapor: Pool Lease dot T L A."
+        }
+      ]
+    },
+    "tla101.pool.init": {
+      "statement": "Init starts with no leases and the next token set to one.",
+      "review": "Read Init and compare both starting values with the caption and narration.",
+      "sources": [
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "/\\ next_token = 1\n"
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "/\\ leases = {}\n"
+        }
+      ],
+      "targets": [
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "next_token starting at one."
+        },
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "next token starting at one."
+        }
+      ]
+    },
+    "tla101.pool.acquire": {
+      "statement": "AcquireLease requires a ready account, increments the token counter, and adds the lease.",
+      "review": "Check the readiness guard and both assignments in AcquireLease against both cues.",
+      "sources": [
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "/\\ readiness[a] = \"ready\"\n"
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "/\\ next_token' = next_token + 1\n"
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "/\\ leases' = leases \\cup {new_lease}\n"
+        }
+      ],
+      "targets": [
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "AcquireLease guards the transition"
+        },
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "Acquire Lease guards the transition"
+        }
+      ]
+    },
+    "tla101.pool.steps": {
+      "statement": "Spec permits a Next step or a step that leaves vars unchanged.",
+      "review": "Confirm the action and the variables covered by the stuttering step.",
+      "sources": [
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "Spec == Init /\\ [][Next]_vars\n"
+        }
+      ],
+      "targets": [
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "\"display\": \"Spec ties it together"
+        },
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "\"speak\": \"Spec ties it together"
+        }
+      ]
+    },
+    "tla101.pool.unique": {
+      "statement": "NoDoubleLease requires distinct sessions and fencing tokens across active leases.",
+      "review": "Verify that NoDoubleLease compares each pair of distinct leases on both fields.",
+      "sources": [
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "contains": "(l1 # l2) => (l1.token # l2.token /\\ l1.session # l2.session)\n"
+        }
+      ],
+      "targets": [
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "Finally, NoDoubleLease"
+        },
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "vapor_spec",
+          "quote": "Finally, No Double Lease"
+        }
+      ]
+    }
+  }
+}
