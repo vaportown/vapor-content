@@ -1,0 +1,49 @@
+name: Review video claims
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  review:
+    name: Required
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: content
+          persist-credentials: false
+      - name: Read the current Vapor model and license
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vaportown/vapor
+          ref: refs/heads/main
+          path: vapor
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /specs/PoolLease.tla
+            /LICENSE
+      - uses: vaportown/cumulus@b698067ba6b4e47f7c8be0d29ef7161b4a8dd7c2 # v0.2.0
+      - name: Compare claims with the selected source revision
+        working-directory: content
+        run: |
+          git -C ../vapor rev-parse HEAD
+          cumulus check --repo vapor=../vapor --summary
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Replay cue, model, and license edits in disposable copies
+        working-directory: content
+        run: node --test scripts/review-content.mjs

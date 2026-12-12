@@ -18,7 +18,8 @@ Built on **Remotion 4**, **React 19**, **TypeScript**, **Three.js / GLSL WebGL2*
 
 ## Episodes (`src/episodes/`)
 
-1. **`tla101`** (`TLA-101-Comprehensive-16x9`) — Comprehensive TLA+ 101: history (Pnueli → Lamport → TLC → AWS), canonical behaviors & primed variables, real syntax-highlighted `vapor/specs/PoolLease.tla`, guarded state-transition automaton, 3D WebGL state-space explorer, practical CI trace validation, and advanced TLA+ teasers.
+1. **`tla101`** (`TLA-101-Comprehensive-16x9`) introduces TLA+ with an abbreviated example from `vapor/specs/PoolLease.tla`. It follows a state transition, explores the state space in 3D, and shows how CI validates traces.
+
 2. **`ocean-sim`** (`OceanSim-DeepDive-16x9`) — Deep dive into how `vapor.town` simulates a live diurnal 3D Pacific ocean in the browser: history (Gerstner 1802 → Cox & Munk 1954 → Tessendorf 1999), GPU vertex/fragment shaders, live real-time GLSL WebGL2 ocean visualizer morphing across height/normals/Fresnel/beauty passes, real `water-foundation.ts` & `ocean-deck.ts` GLSL code, and high-level + low-level GPU optimization techniques.
 
 ## Quick Start
@@ -34,6 +35,15 @@ Interactive preview in Remotion Studio:
 
 ```sh
 npm run studio
+```
+
+## Check a caption against its source
+
+Use [Cumulus](https://github.com/vaportown/cumulus) with a [Vapor](https://github.com/vaportown/vapor) checkout at `../vapor`. Inspect a claim’s caption, speech input, generated phrase, and on-screen example before [reviewing the episode](AGENTS.md#review-the-poollease-explanation-and-social-cards).
+
+```sh
+cumulus chunks tla101.pool.init --repo vapor=../vapor --jsonl
+cumulus check --repo vapor=../vapor --summary
 ```
 
 ## Agent Skill
