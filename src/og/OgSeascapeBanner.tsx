@@ -17,6 +17,8 @@ export const OG_FPS = 30;
 /** 6.0-second exact seamless loop (180 frames @ 30fps) */
 export const OG_LOOP_FRAMES = 180;
 
+const HOMEPAGE_FOOTER = "macOS · iOS · Linux · FSL-1.1-MIT";
+
 const MOOD_ENUM = z.enum([
   "auto",
   "blue-hour",
@@ -49,7 +51,7 @@ export const ogSeascapeSchema = z.object({
     ),
   pathLabel: z.string().default("vapor.town"),
   footerLeft: z.string().default("Claude Code · Codex · Antigravity"),
-  footerRight: z.string().default("macOS · iOS · Linux · Open Source"),
+  footerRight: z.string().default(HOMEPAGE_FOOTER),
   /** Optional explicit mood override ("auto" hashes title/slug; homepage pins "blue-hour"). */
   moodOverride: MOOD_ENUM.default("auto"),
   /** Optional custom seed string for deterministic mood selection (empty string defaults to title). */
@@ -66,7 +68,7 @@ export const DEFAULT_HOMEPAGE_OG_PROPS: OgSeascapeProps = {
     "Pool Claude Code, Codex, and Antigravity logins, swap stalled sessions in the same pane, and share WebKit sign-ins.",
   pathLabel: "vapor.town",
   footerLeft: "Claude Code · Codex · Antigravity",
-  footerRight: "macOS · iOS · Linux · Open Source",
+  footerRight: HOMEPAGE_FOOTER,
   moodOverride: "blue-hour",
   moodSeed: "vapor.town",
 };
