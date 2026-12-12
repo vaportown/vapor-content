@@ -1,7 +1,9 @@
 {
   "version": 1,
   "documents": [
-    "src/episodes/tla101/script.json"
+    "src/episodes/tla101/script.json",
+    "src/og/OgSeascapeBanner.tsx",
+    "scripts/render-og.mjs"
   ],
   "claims": {
     "tla101.pool.model": {
@@ -131,6 +133,29 @@
           "path": "src/episodes/tla101/script.json",
           "scene": "vapor_spec",
           "quote": "Finally, No Double Lease"
+        }
+      ]
+    },
+    "og.vapor.license": {
+      "statement": "The Vapor homepage and CLI cards show FSL-1.1-MIT.",
+      "review": "Compare the license abbreviation with the homepage default and CLI footer. Inspect both the image and the video.",
+      "sources": [
+        {
+          "repository": "vapor",
+          "path": "LICENSE",
+          "contains": "\nFSL-1.1-MIT\n"
+        }
+      ],
+      "targets": [
+        {
+          "path": "src/og/OgSeascapeBanner.tsx",
+          "scene": "vapor-default",
+          "quote": "macOS · iOS · Linux · FSL-1.1-MIT"
+        },
+        {
+          "path": "scripts/render-og.mjs",
+          "scene": "vapor-cli",
+          "quote": "macOS · Linux · FSL-1.1-MIT"
         }
       ]
     }

@@ -73,7 +73,6 @@ const PAGE_MANIFEST = [
     subtitle: "",
     pathLabel: "vapor.town",
     footerLeft: "Claude Code · Codex · Antigravity",
-    footerRight: "macOS · iOS · Linux · Open Source",
     moodOverride: "blue-hour",
     moodSeed: "vapor.town",
   },
@@ -86,7 +85,7 @@ const PAGE_MANIFEST = [
     subtitle: "Wrap claude, codex, or agy in Ghostty, Rex, iTerm2, tmux, or SSH.",
     pathLabel: "vapor.town/harness",
     footerLeft: "Claude Code · Codex · Antigravity",
-    footerRight: "macOS · Linux · Open Source",
+    footerRight: "macOS · Linux · FSL-1.1-MIT",
     moodOverride: "golden-sunset",
   },
   {
@@ -98,7 +97,7 @@ const PAGE_MANIFEST = [
     subtitle: "Set a fuel allowance, follow each pass, and answer Forum questions from iPhone.",
     pathLabel: "vapor.town/app",
     footerLeft: "Claude Code · Codex · Antigravity",
-    footerRight: "macOS · iOS · Open Source",
+    footerRight: "macOS · iOS · FSL-1.1-MIT",
     moodOverride: "rose-dawn",
   },
   {
@@ -110,7 +109,7 @@ const PAGE_MANIFEST = [
     subtitle: "Isolated WebKit profiles, --epoch DOM checks, and native 2FA handoff.",
     pathLabel: "vapor.town/browser",
     footerLeft: "Claude Code · Codex · Antigravity",
-    footerRight: "macOS · Open Source",
+    footerRight: "macOS · FSL-1.1-MIT",
     moodOverride: "cerulean-midday",
   },
   {
@@ -134,7 +133,7 @@ const PAGE_MANIFEST = [
     subtitle: "Mac & iOS apps, CLI, Browser, Trail, Music, and Forum in one cohesive stack.",
     pathLabel: "vapor.town/studio",
     footerLeft: "Apps · TUI · Browser",
-    footerRight: "macOS · iOS · Linux · Open Source",
+    footerRight: "macOS · iOS · Linux",
     moodOverride: "violet-afterglow",
   },
   {
@@ -218,7 +217,7 @@ const PAGE_MANIFEST = [
     subtitle: "Repository instructions under 800 tokens, hook guardrails, and on-demand skills.",
     pathLabel: "vapor.town/templates",
     footerLeft: "Claude Code · Codex · Antigravity",
-    footerRight: "Open Source · curl .md",
+    footerRight: "FSL-1.1-MIT · curl .md",
     moodOverride: "rose-dawn",
   },
   {
@@ -273,7 +272,6 @@ const SCENE_MANIFEST = SCENE_IDS.map((moodId) => ({
   subtitle: "",
   pathLabel: "vapor.town",
   footerLeft: "Claude Code · Codex · Antigravity",
-  footerRight: "macOS · iOS · Linux · Open Source",
   moodOverride: moodId,
   moodSeed: `scene::${moodId}`,
 }));
