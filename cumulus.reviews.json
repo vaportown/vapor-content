@@ -1,0 +1,32 @@
+{
+  "tla101.pool.acquire": {
+    "assessment": "supported",
+    "date": "2026-12-12",
+    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L76-L94 requires readiness, increments next_token, and inserts new_lease. Both cues and the generated phrase match the example, which omits the tier and record details.",
+    "fingerprint": "01b27b4c8c3d8bfdd08214aa861a3f9724d010cb45245369aad5fa38b1ae3452"
+  },
+  "tla101.pool.init": {
+    "assessment": "supported",
+    "date": "2026-12-12",
+    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L61-L66 sets next_token to 1 and leases to {}. Both cues, the generated phrase, and the Init example agree.",
+    "fingerprint": "52965d6db935bc5583c9e0485d814084f0db314daf9f47b049a6169a7c9d72ea"
+  },
+  "tla101.pool.model": {
+    "assessment": "supported",
+    "date": "2026-12-12",
+    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L1 names PoolLease. Both cues, the generated phrase, and the code block name this module. The README describes the shortened example, which omits the tier from AcquireLease.",
+    "fingerprint": "cfc498fc7f29e79b6c06f761ecbc0d4fdb10bab763787febb4cc91436e1bfb85"
+  },
+  "tla101.pool.steps": {
+    "assessment": "supported",
+    "date": "2026-12-12",
+    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L171 permits a Next step or unchanged vars. The script, generated phrase, and abbreviated example agree on stuttering.",
+    "fingerprint": "8d3f7b60e4edede02ac8ea05014d9e5f2ef4d2606c229e07c5884929c61427af"
+  },
+  "tla101.pool.unique": {
+    "assessment": "supported",
+    "date": "2026-12-12",
+    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L187-L189 compares each distinct pair of leases for unequal tokens and sessions. Both cues, the generated phrase, and the example include both comparisons.",
+    "fingerprint": "87713fd8ff67ae49d93bfbcf5948646929b515474cd5aff1ffa18b1dd6ed58ed"
+  }
+}

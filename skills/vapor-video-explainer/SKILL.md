@@ -34,6 +34,12 @@ Create `src/episodes/<episode-id>/` with:
 - `<Episode>Spatial.tsx` — Root Remotion composition wiring `<Audio>`, `<LivingDotField>`, spatial stations, custom SVG/GLSL/Three.js visuals, `<CodeBlock>`, `<EditorialTimeline>`, and `<TemporalCaptions>`.
 - Register the `<Composition>` in `src/Root.tsx`.
 
+## Check claims before narration
+
+For an episode that cites a release or model, add the claim to [the content registry](../../cumulus.json). Match a short quote inside each relevant `display` or `speak` field by JSON pointer. Check the station ID with `equals` so a reordered scene calls for review. Include the on-screen example and the generated phrase when they repeat the claim.
+
+After generating narration, follow [the review procedure](../../AGENTS.md#review-the-poollease-explanation-and-social-cards) before rendering. Check audio separately from the text.
+
 ## 3. End-to-End Production Workflow
 
 ```sh

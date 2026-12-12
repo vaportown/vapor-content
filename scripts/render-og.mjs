@@ -10,6 +10,7 @@
  * Usage:
  *   npm run render:og
  *   npm run render:og -- --stills-only
+ *   npm run render:og -- --list --only=vapor-vlint
  *   npm run render:og -- --videos-only
  *   npm run render:og -- --group=pages|scenes|backdrops
  *   npm run render:og -- --only=vapor-default,vapor-cli
@@ -18,12 +19,6 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, renameSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { bundle } from "@remotion/bundler";
-import {
-  renderMedia,
-  renderStill,
-  selectComposition,
-} from "@remotion/renderer";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const ENTRY_POINT = resolve(REPO_ROOT, "src/index.ts");
@@ -41,8 +36,6 @@ const onlySet = onlyArg ? new Set(onlyArg.split(",").map((s) => s.trim())) : nul
 const groupArg = argVal("--group=");
 const stillsOnly = process.argv.includes("--stills-only");
 const videosOnly = process.argv.includes("--videos-only");
-
-mkdirSync(outDir, { recursive: true });
 
 const SCENE_IDS = [
   "blue-hour",
@@ -113,15 +106,15 @@ const PAGE_MANIFEST = [
     moodOverride: "cerulean-midday",
   },
   {
-    id: "vapor-ra",
+    id: "vapor-vlint",
     group: "pages",
     variant: "page",
-    eyebrow: "Visual Linter · MIT",
-    title: "Visual linting for web UI without screenshots",
+    eyebrow: "vlint · Visual linter",
+    title: "Visual linting for web UI without baseline screenshots",
     subtitle: "Catch CSS overflow, uneven gutters, edge slivers, and contrast defects in Chromium.",
-    pathLabel: "vapor.town/ra",
+    pathLabel: "vapor.town/vlint",
     footerLeft: "Chromium · Zero baselines",
-    footerRight: "macOS · Linux · Open Source",
+    footerRight: "macOS · Linux · MIT",
     moodOverride: "silver-clearing",
   },
   {
@@ -297,6 +290,12 @@ const BACKDROP_MANIFEST = SCENE_IDS.map((moodId) => ({
 
 const ALL_ITEMS = [...PAGE_MANIFEST, ...SCENE_MANIFEST, ...BACKDROP_MANIFEST];
 
+// Preserve filenames for callers that explicitly request the previous ID.
+if (onlySet?.has("vapor-ra")) {
+  const vlint = PAGE_MANIFEST.find((item) => item.id === "vapor-vlint");
+  ALL_ITEMS.push({ ...vlint, id: "vapor-ra" });
+}
+
 const targets = ALL_ITEMS.filter((item) => {
   if (groupArg && item.group !== groupArg) return false;
   if (onlySet && !onlySet.has(item.id)) return false;
@@ -306,6 +305,16 @@ const targets = ALL_ITEMS.filter((item) => {
 if (!targets.length) {
   throw new Error(`No matching OG targets (group=${groupArg}, only=${onlyArg})`);
 }
+
+// List the exact manifest entries without requiring Remotion or a browser.
+if (process.argv.includes("--list")) {
+  await new Promise((done) => process.stdout.write(JSON.stringify(targets, null, 2) + "\n", done));
+  process.exit(0);
+}
+
+const { bundle } = await import("@remotion/bundler");
+const { renderMedia, renderStill, selectComposition } = await import("@remotion/renderer");
+mkdirSync(outDir, { recursive: true });
 
 const t0 = Date.now();
 console.log(`[render-og] Bundling Remotion project once (${targets.length} target(s))...`);
