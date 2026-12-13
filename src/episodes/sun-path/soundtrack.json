@@ -1,0 +1,35 @@
+{
+  "episode": "sun-path",
+  "title": "The-Fan",
+  "settings": "key=D/auto=off/seed=1951/human=11/space=hall.decay53/echo=8d.fb18/master=tape12.glue22",
+  "parts": [
+    "wire:nylon.lp2550.pan-16.rev38.dly12.vol-2",
+    "air:glass.lp1270.pan9.rev44.vol-6",
+    "flicker:harp.lp2920.rev37.pan22.dly8.vol-4",
+    "bow:viola.lp1280.rev42.pan-8.vol-6",
+    "root:ubass.lp440.rev21.vol-5"
+  ],
+  "speechLufs": -16.35,
+  "bedLufs": -32.8,
+  "liftDb": 7,
+  "stations": {
+    "mirror": {
+      "tempo": 69,
+      "music": "chords:Dmaj9,Gmaj7,Em9,A;wire:D3---A3--,G3--.D4--,E3---B3--,A3---....;flicker:..Fs4---E4-.,..B4---A4-.,.,.;air:o,o,x,.;root:D2,G2,E2,A2"
+    },
+    "tilt": {
+      "tempo": 82,
+      "music": "chords:Em7,A7,Dmaj7;wire:E3--B3--..,A3-.E4----,D3---....;flicker:..G4----..,...A4----.,..Fs4---E4-.;root:E2,A2,D2",
+      "levelDb": -1
+    },
+    "glitter": {
+      "tempo": 78,
+      "music": "chords:Gmaj7,A6,Dmaj9,Bm7,Em7,A;wire:G3--D4--..,A3-.E4--..,D3---Fs3---,B3---....,G3--B3---.,E3--.A3---;flicker:..B4---A4-.,.,.Fs4---E4--.,..D4---B3-.,.,..A4------;air:o,x,o,o,o,x;root:G2,A2,Fs2,B2,E2,A2;bow:D4,.,A3,B3,.,Cs4"
+    },
+    "measure": {
+      "tempo": 73,
+      "music": "chords:Dmaj9,Em7,Gmaj7,A6,Bm7,Gmaj7,Dadd9,D;wire:D3---A3--,E3--B3--..,G3---B3--,A3-.E4--..,B3---D4--,G3---....,D3+A3+E4-------,.;flicker:..Fs4---E4-.,..G4---Fs4-.,.,...A4----.,..D4---B3-.,.,..Fs4---E4-.,D4-------;air:o,o,o,o,x,x,o,.;root:D2,E2,G2,A2,B2,G2,D2,.;bow:A3,G3,D4,E4,Fs4,D4,A3,."
+    }
+  },
+  "examples": []
+}

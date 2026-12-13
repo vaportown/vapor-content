@@ -45,6 +45,6 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - name: Check the cues, generated captions, example code, and card footers
+      - name: Check episode sources, captions, score timing, frame exports, and browser selection
         working-directory: content
-        run: node --test scripts/review-content.mjs
+        run: node --test scripts/review-content.mjs scripts/*.test.mjs

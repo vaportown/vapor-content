@@ -11,6 +11,12 @@
     "evidence": "Vapor 4a06517 LICENSE lines 3 to 5 give FSL-1.1-MIT. Rendered both social cards from vapor-content b78f44f. Inspected each PNG and the first, middle, and last frames of both six-second videos. All four footers matched. OCR confirmed the abbreviation across 360 frames after rechecking two ambiguous readings separately.",
     "fingerprint": "81d9be24d43298113767a10ab04c8d872ce90233cb4e4f4c7d7fc125af25771e"
   },
+  "shtuka.archive": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Alpöge’s December 7 archive has SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796. Its 41 Lean filenames match archive.json, and each file contains the recorded theorem line exactly once. The six opening cues, generated words, and audio agree. Frames 57, 260, 537, and 651 show the count, theorem with sorry, open proofs, and archive name.",
+    "fingerprint": "e012bd3c105afc975ba6c86ada16942d9bc7eb918dd9789adfa797201a0fd833"
+  },
   "tla101.pool.acquire": {
     "assessment": "supported",
     "date": "2026-12-13",

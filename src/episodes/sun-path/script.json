@@ -1,0 +1,132 @@
+{
+  "episode": "sun-path",
+  "title": "Why the sun draws a path on water",
+  "fps": 30,
+  "stations": [
+    {
+      "id": "mirror",
+      "pause_before": 0.48,
+      "preview": {
+        "cue": "circle",
+        "offset": 0.71
+      },
+      "cues": [
+        {
+          "id": "round",
+          "display": "The sun is round.\nSo why does its reflection\nstretch all the way across the sea?",
+          "pause_after": 0.62,
+          "speed": 0.94
+        },
+        {
+          "id": "flatten",
+          "display": "Let's flatten the water.",
+          "pause_after": 1.07
+        },
+        {
+          "id": "circle",
+          "display": "There's the circle.",
+          "pause_after": 1.44,
+          "speed": 0.91
+        }
+      ]
+    },
+    {
+      "id": "tilt",
+      "pause_before": 0.14,
+      "preview": {
+        "cue": "twice",
+        "offset": 1.09
+      },
+      "cues": [
+        {
+          "id": "mirror",
+          "display": "Think of one tiny patch of water\nas a mirror.",
+          "pause_after": 0.43,
+          "speed": 0.94
+        },
+        {
+          "id": "tilt",
+          "display": "I'll tilt it by ten degrees.\nWatch the reflected ray.",
+          "pause_after": 0.59
+        },
+        {
+          "id": "twice",
+          "display": "It turns through twenty.",
+          "pause_after": 1.15,
+          "speed": 0.94
+        }
+      ]
+    },
+    {
+      "id": "glitter",
+      "pause_before": 0.1,
+      "preview": {
+        "cue": "low",
+        "offset": 3.28
+      },
+      "cues": [
+        {
+          "id": "ripples",
+          "display": "Put the ripples back.",
+          "pause_after": 0.78
+        },
+        {
+          "id": "glint",
+          "display": "Each flash is a patch with just the right tilt to bounce sunlight into your eye.",
+          "pause_after": 0.53,
+          "speed": 0.94
+        },
+        {
+          "id": "path",
+          "display": "The flashes come and go.\nTogether they make a path.",
+          "pause_after": 0.52
+        },
+        {
+          "id": "low",
+          "display": "As the sun drops lower,\nthe path gets narrower.",
+          "pause_after": 1.25,
+          "speed": 0.92
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "pause_before": 0.17,
+      "preview": {
+        "cue": "end",
+        "offset": 2.72
+      },
+      "cues": [
+        {
+          "id": "flight",
+          "display": "In the 1950s, two oceanographers flew over the Pacific near Hawaii.",
+          "speak": "In the nineteen fifties, two oceanographers flew over the Pacific near Hawaii.",
+          "pause_after": 0.4
+        },
+        {
+          "id": "camera",
+          "display": "Charles Cox and Walter Munk photographed the glitter.",
+          "speak": "Charles Cox and Walter Monk photographed the glitter.",
+          "pause_after": 0.64
+        },
+        {
+          "id": "density",
+          "display": "From the brightness of each part\nof a photograph, they could tell\nhow often the water tilted each way.",
+          "pause_after": 0.49,
+          "speed": 0.94
+        },
+        {
+          "id": "wind",
+          "display": "They repeated the experiment\nin different winds.",
+          "pause_after": 0.52
+        },
+        {
+          "id": "end",
+          "display": "The stronger the wind,\nthe wider the range of tilts.",
+          "pause_after": 3.44,
+          "speed": 0.923
+        }
+      ]
+    }
+  ]
+}

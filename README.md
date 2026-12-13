@@ -1,13 +1,68 @@
 # vapor-content
 
-Open-source **Spatial Canvas video engine**, agent skill, and episode library for [Vapor Town](https://vapor.town) engineering explainers.
+Make a narrated explainer with a local voice, original score, and animated diagrams. Remotion draws each shot from the recorded words and the score. Start with the [production guide](skills/vapor-video-explainer/SKILL.md) or inspect a finished edit with Node 24.
 
-Built on **Remotion 4**, **React 19**, **TypeScript**, **Three.js / GLSL WebGL2**, self-hosted **OpenMono Nerd** typography, **Wikimedia Commons** documentary media, and on-device **Qwen3-TTS 1.7B + `mlx-whisper`** narration on Apple Silicon.
+```sh
+npm run check-film -- --episode=sun-path --metadata-only
+node scripts/scene-frame.mjs 555 --forum --episode=sun-path
+```
 
-## Core Engine (`src/engine/`)
+The metadata check reads the tracked script, recording times, references, and score. It runs without dependencies, audio, or a GPU.
+
+## Find a graphic
+
+Search the [Vapor studies](src/engine/studies/catalog.ts) by subject, material, or movement. The search also finds source and preview links for 653 [GLSL studies](https://github.com/gokayfem/glsl-studies), 347 showcases, 22 [Shader Skills guides](https://github.com/gokayfem/shader-skills/tree/main/skills/shader-art-coding), and [Cloud Lab](https://github.com/lovisdotio/cloud-lab). Node 24 runs the search offline.
+
+```sh
+npm run graphics -- cloud
+npm run graphics -- --kind=guide water
+npm run --silent graphics -- --kind=vapor brass --json
+```
+
+After `npm ci`, make an offline viewer with `npm run graphics -- --gallery`. Open `out/VaporGraphics.html` and inspect the nine posters. Add `--motion` to render `out/VaporStudies-16x9.mp4` and embed the clips in the viewer. Scrub a clip, copy the exact still command, or copy the React component. Only the Vapor studies render locally. The other collections open at their sources.
+
+```sh
+npm run graphics -- --render=night-tide --at=2.3
+npm run graphics -- --render=sea-fan --alpha
+# Inspect the PNG on a light and a dark background before rendering the clip.
+npm run graphics -- --render=sea-fan --alpha --motion
+```
+
+Stills go to `out/stills/` and clips go to `out/`. Time starts at zero in each study. Fields fill the frame. Figures and the closing mark support transparent PNG and ProRes 4444 MOV with `--alpha`. Omit it for a PNG or H.264 MP4 on the gallery background. See [the drawing guide](skills/vapor-video-explainer/GRAPHICS.md) for placement, lighting, and new studies.
+
+## Render a film
+
+Use Node 24 or later, npm, Git, FFmpeg with libx264 and ffprobe, uv, and Apple Silicon for local MLX narration. The first run fetches the voice models, a reference recording, and Remotion’s versioned Chrome for Testing. Use a machine with WebGL 2 support.
+
+```sh
+npm ci
+npm run narrate -- --episode=sun-path
+npm run score -- --episode=sun-path
+npm run typecheck
+npm run check-film -- --episode=sun-path
+npm run render -- --episode=sun-path --stills-only --frames=0,210,555,921
+```
+
+Listen to the recording and mix in `public/audio/`. Inspect each station PNG under `out/stills/`. The extra frame numbers are zero-based. For a retake, run `npm run narrate -- --episode=sun-path --audition=twice --take=2`. Listen in `out/takes/sun-path/`. Set the chosen take on that cue in `script.json`, then rerun narration, scoring, and stills.
+
+```sh
+npm run render -- --episode=sun-path --videos-only
+npm run check-film -- --episode=sun-path --video
+```
+
+Open `out/SunPath-16x9.mp4`. The player can jump between chapters. The matching `.en.vtt` and `.notes.md` files carry the timed captions, sources, and credits. The video check decodes the picture and soundtrack, compares previews and audio with the edit, measures loudness and peak, and flags low caption contrast and single-frame flashes. Inspect flagged frames and their neighbours.
+
+## Engine modules
 
 | Module | Role |
 | :--- | :--- |
+| `EditorialFilm.tsx` and `edit.ts` | Bind a scored film to its station, cue, and word times, including repeated words |
+| `AsciiFluidBackdrop.tsx` and `sky/` | Light a procedural cloud volume, reflect it in animated water, and add optional ASCII, glints, and ripples |
+| `studies/Study.tsx` | Mount a named figure, field, or closing mark on the local shot clock |
+| `DepthAsciiStage.tsx` | Render an image pair or generate colour and depth together with parallax and an OpenMono glyph atlas |
+| `Scene.tsx`, `Plot.tsx`, and `SplitEditorialScene.tsx` | Position layers, trace curves, and pair a subject with a short line of type |
+| `TerminalCaptions.tsx` | Keep a clause in view while the spoken word changes colour |
+| `sound.ts` and `shore.ts` | Reserve speech intervals, schedule listening examples, tie surf to words, and measure stereo energy per frame |
 | `SpatialCamera.tsx` | Continuous 2D infinite canvas with damped spring camera pans, transit pull-back zoom, and ambient mood interpolation |
 | `LivingDotField.tsx` | Custom GLSL WebGL2 micro-LED dot-matrix shader (oozing FBM pools, counter-rotating spiral interference, aurora sweeps, narrative-synced ripples) |
 | `TemporalCaptions.tsx` | Top-anchored **Temporal Focus Ribbon** captions with 2-word parafoveal preview horizon and exact monospace `ch`-calibrated sliding focus underline |
@@ -16,22 +71,31 @@ Built on **Remotion 4**, **React 19**, **TypeScript**, **Three.js / GLSL WebGL2*
 | `StateSpace3D.tsx` | Deterministic Three.js WebGL 3D state-space lattice with 3D-projected vector HUD labels |
 | `timing.ts` | Spoken-word timestamp lookup (`getStationStart`, `getWordTime`) locking every visual beat to the exact spoken syllable |
 
-## Episodes (`src/episodes/`)
+## Episodes
+
+- [sun-path](src/episodes/sun-path/) follows a reflected ray from a tilted mirror to a moving sea. Use this four-chapter example for the next scored film.
+- [absolute-shtuka](src/episodes/absolute-shtuka/) opens a Lean archive, works through a numerical example of abc, and plays three audible components of a chord. The viewing notes distinguish public statements, diagrams, and hypotheses.
+- [atmosphere](src/engine/AtmosphereStudy.tsx) is a silent 14-second lighting study. Run `npm run render -- --episode=atmosphere --stills-only --frames=0,84,300`, inspect the images, then render with `--videos-only`. The procedural sky draws inspiration from [Cloud Lab](https://github.com/lovisdotio/cloud-lab).
+
+### Spatial tours
 
 1. **`tla101`** (`TLA-101-Comprehensive-16x9`) introduces TLA+ with an abbreviated example from `vapor/specs/PoolLease.tla`. It follows a state transition, explores the state space in 3D, and shows how CI validates traces.
 
 2. **`ocean-sim`** (`OceanSim-DeepDive-16x9`) — Deep dive into how `vapor.town` simulates a live diurnal 3D Pacific ocean in the browser: history (Gerstner 1802 → Cox & Munk 1954 → Tessendorf 1999), GPU vertex/fragment shaders, live real-time GLSL WebGL2 ocean visualizer morphing across height/normals/Fresnel/beauty passes, real `water-foundation.ts` & `ocean-deck.ts` GLSL code, and high-level + low-level GPU optimization techniques.
 
-## Quick Start
+3. **`synth-101`** (`Synth101-DeepDive-16x9`) explores sound synthesis.
+
+To render the ocean tour, fetch its documentary media first.
 
 ```sh
-npm install
 npm run fetch-media -- --episode=ocean-sim
 npm run narrate -- --episode=ocean-sim
-npm run render -- --episode=ocean-sim --composition=OceanSim-DeepDive-16x9
+npm run render -- --episode=ocean-sim --stills-only
+# Inspect the station PNGs before exporting.
+npm run render -- --episode=ocean-sim --videos-only
 ```
 
-Interactive preview in Remotion Studio:
+Preview the compositions in Remotion Studio.
 
 ```sh
 npm run studio
@@ -48,13 +112,13 @@ cumulus check --repo vapor=../vapor --require-reviews --summary
 cumulus test --repo vapor=../vapor
 ```
 
-## Agent Skill
+## Author a film
 
-Reusable authoring instructions live in [skills/vapor-video-explainer/SKILL.md](skills/vapor-video-explainer/SKILL.md) and [AGENTS.md](AGENTS.md).
+Follow [the production guide](skills/vapor-video-explainer/SKILL.md) for script structure, source review, performance, composition, lighting, and export. Register the new film in [catalog.ts](src/episodes/catalog.ts) and [Root.tsx](src/Root.tsx). The [repository checks](AGENTS.md) cover every registered film.
 
 ## License
 
-[FSL-1.1-MIT](LICENSE) · Self-hosted `OpenMono Nerd` fonts under SIL OFL 1.1 (`public/fonts/OFL.txt`).
+[FSL-1.1-MIT](LICENSE). The self-hosted typefaces include the [OpenMono Nerd license](public/fonts/OFL.txt) and [Newsreader license](public/fonts/newsreader/OFL.txt). Each scored film credits its audio, reference recording, and visual sources in `sources.json` and the exported notes.
 
 ## Inspect a diagram frame
 

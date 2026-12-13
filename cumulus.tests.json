@@ -1,6 +1,132 @@
 {
   "version": 1,
   "cases": {
+    "archive.files": {
+      "path": "src/episodes/absolute-shtuka/archive.json",
+      "before": "\"ZilberPinkHeights.lean\"",
+      "after": "\"ZilberPinkHeights.lean\", \"Another.lean\"",
+      "expect": ["shtuka.archive"],
+      "expectBroken": []
+    },
+    "archive.proof": {
+      "path": "src/episodes/absolute-shtuka/archive.json",
+      "before": "Statement := sorry",
+      "after": "Statement := by decide",
+      "expect": ["shtuka.archive"],
+      "expectBroken": []
+    },
+    "archive.indent": {
+      "path": "src/episodes/absolute-shtuka/archive.json",
+      "before": "\"files\": [",
+      "after": "\"files\":[",
+      "expect": [],
+      "expectBroken": []
+    },
+    "archive.station": {
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "\"id\": \"archive\"",
+      "after": "\"id\": \"titles\"",
+      "expect": ["shtuka.archive"],
+      "expectBroken": ["shtuka.archive"]
+    },
+    "archive.cue": {
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "\"id\": \"sorry\"",
+      "after": "\"id\": \"placeholder\"",
+      "expect": ["shtuka.archive"],
+      "expectBroken": ["shtuka.archive"]
+    },
+    "archive.next": {
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "\"id\": \"six\"",
+      "after": "\"id\": \"question-six\"",
+      "expect": [],
+      "expectBroken": []
+    },
+    "archive.phrase": {
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "before": "\"stationId\": \"archive\",\n      \"id\": \"sorry\"",
+      "after": "\"stationId\": \"six\",\n      \"id\": \"sorry\"",
+      "expect": ["shtuka.archive"],
+      "expectBroken": ["shtuka.archive"]
+    },
+    "archive.identity": {
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "before": "\"id\": \"sorry\"",
+      "after": "\"id\": \"placeholder\"",
+      "expect": ["shtuka.archive"],
+      "expectBroken": ["shtuka.archive"]
+    },
+    "archive.neighbor": {
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "before": "\"id\": \"six\"",
+      "after": "\"id\": \"question-six\"",
+      "expect": [],
+      "expectBroken": []
+    },
+    "archive.caption": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "\"display\": \"All 41 files do it.",
+      "after": "\"display\": \"Only some of the 41 files do it.",
+      "expect": ["shtuka.archive"]
+    },
+    "archive.voice": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "\"speak\": \"All forty-one files do it.",
+      "after": "\"speak\": \"Only some of the forty-one files do it.",
+      "expect": ["shtuka.archive"]
+    },
+    "archive.pause": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "\"pause_before\": 0.42",
+      "after": "\"pause_before\": 0.8",
+      "expect": []
+    },
+    "archive.transcript": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "before": "\"text\": \"All 41 files do it.",
+      "after": "\"text\": \"Only some of the 41 files do it.",
+      "expect": ["shtuka.archive"]
+    },
+    "archive.word": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "before": "\n          \"text\": \"Sorry.\"",
+      "after": "\n          \"text\": \"Almost Sorry.\"",
+      "expect": ["shtuka.archive"]
+    },
+    "archive.text-identity": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "before": "\"id\": \"sorry\"",
+      "after": "\"id\": \"placeholder\"",
+      "expect": []
+    },
+    "archive.screen": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/Archive.tsx",
+      "before": ">sorry</span>",
+      "after": ">done</span>",
+      "expect": ["shtuka.archive"]
+    },
+    "archive.slice": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/Archive.tsx",
+      "before": "archive.theorem.slice(7, -5)",
+      "after": "archive.theorem.slice(7, -6)",
+      "expect": ["shtuka.archive"]
+    },
+    "archive.scroll": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/Archive.tsx",
+      "before": "const scroll = 5 + 30",
+      "after": "const scroll = 6 + 30",
+      "expect": []
+    },
     "guide.minimum": {
       "kind": "document",
       "path": "README.md",

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { continueRender, delayRender, staticFile } from "remotion";
+import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
 
 const FONT_SPECS = [
   {
@@ -26,7 +26,7 @@ const FONT_SPECS = [
 
 let loadedPromise: Promise<void> | null = null;
 
-function ensureOpenMonoNerdLoaded(): Promise<void> {
+export function ensureOpenMonoNerdLoaded(): Promise<void> {
   if (typeof document === "undefined" || typeof FontFace === "undefined") {
     return Promise.resolve();
   }
@@ -61,9 +61,23 @@ export function useVaporFonts(): void {
     const handle = delayRender("Loading OpenMono Nerd WOFF2 faces");
     ensureOpenMonoNerdLoaded()
       .then(() => continueRender(handle))
-      .catch((err) => {
-        console.error("Failed to load OpenMono Nerd fonts:", err);
-        continueRender(handle);
+      .catch(cancelRender);
+  }, []);
+}
+
+let displayReady: Promise<void> | undefined;
+
+export function useFilmFonts() {
+  useVaporFonts();
+  useEffect(() => {
+    const handle = delayRender("Loading Newsreader");
+    displayReady ??= Promise.all(["normal", "italic"].map(async style => {
+      const src = staticFile("fonts/newsreader/Newsreader-" + style + "-latin.woff2");
+      const face = new FontFace("Newsreader", "url(" + src + ") format('woff2')", {
+        style, weight: "200 800",
       });
+      document.fonts.add(await face.load());
+    })).then(() => document.fonts.ready).then(() => undefined);
+    displayReady.then(() => continueRender(handle)).catch(cancelRender);
   }, []);
 }

@@ -1,0 +1,275 @@
+{
+  "reviewed": "2026-12-13",
+  "storySha256": "94d3b8573bcd7e15036e377f1dfb26197be6c0e03c47c083a9f49c5b6a696a62",
+  "chapters": {
+    "archive": "Where the proof should go",
+    "six": "The missing sixth item",
+    "sum": "Why three plus 125 is unusual",
+    "curve": "Seeing a factor",
+    "threads": "A shtuka with two legs",
+    "primes": "One clock for each prime",
+    "routes": "Two routes to abc?",
+    "sound": "What’s inside a chord?",
+    "coda": "Who borrows the idea next?"
+  },
+  "references": {
+    "archive": [
+      "Alpöge’s statement archive (download)",
+      "https://alpo.ge/statements_only.tar.gz"
+    ],
+    "lean": [
+      "Lean reference on sorry",
+      "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference"
+    ],
+    "list": [
+      "The announcement and a guide to the 41 files, hosted by Michael Rubinstein",
+      "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/"
+    ],
+    "report": [
+      "Quanta’s account of the December 7 announcement",
+      "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/"
+    ],
+    "history": [
+      "OpenAI’s December 12 release history",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026"
+    ],
+    "paper": [
+      "The abc manuscript, introduction",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3200"
+    ],
+    "abc": [
+      "Robert Benedetto’s introduction to abc, especially pages 11 and 12",
+      "https://rlbenedetto.people.amherst.edu/talks/abc_intro18.pdf#page=11"
+    ],
+    "curves": [
+      "Peter Scholze and Jared Weinstein, Berkeley Lectures on p-adic Geometry, lecture 1",
+      "https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=11"
+    ],
+    "local": [
+      "Scholze and Weinstein on mixed characteristic, lectures 11 and 12",
+      "https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=100"
+    ],
+    "answer": [
+      "Peter Scholze’s MathOverflow answer and December 12 edit",
+      "https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe#519575"
+    ],
+    "fourier": [
+      "MIT on the discrete Fourier transform",
+      "https://news.mit.edu/2009/explained-fourier"
+    ]
+  },
+  "notes": [
+    {
+      "kind": "record",
+      "cues": [
+        "files",
+        "word",
+        "sorry",
+        "lean",
+        "same",
+        "name"
+      ],
+      "references": [
+        "archive",
+        "lean",
+        "list"
+      ],
+      "text": "Each of the 41 Lean files contains the same proof placeholder. The count describes this download. A blank in a file tells us nothing about what its authors may have proved elsewhere."
+    },
+    {
+      "kind": "report",
+      "cues": [
+        "date",
+        "findings",
+        "gap",
+        "title"
+      ],
+      "references": [
+        "list",
+        "report",
+        "archive"
+      ],
+      "text": "Alpöge credited a colleague and Claude. The eight entries are subjects in his announcement. Entry six, a proposed definition, has no accompanying file. The looping strands introduce that question."
+    },
+    {
+      "kind": "question",
+      "cues": [
+        "lead",
+        "question"
+      ],
+      "references": [
+        "history",
+        "list"
+      ],
+      "text": "Two public releases discuss some of the same problems. Did both mention a shtuka?"
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "example",
+        "add",
+        "primes",
+        "fives",
+        "twos",
+        "once",
+        "beat",
+        "abc",
+        "repeat"
+      ],
+      "references": [
+        "abc"
+      ],
+      "text": "Three, five cubed, and two to the seventh give three distinct primes. Their product is 30. Doubling the equation keeps the product at 30 and gives every term a common factor of two."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "rule",
+        "power",
+        "finite"
+      ],
+      "references": [
+        "abc",
+        "paper"
+      ],
+      "text": "For each fixed exponent greater than one, abc predicts finitely many coprime positive triples with a + b = c and c greater than the product of the distinct prime factors of abc raised to that exponent. The example at 1.01 is one such exception."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "visible",
+        "algebra",
+        "split",
+        "zero",
+        "cross",
+        "address"
+      ],
+      "references": [
+        "abc"
+      ],
+      "text": "The polynomial analogue is the Mason–Stothers theorem over the complex numbers. The graph of x² − 1 illustrates its two distinct roots. Repeated roots and nonreal roots need more care. Giving each prime an address is an analogy."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "drinfeld",
+        "bundle",
+        "copy",
+        "match",
+        "legs",
+        "family"
+      ],
+      "references": [
+        "curves"
+      ],
+      "text": "The threads represent a vector bundle. In the picture of a shtuka over a curve, a Frobenius pullback agrees with it by an isomorphism away from marked legs. Frobenius acts on the parameter space here. Moving the legs varies the data in a family."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "why",
+        "translation"
+      ],
+      "references": [
+        "curves"
+      ],
+      "text": "The permutations sketch Galois actions. The waves suggest automorphic forms. In the function field case Drinfeld proved the correspondence for GL₂ and Laurent Lafforgue for general GLₙ. The animation illustrates the two sides."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "return",
+        "clock",
+        "seven",
+        "different"
+      ],
+      "references": [
+        "curves",
+        "local"
+      ],
+      "text": "Four plus one is zero modulo five and five modulo seven. These clocks illustrate changing residue characteristics. A local mixed-characteristic shtuka at a fixed prime involves much more data."
+    },
+    {
+      "kind": "caution",
+      "cues": [
+        "all",
+        "scholze",
+        "caution"
+      ],
+      "references": [
+        "answer"
+      ],
+      "text": "Scholze relates the name to a hypothetical shtuka over Spec ℤ. He distinguishes that interpretation from the unknown role of the announced key definition. The armillary sphere illustrates the goal of one construction across the primes. Each of its eight rings has a prime number of major divisions, from five to twenty-nine."
+    },
+    {
+      "kind": "report",
+      "cues": [
+        "second",
+        "back",
+        "grids",
+        "travel"
+      ],
+      "references": [
+        "paper",
+        "history"
+      ],
+      "text": "OpenAI traces its number theory work to tensor geometry used in studying algorithms, including matrix multiplication. The two-by-two product shows the operation whose cost is at issue."
+    },
+    {
+      "kind": "caution",
+      "cues": [
+        "read",
+        "answer",
+        "borrow"
+      ],
+      "references": [
+        "answer",
+        "list",
+        "history"
+      ],
+      "text": "Scholze reported seeing no mention of shtukas in the OpenAI papers. The comparison concerns the public material available on the review date. It leaves private methods and the validity of the claims open."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "listen",
+        "air",
+        "together"
+      ],
+      "references": [
+        "fourier"
+      ],
+      "text": "The chord adds sine waves at 220, 275, and 330 Hz. The graph shows a 36.36 millisecond window with the phase slowed for viewing. Each highlighted tone follows its interval in the recording."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "fourier",
+        "hear",
+        "outside"
+      ],
+      "references": [
+        "fourier"
+      ],
+      "text": "Fourier’s work on heat used sums of waves. A discrete Fourier transform can identify frequency components in sampled audio."
+    },
+    {
+      "kind": "hypothesis",
+      "cues": [
+        "explosion",
+        "hypothesis",
+        "test",
+        "testai",
+        "next"
+      ],
+      "references": [],
+      "text": "The last sequence imagines a future publication, a search for matching hypotheses, and a second proof. The branching paths illustrate the question. They carry no forecast or count of discoveries."
+    }
+  ],
+  "credits": [
+    "Qwen3-TTS generated the narration locally using a Southern English reference, speaker 4310, from [OpenSLR 83](https://openslr.org/83/) via [English Dialects](https://huggingface.co/datasets/ylacombe/english_dialects). Reference recording © 2018, 2019 Google, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Demirsahin, Kjartansson, Gutkin, and Rivera, Open-source Multi-speaker Corpora of the English Accents in the British Isles, LREC 2020.",
+    "Original score rendered with [Vapor Music](https://github.com/vaportown/vapor-music). Filtered noise follows two wave crests during the ocean interlude. The isolated sine tones come from the same frequency and timing data as the diagrams.",
+    "The sky and water are procedural. [Cloud Lab](https://github.com/lovisdotio/cloud-lab) by lovisdotio inspired the cloud study. The film uses its own volume, light transport, and sea shaders.",
+    "Newsreader and OpenMono Nerd are licensed under the SIL Open Font License. The repository includes both font licenses."
+  ]
+}
