@@ -15,6 +15,7 @@ import { renderFilm } from "./film-capture.mjs";
 import { stillsFor } from "./film-previews.mjs";
 import { finishFilm } from "./film-delivery.mjs";
 import { compositions, coverId, coverText, films } from "../src/episodes/catalog.ts";
+import { ringFrames } from "../src/episodes/absolute-shtuka/plate.ts";
 
 const REPO_ROOT = resolve(import.meta.dirname, "..");
 const OUT_DIR = resolve(REPO_ROOT, "out");
@@ -22,7 +23,11 @@ const STILLS_DIR = resolve(OUT_DIR, "stills");
 
 const owners = new Map([...compositions].map(([episode, id]) => [id, episode]));
 
-function checkComposition(episode, id) {
+function checkComposition(episode, id, plate) {
+  if (plate !== undefined &&
+      (episode !== "absolute-shtuka" || id !== films[episode] || plate !== "armillary")) {
+    throw new Error("Use --plate=armillary with the registered absolute-shtuka composition.");
+  }
   const owner = owners.get(id);
   if (owner && episode !== owner) {
     throw new Error("Use --episode=" + owner + " with --composition=" + id + ".");
@@ -35,6 +40,7 @@ export function renderOptions(args) {
     options: {
       episode: { type: "string" },
       composition: { type: "string" },
+      plate: { type: "string" },
       "stills-only": { type: "boolean" },
       "videos-only": { type: "boolean" },
       frames: { type: "string", multiple: true, default: [] },
@@ -45,7 +51,7 @@ export function renderOptions(args) {
   if (!/^[\w-]+$/.test(episode) || !id || !/^[\w-]+$/.test(id)) {
     throw new Error("Supply an episode ID and a registered composition ID with --composition.");
   }
-  checkComposition(episode, id);
+  checkComposition(episode, id, values.plate);
   if (values["videos-only"] && (values["stills-only"] || values.frames.length)) {
     throw new Error("Remove --videos-only to request stills.");
   }
@@ -55,16 +61,17 @@ export function renderOptions(args) {
     }
     return Number(value);
   });
-  return { episode, id, frames, stills: !values["videos-only"], video: !values["stills-only"] };
+  return { episode, id, frames, plate: values.plate, stills: !values["videos-only"], video: !values["stills-only"] };
 }
 
-export async function renderEpisode({ episode, id, frames, stills, video, previews, artwork }) {
-  checkComposition(episode, id);
+export async function renderEpisode({ episode, id, frames, stills, video, previews, artwork, plate }) {
+  checkComposition(episode, id, plate);
+  const stem = plate ? id + "-" + plate + "-cpp" : id;
   const dir = resolve(REPO_ROOT, "src/episodes", episode);
   const path = resolve(dir, "narration.generated.json");
   const scored = Object.hasOwn(films, episode) ||
     ["soundtrack.json", "score.generated.json", "sources.json"].some(file => existsSync(resolve(dir, file)));
-  const film = scored ? readFilm(episode, { audio: video }) : null;
+  const film = scored ? readFilm(episode, { audio: video, edition: stem }) : null;
   for (const warning of film?.warnings ?? []) console.warn("[render]", warning);
   const narration = film?.cut ?? (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null);
   const script = film?.script ?? (narration && JSON.parse(readFileSync(resolve(dir, "script.json"), "utf8")));
@@ -79,8 +86,15 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
       publicDir: resolve(REPO_ROOT, "public"),
       outDir,
     });
+    if (plate) {
+      const { preparePlate } = await import("./native-plate.mjs");
+      const selected = video ? undefined : stillsFor(narration, frames, narration.totalFrames, script).keys();
+      const poses = ringFrames(narration, selected);
+      console.log("[render] Tracing", poses.length, "frames of", plate);
+      await preparePlate({ id: plate, frames: poses, directory: resolve(outDir, "public/plates") });
+    }
     await withRenderBrowser(renderer, REPO_ROOT, async browser => {
-      const options = { ...browser, serveUrl, inputProps: artwork ? { transparent: artwork.alpha } : {} };
+      const options = { ...browser, serveUrl, inputProps: artwork ? { transparent: artwork.alpha } : plate ? { plate } : {} };
       const composition = await renderer.selectComposition({ ...options, id });
       const { durationInFrames, fps } = composition;
       if (narration && (narration.fps !== fps || narration.totalFrames !== durationInFrames)) {
@@ -91,9 +105,9 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
         if (Object.hasOwn(coverText, episode) && id === films[episode]) {
           if (coverText[episode].join(" ") !== script.title) throw new Error("Update the cover title for " + episode);
           const cover = await renderer.selectComposition({ ...options, id: coverId(episode) });
-          const output = resolve(STILLS_DIR, id + "-cover.png");
+          const output = resolve(STILLS_DIR, stem + "-cover.png");
           await renderer.renderStill({ ...options, composition: cover, frame: 0, imageFormat: "png", output });
-          console.log("[render] Cover → out/stills/" + id + "-cover.png");
+          console.log("[render] Cover → out/stills/" + stem + "-cover.png");
         }
         const outputs = previews ?? stillsFor(narration, frames, durationInFrames, script);
         await renderer.renderFrames({
@@ -107,14 +121,14 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
           muted: true,
           onFrameBuffer(buffer, frame) {
             for (const name of outputs.get(frame)) {
-              const file = `${id}-${name}.png`;
+              const file = `${stem}-${name}.png`;
               writeFileSync(resolve(STILLS_DIR, file), buffer);
               console.log(`[render] Frame ${frame} → out/stills/${file}`);
             }
           },
         });
       }
-      const name = artwork ? id + "-" + artwork.name : id;
+      const name = artwork ? id + "-" + artwork.name : stem;
       const destination = resolve(OUT_DIR, name + (artwork?.alpha ? ".mov" : ".mp4"));
       if (video && film) {
         const raw = resolve(outDir, "render.mp4");

@@ -11,11 +11,13 @@ The metadata check reads the tracked script, recording times, references, and sc
 
 ## Find a graphic
 
-Search the [Vapor studies](src/engine/studies/catalog.ts) by subject, material, or movement. The search also finds source and preview links for 653 [GLSL studies](https://github.com/gokayfem/glsl-studies), 347 showcases, 22 [Shader Skills guides](https://github.com/gokayfem/shader-skills/tree/main/skills/shader-art-coding), and [Cloud Lab](https://github.com/lovisdotio/cloud-lab). Node 24 runs the search offline.
+Search the [Vapor studies](src/engine/studies/catalog.ts) by subject, material, or movement. The offline index also covers 653 [GLSL studies](https://github.com/gokayfem/glsl-studies), 347 showcases, 22 [Shader Skills guides](https://github.com/gokayfem/shader-skills/tree/main/skills/shader-art-coding), [Cloud Lab](https://github.com/lovisdotio/cloud-lab), and 630 styles and 15 films from [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles). Node 24 runs the search without installing dependencies.
 
 ```sh
 npm run graphics -- cloud
 npm run graphics -- --kind=guide water
+npm run graphics -- --kind=cpp watch
+npm run graphics -- --kind=film sea
 npm run --silent graphics -- --kind=vapor brass --json
 ```
 
@@ -29,6 +31,17 @@ npm run graphics -- --render=sea-fan --alpha --motion
 ```
 
 Stills go to `out/stills/` and clips go to `out/`. Time starts at zero in each study. Fields fill the frame. Figures and the closing mark support transparent PNG and ProRes 4444 MOV with `--alpha`. Omit it for a PNG or H.264 MP4 on the gallery background. See [the drawing guide](skills/vapor-video-explainer/GRAPHICS.md) for placement, lighting, and new studies.
+
+### Render a camera move in C++
+
+Follow one engraved stone out to the full instrument. These commands compile [the Vapor ray tracer](native/armillary.cpp) with `c++` (C++17 and threads) and encode its frames with FFmpeg. The standalone shot needs neither Chrome nor a GPU. The compiler is optional for other work.
+
+```sh
+npm run graphics -- --render=armillary --cpp --macro --at=0.6
+npm run graphics -- --render=armillary --cpp --macro --motion
+```
+
+Watch `out/VaporStudies-16x9-armillary-cpp-macro.mp4`. Omit `--macro` for the studio camera. Add `--cpp` to the gallery command to compare both with WebGL. See [choosing a renderer](skills/vapor-video-explainer/GRAPHICS.md#choose-a-renderer) for transparent exports and a full episode with a C++ shot.
 
 ## Render a film
 

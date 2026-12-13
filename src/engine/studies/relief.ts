@@ -3,7 +3,8 @@ import { compile } from "../print";
 // A generated plate is a live alternative to loading an image pair.
 // Render colour and depth at once. WebGL and the input image reader
 // share a top-left origin in this pass. White is nearest the camera.
-export function relief(shader: string, width: number, height: number) {
+export function relief(shader: string, width: number, height: number,
+  pose?: (gl: WebGL2RenderingContext, program: WebGLProgram, time: number) => void) {
   return function setup(gl: WebGL2RenderingContext) {
     const program = compile(gl, shader);
     const frame = gl.createFramebuffer();
@@ -32,6 +33,7 @@ export function relief(shader: string, width: number, height: number) {
         gl.viewport(0, 0, width, height);
         gl.uniform1f(gl.getUniformLocation(program, "u_time"), time);
         gl.uniform2f(gl.getUniformLocation(program, "u_res"), width, height);
+        pose?.(gl, program, time);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.useProgram(print);

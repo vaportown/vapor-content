@@ -20,7 +20,7 @@ export const studies = [
     direction: "Start with a mirror. Raise waveMix after the first second and keep the sun fixed. Leave the horizon free of text.",
     tags: "ocean water sun glitter sea pacific optics reflection wave golden hour",
     file: "src/engine/sky/sea.ts",
-    references: ["showcases/examples/example-ocean", "shader-art-coding/water-quality"],
+    references: ["showcases/examples/example-ocean", "shader-art-coding/water-quality", "cpp/98"],
   },
   {
     id: "filaments", title: "A knot of light", format: "figure", seconds: 5, poster: 1.7,
@@ -34,9 +34,9 @@ export const studies = [
     id: "armillary", title: "Eight prime rings", format: "figure", seconds: 6, poster: 4.9,
     purpose: "Bring separate counting systems into a single instrument.",
     direction: "Each ring has a prime number of major divisions. Use a clock diagram for the arithmetic. Leave the brass and enamel for the synthesis.",
-    tags: "math arithmetic brass metal orbit astronomy globe prime instrument depth map parallax clock mechanical engraving ascii",
+    tags: "math arithmetic brass metal orbit astronomy globe prime instrument depth map parallax clock mechanical engraving ascii C++ macro lens",
     file: "src/engine/studies/armillary.ts",
-    references: ["showcases/examples/example-patinated-brass", "metals/07_engine_turned_perlon_guilloche", "shader-art-coding/material-sampling"],
+    references: ["cpp/613", "cpp/1", "showcases/examples/example-patinated-brass", "metals/07_engine_turned_perlon_guilloche", "shader-art-coding/material-sampling"],
   },
   {
     id: "cloudbank", title: "Cloud in profile", format: "field", seconds: 6, poster: 2.8,
@@ -68,7 +68,7 @@ export const studies = [
     direction: "The first ripple starts at 0.55 seconds. Set hold and focus in AsciiFluidBackdrop when placing type on the water.",
     tags: "vapor cloud ocean pacific sky water wave swell weather sea dusk night ripple ascii atmospheric terminal glyph reflection",
     file: "src/engine/AsciiFluidBackdrop.tsx",
-    references: ["liquids/02_expanding_capillary_wave_packet", "fluids/09_two_wave_sources_in_a_basin", "shader-art-coding/noise-use-cases"],
+    references: ["liquids/02_expanding_capillary_wave_packet", "fluids/09_two_wave_sources_in_a_basin", "cpp/503", "shader-art-coding/noise-use-cases"],
   },
   {
     id: "jelly", title: "Glass bell", format: "figure", seconds: 6, poster: 2.6,
@@ -90,6 +90,7 @@ export const studies = [
 
 export type StudyId = typeof studies[number]["id"];
 export const studyFps = 30;
+export const macroPoster = .6;
 let end = 0;
 export const studyShots = studies.map(entry => {
   const start = end;

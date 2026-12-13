@@ -87,6 +87,55 @@ The gallery embeds the type, stills, and optional 960 × 540 motion previews for
 
 Use the original PNG under `out/stills/` for a still. For motion, use the H.264 MP4 under `out/` or export a figure or the mark with `--alpha` for a ProRes 4444 MOV. Allow disk space for the latter. Composite a frame over both a dark and a light colour. Check the recesses in the brass, thin strands, and distant particles. A solid black rectangle, fringe, or loss of faint detail means the alpha needs work. Full-frame fields always include their sky and water.
 
+## Choose a renderer
+
+Make the choice on a pair of frames, one at reading size and one at the closest approach. Keep the camera, time, and subject pose fixed while comparing treatments.
+
+| What must the viewer see? | Start with | What to check |
+| --- | --- | --- |
+| A precise count, label, or changing equation | React, SVG, or Canvas | Match the number to data and keep type out of textures. |
+| A surface that follows an edit, light, or a new word time | WebGL or Three.js | Scrub both ways. Check the silhouette and the speed of highlights. |
+| A reflection inside another object, a change of focus, or an isolated shot on a CPU host | C++ and FFmpeg | Trace a few full-size frames. Inspect edges, highlights, lens blur, and cost per second of footage. |
+| A film with narration, moving type, and one expensive object | C++ cutout in the Remotion edit | Compare the first and last visible frames and one frame at the middle of the move. Check the full edit with its final audio. |
+
+Use standalone C++ for a continuous shot that owns its camera and has no need for the browser. It can carry a silent film. For a sequence with dialogue or changing graphics, preserve the editorial clock. Measure wall time and optical detail on the target machine. A wider aperture, more coverage samples, and a larger subject can make two six-second shots cost very different amounts.
+
+### Compare the rings
+
+The live relief and C++ ray tracer read [one pose](../../src/engine/studies/rings.ts) per time sample. The studio views agree on the eight radii, axes, spin, and major divisions. The live shader adds glyphs and depth displacement. The CPU traces the inlay, a reflected ray, and partial pixel coverage. The close-up tracks a stone on the outer ring through a sampled aperture, then pulls back to the studio camera. Both C++ views meet at 4.59 seconds.
+
+```sh
+npm run graphics -- --render=armillary --at=4.9
+npm run graphics -- --render=armillary --cpp --at=4.9
+npm run graphics -- --render=armillary --cpp --macro --at=0.6
+npm run graphics -- --render=armillary --cpp --alpha
+npm run graphics -- --gallery --cpp
+# Inspect the cutout on paper and ink. Inspect all the posters.
+npm run graphics -- --render=armillary --cpp --alpha --motion
+npm run graphics -- --gallery --cpp --motion
+```
+
+Open `out/VaporGraphics.html#armillary`. Scrub the instrument, pause, and switch between WebGL and C++ studio. From the poster, C++ close-up jumps to the stone. The copy buttons use the selected view and frame. A transparent export writes a separate PNG or ProRes 4444 clip. For the gallery comparisons and the hybrid film, the browser uses the same setup as any other episode.
+
+### Put a C++ object in the film
+
+Prepare the voice and score for `absolute-shtuka`. Render the alternate edit with its own file stem. The sample frame numbers belong to the checked-in performance. After a retake, pick new samples around the cue named `all`.
+
+```sh
+npm run render -- --episode=absolute-shtuka --plate=armillary --stills-only --frames=6123,6136,6343,6609,6610
+# Inspect each chapter and both ends of the shot.
+npm run render -- --episode=absolute-shtuka --plate=armillary --videos-only
+npm run check-film -- --episode=absolute-shtuka --composition=AbsoluteShtuka-16x9-armillary-cpp --video --review
+```
+
+The [shot plan](../../src/episodes/absolute-shtuka/plate.ts) subtracts the start in seconds from each absolute frame time. Keep the fractional offset when a word lands between frames. The [driver](../../scripts/native-plate.mjs) compiles only the in-tree source and stages 910 × 910 straight-alpha PNGs by absolute frame in a temporary bundle. Stills request only the poses they use. The film requests every visible pose. Remotion reads the images directly, so a seek cannot sample an adjacent frame of a compressed clip. The editor adds the ocean, type, and soundtrack. Omitting `--plate` keeps the live shader and its own output files.
+
+### Read the C++ references
+
+Search `npm run graphics -- --kind=cpp watch` or `npm run graphics -- --kind=film night`. The [film list](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f/films) is useful for camera continuity. The [wet enamel example](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/README.md) and watch photography study 613 informed the material and lens tests. Look up source by the variant in the index. Recipe 613 points to 154a. The recipe number alone cannot locate the source directory. The commands run Vapor code. Inspect a reference, its license, and the film credits before reusing material.
+
+To refresh the [C++ index](../../scripts/cpp-references.mjs), pin a revision and save its full recursive GitHub tree as `tree.json`, `skills/code-to-video-cpp/library/index.sqlite` as `index.sqlite`, and the READMEs from `films/` and `films/night-shift/` as `films.md` and `night-shift.md` in one temporary directory. Compare `scripts/cpp-styles.LICENSE` with the upstream license. Run `node scripts/cpp-references.mjs <directory>`. It verifies the input blobs against the tree, opens SQLite read-only, and checks the paths. Review the diff and run `node --test scripts/graphic-references.test.mjs scripts/graphics.test.mjs scripts/native-plate.test.mjs`.
+
 ## Develop a new study
 
 1. Search the [collection](../../scripts/graphic-references.mjs) before drawing. Browse [GLSL Studies](https://github.com/gokayfem/glsl-studies/tree/1dd7db63d48a661fd8d94471dfb5574ec6803c52) for individual techniques and showcases, [Shader Skills](https://github.com/gokayfem/shader-skills/tree/c6b9cbd0deab5a3ccc1bdc62285e6c07d9669e60/skills/shader-art-coding) for construction guidance, and [Cloud Lab](https://github.com/lovisdotio/cloud-lab/tree/f248776f42401642afb877dee238faee870b957b) for cloud lighting. The index stores paths. Following a source or preview link opens the upstream site. Check each source, license, credits, and third-party notices before using material. Record influences and required credits in the episode’s `sources.json`.

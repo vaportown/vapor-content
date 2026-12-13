@@ -1,9 +1,5 @@
 import { relief } from "./relief";
-
-// The dials converge on one instrument. A primary division on each
-// successive band counts a prime. The model is an illustration, not a
-// proposed construction of a shtuka.
-export const primes = [5, 7, 11, 13, 17, 19, 23, 29] as const;
+import { primes, ringPose, ringSize, ringWidth, ringRim } from "./rings";
 
 const shader = `#version 300 es
 precision highp float;
@@ -15,14 +11,15 @@ uniform vec2 u_res;
 
 const float tau = 6.28318530718;
 const float divisions[8] = float[8](${primes.map(n => n + ".").join(",")});
-const float width = .029, rim = .015;
+const float width = ${ringWidth}, rim = ${ringRim};
 const vec3 eye = vec3(0.,0.,5.);
-float radius(float i) { return .251 + i * .099; }
+uniform vec4 u_pose[8];
+float radius(float i) { return u_pose[int(i)].x; }
 
 // Columns are the radial basis and axle, in world coordinates.
 mat3 basis(float i) {
-  float a = i * .724 - .88 + .083 * u_time;
-  float b = .85 + .53 * sin(i * 1.16 + u_time * (.28 - .018 * i));
+  float a = u_pose[int(i)].y;
+  float b = u_pose[int(i)].z;
   vec3 x = vec3(cos(a), sin(a), 0.);
   vec3 y = vec3(-x.y * cos(b), x.x * cos(b), sin(b));
   return mat3(x,y,cross(x,y));
@@ -43,7 +40,7 @@ void record(inout Hit h, float t, vec3 p, float i, float n, mat3 axes, bool face
   vec3 corner = face ? sign(w) * radial : sign(v) * axes[2];
   float u = face ? w : v;
   N = normalize(N + corner * .87 * smoothstep(.76, 1., abs(u)));
-  float a = atan(p.y,p.x) + i * .84 + u_time * (.092 - i * .027);
+  float a = atan(p.y,p.x) + u_pose[int(i)].w;
   h = Hit(t, i, n, a, u, N, radial, axes[2], face);
 }
 
@@ -157,4 +154,7 @@ void main() {
   colour = vec4(sqrt(c / (.41 + c)), float(h.t < 8. || r < core));
 }`;
 
-export const armillary = relief(shader, 1820, 1820);
+export const armillary = relief(shader, 2 * ringSize, 2 * ringSize, (gl, program, time) => {
+  gl.uniform4fv(gl.getUniformLocation(program, "u_pose[0]"),
+    ringPose(time).flatMap(({ radius, azimuth, tilt, spin }) => [radius, azimuth, tilt, spin]));
+});

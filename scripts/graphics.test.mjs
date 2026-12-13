@@ -6,6 +6,11 @@ import { studyFps, studyFrame, studyLength, studyShots } from "../src/engine/stu
 import { galleryPage } from "./graphic-gallery.mjs";
 import { checkGraphicStream } from "./check-graphic.mjs";
 import { graphicOptions, library, searchGraphics } from "./graphics.mjs";
+import { ringFrames, ringStart } from "../src/episodes/absolute-shtuka/plate.ts";
+import { primes, ringPose } from "../src/engine/studies/rings.ts";
+import { renderOptions } from "./render-episode.mjs";
+import { readFilm } from "./film.mjs";
+import { chapterMetadata, notes } from "./film-delivery.mjs";
 
 const local = library.filter(s => s.kind === "vapor");
 const byId = new Map(library.map(s => [s.id, s]));
@@ -30,7 +35,11 @@ test("a word search returns the renderable matches and keeps precise reference l
   const ids = (...args) => searchGraphics(library, ...args).map(s => s.id);
   assert.deepEqual(ids("CLOUD").slice(0, 2), ["cloudbank", "night-tide"]);
   assert.deepEqual(ids("sea fan"), ["sea-fan"]);
-  assert.deepEqual(ids("brass"), ["armillary", "showcases/examples/example-patinated-brass"]);
+  assert.deepEqual(ids("brass"), ["armillary", "showcases/examples/example-patinated-brass", "cpp/1", "cpp/19", "cpp/315"]);
+  assert.equal(ids("C++ 613")[0], "cpp/613");
+  assert.equal(ids("154a", "cpp")[0], "cpp/613");
+  assert.equal(ids("watch", "cpp").includes("cpp/613"), true);
+  assert.equal(ids("C++ Twelve Steps")[0], "films/twelve-steps-from-the-sea");
   assert.deepEqual(ids("water", "guide"), ["shader-art-coding/water-quality"]);
   assert.equal(ids("cloud-lab")[0], "cloud-lab");
   assert.deepEqual(ids("cloud", "lab"), ["cloud-lab"]);
@@ -85,6 +94,64 @@ test("single clips end on the selected study and keep transparent files separate
   }
 });
 
+test("native rendering is opt-in, with a fixed scene and separate names for every export", () => {
+  for (const args of [["--cpp"], ["--render=armillary", "--macro"], ["--gallery", "--macro", "--cpp"],
+    ["--render=jelly", "--cpp"], ["--render=cpp/613", "--cpp"], ["--render=../armillary", "--cpp"]]) {
+    assert.throws(() => graphicOptions(args));
+  }
+  assert.equal(graphicOptions(["--gallery", "--cpp"]).cpp, true);
+  const base = ["--render=armillary", "--cpp"];
+  for (const macro of [false, true]) for (const alpha of [false, true]) {
+    const flags = [...base, ...(macro ? ["--macro"] : []), ...(alpha ? ["--alpha"] : [])];
+    const name = "armillary-cpp" + (macro ? "-macro" : "") + (alpha ? "-alpha" : "");
+    const { artwork, previews } = graphicOptions([...flags, "--motion"]);
+    assert.equal(artwork.name, name);
+    assert.equal(artwork.macro, macro);
+    assert.equal(artwork.alpha, alpha);
+    assert.deepEqual([...previews.get(artwork.shot.frame)], [name]);
+    const still = graphicOptions([...flags, "--at=0.6"]);
+    assert.deepEqual([...still.previews.get(artwork.shot.start + 18)], [name + "-frame-000018"]);
+  }
+  const plate = "--plate=armillary";
+  const episode = "--episode=absolute-shtuka";
+  for (const args of [[plate], [plate, "--episode=sun-path"], [episode, "--plate=../armillary"],
+    [episode, "--plate="], [plate, episode, "--composition=Other"]]) {
+    assert.throws(() => renderOptions(args));
+  }
+  assert.equal(renderOptions([episode, plate]).plate, "armillary");
+  assert.equal(renderOptions([episode]).plate, undefined);
+});
+
+test("sparse and full exports follow the cue between frames through the last frame of the chapter", () => {
+  const cut = { fps: 30, totalFrames: 600, stations: [{ id: "primes", startSec: 4, endSec: 11 }],
+    phrases: [{ id: "all", stationId: "primes", startSec: 6.249 }] };
+  const plan = ringFrames(cut);
+  const selection = ringFrames(cut, [330, 329, 180, 181, 181]);
+  assert.deepEqual(selection, [plan[0], plan.at(-1)]);
+  assert.equal(selection[0].frame, 181);
+  assert.equal(selection[0].time, 181/30 - (6.249 - .24));
+  assert.equal(selection[1].frame, 329);
+  assert.deepEqual(ringPose(selection[0].time), ringPose(plan[0].time));
+  assert.notDeepEqual(ringPose(selection[0].time), ringPose(0));
+  assert.deepEqual(ringPose(0).map(p => p.n), primes);
+  assert.equal(new Set(primes).size, 8);
+  for (const n of primes) for (let i = 2; i * i <= n; i++) assert(n % i !== 0);
+  cut.phrases[0].stationId = "missing";
+  assert.throws(() => ringStart(cut));
+});
+
+test("the C++ notes credit the lens study without changing the live edit", () => {
+  const edition = "AbsoluteShtuka-16x9-armillary-cpp";
+  const standard = readFilm("absolute-shtuka", { audio: false });
+  const alt = readFilm("absolute-shtuka", { edition, audio: false });
+  assert.deepEqual(standard.cut, alt.cut);
+  assert.deepEqual(standard.score, alt.score);
+  for (const produce of [notes, chapterMetadata]) {
+    assert(!produce(standard).includes("watch study 613"));
+    assert(produce(alt).includes("watch study 613"));
+  }
+});
+
 test("clip checks catch missing alpha, audio, the wrong scale, or a borrowed frame", () => {
   const prores = { codec_name: "prores", profile: "4444", pix_fmt: "yuva444p12le",
     width: 1920, height: 1080, nb_frames: "105", avg_frame_rate: "30/1" };
@@ -109,6 +176,7 @@ test("offline gallery embeds all data, escapes </script>, and compiles without a
   assert.deepEqual(data.library, library);
   assert.equal(data.assets.example, escaped);
   assert.equal(data.fps, studyFps);
+  assert.equal(data.sources.cpp.notice, readFileSync(new URL("./cpp-styles.LICENSE", import.meta.url), "utf8"));
   const index = readFileSync(new URL("../public/fonts/NERD-FONTS.md", import.meta.url), "utf8");
   const files = [...index.matchAll(/licenses\/[a-z0-9-]+\.txt/g)];
   assert(files.length >= 16);
