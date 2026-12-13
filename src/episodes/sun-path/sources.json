@@ -1,0 +1,94 @@
+{
+  "reviewed": "2026-12-13",
+  "storySha256": "51c09bfe7eff14be6a74a5884286ca30f6e4d3ee551448d422d79397ebb5cd1a",
+  "chapters": {
+    "mirror": "One reflection",
+    "tilt": "Tilt a mirror",
+    "glitter": "A path of moving lights",
+    "measure": "Reading the wind"
+  },
+  "references": {
+    "shaw": [
+      "Joseph Shaw on glitter patterns, NOAA Physical Sciences Laboratory",
+      "https://psl.noaa.gov/outreach/education/science/glitter/"
+    ],
+    "nasa": [
+      "NASA on sunglint from the ground and from space",
+      "https://science.nasa.gov/blogs/earth-matters/2016/11/09/ground-to-space-a-glittering-path-of-san-francisco-sunglint/"
+    ],
+    "cox": [
+      "Cox and Munk, Measurement of the Roughness of the Sea Surface from Photographs of the Sun’s Glitter, 1954, section 6.3",
+      "https://userpages.umbc.edu/~martins/PHYS650/Cox%20and%20Munk%20Glint%20paper.pdf#page=10"
+    ]
+  },
+  "notes": [
+    {
+      "kind": "model",
+      "cues": [
+        "round",
+        "flatten",
+        "circle"
+      ],
+      "references": [
+        "shaw"
+      ],
+      "text": "A flat reflecting surface gives one image of a distant source. The film sets the surface slopes to zero while keeping the sun and the viewpoint fixed. The solar disc is enlarged for visibility."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "mirror",
+        "tilt",
+        "twice"
+      ],
+      "references": [
+        "shaw"
+      ],
+      "text": "In the plane of incidence the normal bisects the angle between the source direction and the reflected ray. The incident beam is fixed. Rotating the mirror through 10 degrees rotates its reflected beam through 20 degrees."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "ripples",
+        "glint",
+        "path",
+        "low"
+      ],
+      "references": [
+        "shaw",
+        "nasa"
+      ],
+      "text": "The sky is sampled in the direction reflected by each patch. Lowering the sun can narrow a glitter path on uniformly rough water. The sequence stops above the horizon, where shadowing becomes important."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "flight",
+        "camera",
+        "density"
+      ],
+      "references": [
+        "cox",
+        "shaw"
+      ],
+      "text": "Cox and Munk used aerial photographs near Hawaii in 1951. The glints on screen are a reconstruction. Inferring wave slopes from brightness requires accounting for geometry and reflectivity."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "wind",
+        "end"
+      ],
+      "references": [
+        "cox"
+      ],
+      "text": "The comparison uses their clean-water fit for the upwind and downwind component of surface slope. Its variance is 0.00316 times wind speed in metres per second measured 41 feet above the water. We show a symmetric Gaussian approximation converted to tilt angles. It omits skew, corrections to the tails, and measurement scatter."
+    }
+  ],
+  "credits": [
+    "Qwen3-TTS generated the narration locally using a Southern English reference, speaker 4310, from [OpenSLR 83](https://openslr.org/83/) via [English Dialects](https://huggingface.co/datasets/ylacombe/english_dialects). Reference recording © 2018, 2019 Google, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Demirsahin, Kjartansson, Gutkin, and Rivera, Open-source Multi-speaker Corpora of the English Accents in the British Isles, LREC 2020.",
+    "Original score rendered with [Vapor Music](https://github.com/vaportown/vapor-music), with nylon guitar, harp, glass pad, viola, and bass.",
+    "The sky and water are procedural. [Cloud Lab](https://github.com/lovisdotio/cloud-lab) by lovisdotio inspired the cloud study. The film uses its own volume, light transport, and sea shaders.",
+    "Newsreader and OpenMono Nerd are licensed under the SIL Open Font License. The repository includes both font licenses."
+  ]
+}

@@ -18,6 +18,15 @@ Read [skills/vapor-video-explainer/SKILL.md](skills/vapor-video-explainer/SKILL.
 2. Render with `--stills-only` and inspect every station PNG before exporting full MP4s.
 3. Never commit `out/`, `public/audio/`, `public/media/`, `.env`, or API keys.
 4. Keep `OpenMono Nerd` WOFF2 font attribution (`public/fonts/OFL.txt`) and Wikimedia Commons attribution (`media.generated.json`) intact.
+5. For scored films, follow the [production guide](skills/vapor-video-explainer/SKILL.md). Run `npm run check-film -- --episode=<id>` before rendering and add `--video` after export. Inspect flagged frames in context and listen to every changed line. Preserve the Newsreader license and the voice, score, and asset credits.
+6. For graphics, follow the [drawing guide](skills/vapor-video-explainer/GRAPHICS.md). Search with `npm run graphics -- <subject>` before drawing another version. Inspect the still gallery before adding `--motion`. Check transparent exports over light and dark grounds. The external index contains links. Review the license and notices for any material you use.
+
+Use these offline tests for changes to the voice or depth pipelines. They use synthetic fixtures and need no model download. The voice speed test uses FFmpeg.
+
+```sh
+uv run --python 3.12 --with numpy --with scipy --with soundfile python -B scripts/test_narrate.py
+uv run --python 3.12 --with numpy --with pillow python -B scripts/build-depth-assets.test.py
+```
 
 ## Review the PoolLease explanation and social cards
 
@@ -58,6 +67,7 @@ When a [registered claim](cumulus.json) changes, review its sources before recor
 cumulus check --repo vapor=../vapor --require-reviews --summary
 cumulus test --repo vapor=../vapor
 node --test scripts/review-content.mjs
+node --test scripts/*.test.mjs
 ```
 
 Pair each risky edit with a nearby control in [cumulus.tests.json](cumulus.tests.json). Source cases test station IDs. Use `"kind":"document"` to test captions, speech, generated phrases, and on-screen code separately. Keep the quote intact and change a qualifier beside it. A station ID change should affect the source case and leave the passage alone.

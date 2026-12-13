@@ -1,11 +1,13 @@
 // A snapshot of one authored episode frame, suitable for a whole Forum post.
 import { readFileSync } from "node:fs";
 import { captionAtTime, timeAtFrame } from "../src/engine/timing.ts";
+import { captionLines, lineAt } from "../src/engine/edit.ts";
+import { narrated } from "../src/episodes/catalog.ts";
 
-const episodes = new Set(["tla101", "synth-101", "ocean-sim"]);
+const episodes = new Set(Object.keys(narrated));
 
 export function readEpisode(episode) {
-  if (!episodes.has(episode)) throw new Error("Choose tla101, synth-101 or ocean-sim.");
+  if (!episodes.has(episode)) throw new Error("Choose an episode from " + [...episodes].join(", ") + ".");
   const read = (file) => JSON.parse(readFileSync(new URL(`../src/episodes/${episode}/${file}`, import.meta.url), "utf8"));
   const { title } = read("script.json");
   return { title, narration: read("narration.generated.json") };
@@ -25,12 +27,14 @@ function card(title, rows) {
 export function forumFrame(episode, frame, { title, narration }, explorer) {
   const time = timeAtFrame(frame, narration);
   const station = narration.stations.find(s => s.startSec <= time && time < s.endSec);
-  const caption = captionAtTime(narration.phrases, time);
+  const caption = narration.phrases[0]?.id
+    ? lineAt(captionLines(narration.phrases), time)?.words.map(w => w.text).join(" ")
+    : captionAtTime(narration.phrases, time)?.text;
   const ms = Math.round(time * 1000);
   const position = `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}.${String(ms % 1000).padStart(3, "0")}`;
   const details = card(title, [
     ["Episode", episode], ["Position", position], ["Frame", `${frame} at ${narration.fps} fps`],
-    ["Station", station?.id ?? "Between stations"], ["Caption cue", caption?.text ?? "Between captions"],
+    ["Station", station?.id ?? "Between stations"], ["Caption cue", caption ?? "Between captions"],
   ]);
   let panel = details;
   if (explorer?.mounted) {

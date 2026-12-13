@@ -1,74 +1,120 @@
 ---
 name: vapor-video-explainer
-description: Produce engaging, narrated 2D+3D Spatial Canvas engineering explainer videos in the Vapor Town style using Remotion, React 19, GLSL/Three.js WebGL, OpenMono Nerd typography, local Qwen3-TTS 1.7B British narration, and Wikimedia Commons documentary media.
+description: Write, score, animate, and verify narrated engineering, maths, and science films in vapor-content. Use for new episodes, retakes, and work on the shared Remotion engine.
 ---
 
-# Vapor Video Explainer — Production Skill
+# Produce a Vapor explainer
 
-Use this skill whenever creating or iterating on an animated engineering tutorial video in `vapor-content`.
+Start with a question the viewer can answer by watching something change. In [sun-path](../../src/episodes/sun-path/) the water goes flat and a column of flashes becomes a single disc. In [absolute-shtuka](../../src/episodes/absolute-shtuka/) the viewer opens a file to inspect a proof and finds one word.
 
-## 1. Visual & Pedagogical Philosophy
+Use the four-chapter `sun-path` as the smallest complete scored example. Keep the spatial camera for a tour where the viewer needs to remember where things are. The two formats share fonts, narration, and rendering. Their framing and caption placement differ.
 
-Every video follows **Spatial Canvas + Learning & Development (L&D)** principles:
-- **Zero webpage or slide-deck chrome**: Never add fake top navbars, episode header ribbons, bottom chapter scrubbers, repeated section headings, or marketing metric chips.
-- **One continuous 2D Spatial Canvas**: Lay out 8–11 conceptual stations on a spacious 2D plane (`2350px` horizontal, `1400px` vertical spacing) and pan/zoom smoothly between them via `computeSpatialCamera()` in `src/engine/SpatialCamera.tsx`.
-- **Living Dot-Matrix Backdrop**: Always mount `<LivingDotField />` (`src/engine/LivingDotField.tsx`) behind the spatial canvas so subtle oozing FBM light pools, spiral interference waves, aurora sweeps, and narrative-triggered ripples keep the background alive without ever competing with foreground readability.
-- **High-Craft L&D Narrative Arc (Mayer + Ausubel Instructional Design)**:
-  1. **Visceral Sizzle Hook** — Open directly on the finished artifact at its absolute peak visual richness (e.g., a live sizzle reel cycling times of day, weather, clouds, or live system states) with a crisp statement of what it is (*"This is a simulation of the ocean."*). Never waste the opening hook explaining where to find it on a website.
-  2. **Advance Organizer / Learning Roadmap** — Immediately frame the video as a breakdown of how it was built, previewing the 3–4 connected pillars visually so the viewer holds a clean mental scaffold before diving into technical details.
-  3. **Concrete-Before-Abstract Deep Dive** — Ground every concept in real history (with Wikimedia Commons portraits/photos), plain-English intuition, live WebGL2/Three.js pass-by-pass visualization, real production syntax-highlighted code, and concrete engineering optimizations.
-  4. **Synthesis & Recap** — Before the sign-off, zoom back out to consolidate all layers into one unified end-to-end mental model alongside the live finished output.
-  5. **Spoken-Word Synchronization** — Drive every visual reveal directly off spoken word timestamps (`getWordTime(manifest, stationId, "keyword")`), never hardcoded frame guesses.
-- **Top-Anchored Captions**: Always use `<TemporalCaptions />` (`src/engine/TemporalCaptions.tsx`) at the top center (progressive 2-word parafoveal horizon + exact monospace `ch`-calibrated sliding vermilion focus underline + semantic term highlighting).
-- **Vapor Brand Tokens**: Strictly use `VAPOR_COLORS` (`#121212` obsidian, `#f2f2f0` ivory, `#e85d2a` vermilion, `#2fa36b` emerald, `#d49b27` amber, `#d94b3d` crimson), self-hosted `OpenMono Nerd` WOFF2 (`useVaporFonts()`), verified `NERD_GLYPHS`, and the quiet Euler Spiral `<VaporMark />` sign-off.
-- **Opaque Cards Over Living Dots**: Any foreground card/vault positioned over `<LivingDotField />` must use an opaque dark fill (`#151515`, `#161616`, `#1c1512`, `#1f1414`) so ambient light ripples flow *behind* the card with clean physical depth.
-- **Full-Bleed Framing & Mobile-Readable Typography (1920×1080)**:
-  - Keep side margins tight (`80px` left/right → **`1760px`** stage width, ~92% of the frame) and vertical safe zone compact (`paddingTop: 158px`, `paddingBottom: 34px` → **`888px`** content height below the top captions).
-  - Never use tiny web-sized copy that vanishes on phone YouTube embeds: target **`38px`** captions, **`28–32px`** card titles, **`20–22px`** body copy, **`24–25px`** code blocks, and **`18–21px`** minimum SVG labels/formulas.
+Use [the drawing guide](GRAPHICS.md) to look up a study, place a figure, direct a reveal, work from shader references, or add an original effect to the gallery. Start with `npm run graphics -- <subject>`.
 
-## 2. Standard Episode Directory Layout
+## Write for the ear and the eye
 
-Create `src/episodes/<episode-id>/` with:
-- `script.json` — Stations, cues (`display`, optional `speak` pronunciation override for acronyms like `"T L A plus"` or `"G L S L"`, `pause_before`/`pause_after`), and `semanticTones` map (`accent` | `ok` | `warn` | `err`).
-- `media.json` — Wikimedia Commons targets (`id`, `file`, `titles[]`, `width`) whenever mentioning historical figures, papers, hardware, or real-world phenomena.
-- `<Episode>Spatial.tsx` — Root Remotion composition wiring `<Audio>`, `<LivingDotField>`, spatial stations, custom SVG/GLSL/Three.js visuals, `<CodeBlock>`, `<EditorialTimeline>`, and `<TemporalCaptions>`.
-- Register the `<Composition>` in `src/Root.tsx`.
+1. Sketch three frames before writing prose. Show the puzzle, the operation that changes it, and the result. Decide what the audience should be able to predict on a second viewing.
+2. Put the object in frame zero. Start the voice on an observation or an invitation to look. Omit a logo intro, a table of contents, a presenter greeting, and a claim that the subject is important.
+3. Give one cue one job. Try saying it aloud in a breath. Let the picture carry names, exact notation, and counts when the ear needs the explanation. Let the captions preserve the spoken thought.
+4. Let the viewer try something before naming the concept. Work one numerical example all the way through. Change one condition to show why it matters. Keep landmarks fixed during the change. Give the result a beat before the next question.
+5. Bring the opening object back at the end. State the answer or the precise limit of the evidence. Give conjecture a conditional verb and a visual cue. Leave room for the final consonant, the score to resolve, and a small Vapor mark.
+
+### Build the evidence alongside the script
+
+- Read the primary release, source code, or paper. Save the date and an immutable revision or checksum where one exists. Check the exact word, count, units, and scope the viewer will see. A missing file establishes only what that download contains.
+- In `sources.json`, set `reviewed`, a `chapters` title for each station ID, `references` mapping keys to `[title, httpsURL]`, and `credits`. Write an ordered `notes` entry for each group of cues with `kind`, `cues`, `references`, and `text`. Cover each cue once. The text becomes a timestamped viewing note.
+- Use `record` for primary evidence, `report` for attributed claims, `model` for simplifications, `example` for a worked case, `caution` for a limit, `question` for a prompt, and `hypothesis` for speculation. Cite records, reports, models, and cautions. Mark reconstructions on screen. Compute diagram values from the example and test the result.
+- Run `npm run check-film -- --episode=sun-path --metadata-only` with the new ID after narration and scoring. If the words changed, compare both the displayed and spoken script against the sources before recording the printed `storySha256`. The digest tracks cue order, identity, and words. It ignores manual line wraps and performance choices.
 
 ## Check claims before narration
 
-For an episode that cites a release or model, add the claim to [the content registry](../../cumulus.json). Match a short quote inside each relevant `display` or `speak` field by JSON pointer. Check the station ID with `equals` so a reordered scene calls for review. Include the on-screen example and the generated phrase when they repeat the claim.
+For an episode that cites a release or model, add the claim to [the content registry](../../cumulus.json). Match a short quote inside each relevant `display` or `speak` field by JSON pointer. Check the station ID with `equals` so a reordered scene calls for review. Include the on-screen example and the generated phrase when they repeat the claim. Pair a breaking example with a nearby control. See `shtuka.archive` for a small source extract.
 
 <!-- watch[caption.review] -->
 For a Vapor release, start [the review procedure](../../AGENTS.md#review-the-poollease-explanation-and-social-cards) with the registry alone before generating narration. After generation, find the matching passages and compare the captions with their sources before rendering. Listen to the audio separately.
 
-## 3. End-to-End Production Workflow
+## Direct the voice
 
-```sh
-# 1. Fetch verified Wikimedia Commons portraits & documentary imagery
-npm run fetch-media -- --episode=<episode-id>
+Write `src/episodes/<id>/script.json` with `episode`, `title`, `fps` (usually 30), and `stations`. Each station has a unique ID, a `pause_before` in seconds, a representative `preview` anchored to a cue plus a signed offset in seconds, and ordered `cues`. Cue IDs are unique across the episode. Keep IDs stable across retakes.
 
-# 2. Generate authentic young Southern British narration (Qwen3-TTS 1.7B Base + OpenSLR 83 speaker 4310)
-#    and millisecond-accurate word timestamps via mlx-whisper (whisper-large-v3-turbo)
-npm run narrate -- --episode=<episode-id>
-
-# 3. Synthesize tactile SFX cues + strict TypeScript check
-npm run sfx
-npm run typecheck
-
-# 4. Visual QA FIRST — render keyframe PNG stills for every station
-npm run render -- --episode=<episode-id> --composition=<CompositionId> --stills-only
-
-# 5. Inspect EVERY still PNG visually (check typography, WebGL/GLSL canvas output,
-#    portrait cropping, zero overlaps, caption spacing, and verified Nerd glyphs).
-#    Fix any issues before exporting video.
-
-# 6. Render final 1080p H.264 + AAC MP4
-npm run render -- --episode=<episode-id> --composition=<CompositionId>
+```json
+{
+  "id": "tilt",
+  "pause_before": 0.14,
+  "preview": { "cue": "twice", "offset": 1.09 },
+  "cues": [
+    { "id": "tilt", "display": "I'll tilt it by ten degrees.\nWatch the reflected ray.", "pause_after": 0.59 },
+    { "id": "twice", "display": "It turns through twenty.", "speed": 0.94, "pause_after": 1.15 }
+  ]
+}
 ```
 
-## 4. Technical Gotchas (Avoid Regressions)
+- Use `display` for conventional spelling. Add `speak` for pronunciations, numerals, and acronyms. Match the meaning. Line breaks in `display` can specify exact caption groups without changing the spoken line.
+- Start with natural punctuation. Try 0.25 to 0.55 seconds between thoughts, about a second after a reveal, and longer for a demonstration. Time a pause by doing what you ask the viewer to do. Include at least a second without speech at the tail for the fade.
+- Run a local audition before changing a difficult line. Listen for clipped breaths, extra words, pace, stress, and names. Compare `expected` and `heard` in `out/takes/<id>/index.json` after a full run. Whisper provides estimated word positions. Always listen to the recording.
+- Select a take with `"take": 2` in the cue. A small `speed` change uses pitch-preserving time stretch. Rephrase or rerecord if it sounds strained. A new pronunciation, model, reference recording, seed, or take number gets a new cache entry. Changing pauses and line breaks reuses the recording.
+- Use an authorized reference. The default is OpenSLR 83 speaker 4310. Credit the recording and the generated voice in the notes. For a different voice, pass `--ref-audio` and `--ref-text` together and update the credit.
 
-- **Synchronous WebGL in Remotion**: Always initialize `WebGL2RenderingContext` / `THREE.WebGLRenderer` AND execute the frame draw inside `useLayoutEffect` (NOT `useEffect`) with `preserveDrawingBuffer: true` and Chromium `gl: "angle"`, so frame 0 / `renderStill` never captures a blank canvas.
-- **Caption Spacing**: Never use `display: "inline-flex"` around bare `" "` text nodes in `TemporalCaptions` — keep `display: "inline-block"` with `whiteSpace: "pre"` so monospace `1ch` spacing and the sliding focus bar stay pixel-exact.
-- **British Voice Authenticity**: Always clone a real British studio reference (`public/audio/ref-uk-4310.wav`, auto-fetched by `scripts/narrate.py` from OpenSLR 83) with `Qwen3-TTS-12Hz-1.7B-Base-bf16` rather than text-prompted VoiceDesign (which drifts toward American English).
-- **Public Repo Hygiene**: Never commit `out/`, `public/audio/`, `public/media/`, or API keys. Keep Wikimedia Commons attribution metadata in `media.generated.json`.
+```sh
+npm run narrate -- --episode=sun-path --audition=twice --take=2
+npm run narrate -- --episode=sun-path
+```
+
+## Compose against the recording
+
+In `soundtrack.json`, define the episode, title, Vapor Music settings, instruments, speech and music targets, `liftDb`, and the arrangement for each station. Give every station a `tempo` and `music` phrase or `"silence": true`. The scorer fits whole bars to the recorded duration and prints the resulting tempo.
+
+- Write a short motif and give it a reason to return. Change its harmony, register, density, or instrument when the argument changes. Protect the voice with space in the arrangement. Avoid a new downbeat on every sentence.
+- Begin near −16.5 LUFS for speech and −34 LUFS for the music bed, with a 7 to 8 dB lift in long pauses. Tune `levelDb` by ear per station. The envelope uses the whole take, including breaths. Listen in stereo and in mono at low volume. Check that every word survives on a small speaker.
+- Use `startAt` and `endBefore` with cue IDs to clear space for sound as evidence. Define a listening example with `after`, `hz`, and `pattern` (`chord` or `separate`). Draw the waveform using `score.generated.json` tone events and `component` from `sound.ts`. Include the sound in the accessible subtitles.
+- When water bridges two ideas, try a short wash in `soundtrack.json`. Give `shore` a `from` cue, an `until` cue, a `seed`, a quiet `lufs` value such as −36, and a `crests` array of `{cue, word, x}`. A repeated word needs a one-based `occurrence`. Use each generated crest’s time and horizontal fraction for the visible ripple. End the wash before a listening example. See [the score](../../src/episodes/absolute-shtuka/soundtrack.json) and [the matching pulses](../../src/episodes/absolute-shtuka/AbsoluteShtukaSpatial.tsx).
+- Run `npm run score -- --episode=sun-path` after each narration or soundtrack change. Compare the voice, stereo score, and mix WAVs in `public/audio/`. The composition plays only the mix. Use the score’s per-frame stereo energy sparingly for light or movement.
+
+## Stage a scored film
+
+1. Import the two generated manifests in `clock.ts` and create `editClock(cut)`. Use `beat("tilt", "ten")` to anchor a motion to a word. Give a one-based occurrence for a repeated word. Use `cue(id).clipEndSec` for the end of a take. A failed lookup means the shot needs attention.
+2. Build each scene as a React component receiving `{time, energy}`. Both the camera and the subject must support a seek to any frame. Derive motion from absolute time, seeded inputs, and the recorded clock. Avoid wall clocks and accumulated state.
+3. Call `editorialFilm({cut, music, scenes, pulses})` once at module scope. Each station ID maps to `{picture, background}`. Supply backdrop settings, a function of the shot, or `"paper"` with a `<Paper/>` layer in the picture. The wrapper loads fonts, mounts the mix, resolves the station, draws the atmosphere, adds captions, and fades out.
+4. Register the ID and composition name in `films` in [catalog.ts](../../src/episodes/catalog.ts). In `performances` in [Root.tsx](../../src/Root.tsx), import the narration JSON for the frame count and fps, and load the film with `lazyComponent`. That keeps the other films available between a retake and its rescore. The same catalog feeds the renderer, Forum frame reader, and tests.
+
+### Frame the idea
+
+- Design for a 1920 × 1080 frame and check it at phone width. Start with one focal point. Use one comparison, one graph, or one full-frame subject. Give technical labels enough separation from the action. Leave out page navigation, ribbons, decorative counters, permanent logos, and progress bars.
+- Use `Display` in Newsreader for a short thought, `Label` in OpenMono Nerd for measured values, and `SplitEditorialScene` when a short thought needs an adjacent object. Try 100 to 140 px for major type and 32 to 44 px for essential labels. Let the drawing reach the edge. Reserve the lower 192 px for captions.
+- Use warm copper for the change and ice for the reference, with dark teal and oxide on paper. Repeat the distinction with a label, shape, or direction. Keep the reference still as long as the viewer needs it.
+- Give standalone SVGs and canvases an explicit position above the backdrop. `Layer` controls entrances and exits. Set `duration={0}` for a cut, or adjust `fadeIn` and `fadeOut` separately. The incoming layer owns the exact cut frame. Keep a WebGL child mounted with `keepCanvas`. Use `handoff` when two labels share a baseline. Check the midpoint of every dissolve.
+- Keep the full caption line stable while the active word changes colour. Limit a line to 42 characters. Aim for at least 0.8 seconds and at most 24 characters per second. Break at a clause and keep articles with their nouns. Read captions over the brightest and darkest frames.
+
+### Use weather and depth deliberately
+
+- Reserve full light for a shot where the air or water matters. Try `intensity: 1, hold: 0, print: .02` for an open lens and `intensity: .2, hold: .94, print: .83` under type. Change the grade with the argument. Limit reactions to important events.
+- In `AsciiFluidBackdrop` a seeded volume stores density and light transport. Camera rays sample that volume through moving turbulence. The sea reflects the same sky using wave normals. `waveMix: 0` gives a mirror. An explicit `sun` position adds glints. Use top-left frame fractions for `centre`, `sun`, and ripple coordinates. Keep a pulse in the water and trigger it on a named beat.
+- Inspect `atmosphere` for the silhouette, luminous edges, shadow detail, changing parallax, ripple foreshortening, and the shift into ASCII. Inspect `sun-path` for reflection continuity and temporal aliasing. Check the actual encoded motion.
+- For licensed stills add `media.json`, run `npm run fetch-media -- --episode=<id>`, and preserve `media.generated.json`. Run `npm run depth -- --episode=<id>` for local Depth Anything V2 maps. Check for silhouette smearing and depth inversion. Use `DepthAsciiStage` with matching `imagePath` and `depthPath` or supply a stable `paint` function returning colour and depth canvases. Try `pure-ascii` for structure and `photo-ascii-blend` when surface detail matters.
+- Draw WebGL in a layout effect with `preserveDrawingBuffer`. Hold the capture through font, texture, and shader setup. Dispose resources on unmount. Use `print.ts` for shared passes. The render script selects versioned Chrome for Testing and ANGLE.
+
+## Inspect before delivery
+
+```sh
+npm run typecheck
+npm run check-film -- --episode=sun-path
+npm run render -- --episode=sun-path --stills-only --frames=0,210,555,921,1656
+```
+
+Open **every station PNG** in `out/stills/`. Choose previews where the idea is legible. Check the [cover](GRAPHICS.md#compose-the-cover) at full size and thumbnail size. Also inspect frame zero, cuts, peak motion, the busiest frame, and the ending. Watch for clipped labels, missing glyphs, a hidden plot, a flat sky, and foreground motion that competes with speech. Fix and rerender before export.
+
+Use FFmpeg with libx264 and ffprobe. The scored renderer inspects batches of lossless frames before encoding. It recaptures suspect frames at their original times, stops if a caption loses contrast, and reports transient changes for inspection. A scrolling file list can trigger the same test as a dropped tile. Inspect the range in motion and compare frames on both sides. Do not substitute a neighbouring frame for a missing word.
+
+```sh
+npm run render -- --episode=sun-path --videos-only
+npm run check-film -- --episode=sun-path --video --review
+node scripts/scene-frame.mjs 555 --forum --episode=sun-path
+```
+
+Open `out/SunPath-16x9.review.html` beside the master. Select a chapter and click a line to compare the claim with its evidence. Switch to Voice to judge the read, then Score to hear the space left for the words. Return to Film at the same point to check their balance. The two timeline rows show recording intervals and score energy. Use Motion to find flagged changes and the arrows to inspect individual frames. Regenerate the page with the MP4. It uses the local WAVs and station PNGs.
+
+Watch the finished MP4 with sound. Inspect any transient frame and both neighbours. Verify the first and last syllables, transitions, stereo image, true peak, caption readability, chapter starts, WebVTT, and source notes. Listen once with the picture hidden. Watch the explanation muted. Use the [repository checks](../../AGENTS.md) before committing. Keep `out/`, `public/audio/`, `public/media/`, credentials, and private inputs out of Git.
+
+## Maintain a spatial tour
+
+For `ocean-sim`, `synth-101`, and `tla101`, keep their station layouts, `SpatialCamera`, `LivingDotField`, and top `TemporalCaptions` with the preserved monospace spaces and semantic tones. Leave room above the artwork for the caption ribbon. Keep any cards opaque over the moving field. Follow that episode’s media, narration, and sound setup. Use the same stills review and render commands with its own ID. The scored-film checks apply to episodes in `films`.

@@ -48,3 +48,6 @@ jobs:
       - name: Check the cues, generated captions, example code, and card footers
         working-directory: content
         run: node --test scripts/review-content.mjs
+      - name: Check episode sources, captions, score timing, graphics, frame exports, and browser selection
+        working-directory: content
+        run: node --test scripts/*.test.mjs

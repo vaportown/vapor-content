@@ -1,0 +1,76 @@
+{
+  "episode": "absolute-shtuka",
+  "title": "Item-Six",
+  "settings": "key=Am/auto=off/seed=41/human=16/space=hall.decay55/echo=8d.fb21/master=tape20.glue28",
+  "parts": [
+    "felt:upright.lp2100.pan-17.rev42.dly9.vol-1",
+    "veil:warm.lp940.rev46.vol-3",
+    "low:cello.lp780.rev36.pan12.vol-4",
+    "pulse:pizz.lp1200.rev30.pan20.vol-6",
+    "glass:epiano.lp1450.rev50.pan24.dly12.vol-3"
+  ],
+  "speechLufs": -16.5,
+  "bedLufs": -34,
+  "liftDb": 8,
+  "stations": {
+    "archive": {
+      "tempo": 70,
+      "music": "chords:Am9,Am9,Fmaj7,Em7,Am9,G6;felt:E4---.B3--,C4---....,.,.,.E4---A3--,B3---....;veil:o,o,.,o,o,x;low:A2,.,F2,.,C3,B2",
+      "levelDb": -1
+    },
+    "six": {
+      "tempo": 76,
+      "music": "chords:Fmaj7,Am9,Gsus2,Cmaj7,Dm9,Fmaj7,Am9,Em7;veil:x;veil.lp:680~1250;low:F2,A2,G2,C3,D3,F2,A2,E2;felt:.A3--E4---,.,G3---D4--,.,E4--.C4--.,...A3----,B3---....,.;glass:.,o,.,.,.,.,o,."
+    },
+    "sum": {
+      "tempo": 90,
+      "music": "chords:Am9,G6,Fmaj7,Cmaj7,Dm9,Em7,Am7,G6;felt:E4----G4--,D4---....,.,.B3---C4--,A3---....,B3---E4--,.,.;pulse:1-..2-..,...3--..,1-..2-3-,....3-..;veil:o,.,o,o;low:A2,.,F2,C3,D3,.,A2,G2",
+      "levelDb": -1
+    },
+    "curve": {
+      "tempo": 72,
+      "music": "chords:Cmaj7,Em7,Fmaj7,Gsus2,Am9,G6,Dm9,Em7;felt:C4---.G3--,B3---....,.,.,E4--.B3-.,...G3----,A3---....,.;low:C3,B2,A2,G2,A2,G2,F2,E2;glass:.,.,o,.;veil:x;veil.lp:580~1220"
+    },
+    "threads": {
+      "tempo": 68,
+      "music": "chords:Dm9,Fmaj7,Am9,Em7,Fmaj7,Cmaj7,Gsus2,Am9;veil:x;low:D3,A2,C3,B2,F2,C3,G2,A2;glass:.2--3---,..1----.,.,..2---..;felt:A3---.E4--,C4---....,.,.,E4---C4--,G3---....,.,.;veil.lp:650~1550",
+      "levelDb": 1
+    },
+    "primes": {
+      "tempo": 84,
+      "music": "chords:Am9,Am9,G6,Fmaj7,Dm9,Em7,Fmaj7,G6;low:A2,.,G2,F2,D3,E3,F2,G2;pulse:1..2.,..1.3..,1....,.......;veil:o,o,o,.;felt:.B3-E4----,.,D4---....,...A3----,.,E4---....,.,.",
+      "levelDb": -1
+    },
+    "routes": {
+      "tempo": 92,
+      "music": "chords:Cmaj7,Em7,Am9,G6,Fmaj7,Dm9,Esus4,E;felt:G3----E4--,B3--..D4--,C4---....,.,.,A3--.F3--.,B3---....,.;pulse:1.3.2...,....1-..,1..2..3.,.;low:C3,B2,A2,G2,F2,D3,E3,.;veil:x,x,o,.;veil.lp:1100~530",
+      "endBefore": "borrow"
+    },
+    "sound": {
+      "tempo": 68,
+      "startAt": "fourier",
+      "music": "chords:Aadd9,Dmaj7,Fs7,Bm7,Esus4,A;felt:A3---E4--,Cs4---....,.,...,E4---B3--,A3---....;veil:o;low:A2,.,.,B2,E3,A2",
+      "levelDb": -2
+    },
+    "coda": {
+      "tempo": 72,
+      "music": "chords:Dmaj7,Aadd9,Bm7,E,Aadd9,Fs7,Bm9,Esus4,Aadd9,A;felt:A3---.E4--,Cs4---....,..D4--Fs4--,E4---....,.,A3---.Cs4--,...D4----,B3---....,A3+E4+Cs5-------,.;veil:x;low:D3,A2,B2,E3,A2,Fs2,B2,E3,A2,A2;glass:.,.,.,o,.,.,.,.,o,.",
+      "levelDb": 1
+    }
+  },
+  "shore": {
+    "from": "borrow",
+    "until": "listen",
+    "seed": 41,
+    "lufs": -36,
+    "crests": [
+      { "cue": "borrow", "word": "travel", "x": 0.644 },
+      { "cue": "borrow", "word": "hear", "x": 0.317 }
+    ]
+  },
+  "examples": [
+    {"after":"listen","hz":[220,275,330],"pattern":"chord"},
+    {"after":"air","hz":[220,275,330],"pattern":"separate"},
+    {"after":"together","hz":[220,275,330],"pattern":"chord"}
+  ]
+}

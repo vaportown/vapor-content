@@ -1,0 +1,907 @@
+{
+  "engine": "qwen3-tts-1.7b-mlx",
+  "scriptSha256": "9dd635fcf128d6e839b2e90bbdb8cd89f6271566b89479d278f2fb221b014fc4",
+  "audioSha256": "1cc9fa44d5de466c7bbe67df7d64aa69dc31f55679f8f3812fbc4e9959cbbc91",
+  "modelRevision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+  "alignmentRevision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "voice": "openslr83-uk-southern-male-4310",
+  "sampleRate": 24000,
+  "fps": 30,
+  "totalDurationSec": 59.204,
+  "totalFrames": 1777,
+  "audioFile": "audio/sun-path-narration.wav",
+  "stations": [
+    {
+      "id": "mirror",
+      "startSec": 0.0,
+      "endSec": 10.499
+    },
+    {
+      "id": "tilt",
+      "startSec": 10.499,
+      "endSec": 19.87
+    },
+    {
+      "id": "glitter",
+      "startSec": 19.87,
+      "endSec": 35.442
+    },
+    {
+      "id": "measure",
+      "startSec": 35.442,
+      "endSec": 59.204
+    }
+  ],
+  "phrases": [
+    {
+      "stationId": "mirror",
+      "id": "round",
+      "clipStartSec": 0.48,
+      "clipEndSec": 5.094,
+      "text": "The sun is round.\nSo why does its reflection\nstretch all the way across the sea?",
+      "startSec": 0.48,
+      "endSec": 4.919,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 0.48,
+          "endSec": 0.629
+        },
+        {
+          "text": "sun",
+          "startSec": 0.629,
+          "endSec": 0.841
+        },
+        {
+          "text": "is",
+          "startSec": 0.841,
+          "endSec": 1.032
+        },
+        {
+          "text": "round.",
+          "startSec": 1.032,
+          "endSec": 1.393
+        },
+        {
+          "text": "So",
+          "startSec": 1.627,
+          "endSec": 2.052
+        },
+        {
+          "text": "why",
+          "startSec": 2.052,
+          "endSec": 2.306
+        },
+        {
+          "text": "does",
+          "startSec": 2.306,
+          "endSec": 2.476
+        },
+        {
+          "text": "its",
+          "startSec": 2.476,
+          "endSec": 2.625
+        },
+        {
+          "text": "reflection",
+          "startSec": 2.625,
+          "endSec": 3.092
+        },
+        {
+          "text": "stretch",
+          "startSec": 3.092,
+          "endSec": 3.56
+        },
+        {
+          "text": "all",
+          "startSec": 3.56,
+          "endSec": 3.899
+        },
+        {
+          "text": "the",
+          "startSec": 3.899,
+          "endSec": 4.027
+        },
+        {
+          "text": "way",
+          "startSec": 4.027,
+          "endSec": 4.175
+        },
+        {
+          "text": "across",
+          "startSec": 4.175,
+          "endSec": 4.515
+        },
+        {
+          "text": "the",
+          "startSec": 4.515,
+          "endSec": 4.685
+        },
+        {
+          "text": "sea?",
+          "startSec": 4.685,
+          "endSec": 4.919
+        }
+      ]
+    },
+    {
+      "stationId": "mirror",
+      "id": "flatten",
+      "clipStartSec": 5.714,
+      "clipEndSec": 6.898,
+      "text": "Let's flatten the water.",
+      "startSec": 5.714,
+      "endSec": 6.674,
+      "words": [
+        {
+          "text": "Let's",
+          "startSec": 5.714,
+          "endSec": 5.974
+        },
+        {
+          "text": "flatten",
+          "startSec": 5.974,
+          "endSec": 6.234
+        },
+        {
+          "text": "the",
+          "startSec": 6.234,
+          "endSec": 6.394
+        },
+        {
+          "text": "water.",
+          "startSec": 6.394,
+          "endSec": 6.674
+        }
+      ]
+    },
+    {
+      "stationId": "mirror",
+      "id": "circle",
+      "clipStartSec": 7.968,
+      "clipEndSec": 9.059,
+      "text": "There's the circle.",
+      "startSec": 7.968,
+      "endSec": 8.748,
+      "words": [
+        {
+          "text": "There's",
+          "startSec": 7.968,
+          "endSec": 8.228
+        },
+        {
+          "text": "the",
+          "startSec": 8.228,
+          "endSec": 8.358
+        },
+        {
+          "text": "circle.",
+          "startSec": 8.358,
+          "endSec": 8.748
+        }
+      ]
+    },
+    {
+      "stationId": "tilt",
+      "id": "mirror",
+      "clipStartSec": 10.639,
+      "clipEndSec": 13.111,
+      "text": "Think of one tiny patch of water\nas a mirror.",
+      "startSec": 10.639,
+      "endSec": 12.905,
+      "words": [
+        {
+          "text": "Think",
+          "startSec": 10.639,
+          "endSec": 10.872
+        },
+        {
+          "text": "of",
+          "startSec": 10.872,
+          "endSec": 11.02
+        },
+        {
+          "text": "one",
+          "startSec": 11.02,
+          "endSec": 11.232
+        },
+        {
+          "text": "tiny",
+          "startSec": 11.232,
+          "endSec": 11.529
+        },
+        {
+          "text": "patch",
+          "startSec": 11.529,
+          "endSec": 11.846
+        },
+        {
+          "text": "of",
+          "startSec": 11.846,
+          "endSec": 12.016
+        },
+        {
+          "text": "water",
+          "startSec": 12.016,
+          "endSec": 12.334
+        },
+        {
+          "text": "as",
+          "startSec": 12.334,
+          "endSec": 12.588
+        },
+        {
+          "text": "a",
+          "startSec": 12.588,
+          "endSec": 12.694
+        },
+        {
+          "text": "mirror.",
+          "startSec": 12.694,
+          "endSec": 12.905
+        }
+      ]
+    },
+    {
+      "stationId": "tilt",
+      "id": "tilt",
+      "clipStartSec": 13.541,
+      "clipEndSec": 16.749,
+      "text": "I'll tilt it by ten degrees.\nWatch the reflected ray.",
+      "startSec": 13.541,
+      "endSec": 16.581,
+      "words": [
+        {
+          "text": "I'll",
+          "startSec": 13.541,
+          "endSec": 13.741
+        },
+        {
+          "text": "tilt",
+          "startSec": 13.741,
+          "endSec": 13.961
+        },
+        {
+          "text": "it",
+          "startSec": 13.961,
+          "endSec": 14.101
+        },
+        {
+          "text": "by",
+          "startSec": 14.101,
+          "endSec": 14.261
+        },
+        {
+          "text": "ten",
+          "startSec": 14.261,
+          "endSec": 14.481
+        },
+        {
+          "text": "degrees.",
+          "startSec": 14.481,
+          "endSec": 14.801
+        },
+        {
+          "text": "Watch",
+          "startSec": 15.261,
+          "endSec": 15.701
+        },
+        {
+          "text": "the",
+          "startSec": 15.701,
+          "endSec": 15.861
+        },
+        {
+          "text": "reflected",
+          "startSec": 15.861,
+          "endSec": 16.281
+        },
+        {
+          "text": "ray.",
+          "startSec": 16.281,
+          "endSec": 16.581
+        }
+      ]
+    },
+    {
+      "stationId": "tilt",
+      "id": "twice",
+      "clipStartSec": 17.339,
+      "clipEndSec": 18.72,
+      "text": "It turns through twenty.",
+      "startSec": 17.339,
+      "endSec": 18.391,
+      "words": [
+        {
+          "text": "It",
+          "startSec": 17.339,
+          "endSec": 17.507
+        },
+        {
+          "text": "turns",
+          "startSec": 17.507,
+          "endSec": 17.865
+        },
+        {
+          "text": "through",
+          "startSec": 17.865,
+          "endSec": 18.097
+        },
+        {
+          "text": "twenty.",
+          "startSec": 18.097,
+          "endSec": 18.391
+        }
+      ]
+    },
+    {
+      "stationId": "glitter",
+      "id": "ripples",
+      "clipStartSec": 19.97,
+      "clipEndSec": 21.143,
+      "text": "Put the ripples back.",
+      "startSec": 19.97,
+      "endSec": 20.85,
+      "words": [
+        {
+          "text": "Put",
+          "startSec": 19.97,
+          "endSec": 20.15
+        },
+        {
+          "text": "the",
+          "startSec": 20.15,
+          "endSec": 20.27
+        },
+        {
+          "text": "ripples",
+          "startSec": 20.27,
+          "endSec": 20.63
+        },
+        {
+          "text": "back.",
+          "startSec": 20.63,
+          "endSec": 20.85
+        }
+      ]
+    },
+    {
+      "stationId": "glitter",
+      "id": "glint",
+      "clipStartSec": 21.923,
+      "clipEndSec": 26.507,
+      "text": "Each flash is a patch with just the right tilt to bounce sunlight into your eye.",
+      "startSec": 21.923,
+      "endSec": 26.36,
+      "words": [
+        {
+          "text": "Each",
+          "startSec": 21.923,
+          "endSec": 22.199
+        },
+        {
+          "text": "flash",
+          "startSec": 22.199,
+          "endSec": 22.539
+        },
+        {
+          "text": "is",
+          "startSec": 22.539,
+          "endSec": 22.709
+        },
+        {
+          "text": "a",
+          "startSec": 22.709,
+          "endSec": 22.836
+        },
+        {
+          "text": "patch",
+          "startSec": 22.836,
+          "endSec": 23.261
+        },
+        {
+          "text": "with",
+          "startSec": 23.261,
+          "endSec": 23.77
+        },
+        {
+          "text": "just",
+          "startSec": 23.77,
+          "endSec": 23.982
+        },
+        {
+          "text": "the",
+          "startSec": 23.982,
+          "endSec": 24.131
+        },
+        {
+          "text": "right",
+          "startSec": 24.131,
+          "endSec": 24.301
+        },
+        {
+          "text": "tilt",
+          "startSec": 24.301,
+          "endSec": 24.598
+        },
+        {
+          "text": "to",
+          "startSec": 24.598,
+          "endSec": 24.81
+        },
+        {
+          "text": "bounce",
+          "startSec": 24.81,
+          "endSec": 25.065
+        },
+        {
+          "text": "sunlight",
+          "startSec": 25.065,
+          "endSec": 25.532
+        },
+        {
+          "text": "into",
+          "startSec": 25.532,
+          "endSec": 25.851
+        },
+        {
+          "text": "your",
+          "startSec": 25.851,
+          "endSec": 26.127
+        },
+        {
+          "text": "eye.",
+          "startSec": 26.127,
+          "endSec": 26.36
+        }
+      ]
+    },
+    {
+      "stationId": "glitter",
+      "id": "path",
+      "clipStartSec": 27.037,
+      "clipEndSec": 30.204,
+      "text": "The flashes come and go.\nTogether they make a path.",
+      "startSec": 27.037,
+      "endSec": 29.877,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 27.037,
+          "endSec": 27.157
+        },
+        {
+          "text": "flashes",
+          "startSec": 27.157,
+          "endSec": 27.457
+        },
+        {
+          "text": "come",
+          "startSec": 27.457,
+          "endSec": 27.797
+        },
+        {
+          "text": "and",
+          "startSec": 27.797,
+          "endSec": 27.897
+        },
+        {
+          "text": "go.",
+          "startSec": 27.897,
+          "endSec": 28.157
+        },
+        {
+          "text": "Together",
+          "startSec": 28.557,
+          "endSec": 29.037
+        },
+        {
+          "text": "they",
+          "startSec": 29.037,
+          "endSec": 29.337
+        },
+        {
+          "text": "make",
+          "startSec": 29.337,
+          "endSec": 29.557
+        },
+        {
+          "text": "a",
+          "startSec": 29.557,
+          "endSec": 29.677
+        },
+        {
+          "text": "path.",
+          "startSec": 29.677,
+          "endSec": 29.877
+        }
+      ]
+    },
+    {
+      "stationId": "glitter",
+      "id": "low",
+      "clipStartSec": 30.724,
+      "clipEndSec": 34.192,
+      "text": "As the sun drops lower,\nthe path gets narrower.",
+      "startSec": 30.724,
+      "endSec": 33.846,
+      "words": [
+        {
+          "text": "As",
+          "startSec": 30.724,
+          "endSec": 30.941
+        },
+        {
+          "text": "the",
+          "startSec": 30.941,
+          "endSec": 31.071
+        },
+        {
+          "text": "sun",
+          "startSec": 31.071,
+          "endSec": 31.266
+        },
+        {
+          "text": "drops",
+          "startSec": 31.266,
+          "endSec": 31.591
+        },
+        {
+          "text": "lower,",
+          "startSec": 31.591,
+          "endSec": 32.025
+        },
+        {
+          "text": "the",
+          "startSec": 32.437,
+          "endSec": 32.784
+        },
+        {
+          "text": "path",
+          "startSec": 32.784,
+          "endSec": 33.109
+        },
+        {
+          "text": "gets",
+          "startSec": 33.109,
+          "endSec": 33.391
+        },
+        {
+          "text": "narrower.",
+          "startSec": 33.391,
+          "endSec": 33.846
+        }
+      ]
+    },
+    {
+      "stationId": "measure",
+      "id": "flight",
+      "clipStartSec": 35.612,
+      "clipEndSec": 39.744,
+      "text": "In the 1950s, two oceanographers flew over the Pacific near Hawaii.",
+      "startSec": 35.612,
+      "endSec": 39.392,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 35.612,
+          "endSec": 35.732
+        },
+        {
+          "text": "the",
+          "startSec": 35.732,
+          "endSec": 35.812
+        },
+        {
+          "text": "1950s,",
+          "startSec": 35.812,
+          "endSec": 36.772
+        },
+        {
+          "text": "two",
+          "startSec": 36.872,
+          "endSec": 36.992
+        },
+        {
+          "text": "oceanographers",
+          "startSec": 36.992,
+          "endSec": 37.752
+        },
+        {
+          "text": "flew",
+          "startSec": 37.752,
+          "endSec": 38.072
+        },
+        {
+          "text": "over",
+          "startSec": 38.072,
+          "endSec": 38.332
+        },
+        {
+          "text": "the",
+          "startSec": 38.332,
+          "endSec": 38.452
+        },
+        {
+          "text": "Pacific",
+          "startSec": 38.452,
+          "endSec": 38.852
+        },
+        {
+          "text": "near",
+          "startSec": 38.852,
+          "endSec": 39.132
+        },
+        {
+          "text": "Hawaii.",
+          "startSec": 39.132,
+          "endSec": 39.392
+        }
+      ]
+    },
+    {
+      "stationId": "measure",
+      "id": "camera",
+      "clipStartSec": 40.144,
+      "clipEndSec": 42.918,
+      "text": "Charles Cox and Walter Munk photographed the glitter.",
+      "startSec": 40.144,
+      "endSec": 42.684,
+      "words": [
+        {
+          "text": "Charles",
+          "startSec": 40.144,
+          "endSec": 40.424
+        },
+        {
+          "text": "Cox",
+          "startSec": 40.424,
+          "endSec": 40.784
+        },
+        {
+          "text": "and",
+          "startSec": 40.784,
+          "endSec": 41.064
+        },
+        {
+          "text": "Walter",
+          "startSec": 41.064,
+          "endSec": 41.364
+        },
+        {
+          "text": "Munk",
+          "startSec": 41.364,
+          "endSec": 41.549
+        },
+        {
+          "text": "photographed",
+          "startSec": 41.549,
+          "endSec": 42.104
+        },
+        {
+          "text": "the",
+          "startSec": 42.104,
+          "endSec": 42.444
+        },
+        {
+          "text": "glitter.",
+          "startSec": 42.444,
+          "endSec": 42.684
+        }
+      ]
+    },
+    {
+      "stationId": "measure",
+      "id": "density",
+      "clipStartSec": 43.558,
+      "clipEndSec": 49.057,
+      "text": "From the brightness of each part\nof a photograph, they could tell\nhow often the water tilted each way.",
+      "startSec": 43.558,
+      "endSec": 48.863,
+      "words": [
+        {
+          "text": "From",
+          "startSec": 43.558,
+          "endSec": 43.749
+        },
+        {
+          "text": "the",
+          "startSec": 43.749,
+          "endSec": 43.855
+        },
+        {
+          "text": "brightness",
+          "startSec": 43.855,
+          "endSec": 44.216
+        },
+        {
+          "text": "of",
+          "startSec": 44.216,
+          "endSec": 44.471
+        },
+        {
+          "text": "each",
+          "startSec": 44.471,
+          "endSec": 44.661
+        },
+        {
+          "text": "part",
+          "startSec": 44.661,
+          "endSec": 44.916
+        },
+        {
+          "text": "of",
+          "startSec": 44.916,
+          "endSec": 45.065
+        },
+        {
+          "text": "a",
+          "startSec": 45.065,
+          "endSec": 45.192
+        },
+        {
+          "text": "photograph,",
+          "startSec": 45.192,
+          "endSec": 45.638
+        },
+        {
+          "text": "they",
+          "startSec": 45.956,
+          "endSec": 46.211
+        },
+        {
+          "text": "could",
+          "startSec": 46.211,
+          "endSec": 46.359
+        },
+        {
+          "text": "tell",
+          "startSec": 46.359,
+          "endSec": 46.677
+        },
+        {
+          "text": "how",
+          "startSec": 46.677,
+          "endSec": 46.911
+        },
+        {
+          "text": "often",
+          "startSec": 46.911,
+          "endSec": 47.293
+        },
+        {
+          "text": "the",
+          "startSec": 47.293,
+          "endSec": 47.441
+        },
+        {
+          "text": "water",
+          "startSec": 47.441,
+          "endSec": 47.802
+        },
+        {
+          "text": "tilted",
+          "startSec": 47.802,
+          "endSec": 48.269
+        },
+        {
+          "text": "each",
+          "startSec": 48.269,
+          "endSec": 48.566
+        },
+        {
+          "text": "way.",
+          "startSec": 48.566,
+          "endSec": 48.863
+        }
+      ]
+    },
+    {
+      "stationId": "measure",
+      "id": "wind",
+      "clipStartSec": 49.547,
+      "clipEndSec": 51.966,
+      "text": "They repeated the experiment\nin different winds.",
+      "startSec": 49.547,
+      "endSec": 51.607,
+      "words": [
+        {
+          "text": "They",
+          "startSec": 49.547,
+          "endSec": 49.687
+        },
+        {
+          "text": "repeated",
+          "startSec": 49.687,
+          "endSec": 50.087
+        },
+        {
+          "text": "the",
+          "startSec": 50.087,
+          "endSec": 50.267
+        },
+        {
+          "text": "experiment",
+          "startSec": 50.267,
+          "endSec": 50.727
+        },
+        {
+          "text": "in",
+          "startSec": 50.727,
+          "endSec": 50.987
+        },
+        {
+          "text": "different",
+          "startSec": 50.987,
+          "endSec": 51.247
+        },
+        {
+          "text": "winds.",
+          "startSec": 51.247,
+          "endSec": 51.607
+        }
+      ]
+    },
+    {
+      "stationId": "measure",
+      "id": "end",
+      "clipStartSec": 52.486,
+      "clipEndSec": 55.764,
+      "text": "The stronger the wind,\nthe wider the range of tilts.",
+      "startSec": 52.486,
+      "endSec": 55.571,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 52.486,
+          "endSec": 52.637
+        },
+        {
+          "text": "stronger",
+          "startSec": 52.637,
+          "endSec": 52.982
+        },
+        {
+          "text": "the",
+          "startSec": 52.982,
+          "endSec": 53.176
+        },
+        {
+          "text": "wind,",
+          "startSec": 53.176,
+          "endSec": 53.522
+        },
+        {
+          "text": "the",
+          "startSec": 53.694,
+          "endSec": 53.996
+        },
+        {
+          "text": "wider",
+          "startSec": 53.996,
+          "endSec": 54.385
+        },
+        {
+          "text": "the",
+          "startSec": 54.385,
+          "endSec": 54.579
+        },
+        {
+          "text": "range",
+          "startSec": 54.579,
+          "endSec": 54.945
+        },
+        {
+          "text": "of",
+          "startSec": 54.945,
+          "endSec": 55.075
+        },
+        {
+          "text": "tilts.",
+          "startSec": 55.075,
+          "endSec": 55.571
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Vapor · Graphics library</title>
+<style>
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,@@MONO@@)}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ROMAN@@);font-weight:200 800}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ITALIC@@);font-weight:200 800;font-style:italic}
+:root{--ink:#f5f0df;--ice:#86e0df;--copper:#ffb879;--quiet:#a5babc;--rule:#2a3c41;--page:#071015;
+--mono:Mono,monospace;--serif:News,Georgia,serif;--gap:clamp(20px,3.1vw,58px);--small:clamp(12px,.93vw,16px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1690px;padding:0 clamp(18px,4.5vw,85px) 35px;background:var(--page);color:var(--ink);font:var(--small)/1.5 var(--mono)}
+button,input,select{font:inherit;color:inherit;border:0;background:transparent}
+button,select,input[type=range]{cursor:pointer}
+button{padding:0;text-align:left}
+button:hover,a:hover{color:var(--copper)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+a{color:var(--ice);text-decoration-thickness:1px;text-underline-offset:4px}
+header,nav,.row,.control,.refs,.actions,.ref,.paging,footer,.group,.links{display:flex;align-items:center}
+header,.row,.ref,.paging,footer,.group{justify-content:space-between}
+header{min-height:90px;gap:24px;border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:12px;font:500 32px/1 var(--serif);letter-spacing:-.04em}
+.logo svg{width:56px;height:56px;margin:0 -10px 7px -14px;color:var(--ink)}
+.logo span{font:var(--small)/1.5 var(--mono);color:var(--quiet);letter-spacing:0;border-left:1px solid var(--rule);padding-left:20px;margin-left:7px}
+label.search{display:flex;align-items:center;flex:1;max-width:425px;padding:9px 12px;gap:12px;background:#0d1b21;border:1px solid var(--rule)}
+.search input{width:100%;outline:none}
+.search:focus-within{border-color:var(--ice)}
+.search svg{width:19px;height:19px;color:var(--ice)}
+::placeholder{color:var(--quiet);opacity:1}
+nav{gap:clamp(11px,2.2vw,40px);min-height:64px;flex-wrap:wrap;padding:12px 0}
+nav button{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid transparent}
+nav button[aria-pressed=true]{color:var(--ice);border-color:var(--ice)}
+nav span,.muted,output,footer,.paging,.id{color:var(--quiet)}
+nav span{font-size:.88em}
+#status{margin-left:auto;color:var(--quiet)}
+#hero{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(326px,1fr);gap:var(--gap);align-items:center}
+.stage{width:100%;aspect-ratio:16/9;background:#050b0e;position:relative;overflow:hidden;margin:0}
+.stage img,.stage video{display:block;width:100%;height:100%;object-fit:contain}
+figure{margin:0}
+.control{height:46px;gap:17px;border-bottom:1px solid var(--rule)}
+#play{color:var(--ice);min-width:5.3em;text-align:left}
+input[type=range]{flex:1;min-width:50px;height:24px;margin:0;accent-color:var(--copper)}
+output{white-space:nowrap;font-size:.93em}
+#expand{margin-left:auto;width:20px;line-height:0}
+#expand svg{width:19px}
+aside{min-width:0;padding:8px 0}
+h1,h2,h3,p{margin:0}
+h1{font:415 clamp(48px,5vw,92px)/.99 var(--serif);letter-spacing:-.053em;text-wrap:balance;margin:clamp(15px,1.6vw,30px) 0 12px}
+h1 i{font-weight:390}
+h2{font:425 clamp(31px,2.65vw,48px)/1.14 var(--serif);letter-spacing:-.034em}
+#purpose{font:375 clamp(21px,1.69vw,31px)/1.18 var(--serif);letter-spacing:-.012em;max-width:34ch}
+#direction{margin:17px 0;color:var(--quiet);max-width:53ch;text-wrap:pretty}
+#number{color:var(--copper)}
+.refs{gap:18px;flex-wrap:wrap;margin:17px 0 0}
+.refs a{color:var(--quiet)}
+.refs a:hover{color:var(--ice)}
+.actions{gap:10px;flex-wrap:wrap;margin-top:21px}
+.actions button,.reset{padding:10px 14px;border:1px solid var(--rule)}
+.actions button:first-child,.reset{background:var(--ice);color:var(--page);border-color:var(--ice)}
+.actions button:hover,.reset:hover{border-color:var(--copper);background:var(--copper);color:var(--page)}
+details{margin-top:1em}
+summary{color:var(--ice);cursor:pointer}
+pre{font:inherit;font-size:.94em;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;line-height:1.5}
+#code{padding:13px;background:#102127;color:var(--ink)}
+#selection{display:block;width:100%;font:inherit;color:var(--ink);background:#102127;border:1px solid var(--ice);margin-top:13px;padding:12px;resize:vertical}
+#sample label{display:flex;align-items:center;gap:7px;margin-top:12px;color:var(--quiet)}
+#alpha{accent-color:var(--ice);margin:0}
+#clip{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+#strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:11px;margin:24px 0 32px}
+#strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#strip button{display:flex;flex-direction:column;border-top:2px solid var(--rule);min-width:0;color:var(--quiet)}
+#strip button[aria-pressed=true]{border-color:var(--copper);color:var(--copper)}
+#strip button:hover{border-color:var(--ice);color:var(--ice)}
+#strip span{display:block;padding-top:6px;font-size:clamp(11px,.9vw,14px);line-height:1.42;overflow-wrap:anywhere}
+#strip small{font-size:.91em;color:var(--copper);margin-right:.4em}
+#library{margin-top:18px;padding-top:22px;border-top:1px solid var(--rule)}
+#hint{margin-bottom:14px}
+.group{gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.group select{padding:8px 27px 8px 10px;border:1px solid var(--rule);color:var(--ice);max-width:100%;background:var(--page)}
+.ref{padding:15px 0;gap:20px;border-top:1px solid var(--rule)}
+.id{min-width:192px;max-width:24%;overflow-wrap:anywhere}
+.title{font:390 clamp(20px,1.62vw,30px)/1.24 var(--serif);letter-spacing:-.016em;flex:1;overflow-wrap:anywhere}
+.links{gap:25px;flex-shrink:0}
+.paging{margin:20px 0;gap:20px}
+.paging button:disabled{opacity:.42;cursor:default}
+#empty{padding:70px 0;display:grid;justify-items:start;gap:18px}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:22px;align-items:flex-start;gap:20px;flex-wrap:wrap}
+footer a{color:var(--quiet)}
+footer div{display:flex;gap:18px;flex-wrap:wrap}
+#legal{font-size:.93em;max-width:960px}
+#legal pre{user-select:text;color:var(--quiet)}
+#credits p{margin-top:15px;overflow-wrap:anywhere}
+@media(max-width:1040px){#hero{grid-template-columns:minmax(0,1.6fr) minmax(310px,1fr)}
+  #strip{grid-template-columns:repeat(5,minmax(0,1fr))}#direction{margin:12px 0}nav{gap:14px}#status{display:none}}
+@media(max-width:800px){#hero{display:block}header{padding:20px 0;gap:12px;flex-wrap:wrap}
+  label.search{flex-basis:260px;max-width:none}aside{padding-top:24px}
+  #strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ref{display:grid;gap:6px;grid-template-columns:1fr auto}.id{grid-column:1/3;max-width:100%}
+  .links{gap:12px}.row{gap:8px}#direction{max-width:70ch}.control{gap:10px}
+  nav{column-gap:15px;row-gap:9px;padding:16px 0}.actions button{padding:9px 11px}}
+@media(max-width:420px){.links{flex-wrap:wrap}.ref{display:block}.ref .title{margin:6px 0}.logo span{padding-left:15px}}
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" id="home" aria-label="Vapor graphics home">
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <defs><mask id="middle" maskUnits="userSpaceOnUse"><rect width="100" height="100" fill="white"/>
+      <path d="@@CENTRE@@" fill="black" stroke="black" stroke-width="@@KNOCKOUT@@" stroke-linejoin="round" stroke-linecap="round"/></mask></defs>
+      <path d="@@CENTRE@@"/><path d="@@LEFT@@" mask="url(#middle)"/><path d="@@RIGHT@@" mask="url(#middle)"/>
+    </svg>Vapor <span>Graphics library</span>
+  </button>
+  <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="search" type="search" placeholder="Search water, particles, glass…" aria-label="Search graphics and guides">
+  </label>
+</header>
+<nav aria-label="Collections"><span id="status" role="status"></span></nav>
+<main>
+<section id="native" aria-label="Vapor studies">
+  <div id="hero">
+    <figure>
+      <div class="stage" id="stage"></div>
+      <figcaption class="control">
+        <button id="play" hidden>▶ Play</button>
+        <input type="range" id="scrub" min="0" value="0" step="1" aria-label="Frame" hidden>
+        <output id="time"></output>
+        <button id="expand" title="Full screen" aria-label="Full screen">
+          <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>
+        </button>
+      </figcaption>
+    </figure>
+    <aside>
+      <div class="row"><span id="number"></span><span class="muted" id="duration"></span></div>
+      <h1 id="name"></h1>
+      <p id="purpose"></p><p id="direction"></p>
+      <div class="actions"><button id="copy">Copy component</button><button id="render">Copy still command</button></div>
+      <div class="refs"><a id="file" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="#library" id="related">Related studies ↓</a></div>
+      <details id="sample">
+        <summary>Code and export options</summary>
+        <textarea id="selection" aria-label="Text to copy" readonly hidden></textarea>
+        <label id="cutout"><input type="checkbox" id="alpha"> Transparent PNG and ProRes 4444</label>
+        <pre id="code"></pre><button id="clip">Copy motion command</button>
+      </details>
+    </aside>
+  </div>
+  <div id="strip" aria-label="Choose a Vapor study"></div>
+</section>
+<section id="library" aria-label="Reference list">
+  <div class="group"><h2 id="heading"></h2><select id="category" aria-label="Filter by subject"></select></div>
+  <p class="muted" id="hint"></p>
+  <div id="results"></div>
+  <div class="paging"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+</section>
+<section id="empty" hidden><h2>No matches</h2><p>Try a subject like ocean, metal, or silk.</p><button class="reset">Show all graphics</button></section>
+</main>
+<footer><div>Vapor · 1920 × 1080 · 30 fps</div><div id="sources"></div></footer>
+<details id="legal"><summary>Sources, licenses, and type credits</summary><div id="credits"></div></details>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+@@SEARCH@@
+const { library, assets, sources, licenses, fps } = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const make = (tag, text, name) => {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (name) element.className = name;
+  return element;
+};
+const link = (name, url) => {
+  const a = make("a", name + " ↗");
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.href = url;
+  return a;
+};
+const sections = {
+  vapor: "Vapor", study: "GLSL studies", showcase: "Showcases",
+  guide: "Shader Skills", lab: "Cloud Lab", "": "All",
+};
+const index = new Map(library.map(entry => [entry.id, entry]));
+const native = library.filter(entry => entry.kind === "vapor");
+const number = item => String(native.indexOf(item) + 1).padStart(2, "0");
+let kind = "vapor", crossSearch = true, page = 0, items = [], current, video, frame;
+let copyVersion = 0;
+const pageSize = 12;
+
+function command() {
+  return current.command + ($("alpha").checked ? " --alpha" : "");
+}
+function stillCommand() {
+  return command() + " --at=" + (frame / fps).toFixed(3);
+}
+function clipCommand() {
+  return command() + " --motion";
+}
+function showFrame(value) {
+  frame = Math.min(current.end - current.start - 1, Math.max(0, value));
+  $("scrub").value = frame;
+  $("time").textContent = (frame / fps).toFixed(2) + " s · f" + String(frame).padStart(3, "0");
+  $("code").textContent = current.snippet + "\n\n" + stillCommand() + "\n\n" + clipCommand();
+}
+function playback(el) {
+  // A video can decode frame zero while the poster is still on screen.
+  let onPoster = true;
+  const start = () => {
+    if (el.ended || frame === current.end - current.start - 1) el.currentTime = 0;
+    el.play().catch(error => {
+      // Dragging the playhead while decoding starts cancels play().
+      if (video === el && error.name !== "AbortError") $("time").textContent = "Playback unavailable";
+    });
+  };
+  const refresh = () => {
+    if (video !== el || onPoster) return;
+    showFrame(Math.floor(el.currentTime * fps + .0001));
+    $("play").textContent = el.paused ? "▶ Play" : "Ⅱ Pause";
+  };
+  if (el.requestVideoFrameCallback) {
+    const displayed = (_, info) => {
+      if (video !== el) return;
+      if (!onPoster && !el.seeking && !el.paused) showFrame(Math.round(info.mediaTime * fps));
+      el.requestVideoFrameCallback(displayed);
+    };
+    el.requestVideoFrameCallback(displayed);
+  } else el.addEventListener("timeupdate", refresh);
+  el.addEventListener("play", () => {onPoster = false; refresh()});
+  el.addEventListener("seeking", () => {onPoster = false});
+  el.addEventListener("seeked", refresh);
+  el.addEventListener("pause", refresh);
+  el.addEventListener("ended", refresh);
+  el.addEventListener("error", () => {
+    if (video === el) {
+      $("play").hidden = $("scrub").hidden = true;
+      $("time").textContent = "Still preview";
+    }
+  });
+  $("play").onclick = () => el.paused ? start() : el.pause();
+  $("scrub").max = current.end - current.start - 1;
+  $("scrub").oninput = () => {
+    onPoster = false;
+    el.pause();
+    el.currentTime = Number($("scrub").value) / fps;
+    showFrame(Number($("scrub").value));
+  };
+}
+
+function select(item) {
+  resetCopy();
+  video?.pause();
+  video = null;
+  current = item;
+  const { poster, clip } = assets[item.id];
+  $("play").hidden = $("scrub").hidden = !clip;
+  $("stage").replaceChildren();
+  $("name").replaceChildren();
+  const parts = item.title.split(" ");
+  const accent = parts.pop();
+  $("name").append(parts.join(" ") + " ", make("i", accent));
+  $("number").textContent = number(item) + " / " + item.format;
+  $("duration").textContent = item.seconds.toFixed(1) + " seconds";
+  $("purpose").textContent = item.purpose;
+  $("direction").textContent = item.direction;
+  $("file").href = item.source;
+  $("sample").open = false;
+  $("cutout").hidden = item.format === "field";
+  $("alpha").checked = false;
+  $("expand").hidden = !document.fullscreenEnabled && !(clip && "webkitEnterFullscreen" in HTMLVideoElement.prototype);
+  if (clip) {
+    video = make("video");
+    video.setAttribute("aria-label", item.title);
+    video.poster = poster;
+    video.muted = video.playsInline = true;
+    video.preload = "metadata";
+    playback(video);
+    video.src = clip;
+    $("stage").append(video);
+  } else {
+    const image = make("img");
+    image.alt = item.title;
+    image.src = poster;
+    $("stage").append(image);
+  }
+  showFrame(item.frame - item.start);
+  for (const button of $("strip").children) button.setAttribute("aria-pressed", button.dataset.id === item.id);
+}
+$("expand").onclick = async () => {
+  const art = $("stage").firstElementChild;
+  if (art === video) video.controls = true;
+  try {
+    if (art.requestFullscreen) await art.requestFullscreen();
+    else if (art.webkitEnterFullscreen) art.webkitEnterFullscreen();
+    else throw new Error("Use the inline view");
+  } catch {
+    if (video) video.controls = false;
+    $("expand").hidden = true;
+  }
+};
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && video) video.controls = false;
+});
+let feedback;
+function resetCopy() {
+  ++copyVersion;
+  $("selection").hidden = true;
+  if (feedback) feedback.button.textContent = feedback.label;
+  feedback = null;
+}
+async function copy(button, text) {
+  resetCopy();
+  const version = copyVersion;
+  const label = button.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (version !== copyVersion) return;
+    button.textContent = "Copied";
+  } catch {
+    if (version !== copyVersion) return;
+    // The playhead can move while the clipboard prompt is open.
+    // Keep a separate snapshot for manual copying as the code updates.
+    $("sample").open = true;
+    const selection = $("selection");
+    selection.value = text;
+    selection.rows = Math.max(3, text.split("\n").length + 1);
+    selection.hidden = false;
+    selection.focus();
+    selection.select();
+    button.textContent = "Selected below";
+  }
+  feedback = {button, label};
+  setTimeout(() => {if (version === copyVersion) button.textContent = label}, 1700);
+}
+$("copy").onclick = () => copy($("copy"), current.snippet);
+$("render").onclick = () => {
+  video?.pause();
+  copy($("render"), stillCommand());
+};
+$("clip").onclick = () => copy($("clip"), clipCommand());
+$("alpha").onchange = () => showFrame(frame);
+
+function present() {
+  const start = page * pageSize;
+  const end = Math.min(items.length, start + pageSize);
+  $("results").replaceChildren();
+  for (const entry of items.slice(start, end)) {
+    const row = make("div", "", "ref");
+    const links = make("div", "", "links");
+    if (entry.preview) links.append(link("Preview", entry.preview));
+    links.append(link(entry.kind === "guide" ? "Guide" : "Source", entry.source));
+    row.append(make("div", sections[entry.kind] + " · " + entry.category.replaceAll("_", " "), "id"),
+      make("div", entry.title, "title"), links);
+    $("results").append(row);
+  }
+  $("page").textContent = (start + 1) + "–" + end + " of " + items.length;
+  $("prev").disabled = !page;
+  $("next").disabled = end === items.length;
+  document.querySelector(".paging").hidden = items.length <= pageSize;
+  $("library").hidden = !items.length;
+  $("related").hidden = !items.length;
+}
+function browse(resetCategory = true) {
+  const query = $("search").value.trim();
+  const hits = searchGraphics(library, query, kind);
+  const pictures = hits.filter(entry => entry.kind === "vapor");
+  const refs = hits.filter(entry => entry.kind !== "vapor");
+  $("native").hidden = !pictures.length;
+  $("empty").hidden = hits.length !== 0;
+  if (pictures.length) {
+    for (const button of $("strip").children) button.hidden = !pictures.includes(index.get(button.dataset.id));
+    if (!pictures.includes(current)) select(pictures[0]);
+  } else video?.pause();
+  const related = !refs.length && pictures.length;
+  const categories = [...new Set(refs.map(entry => entry.category))].sort();
+  if (resetCategory) {
+    $("category").replaceChildren(new Option("All subjects", ""));
+    for (const key of categories) $("category").add(new Option(key.replaceAll("_", " "), key));
+  }
+  $("category").hidden = categories.length < 2;
+  const subject = $("category").value;
+  items = related ? current.references.map(id => index.get(id)) :
+    refs.filter(entry => !subject || entry.category === subject);
+  $("heading").textContent = related ? "Studies for “" + current.title + "”" : kind ? sections[kind] : "References";
+  $("related").textContent = related ? "Related studies ↓" : "References ↓";
+  $("hint").textContent = "External links open in a new tab. Check the source, credits, and license before reuse.";
+  $("status").textContent = related ? pictures.length + " in the reel" :
+    (pictures.length + items.length).toLocaleString("en") + " found";
+  for (const button of document.querySelectorAll("nav button")) button.setAttribute("aria-pressed", button.dataset.kind === kind);
+  page = 0;
+  present();
+}
+
+for (const [key, name] of Object.entries(sections)) {
+  const button = make("button", name);
+  button.dataset.kind = key;
+  button.append(make("span", String(library.filter(e => !key || e.kind === key).length)));
+  button.onclick = () => {kind = key; crossSearch = false; browse()};
+  $("status").before(button);
+}
+for (const item of native) {
+  const button = make("button");
+  button.dataset.id = item.id;
+  const image = make("img");
+  image.src = assets[item.id].poster;
+  image.alt = "";
+  const label = make("span", item.title);
+  label.prepend(make("small", number(item)));
+  button.append(image, label);
+  button.onclick = () => {
+    select(item);
+    browse(false);
+    location.hash = item.id;
+    if ($("stage").getBoundingClientRect().top < 0) $("hero").scrollIntoView();
+  };
+  $("strip").append(button);
+}
+function home() {
+  $("search").value = "";
+  kind = "vapor";
+  crossSearch = true;
+  select(native.find(item => item.id === location.hash.slice(1)) || index.get("jelly"));
+  browse();
+}
+$("home").onclick = document.querySelector(".reset").onclick = () => {
+  location.hash = "";
+  home();
+};
+window.addEventListener("hashchange", () => {
+  if (location.hash !== "#library" && current?.id !== location.hash.slice(1)) home();
+});
+$("search").oninput = () => {
+  if (crossSearch) kind = $("search").value.trim() ? "" : "vapor";
+  browse();
+};
+$("category").onchange = () => browse(false);
+$("prev").onclick = () => {page--; present(); $("library").scrollIntoView()};
+$("next").onclick = () => {page++; present(); $("library").scrollIntoView()};
+for (const group of Object.values(sources)) {
+  $("sources").append(link(group.name, group.source));
+  const p = make("p", group.name + " by " + group.author);
+  for (const key of ["source", "license", "credits", "notices"]) {
+    if (group[key]) p.append(" · ", link(key, group[key]));
+  }
+  $("credits").append(p);
+}
+for (const body of licenses) $("credits").append(make("pre", body));
+home();
+</script>
+</body>
+</html>

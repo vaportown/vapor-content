@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { forumFrame, readEpisode } from "./forum-frame.mjs";
 import { explorerAtFrame, forumAtFrame } from "./scene-frame.mjs";
 import { captionAtTime } from "../src/engine/timing.ts";
+import { narrated } from "../src/episodes/catalog.ts";
 
 test("a seek selects the recorded explorer frame without replaying earlier frames", () => {
   const violation = explorerAtFrame(4037);
@@ -44,7 +45,7 @@ test("Forum cards seek independently across episodes and retain the illustrated 
   assert.equal(result.bug, "DOUBLE LEASE  ✗");
   assert.equal(Object.fromEntries(read(4036).children[1].rows).Invariant, "checking NoDoubleLease");
   assert.equal(Object.fromEntries(read(0).rows)["Caption cue"], "Between captions");
-  for (const episode of ["tla101", "ocean-sim", "synth-101"]) {
+  for (const episode of Object.keys(narrated)) {
     const { narration } = readEpisode(episode);
     for (const station of narration.stations) {
       const frame = Math.ceil(station.startSec * narration.fps);

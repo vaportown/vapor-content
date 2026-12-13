@@ -1,106 +1,164 @@
 #!/usr/bin/env node
 /**
- * Single-bundle Remotion renderer for vapor-content episodes.
- *
- * Usage:
- *   npm run render -- --episode=ocean-sim --composition=OceanSim-DeepDive-16x9
- *   npm run render -- --episode=ocean-sim --composition=OceanSim-DeepDive-16x9 --stills-only
+ * npm run render -- --episode=ocean-sim --composition=OceanSim-DeepDive-16x9
+ * npm run render -- --episode=absolute-shtuka --stills-only --frames=0,100,250
  */
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { bundle } from "@remotion/bundler";
-import {
-  renderMedia,
-  renderStill,
-  selectComposition,
-} from "@remotion/renderer";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
+import { withRenderBrowser } from "./render-browser.mjs";
+import { verifyGraphic } from "./check-graphic.mjs";
+import { readFilm } from "./film.mjs";
+import { renderFilm } from "./film-capture.mjs";
+import { stillsFor } from "./film-previews.mjs";
+import { finishFilm } from "./film-delivery.mjs";
+import { compositions, coverId, coverText, films } from "../src/episodes/catalog.ts";
 
-const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const ENTRY_POINT = resolve(REPO_ROOT, "src/index.ts");
-const PUBLIC_DIR = resolve(REPO_ROOT, "public");
+const REPO_ROOT = resolve(import.meta.dirname, "..");
 const OUT_DIR = resolve(REPO_ROOT, "out");
 const STILLS_DIR = resolve(OUT_DIR, "stills");
 
-mkdirSync(OUT_DIR, { recursive: true });
-mkdirSync(STILLS_DIR, { recursive: true });
+const owners = new Map([...compositions].map(([episode, id]) => [id, episode]));
 
-function argVal(prefix) {
-  const found = process.argv.find((a) => a.startsWith(prefix));
-  return found ? found.slice(prefix.length) : null;
-}
-
-const episode = argVal("--episode=") ?? "ocean-sim";
-const compositionId =
-  argVal("--composition=") ??
-  (episode === "tla101"
-    ? "TLA-101-Comprehensive-16x9"
-    : episode === "synth-101"
-      ? "Synth101-DeepDive-16x9"
-      : "OceanSim-DeepDive-16x9");
-const stillsOnly = process.argv.includes("--stills-only");
-const videosOnly = process.argv.includes("--videos-only");
-
-const narrationPath = resolve(
-  REPO_ROOT,
-  "src/episodes",
-  episode,
-  "narration.generated.json",
-);
-let keyframes = [{ name: "01-opening", frame: 90 }];
-if (existsSync(narrationPath)) {
-  const narration = JSON.parse(readFileSync(narrationPath, "utf8"));
-  const fps = narration.fps ?? 30;
-  keyframes = narration.stations.map((st, idx) => {
-    const sampleSec = st.startSec + (st.endSec - st.startSec) * 0.7;
-    return {
-      name: `${String(idx + 1).padStart(2, "0")}-${st.id}`,
-      frame: Math.min(narration.totalFrames - 2, Math.round(sampleSec * fps)),
-    };
-  });
-}
-
-const t0 = Date.now();
-console.log("[render] Bundling Remotion project once...");
-const serveUrl = await bundle({
-  entryPoint: ENTRY_POINT,
-  publicDir: PUBLIC_DIR,
-});
-console.log(`[render] Ready in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-
-const composition = await selectComposition({ serveUrl, id: compositionId });
-
-if (!videosOnly) {
-  for (const kf of keyframes) {
-    const outStill = resolve(STILLS_DIR, `${compositionId}-${kf.name}.png`);
-    await renderStill({
-      composition,
-      serveUrl,
-      output: outStill,
-      frame: kf.frame,
-      imageFormat: "png",
-      chromiumOptions: { gl: "angle" },
-    });
+function checkComposition(episode, id) {
+  const owner = owners.get(id);
+  if (owner && episode !== owner) {
+    throw new Error("Use --episode=" + owner + " with --composition=" + id + ".");
   }
-  console.log(`[render] Stills: ${compositionId} (${keyframes.length} PNGs)`);
 }
 
-if (!stillsOnly) {
-  const outMp4 = resolve(OUT_DIR, `${compositionId}.mp4`);
-  const renderStart = Date.now();
-  await renderMedia({
-    composition,
-    serveUrl,
-    codec: "h264",
-    pixelFormat: "yuv420p",
-    crf: 18,
-    imageFormat: "png",
-    outputLocation: outMp4,
-    chromiumOptions: { gl: "angle" },
+export function renderOptions(args) {
+  const { values } = parseArgs({
+    args,
+    options: {
+      episode: { type: "string" },
+      composition: { type: "string" },
+      "stills-only": { type: "boolean" },
+      "videos-only": { type: "boolean" },
+      frames: { type: "string", multiple: true, default: [] },
+    },
   });
-  console.log(
-    `[render] Video:  ${outMp4} (${((Date.now() - renderStart) / 1000).toFixed(1)}s)`,
-  );
+  const episode = values.episode ?? owners.get(values.composition) ?? "ocean-sim";
+  const id = values.composition ?? compositions.get(episode);
+  if (!/^[\w-]+$/.test(episode) || !id || !/^[\w-]+$/.test(id)) {
+    throw new Error("Supply an episode ID and a registered composition ID with --composition.");
+  }
+  checkComposition(episode, id);
+  if (values["videos-only"] && (values["stills-only"] || values.frames.length)) {
+    throw new Error("Remove --videos-only to request stills.");
+  }
+  const frames = values.frames.flatMap(list => list.split(",")).map(value => {
+    if (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value))) {
+      throw new Error("Use --frames=0,100,250 with zero-based integer frame numbers.");
+    }
+    return Number(value);
+  });
+  return { episode, id, frames, stills: !values["videos-only"], video: !values["stills-only"] };
 }
 
-console.log(`\nDone in ${((Date.now() - t0) / 1000).toFixed(1)}s!`);
+export async function renderEpisode({ episode, id, frames, stills, video, previews, artwork }) {
+  checkComposition(episode, id);
+  const dir = resolve(REPO_ROOT, "src/episodes", episode);
+  const path = resolve(dir, "narration.generated.json");
+  const scored = Object.hasOwn(films, episode) ||
+    ["soundtrack.json", "score.generated.json", "sources.json"].some(file => existsSync(resolve(dir, file)));
+  const film = scored ? readFilm(episode, { audio: video }) : null;
+  for (const warning of film?.warnings ?? []) console.warn("[render]", warning);
+  const narration = film?.cut ?? (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null);
+  const script = film?.script ?? (narration && JSON.parse(readFileSync(resolve(dir, "script.json"), "utf8")));
+  const { bundle } = await import("@remotion/bundler");
+  const renderer = await import("@remotion/renderer");
+  const outDir = mkdtempSync(resolve(tmpdir(), "vapor-episode-"));
+  const start = Date.now();
+  try {
+    console.log(`[render] Bundling ${id}`);
+    const serveUrl = await bundle({
+      entryPoint: resolve(REPO_ROOT, "src/index.ts"),
+      publicDir: resolve(REPO_ROOT, "public"),
+      outDir,
+    });
+    await withRenderBrowser(renderer, REPO_ROOT, async browser => {
+      const options = { ...browser, serveUrl, inputProps: artwork ? { transparent: artwork.alpha } : {} };
+      const composition = await renderer.selectComposition({ ...options, id });
+      const { durationInFrames, fps } = composition;
+      if (narration && (narration.fps !== fps || narration.totalFrames !== durationInFrames)) {
+        throw new Error(`The narration clock for ${episode} does not match ${id}.`);
+      }
+      mkdirSync(STILLS_DIR, { recursive: true });
+      if (stills) {
+        if (Object.hasOwn(coverText, episode) && id === films[episode]) {
+          if (coverText[episode].join(" ") !== script.title) throw new Error("Update the cover title for " + episode);
+          const cover = await renderer.selectComposition({ ...options, id: coverId(episode) });
+          const output = resolve(STILLS_DIR, id + "-cover.png");
+          await renderer.renderStill({ ...options, composition: cover, frame: 0, imageFormat: "png", output });
+          console.log("[render] Cover → out/stills/" + id + "-cover.png");
+        }
+        const outputs = previews ?? stillsFor(narration, frames, durationInFrames, script);
+        await renderer.renderFrames({
+          ...options,
+          composition,
+          // Each worker keeps a copy of the volume and the scene textures.
+          concurrency: Math.min(3, availableParallelism()),
+          frames: [...outputs.keys()].sort((a, b) => a - b),
+          imageFormat: "png",
+          outputDir: null,
+          muted: true,
+          onFrameBuffer(buffer, frame) {
+            for (const name of outputs.get(frame)) {
+              const file = `${id}-${name}.png`;
+              writeFileSync(resolve(STILLS_DIR, file), buffer);
+              console.log(`[render] Frame ${frame} → out/stills/${file}`);
+            }
+          },
+        });
+      }
+      const name = artwork ? id + "-" + artwork.name : id;
+      const destination = resolve(OUT_DIR, name + (artwork?.alpha ? ".mov" : ".mp4"));
+      if (video && film) {
+        const raw = resolve(outDir, "render.mp4");
+        const mix = resolve(REPO_ROOT, "public", film.score.audioFile);
+        await renderFilm(renderer, options, composition, film, mix, raw);
+        finishFilm(film, raw, destination);
+      } else if (video) {
+        let next = 0;
+        const range = artwork?.frameRange ?? [0, durationInFrames - 1];
+        const encoding = artwork?.alpha
+          ? { codec: "prores", pixelFormat: "yuva444p10le", proResProfile: "4444", muted: true }
+          : { codec: "h264", pixelFormat: "yuv420p", crf: 16, audioBitrate: "320k" };
+        const dir = mkdtempSync(resolve(OUT_DIR, "encode-"));
+        const staged = resolve(dir, artwork?.alpha ? "clip.mov" : "clip.mp4");
+        try {
+          await renderer.renderMedia({
+            ...options, ...encoding, composition, frameRange: range,
+            concurrency: Math.min(5, availableParallelism()),
+            imageFormat: "png",
+            outputLocation: staged,
+            onProgress({ progress, renderedFrames }) {
+              const percent = Math.floor(progress * 100);
+              if (percent < next) return;
+              console.log(`[render] ${percent}% · ${renderedFrames}/${range[1] - range[0] + 1} frames`);
+              next = percent + 5;
+            },
+          });
+          if (artwork) {
+            const png = resolve(STILLS_DIR, name + ".png");
+            verifyGraphic(staged, png, artwork.shot, { alpha: artwork.alpha });
+          }
+          renameSync(staged, destination);
+        } finally {
+          rmSync(dir, { recursive: true, force: true });
+        }
+      }
+      if (video) console.log(`[render] Wrote ${destination}`);
+    });
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
+  console.log(`[render] Finished in ${((Date.now() - start) / 1000).toFixed(1)}s`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await renderEpisode(renderOptions(process.argv.slice(2)));
+}
