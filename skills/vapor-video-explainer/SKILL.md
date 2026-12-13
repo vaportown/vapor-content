@@ -25,7 +25,13 @@ Use [the drawing guide](GRAPHICS.md) to look up a study, place a figure, direct 
 - In `sources.json`, set `reviewed`, a `chapters` title for each station ID, `references` mapping keys to `[title, httpsURL]`, and `credits`. Write an ordered `notes` entry for each group of cues with `kind`, `cues`, `references`, and `text`. Cover each cue once. The text becomes a timestamped viewing note.
 - Use `record` for primary evidence, `report` for attributed claims, `model` for simplifications, `example` for a worked case, `caution` for a limit, `question` for a prompt, and `hypothesis` for speculation. Cite records, reports, models, and cautions. Mark reconstructions on screen. Compute diagram values from the example and test the result.
 - Run `npm run check-film -- --episode=sun-path --metadata-only` with the new ID after narration and scoring. If the words changed, compare both the displayed and spoken script against the sources before recording the printed `storySha256`. The digest tracks cue order, identity, and words. It ignores manual line wraps and performance choices.
-- For claims about a release or model, follow the [Cumulus review procedure](../../AGENTS.md#review-the-poollease-explanation-and-social-cards). Match the station, `display`, optional `speak`, generated text, and visible example. Pair a breaking example with a nearby control. See `shtuka.archive` for a small source extract.
+
+## Check claims before narration
+
+For an episode that cites a release or model, add the claim to [the content registry](../../cumulus.json). Match a short quote inside each relevant `display` or `speak` field by JSON pointer. Check the station ID with `equals` so a reordered scene calls for review. Include the on-screen example and the generated phrase when they repeat the claim. Pair a breaking example with a nearby control. See `shtuka.archive` for a small source extract.
+
+<!-- watch[caption.review] -->
+For a Vapor release, start [the review procedure](../../AGENTS.md#review-the-poollease-explanation-and-social-cards) with the registry alone before generating narration. After generation, find the matching passages and compare the captions with their sources before rendering. Listen to the audio separately.
 
 ## Direct the voice
 

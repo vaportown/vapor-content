@@ -130,8 +130,8 @@
     "guide.minimum": {
       "kind": "document",
       "path": "README.md",
-      "before": "0.7 or later",
-      "after": "0.6 or later",
+      "before": "0.9 or later",
+      "after": "0.8 or later",
       "expect": ["caption.review"]
     },
     "guide.binding": {
@@ -165,14 +165,42 @@
     "guide.agent": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.7 or later",
-      "after": "0.6 or later",
+      "before": "0.9 or later",
+      "after": "0.8 or later",
+      "expect": ["caption.review"]
+    },
+    "guide.plan": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "references --in vapor --registry-only",
+      "after": "references --in vapor --summary",
+      "expect": ["caption.review"]
+    },
+    "guide.unscanned": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "the locations are unknown",
+      "after": "the captions match",
+      "expect": ["caption.review"]
+    },
+    "guide.locations": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus references --in vapor\n",
+      "after": "cumulus references --in video\n",
+      "expect": ["caption.review"]
+    },
+    "guide.checkout": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "the new Vapor revision at `../vapor`",
+      "after": "the new Vapor revision at `../content`",
       "expect": ["caption.review"]
     },
     "guide.affected": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "--since origin/main --selectors",
+      "before": "--since origin/main --changes-only --selectors",
       "after": "--since HEAD --selectors",
       "expect": ["caption.review"]
     },
@@ -185,10 +213,24 @@
     },
     "guide.pin": {
       "path": ".github/workflows/content.yml",
-      "before": "vaportown/cumulus@b884d19e",
+      "before": "vaportown/cumulus@82e37f0f",
       "after": "vaportown/cumulus@00000000",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
+    },
+    "guide.skill-lookup": {
+      "kind": "document",
+      "path": "skills/vapor-video-explainer/SKILL.md",
+      "before": "with the registry alone before generating narration",
+      "after": "by inspecting generated phrases before generating narration",
+      "expect": ["caption.review"]
+    },
+    "guide.skill-neighbor": {
+      "kind": "document",
+      "path": "skills/vapor-video-explainer/SKILL.md",
+      "before": "## Check claims before narration",
+      "after": "## Review a script",
+      "expect": []
     },
     "guide.ref": {
       "path": ".github/workflows/content.yml",
@@ -210,6 +252,13 @@
       "after": "node-version: \"25\"",
       "expect": [],
       "expectBroken": []
+    },
+    "guide.cue-tests": {
+      "path": ".github/workflows/content.yml",
+      "before": "run: node --test scripts/review-content.mjs",
+      "after": "run: node --check scripts/review-content.mjs",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
     },
     "guide.card-list": {
       "kind": "document",
@@ -350,6 +399,62 @@
       "before": "## Notice\n\nCopyright",
       "after": "## Notice\n\nCopyright (c)",
       "expect": []
+    },
+    "scene.station-id": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "{ id: \"vapor_spec\", x:",
+      "after": "{ id: \"old_station\", x:",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "scene.panel-x": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "left: BY_ID.vapor_spec!.x",
+      "after": "left: BY_ID.history!.x",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "scene.panel-y": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "top: BY_ID.vapor_spec!.y",
+      "after": "top: BY_ID.history!.y",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "scene.empty-code": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "const VAPOR_POOL_LEASE_LINES = [",
+      "after": "const VAPOR_POOL_LEASE_LINES = []; const OTHER = [",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "scene.unused-code": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "lines={VAPOR_POOL_LEASE_LINES}",
+      "after": "// lines={VAPOR_POOL_LEASE_LINES}\n            lines={[]}",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "scene.panel-neighbor": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "left: BY_ID.history!.x",
+      "after": "left: BY_ID.behaviors!.x",
+      "expect": [],
+      "expectBroken": []
+    },
+    "scene.panel-spacing": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "top: BY_ID.vapor_spec!.y, width: STAGE_W",
+      "after": "top: BY_ID.vapor_spec!.y, width: STAGE_W - 10",
+      "expect": [],
+      "expectBroken": []
+    },
+    "scene.panel-color": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "focusColor={codeFocusColor}",
+      "after": "focusColor={color}",
+      "expect": [],
+      "expectBroken": []
     },
     "scene.neighbor": {
       "path": "src/episodes/tla101/script.json",

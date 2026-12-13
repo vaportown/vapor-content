@@ -104,7 +104,7 @@ npm run studio
 ## Check a caption against its source
 
 <!-- claim[caption.review] -->
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later with a [Vapor](https://github.com/vaportown/vapor) checkout at `../vapor`. The document cases test edits to individual cues. Inspect a claim’s caption, speech input, generated phrase, and on-screen example before [reviewing the episode](AGENTS.md#review-the-poollease-explanation-and-social-cards).
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.9 or later to [trace a Vapor release](AGENTS.md#review-the-poollease-explanation-and-social-cards) before generating narration. With [Vapor](https://github.com/vaportown/vapor) at `../vapor` and the generated captions in place, inspect the initial state of the lease model. The first command prints the caption, speech input, generated phrase, and on-screen code.
 
 ```sh
 cumulus chunks tla101.pool.init --repo vapor=../vapor --jsonl

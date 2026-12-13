@@ -34,7 +34,7 @@ jobs:
           sparse-checkout: |
             /specs/PoolLease.tla
             /LICENSE
-      - uses: vaportown/cumulus@b884d19e71ff6d456b3a3a2b00d5d14f363adf6c # v0.7.0
+      - uses: vaportown/cumulus@82e37f0fac4b3bce1fa1c36a1c11e6b2d81fcfb5 # v0.9.0
       - name: Compare claims with the selected source revision
         working-directory: content
         run: |
@@ -45,6 +45,9 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - name: Check episode sources, captions, score timing, frame exports, and browser selection
+      - name: Check the cues, generated captions, example code, and card footers
         working-directory: content
-        run: node --test scripts/review-content.mjs scripts/*.test.mjs
+        run: node --test scripts/review-content.mjs
+      - name: Check episode sources, captions, score timing, graphics, frame exports, and browser selection
+        working-directory: content
+        run: node --test scripts/*.test.mjs
