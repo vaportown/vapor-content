@@ -14,7 +14,7 @@ import { readFilm } from "./film.mjs";
 import { renderFilm } from "./film-capture.mjs";
 import { stillsFor } from "./film-previews.mjs";
 import { finishFilm } from "./film-delivery.mjs";
-import { compositions, films } from "../src/episodes/catalog.ts";
+import { compositions, coverId, coverText, films } from "../src/episodes/catalog.ts";
 
 const REPO_ROOT = resolve(import.meta.dirname, "..");
 const OUT_DIR = resolve(REPO_ROOT, "out");
@@ -88,6 +88,13 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
       }
       mkdirSync(STILLS_DIR, { recursive: true });
       if (stills) {
+        if (Object.hasOwn(coverText, episode) && id === films[episode]) {
+          if (coverText[episode].join(" ") !== script.title) throw new Error("Update the cover title for " + episode);
+          const cover = await renderer.selectComposition({ ...options, id: coverId(episode) });
+          const output = resolve(STILLS_DIR, id + "-cover.png");
+          await renderer.renderStill({ ...options, composition: cover, frame: 0, imageFormat: "png", output });
+          console.log("[render] Cover → out/stills/" + id + "-cover.png");
+        }
         const outputs = previews ?? stillsFor(narration, frames, durationInFrames, script);
         await renderer.renderFrames({
           ...options,

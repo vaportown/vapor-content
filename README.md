@@ -43,7 +43,9 @@ npm run check-film -- --episode=sun-path
 npm run render -- --episode=sun-path --stills-only --frames=0,210,555,921
 ```
 
-Listen to the recording and mix in `public/audio/`. Inspect each station PNG under `out/stills/`. The extra frame numbers are zero-based. For a retake, run `npm run narrate -- --episode=sun-path --audition=twice --take=2`. Listen in `out/takes/sun-path/`. Set the chosen take on that cue in `script.json`, then rerun narration, scoring, and stills.
+Listen to the recording and mix in `public/audio/`. Inspect each station PNG under `out/stills/`. The extra frame numbers are zero-based. The stills command also draws [the cover](src/episodes/Covers.tsx) at `out/stills/SunPath-16x9-cover.png`. Check that the title and reflected path both read at thumbnail size.
+
+For a retake, run `npm run narrate -- --episode=sun-path --audition=twice --take=2`. Listen in `out/takes/sun-path/`. Set the chosen take on that cue in `script.json`, then rerun narration, scoring, and stills.
 
 ```sh
 npm run render -- --episode=sun-path --videos-only

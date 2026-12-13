@@ -17,3 +17,13 @@ export const previews = {
 } as const;
 
 export const compositions = new Map(Object.entries({ ...narrated, ...previews }));
+
+// A cover has its own composition. Break the title into typographic runs
+// and check them against the script before publishing.
+export const coverText = {
+  "absolute-shtuka": ["The missing definition of", "an absolute", "shtuka"],
+  "sun-path": ["Why the sun", "draws a path", "on", "water"],
+} as const satisfies Partial<Record<keyof typeof films, readonly string[]>>;
+
+export type CoverEpisode = keyof typeof coverText;
+export const coverId = (episode: CoverEpisode) => films[episode] + "-Cover";

@@ -101,7 +101,7 @@ npm run check-film -- --episode=sun-path
 npm run render -- --episode=sun-path --stills-only --frames=0,210,555,921,1656
 ```
 
-Open **every station PNG** in `out/stills/`. Choose previews where the idea is legible. Also inspect frame zero, cuts, peak motion, the busiest frame, and the ending. Watch for clipped labels, missing glyphs, a hidden plot, a flat sky, and foreground motion that competes with speech. Fix and rerender before export.
+Open **every station PNG** in `out/stills/`. Choose previews where the idea is legible. Check the [cover](GRAPHICS.md#compose-the-cover) at full size and thumbnail size. Also inspect frame zero, cuts, peak motion, the busiest frame, and the ending. Watch for clipped labels, missing glyphs, a hidden plot, a flat sky, and foreground motion that competes with speech. Fix and rerender before export.
 
 Use FFmpeg with libx264 and ffprobe. The scored renderer inspects batches of lossless frames before encoding. It recaptures suspect frames at their original times, stops if a caption loses contrast, and reports transient changes for inspection. A scrolling file list can trigger the same test as a dropped tile. Inspect the range in motion and compare frames on both sides. Do not substitute a neighbouring frame for a missing word.
 

@@ -1,9 +1,10 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { StudyReel } from "./engine/studies/Study";
 import { studyFps, studyLength } from "./engine/studies/catalog";
 import { AtmosphereStudy } from "./engine/AtmosphereStudy";
-import { films, narrated, previews } from "./episodes/catalog";
+import { coverId, type CoverEpisode, films, narrated, previews } from "./episodes/catalog";
+import { covers } from "./episodes/Covers";
 import sun from "./episodes/sun-path/narration.generated.json";
 import shtuka from "./episodes/absolute-shtuka/narration.generated.json";
 import {
@@ -55,6 +56,9 @@ export const RemotionRoot: React.FC = () => {
         return <Composition key={episode} id={films[episode]} lazyComponent={lazyComponent}
           durationInFrames={cut.totalFrames} fps={cut.fps} width={1920} height={1080} />;
       })}
+      {(Object.keys(covers) as CoverEpisode[]).map(episode =>
+        <Still key={coverId(episode)} id={coverId(episode)} component={covers[episode]} width={1920} height={1080}/>
+      )}
       <Composition id={previews.studies} component={StudyReel} defaultProps={{transparent: false}}
         durationInFrames={studyLength} fps={studyFps} width={1920} height={1080} />
       <Composition

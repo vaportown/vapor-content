@@ -65,6 +65,12 @@ export function Branches({ time, energy }: { time: number; energy: number }) {
 5. Preserve the darkest parts of an image. Apply glow to light sources before tone mapping. Keep the caption band separate from glow, camera movement, and texture. Listen with the picture hidden and watch the shot muted.
 6. In a listening example, let the amplitude drive movement and use [`toneFocus`](../../src/engine/sound.ts) to pass light between notes. A brief silence makes a poor cue to darken the entire diagram. Watch the frames on both sides of each attack.
 
+## Compose the cover
+
+Pick one picture the viewer will recognise in the film. Freeze an instant when its shape reads across the room. Keep the brightest point outside the lettering. The knot in [Covers.tsx](../../src/episodes/Covers.tsx) has a bright crossing and an open centre. The light on the water runs to the right of the last word. Both leave the upper left for the three wisps.
+
+Split the exact script title into `coverText` runs in [catalog.ts](../../src/episodes/catalog.ts). Add a component under the same episode ID in `covers`. Pass a sky, an optional figure, and the typeset runs to `Cover`. Keep one phrase in italics and check the spaces between letters. Use `--stills-only` to render the cover beside the chapter previews. Compare the full PNG and a 300-pixel thumbnail. Keep the closing mark, scale labels, and narration cues in the film.
+
 ## Take a still or clip into an edit
 
 ```sh

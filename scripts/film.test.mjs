@@ -18,12 +18,23 @@ import { brokenWash, comparePicture, flashPixels, frameRanges, missingInk } from
 import { batches, reviewBatch } from "./film-capture.mjs";
 import { stillsFor } from "./film-previews.mjs";
 import { forumAtFrame } from "./scene-frame.mjs";
-import { compositions, films } from "../src/episodes/catalog.ts";
+import { compositions, coverId, coverText, films } from "../src/episodes/catalog.ts";
 
 const episode = "absolute-shtuka";
 const film = readFilm(episode, { audio: false });
 const { cut, script, score, lines } = film;
 const { beat, cue, station } = editClock(cut);
+
+test("a cover uses the full film title and a separate still composition", () => {
+  const seen = new Set(compositions.values());
+  for (const [id, runs] of Object.entries(coverText)) {
+    assert(Object.hasOwn(films, id));
+    assert(runs.every(s => s.trim()));
+    assert.equal(runs.join(" "), readFilm(id, { audio: false }).script.title);
+    assert(!seen.has(coverId(id)));
+    seen.add(coverId(id));
+  }
+});
 
 test("every registered scored film passes preflight without private media", () => {
   assert.equal(compositions.size, new Set(compositions.values()).size);
