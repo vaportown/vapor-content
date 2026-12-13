@@ -1,6 +1,104 @@
 {
   "version": 1,
   "cases": {
+    "guide.minimum": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "0.7 or later",
+      "after": "0.6 or later",
+      "expect": ["caption.review"]
+    },
+    "guide.binding": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "--repo vapor=../vapor --jsonl",
+      "after": "--repo vapor=./vapor --jsonl",
+      "expect": ["caption.review"]
+    },
+    "guide.require": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "--require-reviews --summary",
+      "after": "--summary",
+      "expect": ["caption.review"]
+    },
+    "guide.run": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "cumulus test --repo vapor=../vapor",
+      "after": "cumulus test",
+      "expect": ["caption.review"]
+    },
+    "guide.preview": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "npm run studio",
+      "after": "npm run preview",
+      "expect": []
+    },
+    "guide.agent": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "0.7 or later",
+      "after": "0.6 or later",
+      "expect": ["caption.review"]
+    },
+    "guide.affected": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--since origin/main --selectors",
+      "after": "--since HEAD --selectors",
+      "expect": ["caption.review"]
+    },
+    "guide.ci-parity": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus test --repo vapor=../vapor",
+      "after": "cumulus test",
+      "expect": ["caption.review"]
+    },
+    "guide.pin": {
+      "path": ".github/workflows/content.yml",
+      "before": "vaportown/cumulus@b884d19e",
+      "after": "vaportown/cumulus@00000000",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.ref": {
+      "path": ".github/workflows/content.yml",
+      "before": "ref: refs/heads/main",
+      "after": "ref: refs/heads/develop",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.workflow": {
+      "path": ".github/workflows/content.yml",
+      "before": "cumulus test --repo vapor=../vapor",
+      "after": "cumulus test --repo vapor=../content",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.workflow-node": {
+      "path": ".github/workflows/content.yml",
+      "before": "node-version: \"24\"",
+      "after": "node-version: \"25\"",
+      "expect": [],
+      "expectBroken": []
+    },
+    "guide.card-list": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--only=vapor-default,vapor-cli,vapor-vlint",
+      "after": "--only=vapor-default",
+      "expect": []
+    },
+    "guide.repo": {
+      "path": ".github/workflows/content.yml",
+      "before": "repository: vaportown/vapor",
+      "after": "repository: vaportown/vapor-content",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
     "module.rename": {
       "repository": "vapor",
       "path": "specs/PoolLease.tla",

@@ -31,7 +31,8 @@ function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const cwd = join(dir, "content");
   for (const path of [
-    "cumulus.json", "cumulus.reviews.json", "README.md", script, generated,
+    "cumulus.json", "cumulus.reviews.json", ".github/workflows/content.yml",
+    "README.md", "AGENTS.md", script, generated,
     example, "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
