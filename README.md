@@ -11,14 +11,24 @@ The metadata check reads the tracked script, recording times, references, and sc
 
 ## Try the perplexity lesson
 
-Split the word “sunlight” into tokens and watch the score change. The film, calculator, and charts use the same [measurements](src/episodes/perplexity/measurements.ts). Node 24 builds a single offline page with the typefaces and references included.
+Compare Fable 5.2 and GPT-6.2 Astra in [Anthropic’s charts](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier). Change the start date or count Mythos Preview and watch the gap in points gained change. Node 24 builds an offline page from the film’s [measurements](src/episodes/perplexity/measurements.ts).
 
 ```sh
 npm run perplexity
 npm run check-film -- --episode=perplexity --metadata-only
 ```
 
-Open `out/Perplexity-16x9.lab.html`. Choose **Give B better odds** to see why the model with lower perplexity can spend more bits on the same word. Use the two chart sliders to inspect individual releases. Switch on the extra points to see the unreleased models. The steps follow the lowest loss among releases on each lab’s own test.
+Open `out/Perplexity-16x9.lab.html`. Try **Last 12 months** to compare gains with the previous year. Inspect the [OpenAI](https://openai.com/index/perplexity-and-intelligence/) and Anthropic loss curves separately. Move the proposed cutoff, check tasks and runtime, or split the word “sunlight” to see how the unit changes a score.
+
+After `npm ci`, capture the illustrated edition once. The five figures stay under `public/media/perplexity/`. Keep the folder with the film. [METR](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) supplies the light version of OpenAI’s chart with green shading. The other captures come from Anthropic and [Epoch AI](https://epoch.ai/models/gpt-6-2-astra).
+
+```sh
+npm run figures -- --episode=perplexity --capture
+npm run figures -- --episode=perplexity
+npm run perplexity -- --figures
+```
+
+The second command verifies the local images without a browser. The film also runs this check. The final command includes enlargements in the offline page. If a source changes, follow [the figure review](skills/vapor-video-explainer/SKILL.md#compare-two-measurements).
 
 ## Find a graphic
 
@@ -97,6 +107,8 @@ Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 
 | `Scene.tsx`, `Plot.tsx`, and `SplitEditorialScene.tsx` | Position layers, trace curves, and pair a subject with a short line of type |
 | `TerminalCaptions.tsx` | Keep a clause in view while the spoken word changes colour |
 | `sound.ts` and `shore.ts` | Reserve speech intervals, schedule listening examples, tie surf to words, and measure stereo energy per frame |
+| `SourceCamera.tsx` and `crop.ts` | Move across a source image with annotations anchored to its original coordinates |
+| `observations.ts` | Find a month-end record and compare gains across two calendar dates |
 | `prediction.ts` | Calculate surprise, perplexity, and bits per UTF-8 byte for a sequence of conditional probabilities |
 | `SpatialCamera.tsx` | Continuous 2D infinite canvas with damped spring camera pans, transit pull-back zoom, and ambient mood interpolation |
 | `LivingDotField.tsx` | Custom GLSL WebGL2 micro-LED dot-matrix shader (oozing FBM pools, counter-rotating spiral interference, aurora sweeps, narrative-synced ripples) |
@@ -110,7 +122,7 @@ Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 
 
 - [sun-path](src/episodes/sun-path/) follows a reflected ray from a tilted mirror to a moving sea. Use this four-chapter example for the next scored film.
 - [absolute-shtuka](src/episodes/absolute-shtuka/) opens a Lean archive, works through a numerical example of abc, and plays three audible components of a chord. The viewing notes distinguish public statements, diagrams, and hypotheses.
-- [perplexity](src/episodes/perplexity/) reads two labs’ charts, works through a word prediction, and asks what a model can do on a task. Render with `--episode=perplexity` for `out/Perplexity-16x9.mp4`. Try [the companion](#try-the-perplexity-lesson) without rendering.
+- [perplexity](src/episodes/perplexity/) tracks two labs’ release dates, loss, task scores, and speed. Render with `--episode=perplexity` for `out/Perplexity-16x9.mp4`. Try [the companion](#try-the-perplexity-lesson) without rendering.
 - [atmosphere](src/engine/AtmosphereStudy.tsx) is a silent 14-second lighting study. Run `npm run render -- --episode=atmosphere --stills-only --frames=0,84,300`, inspect the images, then render with `--videos-only`. The procedural sky draws inspiration from [Cloud Lab](https://github.com/lovisdotio/cloud-lab).
 
 ### Spatial tours

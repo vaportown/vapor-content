@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Vapor · How to read a perplexity chart</title>
 <style>
 @font-face{font-family:Mono;src:url(data:font/woff2;base64,@@MONO@@)}
@@ -127,6 +127,51 @@ nav{gap:15px}
 #result{column-gap:6px}
 }
 @media(max-width:380px){.brand{font-size:25px}.brand svg{width:45px;height:45px}nav{gap:10px}h1{font-size:40px}.tokens{font-size:12px}.shortcuts{gap:3px 13px}}
+.race-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(316px,1fr);gap:var(--gap)}
+.race-layout .row,#race .mode{flex-wrap:wrap}
+#race .mode button{padding:4px 0;text-decoration:underline;text-decoration-color:var(--rule)}
+#race .mode button:hover{text-decoration-color:currentColor}
+#race .controls{margin-top:8px}
+.controls label{flex:1;min-width:115px}
+.controls output{float:right;color:var(--ice)}
+#indexPlot{width:100%;margin:10px 0 0;display:block;aspect-ratio:540/297;overflow:visible}
+.changes{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;border-top:1px solid var(--rule);padding:13px 0}
+.changes b{font:430 clamp(47px,5.8vw,82px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--accent);letter-spacing:-.04em}
+.changes .row{grid-column:1/-1;color:var(--accent)}
+.changes span{display:block}
+#scoreMoves>.row{margin-bottom:13px}
+#lead{padding-top:12px;border-top:1px solid var(--rule)}
+.raw{max-height:28rem;overflow:auto}
+.raw :is(td,th){font:inherit;min-width:7em;padding-right:12px}
+.raw thead{position:sticky;top:0;background:var(--page);color:var(--ink)}
+.raw tr td:last-child{color:var(--accent)}
+.raw td:nth-child(2),.raw th:nth-child(2){min-width:17em;text-align:left}
+.captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.captures figure{margin:0;min-width:0;overflow:auto}
+.captures figure button,.captures img{width:100%;display:block}
+.captures figcaption{padding-bottom:8px;text-align:left}
+.captures button{cursor:zoom-in;min-height:34px}
+.captures .enlarged{grid-column:1/-1}
+.captures .enlarged button{cursor:zoom-out}
+.captures .enlarged img{min-width:920px}
+.captures figure:focus-within{outline:1px solid var(--copper)}
+.captures:has(figure:only-child){grid-template-columns:1fr}
+#wait table td{font-size:clamp(20px,2vw,29px)}
+#wait td:nth-child(2),#wait th:nth-child(2){color:var(--copper)}
+#wait td:last-child,#wait th:last-child{color:var(--ice)}
+#wait td:first-child{font:var(--small)/1.5 var(--mono);color:var(--quiet)}
+#wait th{max-width:10em}
+#barrier{margin-top:18px}
+#barrier label{display:block;padding:15px 0 0}
+#barrier table{max-width:700px}
+#barrier td{font-size:clamp(18px,2vw,28px)}
+#barrier td:last-child{color:var(--ice)}
+#barrier tr[data-blocked] td:last-child{color:var(--copper)}
+#barrier output{color:var(--ice)}
+#links a{overflow-wrap:anywhere}
+@media(max-width:920px){.race-layout{grid-template-columns:minmax(0,1fr)}.captures{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){header{flex-wrap:wrap}nav{flex-wrap:wrap;row-gap:8px}.raw td:nth-child(2){min-width:12em}}
+@media(max-width:390px){.controls label{min-width:100px}.controls output{float:none;display:block}.changes{gap:6px}.changes b{font-size:44px}#wait th{max-width:7em}.row{flex-wrap:wrap}#barrier th{max-width:6em}}
 </style>
 </head>
 <body>
@@ -138,12 +183,146 @@ nav{gap:15px}
       <path d="@@CENTRE@@"/><path d="@@LEFT@@" mask="url(#middle)"/><path d="@@RIGHT@@" mask="url(#middle)"/>
     </svg>Vapor <span>Perplexity</span>
   </div>
-  <nav><a href="#charts">The charts</a><a href="#tasks">The tasks</a><a href="#sources">Sources</a></nav>
+  <nav><a href="#race">Pace</a><a href="#charts">Loss</a><a href="#barrier">Limits</a><a href="#wait">Speed</a><a href="#word">Tokens</a><a href="#sources">Sources</a></nav>
 </header>
 <main>
+<section id="race">
+  <div class="lead">
+    <h1>Who’s moving <em>faster?</em></h1>
+    <p>Follow the solid lines from April to September. Then count the striped point for Mythos Preview. How much faster was Claude improving?</p>
+  </div>
+  <div class="mode">
+    <label><input type="checkbox" id="preview">Count the other releases, including Mythos Preview</label>
+    <button id="spring">April to Sept</button><button id="annual">Last 12 months</button><button id="allTime">All dates</button>
+  </div>
+  <div class="race-layout">
+    <div>
+      <div class="row"><span>Anthropic’s AECI ↑</span><span class="quiet" id="interval"></span></div>
+      <svg id="indexPlot" role="img" aria-labelledby="indexLabel indexText"></svg>
+      <div class="row controls">
+        <label>From <output id="startText" for="fromMonth"></output><input id="fromMonth" type="range" min="0" step="1"></label>
+        <label>To <output id="endText" for="toMonth"></output><input id="toMonth" type="range" min="1" step="1"></label>
+      </div>
+    </div>
+    <div id="scoreMoves" aria-live="polite">
+      <div class="row"><span>Gains on the index</span><span class="quiet" id="elapsed"></span></div>
+      <div class="changes b" id="claudeMove"></div>
+      <div class="changes a" id="gptMove"></div>
+      <p id="lead"></p>
+    </div>
+  </div>
+  <div class="caption">Each step holds the best released score through the end of that month. The points come from Kaplan’s Figure 2. Claude used internal dates and best internal settings, except for Claude 2’s public date. OpenAI scores use public settings. Fable 5.1 used an earlier version.</div>
+  <details><summary>See each observation, including internal models</summary>
+    <p>The solid series are Kaplan’s top releases. The extra points cover Mythos Preview and Opus 4.1 without thinking. Internal scores never enter the calculation. There’s no corresponding private OpenAI score.</p>
+    <div class="raw" id="raw" tabindex="0" role="region" aria-label="Dated scores"></div>
+  </details>
+  <details id="prior"><summary>How much faster than the preceding interval?</summary>
+    <p id="previous"></p>
+    <p id="changes"></p>
+    <p>Moving the cutoff changes which releases count. Treat each estimate as a description of these observations. A percentage change in points gained doesn’t measure a percentage change in intelligence.</p>
+  </details>
+  <details id="raceSource" hidden><summary>Check the dates against the original charts</summary>
+    <p>Anthropic’s plot puts Fable 5.2 in September and Astra in November. Read the public dates in Epoch’s table. November 9 to 17 is eight days. Neither interval tells us how long it took to train the models.</p>
+    <div class="captures"></div>
+  </details>
+</section>
+<section id="charts">
+  <div class="lead">
+    <h2>Can you compare <em>the curves?</em></h2>
+    <p>Both labs scored predictions on their own code, with different units. These values are losses. Perplexity itself starts at one. Follow each lab’s best score on its own scale.</p>
+  </div>
+  <div class="mode">
+    <label><input type="checkbox" id="extra">Show internal models and other releases</label>
+    <span class="quiet">Steps follow released lows · linear scales</span>
+    <span id="key" hidden>◆ Internal model</span>
+  </div>
+  <div class="charts">
+    <article class="a">
+      <h3>OpenAI</h3>
+      <div class="tint">Base model log-perplexity</div>
+      <svg viewBox="0 0 480 194" aria-hidden="true"></svg>
+      <div class="row dates"></div>
+      <div class="selection">
+        <div class="row"><label for="chart0">Explore the points</label><span></span></div>
+        <input id="chart0" type="range" min="0" aria-label="OpenAI chart point">
+        <output for="chart0"></output>
+      </div>
+      <p>Each dot represents one or more models. After GPT-4.5 set a low in February 2025, the next three dots sat above it. A year later came the first of five new lows in a row.</p>
+      <div class="drop caption"></div>
+      <a id="pachocki" target="_blank" rel="noopener">Pachocki · 22 Nov 2026 ↗</a>
+    </article>
+    <article class="b">
+      <h3>Anthropic</h3>
+      <div class="tint">Pretraining loss</div>
+      <svg viewBox="0 0 480 194" aria-hidden="true"></svg>
+      <div class="row dates"></div>
+      <div class="selection">
+        <div class="row"><label for="chart1">Explore the points</label><span></span></div>
+        <input id="chart1" type="range" min="0" aria-label="Anthropic chart point">
+        <output for="chart1"></output>
+      </div>
+      <p>Anthropic dates Claude 1 and 2 by public release. Later dates refer to internal versions. Fable 5.1 uses an earlier version. Claude 1, Claude 3 Opus, and 3.7 Sonnet use near-final checkpoints.</p>
+      <div class="drop caption"></div>
+      <a id="kaplan" target="_blank" rel="noopener">Kaplan · 4 Dec 2026 ↗</a>
+    </article>
+  </div>
+  <details id="lossSource" hidden><summary>Compare both articles side by side</summary>
+    <p>Look at the spacing of the tick marks. OpenAI shows log-perplexity on a linear scale. Anthropic’s Figure 1 puts loss itself on logarithmic axes. These redrawings use linear loss and calendar months. Each view preserves the printed numbers.</p>
+    <div class="captures"></div>
+  </details>
+  <details><summary>What would make a head-to-head test fair?</summary>
+    <p>Give both models the same unseen bytes, the same context, and the same targets. Agree on preprocessing and on where each window begins. Score every target once. Compare total bits per byte. Changing units alone cannot put these two private tests on one scale.</p>
+  </details>
+</section>
+<section id="barrier">
+  <div class="lead">
+    <h2>Where would you <em>draw the line?</em></h2>
+    <p>OpenAI proposed using loss as a signal to slow down. Move this hypothetical threshold. Can it catch a high score without stopping a lower one too?</p>
+  </div>
+  <div class="coda">
+    <div>
+      <label>Stop when loss is at or below <output id="limitText" for="limit"></output>
+        <input type="range" id="limit" min="870" max="910" step="1"></label>
+      <button id="example">Try the film’s limit</button>
+      <p id="verdict" aria-live="polite"></p>
+    </div>
+    <div>
+      <table><thead><tr><th>OpenAI</th><th>Loss</th><th>AECI</th><th>Decision</th></tr></thead>
+        <tbody id="limits"></tbody></table>
+      <div class="caption">OpenAI loss to three decimals. Kaplan’s Figure 3 for AECI. The rule here is a thought experiment.</div>
+    </div>
+  </div>
+  <details id="splitSource" hidden><summary>See the two scatter plots</summary>
+    <p>Read Figure 3 from left to right as loss falls. Read up for higher capability. At the same loss, look for vertical gaps between scores.</p>
+    <div class="captures"></div>
+  </details>
+</section>
+<section id="wait" class="coda">
+  <div>
+    <h2>Which finishes <em>first?</em></h2>
+    <p>Epoch’s index puts the pair one point apart. Pick a task and the answer swings. MirrorCode asks for a working copy of a program. SpireClimb measures wins in two games at the highest difficulty.</p>
+    <p>At maximum effort Fable produces tokens faster. It uses so many more per task that Astra finishes sooner on average in Artificial Analysis’s estimate. Time spent running tools is extra.</p>
+  </div>
+  <div>
+    <table id="bench"></table>
+    <div class="caption">13 Dec 2026 · Epoch ECI has its own scale. Scores are rounded. Artificial Analysis measures output including reasoning on a different set of tasks. Fable used Max with Default Fallback and Astra used Max. Token sizes vary by model.</div>
+    <details><summary>Check the time estimate</summary><p id="seconds"></p></details>
+  </div>
+</section>
+<section id="tasks" class="coda">
+  <div>
+    <h2>What can it <em>do?</em></h2>
+    <p>Three versions of Sonnet have the same loss to three decimals. Their scores on Anthropic’s capability index, AECI, span more than ten points.</p>
+    <p>Further training can change performance. These figures alone can’t tell us why it changed. To find out whether a model fixes your bug, run the tests.</p>
+  </div>
+  <div><table>
+    <thead><tr><th>Claude</th><th>Loss</th><th>AECI</th></tr></thead><tbody></tbody>
+  </table>
+  <div class="caption">Anthropic · Figures 1 and 2. The 3.7 loss comes from a near-final checkpoint. The AECI values come from the chart labels.</div></div>
+</section>
 <section id="word">
   <div class="lead">
-    <h1>How do you count <em>sunlight?</em></h1>
+    <h2>How do you count <em>sunlight?</em></h2>
     <p>“The room filled with sunlight.” Two imaginary models give the last word the same probability. Can one have lower perplexity?</p>
   </div>
   <div class="experiment">
@@ -203,62 +382,9 @@ nav{gap:15px}
     <p>Each halving of the probability costs a bit. The arc around each dial shows the mean cost per token, up to eight bits. Divide total bits by the number of bytes for a common unit. Your result depends on the tokenizer and the model together. We round after calculating.</p>
   </details>
 </section>
-<section id="charts">
-  <div class="lead">
-    <h2>Can you compare <em>the curves?</em></h2>
-    <p>Both labs scored predictions on their own code, with different units. These values are losses. Perplexity itself starts at one. Follow each lab’s best score on its own scale.</p>
-  </div>
-  <div class="mode">
-    <label><input type="checkbox" id="extra">Show internal models and other releases</label>
-    <span class="quiet">Steps follow released lows only</span>
-    <span id="key" hidden>◆ Internal model</span>
-  </div>
-  <div class="charts">
-    <article class="a">
-      <h3>OpenAI</h3>
-      <div class="tint">Base model log-perplexity</div>
-      <svg viewBox="0 0 480 194" aria-hidden="true"></svg>
-      <div class="row dates"></div>
-      <div class="selection">
-        <div class="row"><label for="chart0">Explore the points</label><span></span></div>
-        <input id="chart0" type="range" min="0" aria-label="OpenAI chart point">
-        <output for="chart0"></output>
-      </div>
-      <p>Each dot represents one or more models. After GPT-4.5 set a low in February 2025, the next three dots sat above it. A year later came the first of five new lows in a row.</p>
-      <a id="pachocki" target="_blank" rel="noopener">Pachocki · 22 Nov 2026 ↗</a>
-    </article>
-    <article class="b">
-      <h3>Anthropic</h3>
-      <div class="tint">Pretraining loss</div>
-      <svg viewBox="0 0 480 194" aria-hidden="true"></svg>
-      <div class="row dates"></div>
-      <div class="selection">
-        <div class="row"><label for="chart1">Explore the points</label><span></span></div>
-        <input id="chart1" type="range" min="0" aria-label="Anthropic chart point">
-        <output for="chart1"></output>
-      </div>
-      <p>Anthropic dates Claude 1 and 2 by public release. Later dates refer to internal versions. Fable 5.1 uses an earlier version. Claude 1, Claude 3 Opus, and 3.7 Sonnet use near-final checkpoints.</p>
-      <a id="kaplan" target="_blank" rel="noopener">Kaplan · 4 Dec 2026 ↗</a>
-    </article>
-  </div>
-  <details><summary>What would make a head-to-head test fair?</summary>
-    <p>Give both models the same unseen bytes, the same context, and the same targets. Agree on preprocessing and on where each window begins. Score every target once. Compare total bits per byte. Changing units alone cannot put these two private tests on one scale.</p>
-  </details>
-</section>
-<section id="tasks" class="coda">
-  <div>
-    <h2>What can it <em>do?</em></h2>
-    <p>Three versions of Sonnet have the same loss to three decimals. Their scores on Anthropic’s capability index, AECI, span more than ten points.</p>
-    <p>Further training can change performance. These figures alone can’t tell us why it changed. To find out whether a model fixes your bug, run the tests.</p>
-  </div>
-  <div><table>
-    <thead><tr><th>Claude</th><th>Loss</th><th>AECI</th></tr></thead><tbody></tbody>
-  </table>
-  <div class="caption">Anthropic · Figures 1 and 2. The 3.7 loss comes from a near-final checkpoint. The AECI values come from the chart labels.</div></div>
-</section>
 </main>
 <footer id="sources">
-  <div class="row"><span>Sources and methods</span><a href="#word">Back to sunlight ↑</a></div>
+  <div class="row"><span>Sources and methods</span><a href="#race">Back to the race ↑</a></div>
   <div id="links"></div>
   <details><summary>Type credits and licenses</summary></details>
 </footer>
@@ -267,8 +393,10 @@ nav{gap:15px}
 "use strict";
 @@SCORE@@
 @@PATHS@@
+@@OBSERVATIONS@@
 const $ = id => document.getElementById(id);
-const { pieces, odds, charts, expanded, sonnets, references, licenses } = JSON.parse($("data").textContent);
+const { pieces, odds, charts, expanded, sonnets, references, licenses, openAI, anthropic,
+  gptIndex, claudeIndex, otherReleases, outsideLine, privateIndex, comparison, pairs, proposedLimit, captures } = JSON.parse($("data").textContent);
 const word = pieces.join("");
 const format = n => Number(n.toFixed(3)).toString();
 const bits = n => format(n) + (format(n) === "1" ? " bit" : " bits");
@@ -284,6 +412,208 @@ function draw(svg, tag, attrs) {
   svg.append(el);
   return el;
 }
+// Compare two month-end records on the same index. Follow the source
+// dates, even for a late public release. Include each starting month.
+const month0 = monthNumber("2023-07");
+const endMonth = monthNumber("2026-11") - month0;
+const dateString = i => new Date(Date.UTC(2023,6+i,1)).toISOString().slice(0,7);
+const monthLabel = i => new Date(Date.UTC(2023,6+i,1)).toLocaleDateString("en-US",
+  {month:"short",year:"numeric",timeZone:"UTC"});
+const dec = n => n.toFixed(1);
+const stepLabel = row => row[1]+" · "+dec(row[2]);
+const first = $("fromMonth"), last = $("toMonth");
+first.max = endMonth-1;
+last.max = endMonth;
+function plotWindow(lo, hi, other) {
+  const svg = $("indexPlot");
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 540 297");
+  draw(svg,"title",{id:"indexLabel"}).textContent="Highest observed scores through each month";
+  draw(svg,"desc",{id:"indexText"}).textContent=$("scoreMoves").innerText;
+  const rows = [other ? [...claudeIndex,...outsideLine] : claudeIndex, gptIndex];
+  const months = Array.from({length:hi-lo+1},(_,i)=>dateString(i+lo));
+  const points = rows.map(set=>months.map(m=>leader(set,m,"higher")));
+  const values = points.flat().map(row=>row[2]);
+  const extra = outsideLine.find(p=>p[1]==="Mythos Preview");
+  const dot = months.indexOf(extra[0]);
+  if (dot>=0) values.push(extra[2]);
+  const low = Math.floor(Math.min(...values)), high = Math.ceil(Math.max(...values));
+  const gap = Math.max(2,Math.ceil((high-low+2)/4));
+  const floor = Math.floor((high+low)/2) - 2*gap;
+  const x = i => 56+451*i/(hi-lo), y = n => 246-220*(n-floor)/(4*gap);
+  function label(text,x,y,align) {
+    draw(svg,"text",{x,y,"text-anchor":align,fill:"#adc1c2","font-size":18}).textContent=text;
+  }
+  for (let i=0;i<=4;i++) {
+    const v=floor+gap*i;
+    label(v,42,y(v)+6,"end");
+    draw(svg,"path",{d:"M56 "+y(v)+"H507",stroke:"#435658","stroke-dasharray":"4 6"});
+  }
+  const visits=hi-lo<=5 ? hi-lo : hi-lo<10 ? 3 : 4;
+  for (let step=0;step<=visits;step++) {
+    const i=Math.round(step*(hi-lo)/visits);
+    const name=monthLabel(lo+i);
+    label(hi-lo<12 && step>0 && step<visits ? name.slice(0,3) : name.replace(/ 20/," ’"),x(i),283,"middle");
+  }
+  for (const [k,path] of points.entries()) {
+    const ink=k?"#85e5e5":"#ffba78";
+    draw(svg,"path",{d:path.map((p,i)=>(i?"H"+x(i)+"V":"M"+x(0)+" ")+y(p[2])).join(""),
+      fill:"none",stroke:ink,"stroke-width":3.4,"stroke-linejoin":"round"});
+    path.forEach((p,i)=>{
+      if(i>0 && i!==path.length-1 && p===path[i-1]) return;
+      const mark=draw(svg,"circle",{cx:x(i),cy:y(p[2]),r:6.9,fill:ink,stroke:"#071015","stroke-width":1.8});
+      draw(mark,"title",{}).textContent=monthLabel(lo+i)+" · "+stepLabel(p);
+    });
+  }
+  if (dot>=0) {
+    const defs=draw(svg,"defs",{});
+    const hatch=draw(defs,"pattern",{id:"stripe",width:5,height:5,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"});
+    draw(hatch,"rect",{width:5,height:5,fill:"#071015"});
+    draw(hatch,"rect",{width:2.5,height:5,fill:"#ffba78"});
+    const focus=draw(svg,"circle",{cx:x(dot),cy:y(extra[2]),r:9,fill:"url(#stripe)",stroke:"#ffba78","stroke-width":1.7});
+    draw(focus,"title",{}).textContent=stepLabel(extra)+(other?" · counted":" · excluded");
+  }
+}
+function renderWindow() {
+  const lo=Number(first.value),hi=Number(last.value),other=$("preview").checked;
+  const {anthropic:a,openAI:o}=windowReading(dateString(lo),dateString(hi),other);
+  const duration=hi-lo;
+  $("startText").textContent=monthLabel(lo);
+  $("endText").textContent=monthLabel(hi);
+  first.setAttribute("aria-valuetext",monthLabel(lo));
+  last.setAttribute("aria-valuetext",monthLabel(hi));
+  $("elapsed").textContent=duration===1?"1 month":duration+" months";
+  $("interval").textContent=(other?"Including":"Excluding")+" Mythos Preview";
+  function showMove(id,name,{index:{start,end,change,perMonth}}) {
+    const box=$(id);
+    box.replaceChildren();
+    const line=add(box,"div","");
+    line.className="row";
+    add(line,"span",name);
+    add(line,"span",dec(perMonth)+" pts/month");
+    add(box,"b","+"+dec(change));
+    const marks=add(box,"div","");
+    add(marks,"span",stepLabel(start));
+    add(marks,"span","→ "+stepLabel(end));
+  }
+  showMove("claudeMove","Anthropic",a);
+  showMove("gptMove","OpenAI",o);
+  const speed=a.index.change-o.index.change;
+  const lead=a.index.end[2]-o.index.end[2];
+  const ahead=Math.abs(lead)<.001?"They finish level.":
+    (lead>0?"Anthropic":"OpenAI")+" finishes "+dec(Math.abs(lead))+(Math.abs(Math.abs(lead)-1)<.001?" point":" points")+" ahead.";
+  const delta=Math.abs(speed)<.001?"They gained the same number of points.":
+    (speed>0?"Anthropic":"OpenAI")+" gained "+dec(Math.abs(speed))+" more "+(Math.abs(Math.abs(speed)-1)<.001?"point.":"points.");
+  $("lead").textContent=Math.abs(speed)>=.001 && Math.abs(lead)>=.001 && speed*lead>0 ?
+    delta.slice(0,-1)+" and finishes "+ahead.split(" finishes ")[1] : delta+" "+ahead;
+  plotWindow(lo,hi,other);
+  const previous=$("previous"), changes=$("changes");
+  const start=lo-duration;
+  if (start<0) {
+    previous.textContent="The previous "+duration+" months would start before both series have a score. Try a later start.";
+    changes.textContent="";
+  } else {
+    const old=windowReading(dateString(start),dateString(lo),other);
+    previous.textContent=monthLabel(start)+" to "+monthLabel(lo)+" · Anthropic gained "+dec(old.anthropic.index.change)+
+      " points and OpenAI gained "+dec(old.openAI.index.change)+".";
+    const growth=(label,m,n)=>label+(n<.001?" had no gain in the earlier interval.":
+      Math.abs(m-n)<.001?" gained the same number of points.":
+      " gained "+Math.abs(100*(m/n-1)).toFixed(1)+"% "+(m>n?"more":"fewer")+" points.");
+    changes.textContent=growth("Anthropic",a.index.change,old.anthropic.index.change)+" "+growth("OpenAI",o.index.change,old.openAI.index.change);
+  }
+  function loss(box,{loss:{start,end,change}}){
+    document.querySelector(box+" .drop").textContent=monthLabel(lo)+" to "+monthLabel(hi)+" · "+start[2].toFixed(3)+" → "+
+      end[2].toFixed(3)+" · drop "+change.toFixed(3);
+  }
+  loss(".charts .b",a);
+  loss(".charts .a",o);
+}
+function preset(from,to,other){
+  first.value=monthNumber(from)-month0;
+  last.value=monthNumber(to)-month0;
+  $("preview").checked=other;
+  renderWindow();
+}
+first.oninput=()=>{if(+first.value>=+last.value)last.value=+first.value+1;renderWindow();};
+last.oninput=()=>{if(+last.value<=+first.value)first.value=+last.value-1;renderWindow();};
+$("preview").oninput=renderWindow;
+$("spring").onclick=()=>preset("2026-04","2026-09",false);
+$("annual").onclick=()=>{preset("2025-11","2026-11",true);$("prior").open=true;};
+$("allTime").onclick=()=>preset("2023-07","2026-11",true);
+const observations=add($("raw"),"table","");
+const columns=add(add(observations,"thead",""),"tr","");
+for (const label of ["Month","Model","Series","AECI"]) add(columns,"th",label);
+const body=add(observations,"tbody","");
+const full=[[claudeIndex,"Claude"],[outsideLine,"Other"],[privateIndex,"Internal"],[gptIndex,"OpenAI"]]
+  .flatMap(([set,status])=>set.map(([date,name,value])=>[date,name,status,dec(value)]))
+  .sort(([a],[b])=>a.localeCompare(b));
+for(const row of full){
+  const tr=add(body,"tr","");
+  tr.className=row[2]==="OpenAI"?"a":"b";
+  for(const value of row)add(tr,"td",value);
+}
+preset("2026-04","2026-09",false);
+function renderLimit(){
+  const threshold=+$("limit").value/1000;
+  $("limitText").textContent=threshold.toFixed(3);
+  $("limit").setAttribute("aria-valuetext",threshold.toFixed(3));
+  $("limits").replaceChildren();
+  const blocked=[],passes=[];
+  for (const {loss,label,score} of pairs) {
+    const stop=loss<=threshold;
+    const tr=add($("limits"),"tr","");
+    if(stop)tr.setAttribute("data-blocked","");
+    for(const field of [label,loss.toFixed(3),dec(score),stop?"Stop":"Pass"])add(tr,"td",field);
+    (stop?blocked:passes).push({label,score});
+  }
+  const high=passes.sort((a,b)=>b.score-a.score)[0];
+  const low=blocked.sort((a,b)=>a.score-b.score)[0];
+  $("verdict").textContent=!low?"Every model passes, including the highest scorer.":!high?
+    "Every model stops, including the lowest scorer.":
+    high.label+" passes with "+dec(high.score)+" points. "+low.label+" stops with "+dec(low.score)+
+      ". GPT-4o and o1 always go together, despite a "+dec(pairs[1].score-pairs[0].score)+" point gap.";
+}
+$("example").onclick=()=>{$("limit").value=Math.round(proposedLimit*1000);renderLimit();};
+$("limit").oninput=renderLimit;
+$("example").click();
+const headings=add(add($("bench"),"thead",""),"tr","");
+for (const text of ["Measure",...comparison.map(p=>p.name)])add(headings,"th",text);
+const scores=add($("bench"),"tbody","");
+for (const [label,key,suffix] of [["Epoch ECI","epoch",""],["MirrorCode","rebuild","%"],["SpireClimb","strategy","%"],
+    ["Tokens/s","output",""],["Tokens/task","tokens",""],["Minutes/task","minutes",""]]){
+  const tr=add(scores,"tr","");
+  add(tr,"td",label);
+  for (const row of comparison)add(tr,"td",row[key].toLocaleString("en-US")+suffix);
+}
+$("seconds").textContent=comparison.map(m=>m.name+" · "+m.tokens.toLocaleString("en-US")+" ÷ "+m.output+
+  " ÷ 60 ≈ "+dec(m.tokens/m.output/60)+" minutes.").join(" ")+
+  " The inputs are rounded. The table shows the provider’s published estimates.";
+if(captures) for(const [parent,entries] of [
+  ["raceSource",[["index","Anthropic · Figure 2, task scores"],["epoch","Epoch AI · comparison table"]]],
+  ["lossSource",[["openai","OpenAI · via METR, green interval added"],["loss","Anthropic · Figure 1, both loss series"]]],
+  ["splitSource",[["scatter","Anthropic · Figure 3, task scores against loss"]]],
+]) {
+  const block=$(parent);
+  block.hidden=false;
+  for (const [key,label] of entries) {
+    const figure=add(block.querySelector(".captures"),"figure","");
+    const caption=add(figure,"figcaption",label);
+    const button=add(figure,"button","");
+    const image=add(button,"img","");
+    image.alt=label;
+    image.src=captures[key];
+    image.loading="lazy";
+    function size(large){
+      button.setAttribute("aria-expanded",String(large));
+      button.setAttribute("aria-label",(large?"Shrink ":"Enlarge ")+label);
+      caption.textContent=label+" · "+(large?"Shrink":"Enlarge");
+      figure.classList.toggle("enlarged",large);
+    }
+    size(false);
+    button.onclick=()=>size(!figure.classList.contains("enlarged"));
+  }
+}
+
 const boundaries = [];
 for (let i = 0; i < word.length; i++) {
   add($("letters"), "span", word[i]).setAttribute("aria-hidden","true");
@@ -411,7 +741,7 @@ function drawCharts() {
 $("extra").oninput=drawCharts;
 drawCharts();
 for(const [,model,loss,score] of sonnets) {
-  const tr=add(document.querySelector("tbody"),"tr","");
+  const tr=add(document.querySelector("#tasks tbody"),"tr","");
   for (const value of [model,loss.toFixed(3),score.toFixed(1)]) add(tr,"td",value);
 }
 for(const [id,[name,url]] of Object.entries(references)){

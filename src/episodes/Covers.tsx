@@ -60,7 +60,7 @@ function PerplexityCover() {
     art={<div style={{position:"absolute",left:846,top:-11,transform:"scale(1.06)"}}>
       <Corona time={2.6} energy={.55}/>
     </div>}>
-    <span style={{fontSize:116}}>{start}</span>
+    <span style={{fontSize:96}}>{start}</span>
     <i style={{fontSize:201,color:COPPER}}>{subject}</i>
     <span style={{fontSize:167}}>{end}</span>
   </Cover>;

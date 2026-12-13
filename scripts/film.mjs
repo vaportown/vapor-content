@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import { CAPTION, captionLines, editClock } from "../src/engine/edit.ts";
 import { planShore } from "../src/engine/shore.ts";
 import { planTones } from "../src/engine/sound.ts";
+import { reviewStory } from "./editorial.mjs";
 import { filmPrint } from "./film-print.mjs";
 
 const sha = content => createHash("sha256").update(content).digest("hex");
@@ -114,11 +115,12 @@ export function checkCut({ script, cut, soundtrack, score, sources }) {
     const duration = line.endSec - line.startSec;
     required(duration > 0 && line.startSec >= (lines[i - 1]?.endSec ?? 0) && text.length <= CAPTION.limit,
       "Split or retime this caption at " + line.startSec + "s | " + text);
-    if (duration < .8 || text.length > 24 * duration) {
+    if (duration < .8 || text.length > CAPTION.charsPerSecond * duration) {
       warnings.push("Review caption speed at " + line.startSec + "s | " + text);
     }
   }
-  return { lines, warnings };
+  const story = reviewStory(cut, sources);
+  return { lines, warnings, beats: story.beats, prompts: story.warnings };
 }
 
 export function readFilm(episode, { audio = true, root = resolve(import.meta.dirname, ".."), edition } = {}) {

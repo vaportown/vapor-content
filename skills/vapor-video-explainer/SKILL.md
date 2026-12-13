@@ -21,6 +21,14 @@ Choose a renderer per shot. Draft timing in the live edit. For a change of focus
 4. Let the viewer try something before naming the concept. Work one numerical example all the way through. Change one condition to show why it matters. Keep landmarks fixed during the change. Give the result a beat before the next question.
 5. Bring the opening object back at the end. State the answer or the precise limit of the evidence. Give conjecture a conditional verb and a visual cue. Leave room for the final consonant, the score to resolve, and a small Vapor mark.
 
+### Test the story against the viewer’s question
+
+- Write the question in the viewer’s words. Watch the first 20 seconds with the sound off. Show the object of the question and enough context to make a prediction. With sound on, give one answer early and say why the rest of the film matters. Cut a preamble, analogy, or second example if the answer would survive without it.
+- In `sources.json`, copy the `story` shape from [Perplexity](../../src/episodes/perplexity/sources.json). Write `question`, then set `id` to a cue and `shot` to the action a viewer can check for each of `evidence`, `finding`, `test`, `limit`, and `payoff`. Anchor the first two in cited evidence. A prediction belongs under `hypothesis`. Keep one unresolved point visible when the data run out.
+- Run `npm run check-film -- --episode=perplexity --metadata-only` with the film ID. The report follows the recorded voice. Review the opening if evidence arrives after five seconds or the first finding takes more than 25 seconds or a quarter of the film. Check that the payoff lands in the final 30 percent. These are review prompts. The check rejects broken references and missing evidence.
+- Check each change of shot against the narration. Give the eye time to find the point before moving the camera. Let the voice call out a consequence while the picture carries the numbers. Cut repeated setup before speeding up a take. Repeat the musical figure for a replay, change a note at the reversal, and clear space around the answer.
+- End with a decision, experiment, or open question that follows from the evidence. Rewatch the first and last lines together. A viewer should be able to say what changed their mind and what they would check next.
+
 ### Build the evidence alongside the script
 
 - Read the primary release, source code, or paper. Save the date and an immutable revision or checksum where one exists. Check the exact word, count, units, and scope the viewer will see. A missing file establishes only what that download contains.
@@ -31,18 +39,20 @@ Choose a renderer per shot. Draft timing in the live edit. For a change of focus
 ### Compare two measurements
 
 1. Start with the tempting comparison. Name the measured object, the axis, the unit, the sample, and the checkpoint behind each value. Check what a date means. Mark the missing information and explain which conclusion depends on it.
-2. Let the viewer change one assumption in an invented example. Hold the other quantities fixed. In [Perplexity](../../src/episodes/perplexity/Arithmetic.tsx), the word costs four bits on both sides. A token boundary changes the average. Keep the example separate from the published measurements.
+2. Show each author’s original figure at reading size with dates, units, and credit. Verify labels before redrawing. Keep the legend visible until you explain the marks. For a close-up use [SourceCamera](../../src/engine/SourceCamera.tsx) with a fixed aspect ratio, crop in source pixels, and marks on a separate layer. Inspect the start, middle, and end of a zoom.
 3. Return to the primary figures. Show a comparison that survives the differences. Draw steps for records and dots for observations. Keep the points above the record. Use separate scales for incompatible units and distinguish internal checkpoints. Name the experiment that could settle the opening question, then show a task the measurement leaves open.
-4. Derive the film and any hands-on exercise from the same data and calculation. Include a way back to the film’s exact numbers. Test the case where the apparent ranking reverses, a tie, and the boundaries. Carry a musical phrase across the change, regrouping its notes on the second reading.
+4. Let the viewer change one assumption. In [Perplexity](../../src/episodes/perplexity/Race.tsx), count the striped point and run the same interval again. Use [the same calculation](../../src/episodes/perplexity/measurements.ts) in the companion. Show the date rule, absolute change, elapsed months, denominators, and settings. Test ties, changed endpoints, and missing values. Check an independent task where the ranking could reverse. Separate progress per month, output per second, and time per successful task.
 
 For this episode, save the source HTML of [OpenAI’s article](https://openai.com/index/perplexity-and-intelligence/) as `pachocki.html` and [Anthropic’s response](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) as `kaplan.html` in a temporary directory. Use the response bodies with the chart data. Compare the chart labels before recording support for `perplexity.loss`.
 
 ```sh
-npm run perplexity -- --verify=/path/to/articles
+npm run figures -- --episode=perplexity --capture
+npm run figures -- --episode=perplexity
+npm run perplexity -- --verify=/path/to/articles --figures
 node --test scripts/perplexity.test.mjs
 ```
 
-If the markup has changed, inspect both source figures before updating the reader. Check the published labels against each lab’s own plot. The companion opens offline at `out/Perplexity-16x9.lab.html`. Test it at phone width. Run `npm run perplexity` to rebuild it from the saved measurements.
+Use `--capture` once. Keep the ignored PNGs and their receipt together. To repeat, move the old directory aside first. Use a public article, confirm credits, and keep a substitute image’s attribution and added annotations visible. The chart with green shading is [METR’s light version](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/). If a source layout changes, inspect the new figure and update [the anchors](../../src/episodes/perplexity/figures.ts) and camera moves together. Verify the offline lab at phone width, including zoom and reset. Run `npm run perplexity` for the edition without screenshots.
 
 ## Check claims before narration
 

@@ -43,7 +43,7 @@ function fixture(t) {
     "README.md", "AGENTS.md", "skills/vapor-video-explainer/SKILL.md", script, generated,
     archiveScript, archiveNarration, archiveScreen, archiveSource,
     ...["measurements.ts", "sources.json", "script.json", "narration.generated.json",
-      "Charts.tsx", "Tasks.tsx"].map(file => lesson + "/" + file),
+      "Dates.tsx", "Charts.tsx", "Annual.tsx", "Ceiling.tsx", "Race.tsx", "Gap.tsx", "Tasks.tsx", "Stopwatches.tsx"].map(file => lesson + "/" + file),
     "scripts/perplexity-lab.html",
     example, "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
@@ -66,7 +66,7 @@ function pending(cwd) {
 test("an edited chart point reopens the film, captions, and companion together", t => {
   const cwd = fixture(t);
   const rows = chunks(cwd).filter(row => row.claim === "perplexity.loss");
-  assert.deepEqual(new Set(rows.map(row => row.scene)), new Set(["charts", "units", "tasks"]));
+  assert.deepEqual(new Set(rows.map(row => row.scene)), new Set(["dates", "loss", "pace", "ceiling", "race", "gap", "tasks", "clock"]));
   assert(rows.some(r => r.path === "scripts/perplexity-lab.html"));
   assert(rows.every(row => row.status === "ok" && row.assessment === "supported"));
   const script = lesson + "/script.json";
@@ -244,7 +244,7 @@ test("editing one field invalidates its own review while retiming preserves ever
   for (const [i, cue] of station.cues.entries()) {
     for (const field of ["display", "speak"]) {
       const pointer = "/stations/" + position + "/cues/" + i + "/" + field;
-      const row = before.find(item => item.pointer === pointer);
+      const row = before.find(item => item.path === script && item.pointer === pointer);
       const saved = cue[field];
       cue[field] = "Correction: " + saved;
       write();

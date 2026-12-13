@@ -15,6 +15,20 @@
       "expect": ["perplexity.loss"],
       "expectBroken": []
     },
+    "perplexity.preview": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "\"Mythos Preview\", 168.0",
+      "after": "\"Mythos Preview\", 161.0",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "perplexity.minutes": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "minutes: 17.1",
+      "after": "minutes: 71.1",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
     "perplexity.example": {
       "path": "src/episodes/perplexity/measurements.ts",
       "before": "export const odds = [2, 8];",
@@ -24,7 +38,7 @@
     },
     "perplexity.chapter": {
       "path": "src/episodes/perplexity/script.json",
-      "before": "\"id\": \"charts\"",
+      "before": "\"id\": \"dates\"",
       "after": "\"id\": \"ranks\"",
       "expect": ["perplexity.loss"],
       "expectBroken": ["perplexity.loss"]
@@ -32,29 +46,29 @@
     "perplexity.captions": {
       "kind": "document",
       "path": "src/episodes/perplexity/narration.generated.json",
-      "before": "Zero point two three seven.",
-      "after": "Correction. Zero point two three seven.",
+      "before": "Fable lands in September.",
+      "after": "Correction. Fable lands in September.",
       "expect": ["perplexity.loss"]
     },
     "perplexity.spoken": {
       "kind": "document",
       "path": "src/episodes/perplexity/script.json",
-      "before": "Open A I published this number.",
-      "after": "Another lab published this number.",
+      "before": "Open A I shaved off twenty-eight thousandths.",
+      "after": "Open A I shaved off twenty-eight thousandths. They tied.",
       "expect": ["perplexity.loss"]
     },
     "perplexity.chart": {
       "kind": "document",
       "path": "src/episodes/perplexity/Charts.tsx",
-      "before": "Five new lows in a row",
-      "after": "Six new lows, or Five new lows in a row",
+      "before": "Figure 1 · two different loss scales",
+      "after": "Same data, or Figure 1 · two different loss scales",
       "expect": ["perplexity.loss"]
     },
     "perplexity.companion": {
       "kind": "document",
       "path": "scripts/perplexity-lab.html",
-      "before": "Steps follow released lows only",
-      "after": "Steps follow released lows only on the left",
+      "before": "Steps follow released lows",
+      "after": "Steps follow released lows on the left",
       "expect": ["perplexity.loss"]
     },
     "perplexity.companion-style": {

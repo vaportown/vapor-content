@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
+import { projection, reframe } from "../src/engine/crop.ts";
+import { leader, monthNumber, period } from "../src/engine/observations.ts";
+import { checkFigure, checkGeometry } from "./figures.mjs";
 import { Script } from "node:vm";
 import { scorePath } from "../src/engine/prediction.ts";
-import { anthropic, internalOpenAI, internalAnthropic, lossTrack, odds, openAI,
-  otherReleases, pieces, sonnets, split, target, whole } from "../src/episodes/perplexity/measurements.ts";
+import { after, anthropic, before, claudeIndex, comparison, gptIndex, internalOpenAI, internalAnthropic,
+  lossTrack, odds, openAI, otherReleases, outsideLine, pairs, pieces, preview, privateIndex, proposedLimit,
+  releaseDays, solid, sonnets, split, target, whole, windowReading } from "../src/episodes/perplexity/measurements.ts";
 import { expandedTrack, labPage, wordPaths } from "./perplexity.mjs";
 import { verifyPoints } from "./perplexity-sources.mjs";
 
@@ -78,8 +83,14 @@ test("compare both saved pages, including dates, series, internal points and fig
     return 'aria-label="'+name+' · '+r[1]+': '+r[field]+' '+month+' '+year+'"';
   }).join("\n");
   const text = [labels("Released, lowest loss so far",anthropic),labels("Other released models",otherReleases),
-    labels("Internal models",internalAnthropic),labels("Anthropic: top released models",sonnets,3)].join("\n");
-  assert.deepEqual(verifyPoints(article,text),{openAI:14,anthropic:22,capabilities:3});
+    labels("Internal models",internalAnthropic),labels("Anthropic: top released models",claudeIndex),
+    labels("OpenAI: top released models",gptIndex), labels("Anthropic: other released models",outsideLine),
+    labels("Anthropic: internal models",privateIndex),
+    ...pairs.map(p=>'aria-label="OpenAI · '+p.label+': '+p.score+' '+p.loss.toFixed(2)+'"')].join("\n");
+  assert.deepEqual(verifyPoints(article,text),{openAI:14,anthropic:22,capabilities:34,pairs:4});
+  assert.throws(()=>verifyPoints(article,text.replace("142.5 0.90","142.5 0.91")));
+  assert.throws(()=>verifyPoints(article,text.replace("168 Apr","168 May")));
+  assert.throws(()=>verifyPoints(article,text.replace("186.3","186.4")));
   assert.throws(()=>verifyPoints(article.replace("0.986","0.987"),text));
   assert.throws(()=>verifyPoints(article,text.replace("140.5","141")));
   assert.throws(()=>verifyPoints(article,text.replace("Sep 2026","Oct 2026")));
@@ -97,5 +108,89 @@ test("the offline lab and the episode share the calculator and plotted points", 
   new Script(js);
   assert(js.includes(scorePath.toString()));
   assert(js.includes(wordPaths.toString()));
+  for (const fn of [monthNumber,leader,period,windowReading]) assert(js.includes(fn.toString()));
+  assert.deepEqual([data.gptIndex,data.claudeIndex,data.outsideLine,data.privateIndex].map(t=>t.length),[13,16,2,3]);
+  assert.deepEqual(data.comparison,comparison);
+  assert.equal(data.captures,undefined);
+  const ids=Array.from(html.matchAll(/ id="([^"]+)"/g),m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
   for (const [,id] of js.matchAll(/\$\("([-\w]+)"\)/g)) assert(html.includes('id="'+id+'"'), id);
+});
+
+test("month ends carry a record through gaps and use the earliest date on a tie", () => {
+  for(const bad of ["2024-13","2023-00","2026-009","2026-4","202603","x2023-01"]) {
+    assert.throws(()=>monthNumber(bad),RangeError);
+  }
+  assert.equal(monthNumber("2024-01")-monthNumber("2023-12"),1);
+  const sample=[["2026-03","Later",3],["2026-01","First",3],["2026-02","Small",1]];
+  assert.equal(leader(sample,"2026-03","higher")[1],"First");
+  assert.equal(leader(sample,"2026-03","lower")[1],"Small");
+  assert.equal(period(sample,"2026-01","2026-05","lower").perMonth,.5);
+  assert.throws(()=>period(sample,"2026-03","2026-03","higher"),RangeError);
+  assert.throws(()=>leader(sample,"2025-12","higher"),RangeError);
+  assert.throws(()=>leader([["2026-01","Oops",NaN]],"2026-01","higher"),RangeError);
+});
+
+test("only the starting lineup changes in the replay, unpublished scores never win", () => {
+  assert.equal(releaseDays,8);
+  assert.equal(solid.anthropic.index.start[1],"Opus 4.7");
+  assert.equal(preview.anthropic.index.start[1],"Mythos Preview");
+  assert.equal(solid.anthropic.index.end,preview.anthropic.index.end);
+  assert.deepEqual(solid.openAI,preview.openAI);
+  near(solid.anthropic.index.change,18.3);
+  near(preview.anthropic.index.change,11.4);
+  near(preview.openAI.index.change,11);
+  near(preview.anthropic.index.perMonth,2.28);
+  assert.equal(after.anthropic.index.end[2],179.4);
+  assert.equal(after.anthropic.loss.end[2],.237);
+  assert.equal(after.openAI.loss.end[2],.761);
+  near(after.anthropic.index.end[2]-after.openAI.index.end[2],3);
+  for (const [lab,points,old,drop,prior] of [
+    ["openAI",24.8,17.2,.115,.028],["anthropic",27.6,18.9,.027,.015],
+  ]) {
+    near(after[lab].index.change,points);
+    near(before[lab].index.change,old);
+    near(after[lab].loss.change,drop);
+    near(before[lab].loss.change,prior);
+    assert.equal(before[lab].index.months,12);
+  }
+  const alt=windowReading("2025-09","2026-09",true);
+  assert(alt.openAI.index.change<after.openAI.index.change);
+  assert(alt.anthropic.index.change>after.anthropic.index.change);
+});
+
+test("a threshold misses the stronger scorer, task and speed rankings reverse", () => {
+  const [gpt,one,four,three]=pairs;
+  assert.equal(gpt.loss,one.loss);
+  near(one.score-gpt.score,15.2);
+  assert(four.loss<proposedLimit && proposedLimit<three.loss && three.score>four.score);
+  const [claude,astra]=comparison;
+  assert(claude.rebuild>astra.rebuild && claude.strategy<astra.strategy);
+  assert(claude.output>astra.output && claude.minutes>astra.minutes);
+  for(const m of comparison)assert(Math.abs(m.minutes-m.tokens/m.output/60)<.2);
+});
+
+test("track the source through a camera move, catch a shifted or substituted figure", () => {
+  const a=[0,0,800], b=[200,100,400];
+  assert.deepEqual(reframe(a,b,-.1),a);
+  assert.deepEqual(reframe(a,b,1.1),b);
+  const pose=projection(1200,reframe(a,b,.5));
+  assert.deepEqual(pose.map([240,190]),[280,280]);
+  assert.equal(pose.left,-200);
+  assert.throws(()=>projection(1200,[10,20,0]),RangeError);
+  const plan={width:800,height:550,anchors:{first:[240,190,"Model: 0.75"]}};
+  const actual={width:800,height:550,labels:[["Label · Model: 0.75",241,190]]};
+  checkGeometry(plan,actual);
+  assert.throws(()=>checkGeometry(plan,{...actual,width:799}),/layout/);
+  assert.throws(()=>checkGeometry(plan,{...actual,labels:[["Model: 0.75",242,190]]}),/position/);
+  assert.throws(()=>checkGeometry(plan,{...actual,labels:[["Model: 0.73",240,190]]}),/position/);
+  const png=Buffer.alloc(24);
+  png.write("89504e470d0a1a0a","hex");
+  png.writeUInt32BE(1600,16);
+  png.writeUInt32BE(1100,20);
+  const hash=createHash("sha256").update(png).digest("hex");
+  checkFigure(png,plan,hash);
+  assert.throws(()=>checkFigure(png,{...plan,sha256:"other"},hash),/bytes/);
+  assert.throws(()=>checkFigure(png,{...plan,width:600},hash),/bytes/);
+  assert.throws(()=>checkFigure(Buffer.concat([png,png]),plan,hash),/bytes/);
 });

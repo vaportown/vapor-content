@@ -56,7 +56,7 @@ export type CaptionLine = {
 
 // Frame geometry shared by TerminalCaptions and the decoder's ink check.
 export const CAPTION = {
-  limit: 42, fontSize: 44, advanceEm: .6, top: 966, height: 55,
+  limit: 42, charsPerSecond: 24, fontSize: 44, advanceEm: .6, top: 966, height: 55,
 } as const;
 
 export function breakCaption(words: readonly TimedWord[], maxChars: number = CAPTION.limit) {
@@ -112,13 +112,22 @@ export function captionLines(phrases: readonly TimedPhrase[]): CaptionLine[] {
     const rest = start - (groups[i - 1]?.at(-1)?.endSec ?? -Infinity);
     return Math.max(0, start - (rest > .32 ? .13 : .075));
   });
-  return groups.map((words, i) => {
+  const lines: CaptionLine[] = [];
+  for (const [i, words] of groups.entries()) {
     const next = starts[i + 1] ?? Infinity;
     const settle = Math.max(words.at(-1)!.endSec + .235, words[0]!.startSec + .8);
     // A one- or two-frame gap flashes the gradient. Cut directly to
     // the next line in running speech and let a deliberate pause clear.
-    return { words, startSec: starts[i]!, endSec: next - settle < .16 ? next : settle };
-  });
+    const endSec = next - settle < .16 ? next : settle;
+    const start = starts[i]!;
+    // Take up to 70 extra ms from an actual pause. Preserve the preceding
+    // line, the 160 ms quiet interval, and every spoken word timestamp.
+    const earliest = Math.max(0, words[0]!.startSec - .2, (lines.at(-1)?.endSec ?? -Infinity) + .16);
+    const needed = words.map(w=>w.text).join(" ").length / CAPTION.charsPerSecond;
+    const startSec = Math.min(start, Math.max(earliest, Math.floor((endSec-needed)*1000)/1000));
+    lines.push({ words, startSec, endSec });
+  }
+  return lines;
 }
 
 export function lineAt(lines: readonly CaptionLine[], timeSec: number) {

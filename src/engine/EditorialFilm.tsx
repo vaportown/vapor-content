@@ -19,11 +19,13 @@ type Performance = {
   music: { audioFile: string; totalFrames: number; frameEnergy: readonly number[]; fps: number };
   scenes: Record<string, Direction>;
   pulses?: readonly FluidPulseEvent[];
+  // Retain picture canvases by default. Vector cuts may request a fresh tree.
+  redraw?: boolean;
 };
 
 // Declare once at module scope. React keeps the GPU surfaces across adjacent
 // shots. The one mixed track already includes the voice and listening gaps.
-export function editorialFilm({ cut, music, scenes, pulses = [] }: Performance): React.FC<FilmProps> {
+export function editorialFilm({ cut, music, scenes, pulses = [], redraw = false }: Performance): React.FC<FilmProps> {
   const { station } = editClock(cut);
   for (const { id } of cut.stations) {
     if (!Object.hasOwn(scenes, id)) throw new Error("Missing picture for station " + id);
@@ -46,7 +48,9 @@ export function editorialFilm({ cut, music, scenes, pulses = [] }: Performance):
         <Audio src={staticFile(music.audioFile)} />
         {grade !== "paper" && <AsciiFluidBackdrop timeSec={skyTime} waveMix={.64} intensity={.21}
           audioEnergy={energy} hold={.94} print={.83} pulses={events} {...grade}/>}
-        <Picture time={time} energy={energy} plate={plate} />
+        {/* Repaint vector tiles on every seek. A retained DOM layer above
+            a WebGL canvas can lose a whole tile when the caption changes. */}
+        <Picture key={redraw ? frame : undefined} time={time} energy={energy} plate={plate} />
         <TerminalCaptions phrases={cut.phrases} timeSec={time} paper={grade === "paper"} />
         {fade > 0 && <AbsoluteFill style={{ background: "#04090d", opacity: fade }}/>}
       </AbsoluteFill>

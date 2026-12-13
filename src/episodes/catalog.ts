@@ -24,7 +24,7 @@ export const compositions = new Map(Object.entries({ ...narrated, ...previews })
 export const coverText = {
   "absolute-shtuka": ["The missing definition of", "an absolute", "shtuka"],
   "sun-path": ["Why the sun", "draws a path", "on", "water"],
-  perplexity: ["How to read a", "perplexity", "chart"],
+  perplexity: ["Who’s ahead on the", "perplexity", "charts?"],
 } as const satisfies Partial<Record<keyof typeof films, readonly string[]>>;
 
 export type CoverEpisode = keyof typeof coverText;

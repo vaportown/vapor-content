@@ -74,39 +74,59 @@ test("recapture only the bad poster and never publish the broken buffer", async 
     () => assert.fail("Bad picture escaped"), { inspect: repeatedRaster }), /Repeated raster.*12/);
 });
 
-test("a number missing on consecutive frames fails even when both neighbours match", async () => {
+test("a date missing on consecutive frames fails even when both neighbours match", async () => {
   const { cut, print } = readFilm("perplexity", { audio: false });
   const film = { cut, print, lines: [] };
-  const shot = print[194];
-  assert.deepEqual(shot.map(s => s.name), ["date", "publisher", "model", "measure", "number"]);
-  // There is deliberately no ink halfway through the handoff.
-  assert.equal(print[160].length, 0);
-  assert.equal(print[418], undefined);
+  const at = Math.round(8*cut.fps);
+  const early = Math.round(2*cut.fps);
+  const shot = print[at];
+  assert.deepEqual(shot.map(s => s.name), ["figure", "source", "model", "September", "Astra", "November"]);
+  assert.deepEqual(print[early].map(s => s.name), ["figure","source"]);
+  assert.equal(print[18*cut.fps], undefined);
   const blank = new Uint8Array(320 * 180);
   const good = blank.slice();
   for (const { x, y, w, h } of shot) {
     for (let row = y/6; row < (y+h)/6; row++) good.fill(205, 320*row+x/6, 320*row+(x+w)/6);
   }
   const lost = good.slice();
-  for (let y=70; y<97; y++) lost.fill(0,320*y+197,320*y+252);
-  const { flash, missing } = inspectFrame(film, 194, lost, lost, lost);
+  const { x, y, w, h } = shot.find(s => s.name === "November");
+  for (let row=y/6; row<(y+h)/6; row++) lost.fill(0,320*row+x/6,320*row+(x+w)/6);
+  const { flash, missing } = inspectFrame(film, at, lost, lost, lost);
   assert.equal(flash, false);
-  assert.equal(missing, "number");
+  assert.equal(missing, "November");
   assert.equal(missingPrint(good, shot), undefined);
-  assert.equal(missingPrint(lost, print[160]), undefined);
+  assert.equal(missingPrint(lost, print[early]), undefined);
   assert.throws(() => missingPrint(good, [{ ...shot[0], w: 0 }]), /Invalid print area/);
-  const batch = { start: 194, end: 196 };
-  const images = new Map([[193,good],[194,lost],[195,lost],[196,good]]);
+  const batch = { start: at, end: at+2 };
+  const images = new Map([[at-1,good],[at,lost],[at+1,lost],[at+2,good]]);
   const read = () => i => images.get(i);
-  await assert.rejects(reviewBatch(film, batch, read, async () => {}), /194 \(number\), 195 \(number\)/);
+  await assert.rejects(reviewBatch(film, batch, read, async () => {}), err => err.message.includes(`${at} (November), ${at+1} (November)`));
   await reviewBatch(film, batch, read, async retry => {
-    assert.deepEqual(retry,[194,195]);
+    assert.deepEqual(retry,[at,at+1]);
     for (const i of retry) images.set(i,good);
   });
   const inspect = (frame, checks) => missingPrint(frame,checks);
   const saved = [];
-  await captureStills([160,194], (frames, receive, retry) => {
+  await captureStills([early,at], (frames, receive, retry) => {
     for (const i of frames) receive(retry ? good : lost,i);
   }, (frame,i) => saved.push([i,frame === good]), { inspect, print });
-  assert.deepEqual(saved, [[160,false],[194,true]]);
+  assert.deepEqual(saved, [[early,false],[at,true]]);
+});
+
+test("both labs keep their numbers through chart holds, changes of task and units", () => {
+  const { cut, print } = readFilm("perplexity", { audio: false });
+  for (const [second, metric] of [[75,"loss"],[151,"AECI"],[196,"program"],[204,"win"],[213,"clock"],[221,"clock"]]) {
+    const at = Math.round(second*cut.fps);
+    const checks = print[at] ?? [];
+    for (const lab of ["Anthropic","OpenAI"]) {
+      const name = lab + " " + metric;
+      const box = checks.find(area => area.name === name);
+      assert.ok(box, "Check " + name + " at " + second);
+      const image = new Uint8Array(320*180).fill(210);
+      for (let y = box.y/6; y < (box.y+box.h)/6; y++) {
+        image.fill(4,320*y+box.x/6,320*y+(box.x+box.w)/6);
+      }
+      assert.equal(missingPrint(image, checks),name);
+    }
+  }
 });

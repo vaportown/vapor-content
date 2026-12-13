@@ -1,353 +1,458 @@
 {
   "episode": "perplexity",
-  "title": "How to read a perplexity chart",
+  "title": "Who’s ahead on the perplexity charts?",
   "fps": 30,
   "stations": [
     {
-      "id": "charts",
-      "pause_before": 0.45,
+      "id": "dates",
+      "pause_before": 0.22,
       "preview": {
-        "cue": "lower",
-        "offset": 1.02
+        "cue": "headstart",
+        "offset": 0.78
       },
       "cues": [
         {
-          "id": "point",
-          "display": "OpenAI published this number.\nZero point seven six one.",
-          "pause_after": 0.58,
-          "speed": 0.92,
-          "speak": "Open A I published this number. Zero point seven six one."
+          "id": "read",
+          "display": "Read this chart from Anthropic,\nand you might give Claude a two-month lead\nover OpenAI.",
+          "pause_after": 0.24,
+          "speed": 1.04,
+          "speak": "Read this chart from Anthropic, and you might give Claude a two-month lead over Open A I."
         },
         {
-          "id": "later",
-          "display": "Twelve days later, Anthropic\npublished a chart of its own.",
-          "pause_after": 0.32,
-          "speed": 0.94
+          "id": "spots",
+          "display": "Fable lands in September.\nAstra gets close in November.",
+          "pause_after": 0.16,
+          "speed": 1.02
         },
         {
-          "id": "other",
-          "display": "Look at this point.\nZero point two three seven.",
-          "pause_after": 0.56,
-          "speed": 0.91
+          "id": "headstart",
+          "display": "How far apart were the public releases?",
+          "pause_after": 0.39,
+          "speed": 1.01
         },
         {
-          "id": "lower",
-          "display": "Lower is better.\nSo did Anthropic win?",
-          "pause_after": 0.84,
-          "speed": 0.92
+          "id": "public",
+          "display": "Eight days.",
+          "pause_after": 0.77,
+          "speed": 0.98
         },
         {
-          "id": "trick",
-          "display": "You can't tell.\nWatch how perplexity changes\nwhen we count one word two ways.",
-          "pause_after": 1.12,
-          "speed": 0.94
-        }
-      ]
-    },
-    {
-      "id": "surprise",
-      "pause_before": 0.12,
-      "preview": {
-        "cue": "third",
-        "offset": 1.96
-      },
-      "cues": [
-        {
-          "id": "sentence",
-          "display": "Imagine a model reading this sentence.\nThe room filled with sunlight.",
-          "pause_after": 0.6,
-          "speed": 0.94
+          "id": "footnote",
+          "display": "Look at the fine print.\nThat September date is when Anthropic\nreleased Fable to its own staff.",
+          "pause_after": 0.28,
+          "speed": 1.04
         },
         {
-          "id": "pieces",
-          "display": "It reads in pieces called tokens.\nLet's split sunlight in two.",
-          "pause_after": 0.43,
-          "speed": 0.94
-        },
-        {
-          "id": "chance",
-          "display": "Suppose the model gave the first piece,\nsun, a fifty-fifty chance.",
+          "id": "race",
+          "display": "So who’s ahead?\nAnd who’s moving faster?",
           "pause_after": 0.48,
-          "speed": 0.9
-        },
-        {
-          "id": "bit",
-          "display": "We call that one bit of surprise.",
-          "pause_after": 0.67,
-          "speed": 0.93
-        },
-        {
-          "id": "next",
-          "display": "After sun, what comes next?\nRise? Set? Light?",
-          "pause_after": 0.53,
-          "speed": 0.9
-        },
-        {
-          "id": "eight",
-          "display": "Say it gave light one chance in eight.",
-          "pause_after": 0.85,
-          "speed": 0.91,
-          "take": 2
-        },
-        {
-          "id": "half",
-          "display": "Start at certainty.\nEach time we halve the probability,\nwe add one bit of surprise.",
-          "pause_after": 0.48,
-          "speed": 0.94
-        },
-        {
-          "id": "third",
-          "display": "A half. A quarter. An eighth.\nThat's three bits.",
-          "pause_after": 1.53,
-          "speed": 0.88
+          "speed": 1.01
         }
       ]
     },
     {
-      "id": "average",
-      "pause_before": 0.12,
+      "id": "loss",
+      "pause_before": 0.17,
       "preview": {
-        "cue": "square",
-        "offset": 1.53
+        "cue": "choices",
+        "offset": 1.17
       },
       "cues": [
         {
-          "id": "add",
-          "display": "One bit for sun, three for light.\nFour bits in all.",
-          "pause_after": 0.6,
-          "speed": 0.9
+          "id": "original",
+          "display": "Here’s the chart that started it all,\ntwelve days earlier.",
+          "pause_after": 0.18,
+          "speed": 1.04
         },
         {
-          "id": "divide",
-          "display": "Divide by the two predictions,\nand we get two bits per token.",
-          "pause_after": 0.5,
-          "speed": 0.93
+          "id": "bend",
+          "display": "At about point seven six, OpenAI says\nits models began solving open problems\nin mathematics.",
+          "pause_after": 0.19,
+          "speed": 1.025,
+          "speak": "At about point seven six, Open A I says its models began solving open problems in mathematics."
         },
         {
-          "id": "loss",
-          "display": "That average surprise is the loss.\nWe used a logarithm to count halvings.",
-          "pause_after": 0.51,
-          "speed": 0.89
+          "id": "question",
+          "display": "Down here? A question mark.\nWhat are we measuring?",
+          "pause_after": 0.23,
+          "speed": 1.01
         },
         {
-          "id": "power",
-          "display": "To get perplexity, we undo the log.\nWe're counting in bits,\nso we raise two to that power.",
-          "pause_after": 0.42,
-          "speed": 0.94
+          "id": "cover",
+          "display": "Take a line of code.\nHide the next token, a piece of text.",
+          "pause_after": 0.11,
+          "speed": 1.04
         },
         {
-          "id": "square",
-          "display": "Two squared is four.",
-          "pause_after": 1.11,
-          "speed": 0.87
+          "id": "choices",
+          "display": "Imagine the model’s always torn\nbetween four equally likely options,\nincluding the right one.",
+          "pause_after": 0.14,
+          "speed": 1.04
         },
         {
-          "id": "meaning",
-          "display": "We'd get the same score\nif the model faced four equally likely\nchoices at every step.",
-          "pause_after": 1.53,
-          "speed": 0.93
-        }
-      ]
-    },
-    {
-      "id": "whole",
-      "pause_before": 0.12,
-      "preview": {
-        "cue": "sixteen",
-        "offset": 3.11
-      },
-      "cues": [
-        {
-          "id": "second",
-          "display": "Give a second model the same sentence.\nThis one reads sunlight as a single token.",
-          "pause_after": 0.47,
-          "speed": 0.94
+          "id": "four",
+          "display": "That’s a perplexity of four.",
+          "pause_after": 0.25,
+          "speed": 1.02
         },
         {
-          "id": "one",
-          "display": "It gives that token\none chance in sixteen.",
-          "pause_after": 0.54,
-          "speed": 0.94
-        },
-        {
-          "id": "product",
-          "display": "That's exactly what the first model\ngave the pair.\nA half times an eighth.",
-          "pause_after": 0.73,
-          "speed": 0.91
-        },
-        {
-          "id": "still",
-          "display": "Same four bits of surprise.\nBut this time we divide by one.",
-          "pause_after": 0.5,
-          "speed": 0.93
-        },
-        {
-          "id": "sixteen",
-          "display": "Four bits per token.\nA perplexity of sixteen.",
-          "pause_after": 0.52,
-          "speed": 0.9
-        },
-        {
-          "id": "double",
-          "display": "Each extra bit per token\ndoubles perplexity.\nFour becomes eight.\nEight becomes sixteen.",
-          "pause_after": 0.83,
-          "speed": 0.94
-        },
-        {
-          "id": "puzzle",
-          "display": "Did either model predict sunlight better?\nNo. We changed the size of a token.",
-          "pause_after": 0.56,
-          "speed": 0.94,
-          "take": 2
-        },
-        {
-          "id": "byte",
-          "display": "Try counting bytes.\nThese eight letters take eight bytes.",
-          "pause_after": 0.46,
-          "speed": 0.94
-        },
-        {
-          "id": "tie",
-          "display": "Four bits divided by eight bytes.\nBoth score half a bit per byte.",
-          "pause_after": 1.28,
-          "speed": 0.91
-        }
-      ]
-    },
-    {
-      "id": "units",
-      "pause_before": 0.12,
-      "preview": {
-        "cue": "scale",
-        "offset": 3.34
-      },
-      "cues": [
-        {
-          "id": "return",
-          "display": "Back to the charts.\nNotice both numbers are below one.",
-          "pause_after": 0.5,
-          "speed": 0.94
-        },
-        {
-          "id": "floor",
-          "display": "Perplexity itself can never go that low.",
-          "pause_after": 0.53,
-          "speed": 0.92
+          "id": "narrow",
+          "display": "Narrow it to two each time,\nand perplexity falls to two.",
+          "pause_after": 0.18,
+          "speed": 1.04
         },
         {
           "id": "log",
-          "display": "OpenAI calls this log perplexity.\nAnthropic calls it pretraining loss.",
-          "pause_after": 0.58,
-          "speed": 0.94,
-          "speak": "Open A I calls this log perplexity. Anthropic calls it pre-training loss."
-        },
-        {
-          "id": "base",
-          "display": "Both labs measured base models,\nbefore the training that turns them\ninto assistants.",
-          "pause_after": 0.57,
-          "speed": 0.94
-        },
-        {
-          "id": "code",
-          "display": "Each lab tested on its own code.\nAnthropic says the units differ, too.",
-          "pause_after": 0.55,
-          "speed": 0.94
-        },
-        {
-          "id": "cause",
-          "display": "We don't know how much of the gap,\nif any, comes from tokenisation.",
-          "pause_after": 0.47,
-          "speed": 0.94
+          "display": "OpenAI plots the logarithm of perplexity.\nThat’s the loss on this axis.",
+          "pause_after": 0.25,
+          "speed": 1.015,
+          "speak": "Open A I plots the logarithm of perplexity. That’s the loss on this axis."
         },
         {
           "id": "scale",
-          "display": "Follow one lab at a time.\nIn both, the best loss falls over time.",
-          "pause_after": 1.11,
-          "speed": 0.94
+          "display": "And here’s Anthropic’s answer.\nBoth labs use their own code,\nand even the units differ.",
+          "pause_after": 0.16,
+          "speed": 1.04
         },
         {
-          "id": "flat",
-          "display": "See that flat stretch on OpenAI’s chart?\nIt takes about a year for a release\nto beat GPT-4.5.",
-          "pause_after": 0.57,
-          "speed": 0.93,
-          "speak": "See that flat stretch on Open A I's chart? It takes about a year for a release to beat G P T four point five."
+          "id": "compare",
+          "display": "So compare each lab to itself.",
+          "pause_after": 0.37,
+          "speed": 1.01
+        }
+      ]
+    },
+    {
+      "id": "pace",
+      "pause_before": 0.17,
+      "preview": {
+        "cue": "double",
+        "offset": 1.49
+      },
+      "cues": [
+        {
+          "id": "pin",
+          "display": "Stop the clock every November.\nMark the lowest loss each lab has shown\nfor a released model.",
+          "pause_after": 0.23,
+          "speed": 1.04
         },
         {
-          "id": "stairs",
-          "display": "That’s the first of five new lows\nin a row.",
-          "pause_after": 1.14,
-          "speed": 0.92
+          "id": "small",
+          "display": "In the first year here,\nOpenAI shaved off 28 thousandths.",
+          "pause_after": 0.18,
+          "speed": 1.005,
+          "speak": "In the first year here, Open A I shaved off twenty-eight thousandths."
         },
         {
-          "id": "common",
-          "display": "For a head-to-head test,\ngive both models the same unseen text\nand the same context.",
-          "pause_after": 0.36,
-          "speed": 0.94
+          "id": "big",
+          "display": "In the next year, it knocked off 115.",
+          "pause_after": 0.29,
+          "speed": 1.005,
+          "speak": "In the next year, it knocked off a hundred and fifteen."
+        },
+        {
+          "id": "double",
+          "display": "Four times the drop.\nAnthropic’s annual drop nearly doubled.",
+          "pause_after": 0.32,
+          "speed": 1.015
+        },
+        {
+          "id": "stair",
+          "display": "But what if the loss stays put,\nand the model gets better anyway?",
+          "pause_after": 0.39,
+          "speed": 1.04
+        }
+      ]
+    },
+    {
+      "id": "ceiling",
+      "pause_before": 0.17,
+      "preview": {
+        "cue": "gate",
+        "offset": 2.15
+      },
+      "cues": [
+        {
+          "id": "twins",
+          "display": "OpenAI puts GPT-4o and o1\non a single dot.",
+          "pause_after": 0.23,
+          "speed": 1.01,
+          "speak": "Open A I puts G P T four oh and oh one on a single dot."
+        },
+        {
+          "id": "rotate",
+          "display": "Turn to Anthropic’s third figure.\nKeep loss across the bottom.",
+          "pause_after": 0.17,
+          "speed": 1.04
+        },
+        {
+          "id": "up",
+          "display": "Up the side goes a score\nacross a mix of tests.\nHigher is better.",
+          "pause_after": 0.2,
+          "speed": 1.04
+        },
+        {
+          "id": "split",
+          "display": "That dot splits in two.\nLook at the gap. Fifteen points.",
+          "pause_after": 0.34,
+          "speed": 1.01
+        },
+        {
+          "id": "train",
+          "display": "After pretraining, you can reward\na model for solving problems.\nPretraining loss is already in the books.",
+          "pause_after": 0.3,
+          "speed": 1.04
         },
         {
           "id": "rule",
-          "display": "Agree on a scoring rule,\nlike bits per byte.",
-          "pause_after": 1.09,
-          "speed": 0.94
+          "display": "OpenAI wants to use loss as one\nearly warning for when to slow down.",
+          "pause_after": 0.2,
+          "speed": 1.04,
+          "speak": "Open A I wants to use loss as one early warning for when to slow down."
+        },
+        {
+          "id": "gate",
+          "display": "Here’s Anthropic’s objection.\nSet a limit here, and you stop GPT-4.5.",
+          "pause_after": 0.21,
+          "speed": 1.03,
+          "speak": "Here's Anthropic's objection. Set a limit here, and you stop G P T four point five."
+        },
+        {
+          "id": "pass",
+          "display": "The higher scoring model, o3,\ngoes straight through.",
+          "pause_after": 0.38,
+          "speed": 1.01,
+          "speak": "The higher scoring model, oh three, goes straight through."
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "pause_before": 0.17,
+      "preview": {
+        "cue": "again",
+        "offset": 1.12
+      },
+      "cues": [
+        {
+          "id": "back",
+          "display": "Let’s race the two labs\non that test index instead.",
+          "pause_after": 0.18,
+          "speed": 1.04
+        },
+        {
+          "id": "spring",
+          "display": "Follow the solid lines\nfrom April to September.",
+          "pause_after": 0.17,
+          "speed": 1.04
+        },
+        {
+          "id": "cross",
+          "display": "OpenAI picks up eleven points.\nAnthropic gains over eighteen\nand takes the lead.",
+          "pause_after": 0.28,
+          "speed": 1.02,
+          "speak": "Open A I picks up eleven points. Anthropic gains over eighteen and takes the lead."
+        },
+        {
+          "id": "stripe",
+          "display": "Hang on. What’s that striped dot?",
+          "pause_after": 0.46,
+          "speed": 1.005
+        },
+        {
+          "id": "preview",
+          "display": "That’s Mythos Preview.\nIt sits off the line.",
+          "pause_after": 0.26,
+          "speed": 1.01
+        },
+        {
+          "id": "count",
+          "display": "Count it as their best showing in April,\nand run that race again.",
+          "pause_after": 0.32,
+          "speed": 1.04
+        },
+        {
+          "id": "again",
+          "display": "Claude was already ahead.\nIt gains eleven point four,\nto OpenAI’s eleven.",
+          "pause_after": 0.34,
+          "speed": 1.01,
+          "speak": "Claude was already ahead. It gains eleven point four, to Open A I’s eleven."
+        },
+        {
+          "id": "year",
+          "display": "In the twelve months to November,\nClaude gains about 28 points.\nOpenAI gains 25.",
+          "pause_after": 0.2,
+          "speed": 1.01,
+          "speak": "In the twelve months to November, Claude gains about twenty-eight points. Open A I gains twenty-five."
+        },
+        {
+          "id": "factor",
+          "display": "That’s about 45 percent more points\nthan a year earlier, for both labs.",
+          "pause_after": 0.3,
+          "speed": 1.045,
+          "speak": "That's about forty-five percent more points than a year earlier, for both labs."
+        },
+        {
+          "id": "timing",
+          "display": "One release either side of the cutoff\ncan move that estimate.",
+          "pause_after": 0.32,
+          "speed": 1.08
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "pause_before": 0.17,
+      "preview": {
+        "cue": "hole",
+        "offset": 1.57
+      },
+      "cues": [
+        {
+          "id": "three",
+          "display": "Back to our two models.\nClaude finishes three points higher.",
+          "pause_after": 0.19,
+          "speed": 1.04
+        },
+        {
+          "id": "settings",
+          "display": "Anthropic tested Claude on its best\ninternal settings, and Astra\non public ones.",
+          "pause_after": 0.23,
+          "speed": 1.04
+        },
+        {
+          "id": "rings",
+          "display": "And these hollow circles?\nThose are Anthropic’s internal models.",
+          "pause_after": 0.2,
+          "speed": 1.04
+        },
+        {
+          "id": "square",
+          "display": "OpenAI shows us the loss\nfor its own unreleased model.",
+          "pause_after": 0.16,
+          "speed": 1.04,
+          "speak": "Open A I shows us the loss for its own unreleased model."
+        },
+        {
+          "id": "hole",
+          "display": "Its score on this test index?\nThat’s missing.",
+          "pause_after": 0.28,
+          "speed": 1.01
+        },
+        {
+          "id": "verdict",
+          "display": "I’d call the released pair close,\nand the private race wide open.",
+          "pause_after": 0.38,
+          "speed": 1.005
         }
       ]
     },
     {
       "id": "tasks",
-      "pause_before": 0.12,
+      "pause_before": 0.17,
       "preview": {
-        "cue": "spread",
-        "offset": 4.56
+        "cue": "reverse",
+        "offset": 2.12
       },
       "cues": [
         {
-          "id": "debate",
-          "display": "Why publish these numbers at all?",
-          "pause_after": 0.62,
-          "speed": 0.93
+          "id": "outside",
+          "display": "Let’s check that against\nan independent set of tests.",
+          "pause_after": 0.17,
+          "speed": 1.04
         },
         {
-          "id": "proposal",
-          "display": "OpenAI wants to use loss as one signal\nfor when to slow down training.",
-          "pause_after": 0.47,
-          "speed": 0.93,
-          "speak": "Open A I wants to use loss as one signal for when to slow down training."
+          "id": "epoch",
+          "display": "On Epoch’s own index,\nFable and Astra sit a single point apart.",
+          "pause_after": 0.25,
+          "speed": 1.03,
+          "speak": "On Epoch's own index, Fable and Astra sit a single point apart."
         },
         {
-          "id": "response",
-          "display": "Anthropic points to a catch.\nLook at these three versions of Sonnet.",
-          "pause_after": 0.46,
-          "speed": 0.94
+          "id": "clone",
+          "display": "Now give them a working program,\nhide the source code,\nand ask them to rebuild it.",
+          "pause_after": 0.21,
+          "speed": 1.04
         },
         {
-          "id": "same",
-          "display": "Their pretraining losses\nare almost identical.",
-          "pause_after": 0.62,
-          "speed": 0.93
+          "id": "solve",
+          "display": "A solution has to pass every test,\neven the hidden ones.",
+          "pause_after": 0.17,
+          "speed": 1.04
         },
         {
-          "id": "spread",
-          "display": "But on Anthropic's index\nof performance across tasks,\nthey spread out by about ten points.",
-          "pause_after": 0.96,
-          "speed": 0.94
+          "id": "rates",
+          "display": "Fable solves 99 percent.\nAstra, 68.",
+          "pause_after": 0.35,
+          "speed": 1.01,
+          "speak": "Fable solves ninety-nine percent. Astra, sixty-eight."
         },
         {
-          "id": "later-training",
-          "display": "Training after that first stage\ncan change what a model can do.",
-          "pause_after": 0.63,
-          "speed": 0.94
+          "id": "reverse",
+          "display": "Switch to playing two strategy games\non the hardest setting,\nand the order flips.",
+          "pause_after": 0.21,
+          "speed": 1.04
         },
         {
-          "id": "ask",
-          "display": "So when you see a perplexity chart,\nask what text the model predicted,\nand what counted as one piece.",
-          "pause_after": 1.01,
-          "speed": 0.93
+          "id": "won",
+          "display": "Astra wins 41 percent of the time.\nFable, 15.",
+          "pause_after": 0.35,
+          "speed": 1.01,
+          "speak": "Astra wins forty-one percent of the time. Fable, fifteen."
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "pause_before": 0.17,
+      "preview": {
+        "cue": "wait",
+        "offset": 2.08
+      },
+      "cues": [
+        {
+          "id": "time",
+          "display": "Which would you rather wait for?",
+          "pause_after": 0.23,
+          "speed": 1.04
+        },
+        {
+          "id": "throughput",
+          "display": "At maximum effort, Artificial Analysis\nclocks Fable at 109 tokens a second.\nAstra manages forty.",
+          "pause_after": 0.23,
+          "speed": 1.02,
+          "speak": "At maximum effort, Artificial Analysis clocks Fable at a hundred and nine tokens a second. Astra manages forty."
+        },
+        {
+          "id": "work",
+          "display": "But on their tests,\nFable uses nearly seven times\nas many tokens per task.",
+          "pause_after": 0.2,
+          "speed": 1.04
+        },
+        {
+          "id": "wait",
+          "display": "The faster talker takes longer.\nAn estimated 42 minutes of model time,\nagainst seventeen.",
+          "pause_after": 0.34,
+          "speed": 1.01,
+          "speak": "The faster talker takes longer. An estimated forty-two minutes of model time, against seventeen."
+        },
+        {
+          "id": "bug",
+          "display": "Here’s the race I’d run.\nSame bug. Same budget.",
+          "pause_after": 0.33,
+          "speed": 1.04
+        },
+        {
+          "id": "start",
+          "display": "Start both clocks when I file the bug.",
+          "pause_after": 0.2,
+          "speed": 1.04
         },
         {
           "id": "tests",
-          "display": "Did it fix your bug?\nRun the tests.",
+          "display": "Stop each one when a patch passes\nthe tests I kept secret.",
           "pause_after": 3.57,
-          "speed": 0.9
+          "speed": 1.01
         }
       ]
     }

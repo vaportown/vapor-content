@@ -1,11 +1,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { verifyFigures } from "./figures.mjs";
 import { studioPage } from "./studio-page.mjs";
 import { films } from "../src/episodes/catalog.ts";
 import { scorePath } from "../src/engine/prediction.ts";
-import { anthropic, internalAnthropic, internalOpenAI, lossTrack, odds, openAI,
-  otherReleases, pieces, sonnets } from "../src/episodes/perplexity/measurements.ts";
+import { monthNumber, period, leader } from "../src/engine/observations.ts";
+import { anthropic, claudeIndex, comparison, gptIndex, internalAnthropic, internalOpenAI, lossTrack, odds, openAI, pairs, proposedLimit,
+  otherReleases, outsideLine, pieces, privateIndex, sonnets, windowReading } from "../src/episodes/perplexity/measurements.ts";
 import sources from "../src/episodes/perplexity/sources.json" with { type: "json" };
 
 // A toy distribution over the letters in an ASCII word. For each scored
@@ -49,17 +51,28 @@ export function expandedTrack(released, internal) {
   });
 }
 
-export function labPage() {
+export function labPage({ figures = false } = {}) {
+  let captures;
+  if (figures) {
+    verifyFigures("perplexity");
+    captures = Object.fromEntries(["openai","loss","index","scatter","epoch"].map(name => [name,
+      "data:image/png;base64," + readFileSync(resolve(import.meta.dirname,
+        "../public/media/perplexity", name + ".png")).toString("base64")]));
+  }
   return studioPage("perplexity-lab.html", {
-    references: sources.references, pieces, odds, sonnets,
+    references: sources.references, pieces, odds, sonnets, pairs, proposedLimit, captures,
+    anthropic, claudeIndex, comparison, gptIndex, openAI, otherReleases, outsideLine, privateIndex,
     charts: [lossTrack(openAI), lossTrack(anthropic)],
     expanded: [expandedTrack(openAI, internalOpenAI),
       expandedTrack([...anthropic, ...otherReleases], internalAnthropic)],
-  }, { SCORE: scorePath.toString(), PATHS: wordPaths.toString() });
+  }, { SCORE: scorePath.toString(), PATHS: wordPaths.toString(),
+    OBSERVATIONS: [monthNumber, leader, period, windowReading].map(f => f.toString()).join("\n") });
 }
 
 if (import.meta.main) {
-  const { values: { verify } } = parseArgs({ options: { verify: { type: "string" } } });
+  const { values: { verify, figures } } = parseArgs({ options: {
+    verify: { type: "string" }, figures: { type: "boolean" },
+  } });
   if (verify !== undefined) {
     const { verifyPoints } = await import("./perplexity-sources.mjs");
     const load = name => readFileSync(resolve(verify, name + ".html"), "utf8");
@@ -69,6 +82,6 @@ if (import.meta.main) {
   const dir = resolve(import.meta.dirname, "../out");
   const path = resolve(dir, films.perplexity + ".lab.html");
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path, labPage());
+  writeFileSync(path, labPage({ figures }));
   console.log("[perplexity] Wrote " + path);
 }

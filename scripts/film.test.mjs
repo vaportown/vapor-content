@@ -105,6 +105,20 @@ test("captions do not blink off between two nearby phrases", () => {
   assert.ok(c.startSec - b.endSec > 1);
 });
 
+test("a fast caption can borrow a few milliseconds of preceding silence without moving a word", () => {
+  const timed = (text,startSec,endSec) => ({text,startSec,endSec});
+  const words = [timed("abcdefghijklmnopqrstuvwx",1,1.92),timed("next",1.94,3)];
+  const input = { text: words.map(w=>w.text).join("\n"), words };
+  const [first,second] = captionLines([input]);
+  assert.equal(first.endSec,second.startSec);
+  assert(first.endSec-first.startSec >= 1);
+  assert.equal(first.words[0].startSec,1);
+  assert(first.startSec >= .8);
+  const blocked = captionLines([{text:"preceding",words:[timed("preceding",0,.9)]},input]);
+  assert.equal(blocked[1].startSec,1-.075);
+  assert.equal(blocked[0].endSec,blocked[1].startSec);
+});
+
 test("two labels never occupy the same baseline at once", () => {
   assert.equal(ease(1 - 1 / 30, 1, 0), 0);
   assert.equal(ease(1, 1, 0), 1);

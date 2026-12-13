@@ -11,6 +11,7 @@ import { parseArgs } from "node:util";
 import { withRenderBrowser } from "./render-browser.mjs";
 import { verifyGraphic } from "./check-graphic.mjs";
 import { readFilm } from "./film.mjs";
+import { verifyFigures } from "./figures.mjs";
 import { captureStills, renderFilm } from "./film-capture.mjs";
 import { checkRasterMovie } from "./film-picture.mjs";
 import { studyPrint } from "./film-print.mjs";
@@ -74,6 +75,7 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
   const scored = Object.hasOwn(films, episode) ||
     ["soundtrack.json", "score.generated.json", "sources.json"].some(file => existsSync(resolve(dir, file)));
   const film = scored ? readFilm(episode, { audio: video, edition: stem }) : null;
+  verifyFigures(episode);
   const print = episode === "studies" ? studyPrint() : film?.print;
   for (const warning of film?.warnings ?? []) console.warn("[render]", warning);
   const narration = film?.cut ?? (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null);

@@ -82,6 +82,11 @@ async function main() {
   const { cut, lines, warnings } = film;
   console.log("[film]", film.script.title, "|", cut.stations.length, "chapters,", cut.phrases.length,
     "cues,", cut.totalFrames, "frames,", lines.length, "caption lines,", cut.totalDurationSec, "seconds");
+  if (film.beats.length) {
+    console.log("[film]", film.sources.story.question);
+    for (const { startSec, role, shot } of film.beats) console.log("[film]", startSec+"s", role, "|", shot);
+    for (const prompt of film.prompts) console.warn("[film]", prompt);
+  }
   for (const warning of warnings) console.warn("[film]", warning);
   if (options.video) {
     const id = options.composition ?? compositions.get(options.episode);

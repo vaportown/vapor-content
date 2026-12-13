@@ -1,6 +1,6 @@
 import { deepStrictEqual } from "node:assert";
-import { anthropic, internalAnthropic, internalOpenAI, openAI, otherReleases,
-  sonnets } from "../src/episodes/perplexity/measurements.ts";
+import { anthropic, claudeIndex, gptIndex, internalAnthropic, internalOpenAI, openAI, otherReleases,
+  outsideLine, pairs, privateIndex, sonnets } from "../src/episodes/perplexity/measurements.ts";
 
 // Read the two saved articles as data. A change to the page format or
 // membership of a series needs inspection before updating the episode.
@@ -24,8 +24,19 @@ export function verifyPoints(pachocki, kaplan) {
   deepStrictEqual(second("Released, lowest loss so far"), anthropic.map(p => p.slice(0, 3)));
   deepStrictEqual(second("Other released models"), otherReleases);
   deepStrictEqual(second("Internal models"), internalAnthropic);
-  const index = second("Anthropic: top released models").filter(([, name]) => /^3\.[567] Sonnet$/.test(name));
+  const series = [
+    ["OpenAI: top released models", gptIndex], ["Anthropic: top released models", claudeIndex],
+    ["Anthropic: other released models", outsideLine], ["Anthropic: internal models", privateIndex],
+  ];
+  for (const [name, values] of series) deepStrictEqual(second(name), values);
+  const index = claudeIndex.filter(([, name]) => /^3\.[567] Sonnet$/.test(name));
   deepStrictEqual(index, sonnets.map(([date, name, , value]) => [date, name, value]));
+  const scatter = [...kaplan.matchAll(/aria-label="[^"]+? · ([^"]+?): ([0-9.]+) ([0-9.]+)"/g)];
+  for (const {label, loss, score} of pairs) {
+    const entry = scatter.filter(([, name]) => name === label);
+    deepStrictEqual(entry.map(([, , y, x]) => [Number(y), Number(x)]), [[score, Number(loss.toFixed(2))]]);
+    deepStrictEqual(openAI.filter(([, name]) => name.split(" / ").includes(label)).map(p => p[2]), [loss]);
+  }
   return { openAI: rows.length, anthropic: anthropic.length + otherReleases.length + internalAnthropic.length,
-    capabilities: index.length };
+    capabilities: series.reduce((n, [, rows]) => n + rows.length, 0), pairs: pairs.length };
 }

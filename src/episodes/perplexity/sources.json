@@ -1,13 +1,38 @@
 {
   "reviewed": "2026-12-13",
-  "storySha256": "5f850834cd445bc2536d9c51ed4270a35cd20d6322f1eeb04d8a3d7f8f0cdb1d",
+  "storySha256": "4f5699b5d6c79120f356e6794db4ead7bf21dd106e33d7ef8ae701fcbe903ab6",
+  "story": {
+    "question": "Which lab is ahead, and how fast is each improving?",
+    "evidence": {
+      "id": "read",
+      "shot": "Begin on Anthropic’s Figure 2 and follow the two dates."
+    },
+    "finding": {
+      "id": "public",
+      "shot": "Count the eight days between the two public releases."
+    },
+    "test": {
+      "id": "count",
+      "shot": "Run April to September again with Mythos Preview. Hold OpenAI’s line fixed."
+    },
+    "limit": {
+      "id": "hole",
+      "shot": "Keep the missing internal OpenAI score visible beside Claude’s 186.3."
+    },
+    "payoff": {
+      "id": "tests",
+      "shot": "Close both clocks on the same hidden tests."
+    }
+  },
   "chapters": {
-    "charts": "Can you rank these two models?",
-    "surprise": "How surprising is sunlight?",
-    "average": "From bits to perplexity",
-    "whole": "A different way to count",
-    "units": "Two labs, two scales",
-    "tasks": "Can it fix a bug?"
+    "dates": "Did Claude have a two-month lead?",
+    "loss": "OpenAI’s question mark",
+    "pace": "Two years of November records",
+    "ceiling": "Two models behind one dot",
+    "race": "The striped dot changes the race",
+    "gap": "What’s missing from the private comparison?",
+    "tasks": "A one-point gap hides a reversal",
+    "clock": "The faster talker takes longer"
   },
   "references": {
     "pachocki": [
@@ -17,6 +42,38 @@
     "kaplan": [
       "Jared Kaplan, Measuring model capabilities for pacing the frontier, Anthropic, December 4, 2026",
       "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    ],
+    "metr": [
+      "METR’s reproduction of the OpenAI figure with the 2026 interval shaded",
+      "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/"
+    ],
+    "epoch": [
+      "Epoch AI, GPT-6.2 Astra model comparison and release dates",
+      "https://epoch.ai/models/gpt-6-2-astra"
+    ],
+    "fable": [
+      "Epoch AI, Claude Fable 5.2, public release and comparison",
+      "https://epoch.ai/models/claude-fable-5-2"
+    ],
+    "rebuild": [
+      "MirrorCode test design and leaderboard configuration, Epoch AI and METR",
+      "https://epoch.ai/benchmarks/mirrorcode"
+    ],
+    "strategy": [
+      "SpireClimb scoring rules and experiment changes, Epoch AI",
+      "https://epoch.ai/benchmarks/spireclimb"
+    ],
+    "fableTime": [
+      "Artificial Analysis, Claude Fable 5.2 at Max with Default Fallback",
+      "https://artificialanalysis.ai/models/claude-fable-5-2"
+    ],
+    "astraTime": [
+      "Artificial Analysis, GPT-6.2 Astra at Max",
+      "https://artificialanalysis.ai/models/gpt-6-2-astra"
+    ],
+    "method": [
+      "Artificial Analysis, performance benchmarking methodology",
+      "https://artificialanalysis.ai/methodology/performance-benchmarking/"
     ],
     "ppl": [
       "Hugging Face, Perplexity of fixed-length models",
@@ -35,187 +92,226 @@
     {
       "kind": "record",
       "cues": [
-        "point",
-        "later",
-        "other"
+        "read",
+        "spots",
+        "headstart",
+        "public",
+        "footnote"
       ],
       "references": [
-        "pachocki",
-        "kaplan"
+        "kaplan",
+        "epoch",
+        "fable"
       ],
-      "text": "OpenAI’s chart gives 0.761 for the GPT-6.2 Astra base model. Anthropic’s Figure 1 labels Fable 5.2 at 0.237. These are the reported values for two selected models, rounded to three decimals. The dates at the opening are publication dates."
+      "text": "Fable 5.2 appears in September 2026 on Jared Kaplan’s Figure 2. GPT-6.2 Astra appears in November, three points below it. Epoch lists their public releases as November 9 and November 17. That eight-day interval measures availability. Neither model had to match a particular score on the other’s date. The two column headings are crops from the same table, placed in release order."
     },
     {
       "kind": "question",
       "cues": [
-        "lower",
-        "trick"
+        "race"
       ],
-      "references": [
-        "kaplan"
-      ],
-      "text": "Lower average predictive loss is better on a fixed evaluation. Different codebases and different units make this pair unsuitable for a head-to-head comparison."
-    },
-    {
-      "kind": "example",
-      "cues": [
-        "sentence",
-        "pieces",
-        "chance",
-        "bit",
-        "next",
-        "eight"
-      ],
-      "references": [
-        "ppl"
-      ],
-      "text": "We invent both models, their token boundaries, and their conditional probabilities. The prefix includes the space before sunlight. We score only the continuation, with no space or period included. The illustrated continuations are examples, and their probabilities need not be equal."
-    },
-    {
-      "kind": "model",
-      "cues": [
-        "half",
-        "third"
-      ],
-      "references": [
-        "ppl"
-      ],
-      "text": "Surprise in bits is the negative base-two logarithm of the probability assigned to the actual next token given the context. A probability of one costs zero bits. Each halving adds one bit. The count can be fractional."
-    },
-    {
-      "kind": "model",
-      "cues": [
-        "add",
-        "divide",
-        "loss",
-        "power",
-        "square",
-        "meaning"
-      ],
-      "references": [
-        "ppl"
-      ],
-      "text": "Take the mean surprise over the scored tokens, then exponentiate in the same base. Equivalently, perplexity is the reciprocal of the geometric mean of the assigned probabilities. Four is an effective number of equally probable alternatives. The actual distribution may have thousands of choices."
-    },
-    {
-      "kind": "example",
-      "cues": [
-        "second",
-        "one",
-        "product",
-        "still",
-        "sixteen",
-        "double",
-        "puzzle"
-      ],
-      "references": [
-        "ppl"
-      ],
-      "text": "Assume a unique token path for this continuation in each toy model. The chain rule gives P(sun | prefix) × P(light | prefix, sun) = 1/2 × 1/8 = 1/16. The one-token model also gives 1/16. The two runs take four bits apiece. Their token counts differ. With base-two loss, adding one bit per token multiplies perplexity by two. A two-bit increase takes four to sixteen."
-    },
-    {
-      "kind": "example",
-      "cues": [
-        "byte",
-        "tie"
-      ],
-      "references": [
-        "bpb",
-        "limits"
-      ],
-      "text": "The UTF-8 encoding of sunlight takes eight bytes. Each path costs four bits, or 0.5 bits per byte. This common denominator compares coding costs for the model and its tokenizer together. The choice of tokenizer can affect those costs."
-    },
-    {
-      "kind": "model",
-      "cues": [
-        "return",
-        "floor",
-        "log",
-        "base"
-      ],
-      "references": [
-        "ppl",
-        "pachocki",
-        "kaplan"
-      ],
-      "text": "The highest possible probability is one. A perfect prediction costs zero bits, so the lowest possible perplexity is one. Log-perplexity can be less than one. The example uses bits for ease of calculation. We make no assumption about the log bases or the scoring units behind these published values. Both reports distinguish the prediction measurement on the pretrained model from performance after further training."
-    },
-    {
-      "kind": "caution",
-      "cues": [
-        "code",
-        "cause",
-        "scale"
-      ],
-      "references": [
-        "pachocki",
-        "kaplan"
-      ],
-      "text": "OpenAI scores a fixed held-out snapshot of its own code. Its opening plot gives GPT-3.5 as 0.986, which we keep even though Anthropic’s redraw says 0.987. We trace the running minimum among the releases shown for each lab, using separate linear axes. The two labs date their points differently. Anthropic mostly uses internal dates, sometimes near-final checkpoints. Both report progress. The charts alone do not identify a reason for the numerical gap."
-    },
-    {
-      "kind": "record",
-      "cues": [
-        "flat",
-        "stairs"
-      ],
-      "references": [
-        "pachocki"
-      ],
-      "text": "Among the points labelled as releases, GPT-4.5 in February 2025 sets a low of 0.876. The next three plotted points are higher. The next record is 0.871 in February 2026. Including that point, the final five values are 0.871, 0.848, 0.828, 0.783, and 0.761. Some dots represent more than one model. The stair steps track records among the shown releases, without inferring what happened between observations."
-    },
-    {
-      "kind": "model",
-      "cues": [
-        "common",
-        "rule"
-      ],
-      "references": [
-        "ppl",
-        "bpb",
-        "limits"
-      ],
-      "text": "A comparison needs the same held-out bytes, preprocessing, context, and target spans. Specify how to score boundaries and long sequences, count every target once, and divide total bits by total bytes. This compares compression on that corpus. A single change of units cannot reconcile the two published plots."
+      "references": [],
+      "text": "How much of an apparent lead comes from which observations we count? Look separately at code prediction, benchmark gains, and task completion."
     },
     {
       "kind": "report",
       "cues": [
-        "debate",
-        "proposal",
-        "response"
+        "original",
+        "bend",
+        "question"
+      ],
+      "references": [
+        "pachocki",
+        "metr",
+        "kaplan"
+      ],
+      "text": "Jakub Pachocki published on November 22. Kaplan responded on December 4. Pachocki reports breakthroughs in mathematics around 0.76 on OpenAI’s scale. Those milestones are retrospective. The question mark in the 0.68 to 0.70 band comes from the figure. It carries no forecast here. METR’s reproduction uses a light ground and highlights the interval from early 2026 in green."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "cover",
+        "choices",
+        "four",
+        "narrow",
+        "log"
+      ],
+      "references": [
+        "pachocki",
+        "ppl"
+      ],
+      "text": "Perplexity is the reciprocal geometric mean of the probabilities assigned to the tokens that actually followed. For identical chances of one in four, the value is four. For one in two it is two. Taking the log gives average negative log probability, or cross-entropy loss. The toy choices illustrate equal probabilities. A model can have perplexity four without literally choosing among four options."
+    },
+    {
+      "kind": "caution",
+      "cues": [
+        "scale",
+        "compare"
+      ],
+      "references": [
+        "pachocki",
+        "kaplan",
+        "bpb",
+        "limits"
+      ],
+      "text": "The labs use different codebases and units. OpenAI describes a fixed held-out snapshot. Kaplan’s Figure 1 has logarithmic axes, while the OpenAI original labels log-perplexity on a linear axis. Both show loss. A ratio of their heights or slopes has no common unit. Even common text requires a matching scoring protocol, context, boundaries, and denominator. The companion explores token counts using a fixed example."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "pin",
+        "small",
+        "big",
+        "double"
+      ],
+      "references": [
+        "pachocki",
+        "kaplan",
+        "metr"
+      ],
+      "text": "Take the lowest released loss at each month end through November 2024, 2025, and 2026. Count off-line releases and exclude internal points. OpenAI goes 0.904 → 0.876 → 0.761. Its annual drops are 0.028 and 0.115, a ratio of 4.11. Anthropic goes 0.279 → 0.264 → 0.237. Its drops are 0.015 and 0.027, a ratio of 1.80. These use the interactive labels at three decimals. Gains depend on the window. METR fits longer periods and discusses release lags. The redrawn panels use separate linear loss ranges."
+    },
+    {
+      "kind": "caution",
+      "cues": [
+        "stair",
+        "twins",
+        "rotate",
+        "up",
+        "split",
+        "train"
       ],
       "references": [
         "pachocki",
         "kaplan"
       ],
-      "text": "Pachocki proposes a common signal to help decide when training should wait for evidence of safety. He discusses other measurements too. Kaplan warns that putting too much weight on pretraining could shift effort to other stages. These are proposals."
+      "text": "OpenAI groups GPT-4o and o1 at 0.904. Kaplan’s Figures 2 and 3 place them at 127.3 and 142.5 on Anthropic’s internal index (AECI), a 15.2 point spread. The index combines benchmark results. Reinforcement learning after pretraining can improve them while the base loss on record stays fixed. These two points cannot isolate the cause. The plot puts lower loss to the right."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "rule",
+        "gate",
+        "pass"
+      ],
+      "references": [
+        "pachocki",
+        "kaplan"
+      ],
+      "text": "Pachocki proposes shared limits using loss and other signals while oversight catches up. Kaplan warns that targeting pretraining alone misses other routes to capability. The film’s demonstration pauses training below 0.890. GPT-4.5 at 0.876 would cross it. The GPT-4.1 and o3 dot at 0.902 would pass. Kaplan’s Figure 3 labels GPT-4.5 at 136.8 and o3 at 148.8. Neither lab proposed this number."
     },
     {
       "kind": "record",
       "cues": [
-        "same",
-        "spread",
-        "later-training"
+        "back",
+        "spring",
+        "cross",
+        "stripe",
+        "preview",
+        "count",
+        "again"
       ],
       "references": [
         "kaplan"
       ],
-      "text": "In Figure 1, the losses for Claude 3.5, 3.6, and 3.7 Sonnet all round to 0.279. The measurement for 3.7 used a near-final checkpoint. The interactive labels in Figure 2 give 130.0, 132.9, and 140.5 on Anthropic’s internal capability index, AECI. The surrounding text rounds differently. That index combines tasks, and its own benchmarks can saturate. Post-training is one way performance can change. These observations alone cannot isolate its contribution."
+      "text": "Read the two solid series in Figure 2 at the ends of April and September 2026. OpenAI goes from 162.6 to 173.6, gaining 11.0. Anthropic goes from 161.1 to 179.4, gaining 18.3. Counting the striped Mythos Preview point changes the start to 168.0. That gives 11.4. Over five chart months the respective rates are 2.20 for OpenAI and either 3.66 or 2.28 for Anthropic. The redraw holds the best observation to date until a higher one appears. The strokes in the published figure connect observations."
     },
     {
-      "kind": "question",
+      "kind": "record",
       "cues": [
-        "ask",
+        "year",
+        "factor",
+        "timing"
+      ],
+      "references": [
+        "kaplan"
+      ],
+      "text": "Using all released series, end-of-November AECI scores for 2024, 2025, and 2026 are 132.9 → 151.8 → 179.4 for Claude, 134.4 → 151.6 → 176.4 for OpenAI. Annual changes are 18.9 → 27.6 and 17.2 → 24.8 respectively. The gains in points grew by 46.0% and 44.2%. These ratios describe movement on this index only. Slide the cutoff in the companion to test sensitivity to publication dates."
+    },
+    {
+      "kind": "caution",
+      "cues": [
+        "three",
+        "settings",
+        "rings",
+        "square",
+        "hole",
+        "verdict"
+      ],
+      "references": [
+        "kaplan",
+        "pachocki"
+      ],
+      "text": "The 3.0 point gap compares released models under unequal settings. Kaplan uses Claude internal dates except Claude 2 in Figure 2. Figure 1 also dates Claude 1 publicly. Fable 5.1 represents an earlier build, and three older losses come from near-final checkpoints. Use each figure’s own dates. The 186.3 reading for internal Claude has no OpenAI counterpart. The November loss markers 0.225 and 0.732 come from different tasks and units."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "outside",
+        "epoch"
+      ],
+      "references": [
+        "epoch",
+        "fable"
+      ],
+      "text": "On December 13, 2026, Epoch displayed 172 for Fable 5.2 and 171 for GPT-6.2 Astra. Epoch’s ECI and Anthropic’s AECI are different indices. Their levels and gaps cannot be converted by subtraction. The public benchmark mix and model coverage can change. This is a dated comparison of the two releases shown in the charts."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "clone",
+        "solve",
+        "rates"
+      ],
+      "references": [
+        "epoch",
+        "rebuild"
+      ],
+      "text": "The rounded MirrorCode rates are 99% for Fable and 68% for Astra. Each attempt must pass every test, including held-out cases. The leaderboard combines 15 target programs, two implementation languages, and three runs per task, with up to seven days and ten billion tokens per attempt. Each square of the percentage grid represents a percentage point. Prior exposure and inference budgets complicate generalization."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "reverse",
+        "won"
+      ],
+      "references": [
+        "epoch",
+        "strategy"
+      ],
+      "text": "On SpireClimb, the mean of the two games’ highest-difficulty win rates is 41% for Astra and 15% for Fable, rounded. Epoch gives equal weight to each game, with 60 runs of the first and 75 of the second. The scores measure performance under this setup, which has changed over time."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "time",
+        "throughput",
+        "work",
+        "wait"
+      ],
+      "references": [
+        "fableTime",
+        "astraTime",
+        "method"
+      ],
+      "text": "On December 13, Artificial Analysis showed about 109 versus 40 output tokens per second, including reasoning. On its Intelligence Index tasks, about 274,000 versus 41,000 output tokens per task gave estimated inference times of 41.9 and 17.1 minutes. Fable used Max with Default Fallback. Astra used Max. The representative endpoint speeds use five days of measurements and include time to first token. Output units vary by provider. Running tools adds time outside these estimates."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "bug",
+        "start",
         "tests"
       ],
       "references": [],
-      "text": "First identify the material, unit, and conditions of the evaluation. For a particular application, test the behavior you need. Passing a test suite only covers what it tests."
+      "text": "An experiment to run on your own issues. Keep the environment, allowed tools, test suite, and budget fixed. Measure elapsed time to the first passing solution, record failures and cost, and check that the patch addresses the issue without weakening tests."
     }
   ],
   "credits": [
     "Qwen3-TTS generated the narration locally using a Southern English reference, speaker 4310, from [OpenSLR 83](https://openslr.org/83/) via [English Dialects](https://huggingface.co/datasets/ylacombe/english_dialects). Reference recording © 2018, 2019 Google, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Demirsahin, Kjartansson, Gutkin, and Rivera, Open-source Multi-speaker Corpora of the English Accents in the British Isles, LREC 2020.",
-    "Original score, The Denominator, rendered with [Vapor Music](https://github.com/vaportown/vapor-music). A four-note phrase on marimba comes back as pairs of notes on vibraphone, with electric piano, viola, and bass.",
+    "Original score, Eight Days, rendered with [Vapor Music](https://github.com/vaportown/vapor-music). Marimba and vibraphone trade a short phrase over brushes, viola, electric piano, and bass.",
     "The sky and water are procedural. [Cloud Lab](https://github.com/lovisdotio/cloud-lab) by lovisdotio inspired the cloud study. The film uses its own volume, light transport, and sea shaders.",
-    "Newsreader and OpenMono Nerd are licensed under the SIL Open Font License. The repository includes both font licenses."
+    "Newsreader and OpenMono Nerd are licensed under the SIL Open Font License. The repository includes both font licenses.",
+    "The film shows [OpenAI’s chart](https://openai.com/index/perplexity-and-intelligence/) as [reproduced and shaded by METR](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/), screenshots of [Anthropic’s figures 1 to 3](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier), and crops of [Epoch AI’s comparison](https://epoch.ai/models/gpt-6-2-astra). The camera moves, circles, recalculations, and animated diagrams are Vapor’s. The source images belong to their publishers and are kept outside the repository."
   ]
 }

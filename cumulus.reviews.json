@@ -14,8 +14,8 @@
   "perplexity.loss": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Pachocki 2026-11-22 SHA-256 2f9752069dce8d663e9729872b958f9227251f1692dac36db265a630c50da28c and Kaplan 2026-12-04 SHA-256 12656559b2a4034715f44c2a4e2455ade56acd792c6ea8c5ccae9fb0f0f31617, retrieved 2026-12-13. npm run perplexity -- --verify matched 14 OpenAI and 22 Anthropic loss labels and three Figure 2 AECI values. Kept 0.986 from OpenAI and the Sonnet scores from the chart labels. Figure 1 states that units and datasets differ. The five record steps use the released series and omit the internal points. Compared the timed lines, speech inputs, plotted dates, near-final 3.7 checkpoint, and separate scales against both articles.",
-    "fingerprint": "965d4362ed3844ee920a69fd508a092cdf7adfb85b0cbcc702dea61e81dcaed4"
+    "evidence": "Pachocki 2026-11-22 SHA-256 2f9752069dce8d663e9729872b958f9227251f1692dac36db265a630c50da28c and Kaplan 2026-12-04 SHA-256 12656559b2a4034715f44c2a4e2455ade56acd792c6ea8c5ccae9fb0f0f31617, retrieved 2026-12-13. npm run perplexity -- --verify matched 14 OpenAI and 22 Anthropic loss labels, 34 Kaplan Figure 2 observations and 4 Figure 3 pairs. Verified November drops (.028 and .115 vs .015 and .027), index gains (24.8 and 27.6), and April to September replay (11.0 vs 18.3 or 11.4). Checked timed words, private score exclusion, METR shading, screenshot geometry and companion controls. Compared release dates, ECI 172 and 171, task reversals and settings against Epoch AI, MirrorCode, SpireClimb and Artificial Analysis on 2026-12-13. Rounded 109 versus 40 tokens/s and 274k versus 41k tokens/task agree with estimates 41.9 versus 17.1 minutes to rounding.",
+    "fingerprint": "e11116b6154e2e8ab65ff7c0e0e1f04597d1c779100739dfcb320b3658f5b7c8"
   },
   "shtuka.archive": {
     "assessment": "supported",

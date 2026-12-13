@@ -12,6 +12,7 @@
     "sfx": "node scripts/generate-sfx.mjs",
     "studio": "npm run sfx && remotion studio src/index.ts",
     "graphics": "node scripts/graphics.mjs",
+    "figures": "node scripts/figures.mjs",
     "perplexity": "node scripts/perplexity.mjs",
     "render": "npm run sfx && node scripts/render-episode.mjs",
     "render:og": "node scripts/render-og.mjs",
