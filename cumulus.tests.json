@@ -131,7 +131,8 @@
       "path": "src/episodes/tla101/script.json",
       "before": "\"id\": \"state_machine\"",
       "after": "\"id\": \"diagram\"",
-      "expect": []
+      "expect": [],
+      "expectBroken": []
     },
     "scene.identity": {
       "path": "src/episodes/tla101/script.json",
@@ -144,7 +145,386 @@
         "tla101.pool.acquire",
         "tla101.pool.steps",
         "tla101.pool.unique"
-      ]
+      ],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "episode.identity": {
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"episode\": \"tla101\"",
+      "after": "\"episode\": \"ocean-sim\"",
+      "expect": [
+        "tla101.pool.scene",
+        "tla101.pool.model",
+        "tla101.pool.init",
+        "tla101.pool.acquire",
+        "tla101.pool.steps",
+        "tla101.pool.unique"
+      ],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "narration.identity": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"id\": \"vapor_spec\"",
+      "after": "\"id\": \"other_scene\"",
+      "expect": [
+        "tla101.pool.scene",
+        "tla101.pool.model",
+        "tla101.pool.init",
+        "tla101.pool.acquire",
+        "tla101.pool.steps",
+        "tla101.pool.unique"
+      ],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "narration.neighbor": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"id\": \"state_machine\"",
+      "after": "\"id\": \"diagram\"",
+      "expect": [],
+      "expectBroken": []
+    },
+    "station.model": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Let's look",
+      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Let's look",
+      "expect": ["tla101.pool.model"],
+      "expectBroken": ["tla101.pool.model"]
+    },
+    "station.init": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Init sets",
+      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Init sets",
+      "expect": ["tla101.pool.init"],
+      "expectBroken": ["tla101.pool.init"]
+    },
+    "station.acquire": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"AcquireLease guards",
+      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"AcquireLease guards",
+      "expect": ["tla101.pool.acquire"],
+      "expectBroken": ["tla101.pool.acquire"]
+    },
+    "station.steps": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Spec ties",
+      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Spec ties",
+      "expect": ["tla101.pool.steps"],
+      "expectBroken": ["tla101.pool.steps"]
+    },
+    "station.unique": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Finally, NoDoubleLease",
+      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Finally, NoDoubleLease",
+      "expect": ["tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.unique"]
+    },
+    "caption.identity": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"id\": \"vapor_spec\"",
+      "after": "\"id\": \"other_scene\"",
+      "expect": []
+    },
+    "phrase.identity": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Init sets",
+      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Init sets",
+      "expect": []
+    },
+    "caption.model": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"display\": \"Let's look at a ",
+      "after": "\"display\": \"Let's look at the only ",
+      "expect": ["tla101.pool.model"]
+    },
+    "caption.init": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"display\": \"Init sets the starting snapshot: zero",
+      "after": "\"display\": \"Init sets the starting snapshot: two",
+      "expect": ["tla101.pool.init"]
+    },
+    "caption.acquire": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "increments next_token",
+      "after": "decrements next_token",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "caption.steps": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"display\": \"Spec ties it together with box Next sub vars",
+      "after": "\"display\": \"Spec ties it together with box Next sub leases",
+      "expect": ["tla101.pool.steps"]
+    },
+    "caption.unique": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "NoDoubleLease is our safety invariant: no two",
+      "after": "NoDoubleLease is our safety invariant: no three",
+      "expect": ["tla101.pool.unique"]
+    },
+    "caption.neighbor": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"display\": \"Visually, a T",
+      "after": "\"display\": \"In the diagram, a T",
+      "expect": []
+    },
+    "speech.model": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"speak\": \"Let's look at a ",
+      "after": "\"speak\": \"Let's look at the only ",
+      "expect": ["tla101.pool.model"]
+    },
+    "speech.init": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"speak\": \"Init sets the starting snapshot: zero",
+      "after": "\"speak\": \"Init sets the starting snapshot: two",
+      "expect": ["tla101.pool.init"]
+    },
+    "speech.acquire": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "increments next token",
+      "after": "decrements next token",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "speech.steps": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"speak\": \"Spec ties it together with box Next sub vars",
+      "after": "\"speak\": \"Spec ties it together with box Next sub leases",
+      "expect": ["tla101.pool.steps"]
+    },
+    "speech.unique": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "No Double Lease is our safety invariant: no two",
+      "after": "No Double Lease is our safety invariant: no three",
+      "expect": ["tla101.pool.unique"]
+    },
+    "speech.neighbor": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"speak\": \"Visually, a T",
+      "after": "\"speak\": \"In the diagram, a T",
+      "expect": []
+    },
+    "phrase.model": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"text\": \"Let's look at a ",
+      "after": "\"text\": \"Let's look at the only ",
+      "expect": ["tla101.pool.model"]
+    },
+    "phrase.init": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"text\": \"Init sets the starting snapshot: zero",
+      "after": "\"text\": \"Init sets the starting snapshot: two",
+      "expect": ["tla101.pool.init"]
+    },
+    "phrase.acquire": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "increments next_token",
+      "after": "decrements next_token",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "phrase.steps": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"text\": \"Spec ties it together with box Next sub vars",
+      "after": "\"text\": \"Spec ties it together with box Next sub leases",
+      "expect": ["tla101.pool.steps"]
+    },
+    "phrase.unique": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "NoDoubleLease is our safety invariant: no two",
+      "after": "NoDoubleLease is our safety invariant: no three",
+      "expect": ["tla101.pool.unique"]
+    },
+    "phrase.neighbor": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "\"text\": \"Visually, a T",
+      "after": "\"text\": \"In the diagram, a T",
+      "expect": []
+    },
+    "caption.pause": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"id\": \"vapor_spec\",\n      \"pause_before\": 0.38",
+      "after": "\"id\": \"vapor_spec\",\n      \"pause_before\": 0.5",
+      "expect": []
+    },
+    "phrase.escape": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "then increments next_token",
+      "after": "then increments next\\u005ftoken",
+      "expect": []
+    },
+    "example.module": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "MODULE PoolLease ",
+      "after": "MODULE PoolLeaseSnapshot ",
+      "expect": ["tla101.pool.model"]
+    },
+    "example.title": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "specs / PoolLease.tla",
+      "after": "specs / SessionLease.tla",
+      "expect": ["tla101.pool.model"]
+    },
+    "example.lines": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "lines={VAPOR_POOL_LEASE_LINES}",
+      "after": "// lines={VAPOR_POOL_LEASE_LINES}\n            lines={[]}",
+      "expect": ["tla101.pool.model"]
+    },
+    "example.leases": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "leases = {}",
+      "after": "leases = {active}",
+      "expect": ["tla101.pool.init"]
+    },
+    "example.readiness": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "Accounts |-> \"ready\"",
+      "after": "Accounts |-> \"held\"",
+      "expect": ["tla101.pool.init"]
+    },
+    "example.action": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "AcquireLease(s, h, a) ==",
+      "after": "AcquireLease(s, h, a) == FALSE",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "example.ready": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "readiness[a] = \"ready\"",
+      "after": "~(readiness[a] = \"ready\")",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "example.session": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "l.session = s",
+      "after": "l.session # s",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "example.increment": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "next_token' = next_token + 1",
+      "after": "next_token' = next_token + 10",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "example.lease": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "leases' = leases \\\\cup",
+      "after": "leases' = leases \\\\cap",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "example.stutter": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "actions or stuttering steps",
+      "after": "actions only",
+      "expect": ["tla101.pool.steps"]
+    },
+    "example.vars": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "next_token, leases, readiness",
+      "after": "next_token, leases",
+      "expect": ["tla101.pool.steps"]
+    },
+    "example.invariant": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "NoDoubleLease ==",
+      "after": "NoDoubleLease == TRUE \\\\/",
+      "expect": ["tla101.pool.unique"]
+    },
+    "example.quantifier": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "\\\\A l1, l2",
+      "after": "\\\\E l1, l2",
+      "expect": ["tla101.pool.unique"]
+    },
+    "example.sessions": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "l1.session # l2.session",
+      "after": "l1.session = l2.session",
+      "expect": ["tla101.pool.unique"]
+    },
+    "example.highlight": {
+      "kind": "document",
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "focusRange={codeFocus}",
+      "after": "focusRange={undefined}",
+      "expect": []
+    },
+    "readme.model": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "shows how CI validates traces",
+      "after": "shows how CI proves the model correct",
+      "expect": ["tla101.pool.model"]
+    },
+    "readme.neighbor": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "simulates a live diurnal 3D Pacific ocean",
+      "after": "simulates a 3D Pacific ocean",
+      "expect": []
+    },
+    "footer.homepage": {
+      "kind": "document",
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "macOS · iOS · Linux · FSL-1.1-MIT",
+      "after": "macOS · iOS · Linux · FSL-1.1-MIT or MIT",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.cli": {
+      "kind": "document",
+      "path": "scripts/render-og.mjs",
+      "before": "macOS · Linux · FSL-1.1-MIT",
+      "after": "macOS · Linux · FSL-1.1-MIT or MIT",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.duration": {
+      "kind": "document",
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "OG_LOOP_FRAMES = 180",
+      "after": "OG_LOOP_FRAMES = 240",
+      "expect": []
+    },
+    "footer.neighbor": {
+      "kind": "document",
+      "path": "scripts/render-og.mjs",
+      "before": "pathLabel: \"vapor.town/harness\"",
+      "after": "pathLabel: \"vapor.town/cli\"",
+      "expect": []
     }
   }
 }
