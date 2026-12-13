@@ -11,10 +11,10 @@ Read [skills/vapor-video-explainer/SKILL.md](skills/vapor-video-explainer/SKILL.
 
 ## Review the PoolLease explanation and social cards
 
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.6 or later and check out [Vapor](https://github.com/vaportown/vapor) beside this repository. From the episode repository root, compare the working model with a local revision.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later and check out [Vapor](https://github.com/vaportown/vapor) beside this repository. From the episode repository root, compare the working model with a local revision.
 
 ```sh
-cumulus affected --repo vapor=../vapor --in vapor --since origin/main --summary
+cumulus affected --repo vapor=../vapor --in vapor --since origin/main --selectors
 cumulus chunks tla101.pool.init --repo vapor=../vapor --jsonl
 node scripts/render-og.mjs --list --only=vapor-default,vapor-cli,vapor-vlint
 ```
@@ -33,6 +33,8 @@ cumulus test --repo vapor=../vapor
 node --test scripts/review-content.mjs
 ```
 
-Pair each risky source edit with a nearby harmless edit in [cumulus.tests.json](cumulus.tests.json). Predict every affected claim, including dependents. If a case stops matching, inspect the upstream change before replacing its example. Use the Node tests for edits to the passages themselves.
+Pair each risky edit with a nearby control in [cumulus.tests.json](cumulus.tests.json). Source cases test station IDs. Use `"kind":"document"` to test captions, speech, generated phrases, and on-screen code separately. Keep the quote intact and change a qualifier beside it. A station ID change should affect the source case and leave the passage alone.
+
+Predict every affected claim, including dependents. For a changed station ID, `expectBroken` names the claim whose identity check fails. A dependent can need review while its own selection passes. If a case stops matching, inspect the change before replacing its example. The Node tests also compare passage keys and generated words.
 
 CI requires a current review for every claim. It reads the model and license from Vapor’s `main` on each pull request and push to `main`. To recheck after an upstream change, run **Review video claims** from Actions.
