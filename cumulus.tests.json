@@ -295,6 +295,27 @@
       "after": "--summary",
       "expect": ["caption.review"]
     },
+    "guide.probe-minimum": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Cumulus 0.10 or later",
+      "after": "Cumulus 0.9 or later",
+      "expect": ["caption.review"]
+    },
+    "guide.probe-script": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "script.json --repo vapor=../vapor",
+      "after": "script.json --repo vapor=../content",
+      "expect": ["caption.review"]
+    },
+    "guide.probe-caption": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--before 'increments next_token'",
+      "after": "--before 'increments next token'",
+      "expect": ["caption.review"]
+    },
     "guide.chunks-id": {
       "kind": "document",
       "path": "AGENTS.md",
@@ -374,7 +395,7 @@
     },
     "guide.pin": {
       "path": ".github/workflows/content.yml",
-      "before": "vaportown/cumulus@82e37f0f",
+      "before": "vaportown/cumulus@40122fe3",
       "after": "vaportown/cumulus@00000000",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
