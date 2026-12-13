@@ -11,6 +11,7 @@ Read [skills/vapor-video-explainer/SKILL.md](skills/vapor-video-explainer/SKILL.
 
 ## Review the PoolLease explanation and social cards
 
+<!-- claim[caption.review] -->
 Use [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later and check out [Vapor](https://github.com/vaportown/vapor) beside this repository. From the episode repository root, compare the working model with a local revision.
 
 ```sh

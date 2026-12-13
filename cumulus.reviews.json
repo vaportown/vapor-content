@@ -1,4 +1,10 @@
 {
+  "caption.review": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The 0.6.0 and 0.6.1 release binaries both exited 2 on the kind field in caption.acquire. Cumulus 0.7.0 from the workflow pin b884d19 read the two cue fields, generated phrase, and two code lines for tla101.pool.init. They match Init in Vapor b32b461. The sibling checkout and review commands match content.yml, and the document cases passed.",
+    "fingerprint": "adbf8bfc046905619c1d89829a6ddddf9b97a11867eb0cbd8f95552b3743e4dd"
+  },
   "og.vapor.license": {
     "assessment": "supported",
     "date": "2026-12-13",

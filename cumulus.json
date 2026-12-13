@@ -6,9 +6,71 @@
     "src/episodes/tla101/Tla101Spatial.tsx",
     "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs",
-    "README.md"
+    "README.md",
+    "AGENTS.md"
   ],
   "claims": {
+    "caption.review": {
+      "statement": "The caption review requires Cumulus 0.7 or later for document cases. The commands read Vapor from ../vapor.",
+      "review": "Run the README commands with the minimum version. Compare the sibling checkout and commands with the workflow. Verify the preceding release rejects a document case.",
+      "maxAgeDays": 180,
+      "sources": [
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "path: content"
+        },
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "repository: vaportown/vapor"
+        },
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "ref: refs/heads/main"
+        },
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "path: vapor"
+        },
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "- uses: vaportown/cumulus@b884d19e71ff6d456b3a3a2b00d5d14f363adf6c # v0.7.0"
+        },
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "cumulus check --repo vapor=../vapor --require-reviews --summary"
+        },
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "cumulus test --repo vapor=../vapor"
+        }
+      ],
+      "targets": [
+        {
+          "path": "README.md",
+          "quote": "tla101.pool.init"
+        },
+        {
+          "path": "AGENTS.md",
+          "quote": "cumulus affected",
+          "context": "line"
+        },
+        {
+          "path": "AGENTS.md",
+          "quote": "cumulus chunks",
+          "context": "line"
+        },
+        {
+          "path": "AGENTS.md",
+          "quote": "cumulus check",
+          "context": "line"
+        },
+        {
+          "path": "AGENTS.md",
+          "quote": "cumulus test",
+          "context": "line"
+        }
+      ]
+    },
     "tla101.pool.scene": {
       "statement": "The fourth station in tla101 is vapor_spec.",
       "review": "Match the station ID to the code block before changing the cue pointers.",
