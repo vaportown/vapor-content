@@ -6,6 +6,7 @@ import { ease } from "../edit";
 import { Filaments } from "../Filaments";
 import { useFilmFonts } from "../fonts";
 import { armillary } from "./armillary";
+import { ringSize } from "./rings";
 import { studyFps, studyShots, type StudyId } from "./catalog";
 import { Glints } from "./Glints";
 import { Jelly } from "./Jelly";
@@ -22,7 +23,7 @@ const library = {
   jelly: Jelly,
   glitter: Glints,
   signature: Signature,
-  armillary: ({ time, transparent }) => <DepthAsciiStage width={910} height={910} timeSec={time} sourceAlpha={transparent}
+  armillary: ({ time, transparent }) => <DepthAsciiStage width={ringSize} height={ringSize} timeSec={time} sourceAlpha={transparent}
     mode="photo-ascii-blend" blend={.87} depthScale={.012} cellPx={4.8} relief={armillary}/>,
   "sun-path": ({ time, energy }) => <AsciiFluidBackdrop timeSec={time} audioEnergy={energy}
     seed={23} centre={[.323, .245]} zoom={.207} horizon={.485} print={.023}

@@ -1,11 +1,16 @@
 import React from "react";
+import { Img, staticFile, useCurrentFrame } from "remotion";
+import { ringSize } from "../../engine/studies/rings";
 import { Study } from "../../engine/studies/Study";
 import { ease, handoff } from "../../engine/edit";
 import { At, Layer } from "../../engine/Scene";
 import { Display, COPPER, ICE, INK, Label, SplitEditorialScene } from "../../engine/SplitEditorialScene";
 import { Dial } from "./Dial";
 import { Addresses } from "./Curve";
-import { beat, type Shot } from "./clock";
+import { beat, cut, type Shot } from "./clock";
+import { ringStart } from "./plate";
+
+const all = ringStart(cut);
 
 function Clocks({ time }: Shot) {
   const introduce = beat("seven") - .42;
@@ -38,7 +43,7 @@ function Clocks({ time }: Shot) {
 export function Primes(shot: Shot) {
   const { time } = shot;
   const clock = beat("clock") - .14;
-  const all = beat("all") - .24;
+  const frame = useCurrentFrame();
   const name = beat("scholze") - .08;
   const caveat = beat("caution") - .08;
   return <>
@@ -48,7 +53,9 @@ export function Primes(shot: Shot) {
     </Layer>
     <Layer time={time} from={clock} to={all} fadeIn={0} fadeOut={.21}><Clocks {...shot}/></Layer>
     <Layer time={time} from={all} keepCanvas>
-      <SplitEditorialScene art={<Study id="armillary" time={time - all}/>}>
+      <SplitEditorialScene art={shot.plate === "armillary"
+        ? <Img src={staticFile("plates/" + frame + ".png")} width={ringSize} height={ringSize}/>
+        : <Study id="armillary" time={time - all}/>}>
         <div style={{ position: "relative", height: 538 }}>
           <Layer time={time} to={name} duration={.2}>
             <Label color={COPPER}>The goal</Label>

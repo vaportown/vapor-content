@@ -6,7 +6,8 @@ import { useFilmFonts } from "./fonts";
 import { TerminalCaptions } from "./TerminalCaptions";
 import { timeAtFrame } from "./timing";
 
-export type Shot = { time: number; energy: number };
+type FilmProps = { plate?: string };
+export type Shot = FilmProps & { time: number; energy: number };
 type Background = "paper" | Partial<BackdropProps>;
 type Direction = {
   picture: React.FC<Shot>;
@@ -21,7 +22,7 @@ type Performance = {
 
 // Declare once at module scope. React keeps the GPU surfaces across adjacent
 // shots. The one mixed track already includes the voice and listening gaps.
-export function editorialFilm({ cut, music, scenes, pulses = [] }: Performance): React.FC {
+export function editorialFilm({ cut, music, scenes, pulses = [] }: Performance): React.FC<FilmProps> {
   const { station } = editClock(cut);
   for (const { id } of cut.stations) {
     if (!Object.hasOwn(scenes, id)) throw new Error("Missing picture for station " + id);
@@ -29,7 +30,7 @@ export function editorialFilm({ cut, music, scenes, pulses = [] }: Performance):
   if (music.totalFrames !== cut.totalFrames || music.frameEnergy.length !== cut.totalFrames || music.fps !== cut.fps) {
     throw new Error("Run npm run score for the updated performance.");
   }
-  return function EditorialFilm() {
+  return function EditorialFilm({ plate }) {
     useFilmFonts();
     const frame = useCurrentFrame();
     const time = timeAtFrame(frame, cut);
@@ -44,7 +45,7 @@ export function editorialFilm({ cut, music, scenes, pulses = [] }: Performance):
         <Audio src={staticFile(music.audioFile)} />
         {grade !== "paper" && <AsciiFluidBackdrop timeSec={skyTime} waveMix={.64} intensity={.21}
           audioEnergy={energy} hold={.94} print={.83} pulses={events} {...grade}/>}
-        <Picture time={time} energy={energy} />
+        <Picture time={time} energy={energy} plate={plate} />
         <TerminalCaptions phrases={cut.phrases} timeSec={time} paper={grade === "paper"} />
         {fade > 0 && <AbsoluteFill style={{ background: "#04090d", opacity: fade }}/>}
       </AbsoluteFill>

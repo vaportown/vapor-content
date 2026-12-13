@@ -2,8 +2,9 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { cppReferences, cppSource } from "./cpp-references.mjs";
 
-// Store paths only. A film author follows a link to inspect the source,
+// Store an index of paths and titles. A film author follows a link to inspect the source,
 // preview, credits, and license before adapting a technique.
 const studies = "gokayfem/glsl-studies";
 const skills = "gokayfem/shader-skills";
@@ -29,6 +30,7 @@ export const referenceSources = {
   },
   skills: { name: "Shader Skills", source: root(skills), author: "gokayfem", license: file(skills, "LICENSE") },
   cloud: { name: "Cloud Lab", source: root(cloud), author: "lovisdotio" },
+  cpp: cppSource,
 };
 
 function label(stem) {
@@ -117,4 +119,5 @@ export const references = [
     id: "cloud-lab", title: "Cloud Lab", category: "volumes", kind: "lab",
     source: root(cloud), preview: raw(cloud, "preview.jpg"),
   },
+  ...cppReferences,
 ];

@@ -35,6 +35,9 @@ label.search{display:flex;align-items:center;flex:1;max-width:425px;padding:9px 
 nav{gap:clamp(11px,2.2vw,40px);min-height:64px;flex-wrap:wrap;padding:12px 0}
 nav button{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid transparent}
 nav button[aria-pressed=true]{color:var(--ice);border-color:var(--ice)}
+#angles{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:14px;color:var(--quiet)}
+#angles button{padding:4px 0;border-bottom:1px solid transparent}
+#angles button[aria-pressed=true]{color:var(--ice);border-color:currentColor}
 nav span,.muted,output,footer,.paging,.id{color:var(--quiet)}
 nav span{font-size:.88em}
 #status{margin-left:auto;color:var(--quiet)}
@@ -133,6 +136,11 @@ footer div{display:flex;gap:18px;flex-wrap:wrap}
           <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>
         </button>
       </figcaption>
+      <div id="angles" role="group" aria-label="Compare ring renders" hidden>
+        <button data-angle="">WebGL</button>
+        <button data-angle="cpp">C++ studio</button>
+        <button data-angle="macro">C++ close-up</button>
+      </div>
     </figure>
     <aside>
       <div class="row"><span id="number"></span><span class="muted" id="duration"></span></div>
@@ -181,17 +189,23 @@ const link = (name, url) => {
 };
 const sections = {
   vapor: "Vapor", study: "GLSL studies", showcase: "Showcases",
-  guide: "Shader Skills", lab: "Cloud Lab", "": "All",
+  cpp: "C++ styles", film: "C++ films", guide: "Shader Skills", lab: "Cloud Lab", "": "All",
 };
 const index = new Map(library.map(entry => [entry.id, entry]));
 const native = library.filter(entry => entry.kind === "vapor");
 const number = item => String(native.indexOf(item) + 1).padStart(2, "0");
 let kind = "vapor", crossSearch = true, page = 0, items = [], current, video, frame;
+let angle = "";
 let copyVersion = 0;
 const pageSize = 12;
 
 function command() {
-  return current.command + ($("alpha").checked ? " --alpha" : "");
+  return current.command + (angle ? " --cpp" : "") + (angle === "macro" ? " --macro" : "")
+    + ($("alpha").checked ? " --alpha" : "");
+}
+function example() {
+  if (!angle) return current.snippet;
+  return angle === "macro" ? clipCommand() : "npm run render -- --episode=absolute-shtuka --plate=armillary";
 }
 function stillCommand() {
   return command() + " --at=" + (frame / fps).toFixed(3);
@@ -203,7 +217,7 @@ function showFrame(value) {
   frame = Math.min(current.end - current.start - 1, Math.max(0, value));
   $("scrub").value = frame;
   $("time").textContent = (frame / fps).toFixed(2) + " s · f" + String(frame).padStart(3, "0");
-  $("code").textContent = current.snippet + "\n\n" + stillCommand() + "\n\n" + clipCommand();
+  $("code").textContent = [angle === "macro" ? "" : example(), stillCommand(), clipCommand()].filter(Boolean).join("\n\n");
 }
 function playback(el) {
   // A video can decode frame zero while the poster is still on screen.
@@ -249,12 +263,15 @@ function playback(el) {
   };
 }
 
-function select(item) {
+function select(item, view = "", seek) {
   resetCopy();
   video?.pause();
   video = null;
   current = item;
-  const { poster, clip } = assets[item.id];
+  angle = view;
+  $("angles").hidden = item.id !== "armillary" || !assets.cpp;
+  for (const b of $("angles").children) b.setAttribute("aria-pressed", b.dataset.angle === view);
+  const { poster, clip, frame: sample } = assets[view || item.id];
   $("play").hidden = $("scrub").hidden = !clip;
   $("stage").replaceChildren();
   $("name").replaceChildren();
@@ -264,11 +281,14 @@ function select(item) {
   $("number").textContent = number(item) + " / " + item.format;
   $("duration").textContent = item.seconds.toFixed(1) + " seconds";
   $("purpose").textContent = item.purpose;
-  $("direction").textContent = item.direction;
-  $("file").href = item.source;
-  $("sample").open = false;
+  $("direction").textContent = view === "cpp"
+    ? "Compare the engraving and reflections at the same frame. The film command traces the rings on the CPU and composites them under the original captions."
+    : view === "macro" ? "Follow one stone as the lens pulls back. The last second returns to the studio framing. Use the motion command for this six-second shot." : item.direction;
+  $("file").href = view ? "https://github.com/vaportown/vapor-content/blob/main/native/armillary.cpp" : item.source;
+  $("copy").textContent = view === "cpp" ? "Copy film command" : view ? "Copy motion command" : "Copy component";
+  if (seek === undefined) $("sample").open = false;
   $("cutout").hidden = item.format === "field";
-  $("alpha").checked = false;
+  if (seek === undefined) $("alpha").checked = false;
   $("expand").hidden = !document.fullscreenEnabled && !(clip && "webkitEnterFullscreen" in HTMLVideoElement.prototype);
   if (clip) {
     video = make("video");
@@ -285,9 +305,27 @@ function select(item) {
     image.src = poster;
     $("stage").append(image);
   }
-  showFrame(item.frame - item.start);
+  const posterFrame = sample ?? item.frame - item.start;
+  showFrame(posterFrame);
+  if (clip && seek !== undefined && seek !== posterFrame) {
+    const el = video;
+    const jump = () => {
+      if (video !== el) return;
+      el.currentTime = seek / fps;
+      showFrame(seek);
+    };
+    if (el.readyState) jump();
+    else el.addEventListener("loadedmetadata", jump, {once: true});
+  }
   for (const button of $("strip").children) button.setAttribute("aria-pressed", button.dataset.id === item.id);
 }
+for (const b of $("angles").children) b.onclick = () => {
+  if (angle === b.dataset.angle) return;
+  const target = b.dataset.angle;
+  // The pullback ends on the studio pose. Start that view on the stone
+  // when entering from the shared poster, and preserve other scrub positions.
+  select(current, target, target === "macro" && frame === assets.cpp.frame ? assets.macro.frame : frame);
+};
 $("expand").onclick = async () => {
   const art = $("stage").firstElementChild;
   if (art === video) video.controls = true;
@@ -334,7 +372,7 @@ async function copy(button, text) {
   feedback = {button, label};
   setTimeout(() => {if (version === copyVersion) button.textContent = label}, 1700);
 }
-$("copy").onclick = () => copy($("copy"), current.snippet);
+$("copy").onclick = () => copy($("copy"), example());
 $("render").onclick = () => {
   video?.pause();
   copy($("render"), stillCommand());
@@ -350,8 +388,10 @@ function present() {
     const row = make("div", "", "ref");
     const links = make("div", "", "links");
     if (entry.preview) links.append(link("Preview", entry.preview));
-    links.append(link(entry.kind === "guide" ? "Guide" : "Source", entry.source));
-    row.append(make("div", sections[entry.kind] + " · " + entry.category.replaceAll("_", " "), "id"),
+    links.append(link(entry.kind === "guide" ? "Guide" : entry.code ? "Recipe" : "Source", entry.source));
+    if (entry.code) links.append(link("Code " + entry.variant, entry.code));
+    const label = entry.code ? "C++ #" + entry.id.slice(4) : sections[entry.kind];
+    row.append(make("div", label + " · " + entry.category.replaceAll("_", " "), "id"),
       make("div", entry.title, "title"), links);
     $("results").append(row);
   }
@@ -441,10 +481,11 @@ $("next").onclick = () => {page++; present(); $("library").scrollIntoView()};
 for (const group of Object.values(sources)) {
   $("sources").append(link(group.name, group.source));
   const p = make("p", group.name + " by " + group.author);
-  for (const key of ["source", "license", "credits", "notices"]) {
+  for (const key of ["source", "license", "credits", "notices", "skill", "example"]) {
     if (group[key]) p.append(" · ", link(key, group[key]));
   }
   $("credits").append(p);
+  if (group.notice) $("credits").append(make("pre", group.notice));
 }
 for (const body of licenses) $("credits").append(make("pre", body));
 home();

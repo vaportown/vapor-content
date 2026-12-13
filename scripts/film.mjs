@@ -120,7 +120,7 @@ export function checkCut({ script, cut, soundtrack, score, sources }) {
   return { lines, warnings };
 }
 
-export function readFilm(episode, { audio = true, root = resolve(import.meta.dirname, "..") } = {}) {
+export function readFilm(episode, { audio = true, root = resolve(import.meta.dirname, ".."), edition } = {}) {
   required(/^[a-z0-9][a-z0-9-]*$/.test(episode ?? ""), "Supply --episode=<id>.");
   const dir = resolve(root, "src/episodes", episode);
   const read = name => readFileSync(resolve(dir, name + ".json"));
@@ -136,6 +136,10 @@ export function readFilm(episode, { audio = true, root = resolve(import.meta.dir
     score.audioFile === "audio/" + episode + "-mix.wav", "Incorrect episode or audio path.");
   const film = { script: JSON.parse(script), sources: JSON.parse(read("sources")), cut,
     soundtrack: JSON.parse(soundtrack), score };
+  const credits = film.sources.editionCredits;
+  if (edition && credits && Object.hasOwn(credits, edition)) {
+    film.sources.credits.push(credits[edition]);
+  }
   const review = checkCut(film);
   if (audio) {
     for (const [part, hash] of [

@@ -78,7 +78,7 @@ async function main() {
   } });
   assert(!(options.video && options["metadata-only"]), "Choose either --video or --metadata-only.");
   assert(!options.review || options.video, "Use --review with --video to check the exported film.");
-  const film = readFilm(options.episode, { audio: !options["metadata-only"] });
+  const film = readFilm(options.episode, { audio: !options["metadata-only"], edition: options.composition });
   const { cut, lines, warnings } = film;
   console.log("[film]", film.script.title, "|", cut.stations.length, "chapters,", cut.phrases.length,
     "cues,", cut.totalFrames, "frames,", lines.length, "caption lines,", cut.totalDurationSec, "seconds");

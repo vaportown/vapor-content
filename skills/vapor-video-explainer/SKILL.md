@@ -11,6 +11,8 @@ Use the four-chapter `sun-path` as the smallest complete scored example. Keep th
 
 Use [the drawing guide](GRAPHICS.md) to look up a study, place a figure, direct a reveal, work from shader references, or add an original effect to the gallery. Start with `npm run graphics -- <subject>`.
 
+Choose a renderer per shot. Draft timing in the live edit. For a change of focus, reflected detail, or a CPU-only shot, inspect [the C++ example](GRAPHICS.md#choose-a-renderer). Render a small set of matched frames before committing to a sequence. Keep the spoken cue, camera, and subject coordinates in one place. Composite the type, captions, and sound in the editor.
+
 ## Write for the ear and the eye
 
 1. Sketch three frames before writing prose. Show the puzzle, the operation that changes it, and the result. Decide what the audience should be able to predict on a second viewing.
