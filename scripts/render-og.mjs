@@ -260,7 +260,7 @@ const SCENE_MANIFEST = SCENE_IDS.map((moodId) => ({
   group: "scenes",
   videoOnlyItem: true,
   variant: "hero",
-  eyebrow: "Apps · CLI · Browser",
+  eyebrow: "Apps · TUI · Browser",
   title: "Vapor",
   subtitle: "",
   pathLabel: "vapor.town",
