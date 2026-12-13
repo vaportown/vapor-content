@@ -2,6 +2,7 @@
 export const films = {
   "absolute-shtuka": "AbsoluteShtuka-16x9",
   "sun-path": "SunPath-16x9",
+  perplexity: "Perplexity-16x9",
 } as const;
 
 export const narrated = {
@@ -23,6 +24,7 @@ export const compositions = new Map(Object.entries({ ...narrated, ...previews })
 export const coverText = {
   "absolute-shtuka": ["The missing definition of", "an absolute", "shtuka"],
   "sun-path": ["Why the sun", "draws a path", "on", "water"],
+  perplexity: ["How to read a", "perplexity", "chart"],
 } as const satisfies Partial<Record<keyof typeof films, readonly string[]>>;
 
 export type CoverEpisode = keyof typeof coverText;

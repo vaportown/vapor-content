@@ -10,6 +10,40 @@ const scale = ["-vf", "scale=320:180:flags=area:out_color_matrix=bt709:out_range
   "-fps_mode", "passthrough", "-f", "rawvideo", "-"];
 const flags = ["-nostdin", "-v", "error", "-xerror"];
 
+// A tiled capture can pass both caption checks. Look for matching texture
+// one period apart and distinct texture half a period apart, on both axes.
+// Work above the subtitle wash. Allow for H.264 and fractional sample shifts.
+export function repeatedRaster(frame) {
+  const rows = Math.floor(height * CAPTION.top / 1080);
+  function repeats(vertical) {
+    const length = vertical ? rows : width;
+    for (let shift = Math.ceil(length / 6); shift <= length / 2; shift++) {
+      const stride = vertical ? width : 1;
+      const full = shift * stride, half = Math.round(shift / 2) * stride;
+      const right = vertical ? width : width - shift;
+      const bottom = vertical ? rows - shift : rows;
+      let delta = 0, contrast = 0, n = 0;
+      for (let y = 3; y < bottom; y += 7) {
+        for (let x = 1; x < right; x += 7) {
+          const i = y * width + x;
+          delta += Math.abs(frame[i] - frame[i + full]);
+          contrast += Math.abs(frame[i] - frame[i + half]);
+          n++;
+        }
+      }
+      if (contrast > 1.5*n && delta < 1.9*n && delta * 5 < contrast) return true;
+    }
+    return false;
+  }
+  return repeats(true) && repeats(false);
+}
+
+export function invalidPng(buffer, checks) {
+  const frame = execFileSync("ffmpeg", [...flags, "-i", "pipe:0", "-frames:v", "1", ...scale], { input: buffer });
+  if (frame.length !== size) throw new Error("Incomplete poster.");
+  return repeatedRaster(frame) || Boolean(missingPrint(frame, checks));
+}
+
 export function grayFrames(pattern, first, end) {
   const bytes = (end - first) * size;
   const gray = execFileSync("ffmpeg", [...flags, "-start_number", String(first),
@@ -89,11 +123,30 @@ export function brokenWash(frame) {
   return bottom.some(x => paper ? x < 212 : x > 38);
 }
 
-export function inspectFrame({ cut, lines }, index, before, frame, after) {
+// A whole tile can drop for several frames without an isolated flash.
+// Each area is in 1080p composition pixels. Count the samples whose
+// centres fall inside it. Coverage is a fraction, independent of font size.
+export function missingPrint(frame, checks = []) {
+  const edge = value => Math.ceil(value * height / 1080 - .5);
+  for (const { name, x, y, w, h, coverage, luma } of checks) {
+    const left = edge(x), right = edge(x + w), top = edge(y), bottom = edge(y + h);
+    if (!name || !(0 <= left && left < right && right <= width &&
+        0 <= top && top < bottom && bottom <= height && coverage > 0 &&
+        coverage <= 1 && luma >= 0 && luma < 255)) throw new Error("Invalid print area " + name);
+    let ink = 0;
+    for (let j = top; j < bottom; j++) {
+      for (let i = left; i < right; i++) if (frame[j * width + i] > luma) ink++;
+    }
+    if (ink < (right - left) * (bottom - top) * coverage) return name;
+  }
+}
+
+export function inspectFrame({ cut, lines, print }, index, before, frame, after) {
   const line = lineAt(lines, index / cut.fps);
   const gap = line ? missingInk(frame, line.words.map(w => w.text).join(" ")) : -1;
   const flash = Boolean(before && after && flashPixels(before, frame, after) >= 32);
-  return { gap, flash, wash: Boolean(line && brokenWash(frame)) };
+  return { gap, flash, wash: Boolean(line && brokenWash(frame)), tiled: repeatedRaster(frame),
+    missing: missingPrint(frame, print?.[index]) };
 }
 
 export async function checkPicture(film, stem) {
@@ -106,42 +159,33 @@ export async function checkPicture(film, stem) {
     const gray = execFileSync("ffmpeg", [...flags, "-i", file, ...scale]);
     references.set(frame, { name, gray });
   }
-  const decoder = spawn("ffmpeg", [...flags, "-i", stem + ".mp4", "-map", "0:v:0", ...scale],
-    { stdio: ["ignore", "pipe", "inherit"] });
-  const done = new Promise(resolve => {
-    decoder.once("error", resolve);
-    decoder.once("close", resolve);
-  });
   let index = 0, worst = 0;
-  let pending = Buffer.alloc(0), before, last;
-  const flashes = [], absent = [], mismatch = [];
+  let before, last;
+  const flashes = [], absent = [], mismatch = [], tiledFrames = [], dropped = [];
   const inspect = next => {
     if (!last) return;
-    const { gap, flash, wash } = inspectFrame(film, index - 1, before, last, next);
+    const { gap, flash, wash, tiled, missing } = inspectFrame(film, index - 1, before, last, next);
+    if (missing) dropped.push((index - 1) + " (" + missing + ")");
+    if (tiled) tiledFrames.push(index - 1);
     if (gap >= 0) absent.push((index - 1) + " (letter " + (gap + 1) + ")");
     if (wash) absent.push((index - 1) + " (wash)");
     if (flash) flashes.push(index - 1);
   };
-  for await (const chunk of decoder.stdout) {
-    pending = Buffer.concat([pending, chunk]);
-    while (pending.length >= size) {
-      const frame = pending.subarray(0, size);
-      pending = pending.subarray(size);
-      const reference = references.get(index);
-      if (reference) {
-        const { mean, large } = comparePicture(frame, reference.gray);
-        worst = Math.max(worst, mean);
-        if (mean > 3 || large > .001) mismatch.push(reference.name);
-      }
-      inspect(frame);
-      before = last;
-      last = frame;
-      index++;
+  await decodeMovie(stem + ".mp4", cut.totalFrames, frame => {
+    const reference = references.get(index);
+    if (reference) {
+      const { mean, large } = comparePicture(frame, reference.gray);
+      worst = Math.max(worst, mean);
+      if (mean > 3 || large > .001) mismatch.push(reference.name);
     }
-  }
-  const exit = await done;
+    inspect(frame);
+    before = last;
+    last = frame;
+    index++;
+  });
   inspect();
-  if (exit !== 0 || index !== cut.totalFrames || pending.length) throw new Error("Incomplete picture decode.");
+  if (tiledFrames.length) throw new Error("Repeated raster at frames " + frameRanges(tiledFrames));
+  if (dropped.length) throw new Error("Missing print at " + dropped.join(", "));
   // A fast-moving dot or a deliberate strobe can also trigger this diagnostic.
   if (flashes.length) console.warn("[film] Inspect transients at frames", frameRanges(flashes));
   if (mismatch.length) throw new Error("Picture differs from station PNGs at " + mismatch.join(", "));
@@ -149,4 +193,34 @@ export async function checkPicture(film, stem) {
   console.log("[film]", index, "frames,", references.size, "matching station previews, worst mean luma delta",
     worst.toFixed(2), "of 255,", flashes.length, "transients");
   return { frames: index, flashes };
+}
+
+async function decodeMovie(file, count, receive) {
+  const decoder = spawn("ffmpeg", [...flags, "-i", file, "-map", "0:v:0", ...scale],
+    { stdio: ["ignore", "pipe", "inherit"] });
+  const done = new Promise(resolve => {
+    decoder.once("error", resolve);
+    decoder.once("close", resolve);
+  });
+  let index = 0, pending = Buffer.alloc(0);
+  for await (const chunk of decoder.stdout) {
+    pending = Buffer.concat([pending, chunk]);
+    while (pending.length >= size) {
+      receive(pending.subarray(0, size), index++);
+      pending = pending.subarray(size);
+    }
+  }
+  const exit = await done;
+  if (exit !== 0 || index !== count || pending.length) throw new Error("Incomplete picture decode.");
+}
+
+export async function checkRasterMovie(file, count, print, first = 0) {
+  const tiled = [], dropped = [];
+  await decodeMovie(file, count, (frame, index) => {
+    const missing = missingPrint(frame, print?.[first + index]);
+    if (missing) dropped.push((first + index) + " (" + missing + ")");
+    if (repeatedRaster(frame)) tiled.push(first + index);
+  });
+  if (tiled.length) throw new Error("Repeated raster at frames " + frameRanges(tiled));
+  if (dropped.length) throw new Error("Missing print at " + dropped.join(", "));
 }

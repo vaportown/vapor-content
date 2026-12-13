@@ -28,6 +28,22 @@ Choose a renderer per shot. Draft timing in the live edit. For a change of focus
 - Use `record` for primary evidence, `report` for attributed claims, `model` for simplifications, `example` for a worked case, `caution` for a limit, `question` for a prompt, and `hypothesis` for speculation. Cite records, reports, models, and cautions. Mark reconstructions on screen. Compute diagram values from the example and test the result.
 - Run `npm run check-film -- --episode=sun-path --metadata-only` with the new ID after narration and scoring. If the words changed, compare both the displayed and spoken script against the sources before recording the printed `storySha256`. The digest tracks cue order, identity, and words. It ignores manual line wraps and performance choices.
 
+### Compare two measurements
+
+1. Start with the tempting comparison. Name the measured object, the axis, the unit, the sample, and the checkpoint behind each value. Check what a date means. Mark the missing information and explain which conclusion depends on it.
+2. Let the viewer change one assumption in an invented example. Hold the other quantities fixed. In [Perplexity](../../src/episodes/perplexity/Arithmetic.tsx), the word costs four bits on both sides. A token boundary changes the average. Keep the example separate from the published measurements.
+3. Return to the primary figures. Show a comparison that survives the differences. Draw steps for records and dots for observations. Keep the points above the record. Use separate scales for incompatible units and distinguish internal checkpoints. Name the experiment that could settle the opening question, then show a task the measurement leaves open.
+4. Derive the film and any hands-on exercise from the same data and calculation. Include a way back to the film’s exact numbers. Test the case where the apparent ranking reverses, a tie, and the boundaries. Carry a musical phrase across the change, regrouping its notes on the second reading.
+
+For this episode, save the source HTML of [OpenAI’s article](https://openai.com/index/perplexity-and-intelligence/) as `pachocki.html` and [Anthropic’s response](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) as `kaplan.html` in a temporary directory. Use the response bodies with the chart data. Compare the chart labels before recording support for `perplexity.loss`.
+
+```sh
+npm run perplexity -- --verify=/path/to/articles
+node --test scripts/perplexity.test.mjs
+```
+
+If the markup has changed, inspect both source figures before updating the reader. Check the published labels against each lab’s own plot. The companion opens offline at `out/Perplexity-16x9.lab.html`. Test it at phone width. Run `npm run perplexity` to rebuild it from the saved measurements.
+
 ## Check claims before narration
 
 For an episode that cites a release or model, add the claim to [the content registry](../../cumulus.json). Match a short quote inside each relevant `display` or `speak` field by JSON pointer. Check the station ID with `equals` so a reordered scene calls for review. Include the on-screen example and the generated phrase when they repeat the claim. Pair a breaking example with a nearby control. See `shtuka.archive` for a small source extract.
@@ -106,6 +122,10 @@ npm run render -- --episode=sun-path --stills-only --frames=0,210,555,921,1656
 Open **every station PNG** in `out/stills/`. Choose previews where the idea is legible. Check the [cover](GRAPHICS.md#compose-the-cover) at full size and thumbnail size. Also inspect frame zero, cuts, peak motion, the busiest frame, and the ending. Watch for clipped labels, missing glyphs, a hidden plot, a flat sky, and foreground motion that competes with speech. Fix and rerender before export.
 
 Use FFmpeg with libx264 and ffprobe. The scored renderer inspects batches of lossless frames before encoding. It recaptures suspect frames at their original times, stops if a caption loses contrast, and reports transient changes for inspection. A scrolling file list can trigger the same test as a dropped tile. Inspect the range in motion and compare frames on both sides. Do not substitute a neighbouring frame for a missing word.
+
+Check the entire frame for repeated sky, clipped type, and seams. The renderer retries posters and scored frames that repeat a patch in two dimensions. The movie check also decodes the finished picture. If a check flags repetition, inspect that frame and both neighbours before publishing a replacement. Intentional periodic artwork can trigger this check. Watch the closing mark through the fade. The reel, standalone signature, and three scored edits check the symbol and the address separately.
+
+Keep live WebGL in its own `Layer` with `keepCanvas`. Put type on a separate full-size `Layer` that repaints on each seek. A disappearing number can last several frames and escape the flash check. For a critical reading over a dark field, register a planner in `printChecks` in `scripts/film-print.mjs`. Follow [the opening charts](../../src/episodes/perplexity/opening.ts). Anchor each sampling rectangle to the edit in 1920 × 1080 coordinates and keep it inside the type, away from moving highlights. Measure the fraction of the area above the luma threshold on both PNG and H.264. Leave room for the shortest label and skip the black midpoint of a dissolve. Test a missing layer, two consecutive failures, and out-of-order frames. Coverage cannot verify spelling or arithmetic.
 
 ```sh
 npm run render -- --episode=sun-path --videos-only

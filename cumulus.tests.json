@@ -1,6 +1,69 @@
 {
   "version": 1,
   "cases": {
+    "perplexity.source": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "\"GPT-3.5\", .986",
+      "after": "\"GPT-3.5\", .987",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "perplexity.capability": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": ".279, 140.5",
+      "after": ".279, 141.5",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "perplexity.example": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "export const odds = [2, 8];",
+      "after": "export const odds = [4, 4];",
+      "expect": [],
+      "expectBroken": []
+    },
+    "perplexity.chapter": {
+      "path": "src/episodes/perplexity/script.json",
+      "before": "\"id\": \"charts\"",
+      "after": "\"id\": \"ranks\"",
+      "expect": ["perplexity.loss"],
+      "expectBroken": ["perplexity.loss"]
+    },
+    "perplexity.captions": {
+      "kind": "document",
+      "path": "src/episodes/perplexity/narration.generated.json",
+      "before": "Zero point two three seven.",
+      "after": "Correction. Zero point two three seven.",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.spoken": {
+      "kind": "document",
+      "path": "src/episodes/perplexity/script.json",
+      "before": "Open A I published this number.",
+      "after": "Another lab published this number.",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.chart": {
+      "kind": "document",
+      "path": "src/episodes/perplexity/Charts.tsx",
+      "before": "Five new lows in a row",
+      "after": "Six new lows, or Five new lows in a row",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.companion": {
+      "kind": "document",
+      "path": "scripts/perplexity-lab.html",
+      "before": "Steps follow released lows only",
+      "after": "Steps follow released lows only on the left",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.companion-style": {
+      "kind": "document",
+      "path": "scripts/perplexity-lab.html",
+      "before": "margin:-5px -9px 0 -14px",
+      "after": "margin:0",
+      "expect": []
+    },
     "archive.files": {
       "path": "src/episodes/absolute-shtuka/archive.json",
       "before": "\"ZilberPinkHeights.lean\"",

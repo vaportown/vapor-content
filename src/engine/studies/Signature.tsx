@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { VaporMark } from "../brand";
 import { markPaths } from "../mark";
 import { ease } from "../edit";
+import { signatureInk } from "../closing";
 import { At } from "../Scene";
 import { INK, Label } from "../SplitEditorialScene";
 import { Exposure, noise } from "./Exposure";
@@ -73,15 +74,17 @@ void main() {
 const wisps = { shader, vertices: sample, exposure: .68 };
 
 export function Signature({ time, energy = 0 }: { time: number; energy?: number }) {
-  const solid = ease(time, 1.15, .36);
+  const { symbol, address } = signatureInk(time);
   const settle = ease(time, 1.47, .43);
   return <>
     {settle < 1 && <At x={960} y={480} opacity={(1 - settle) * ease(time, 0, .32)}>
       <Exposure drawing={wisps} width={1920} height={960} time={time} energy={energy}/>
     </At>}
-    <At x={960} y={480} opacity={solid}><VaporMark size={231} color={INK}/></At>
-    <At x={960} y={643} opacity={ease(time, 1.22, .4)}>
-      <Label color={INK} size={44}>vapor.town</Label>
-    </At>
+    <React.Fragment key={time}>
+      <At x={960} y={480} opacity={symbol}><VaporMark size={231} color={INK}/></At>
+      <At x={960} y={643} opacity={address}>
+        <Label color={INK} size={44}>vapor.town</Label>
+      </At>
+    </React.Fragment>
   </>;
 }

@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import { CAPTION, captionLines, editClock } from "../src/engine/edit.ts";
 import { planShore } from "../src/engine/shore.ts";
 import { planTones } from "../src/engine/sound.ts";
+import { filmPrint } from "./film-print.mjs";
 
 const sha = content => createHash("sha256").update(content).digest("hex");
 const plain = text => text.replace(/\s+/g, " ").trim();
@@ -150,5 +151,5 @@ export function readFilm(episode, { audio = true, root = resolve(import.meta.dir
         "Stale " + file + ". Regenerate the recording and score.");
     }
   }
-  return { ...film, ...review };
+  return { ...film, ...review, print: filmPrint(episode, cut) };
 }

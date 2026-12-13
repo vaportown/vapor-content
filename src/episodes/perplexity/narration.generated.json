@@ -1,0 +1,3229 @@
+{
+  "engine": "qwen3-tts-1.7b-mlx",
+  "scriptSha256": "41b631246cb5d30bc5990d7c1e851b07e18270e12fc931985ad8dd9aab07c0db",
+  "audioSha256": "22bd48a166d9b0fc53939aa413a4c5e34736bb643f01ab36f59b3924491bcdab",
+  "modelRevision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+  "alignmentRevision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "voice": "openslr83-uk-southern-male-4310",
+  "sampleRate": 24000,
+  "fps": 30,
+  "totalDurationSec": 230.262,
+  "totalFrames": 6908,
+  "audioFile": "audio/perplexity-narration.wav",
+  "stations": [
+    {
+      "id": "charts",
+      "startSec": 0.0,
+      "endSec": 22.833
+    },
+    {
+      "id": "surprise",
+      "startSec": 22.833,
+      "endSec": 60.858
+    },
+    {
+      "id": "average",
+      "startSec": 60.858,
+      "endSec": 90.487
+    },
+    {
+      "id": "whole",
+      "startSec": 90.487,
+      "endSec": 136.789
+    },
+    {
+      "id": "units",
+      "startSec": 136.789,
+      "endSec": 190.478
+    },
+    {
+      "id": "tasks",
+      "startSec": 190.478,
+      "endSec": 230.262
+    }
+  ],
+  "phrases": [
+    {
+      "stationId": "charts",
+      "id": "point",
+      "clipStartSec": 0.45,
+      "clipEndSec": 4.562,
+      "text": "OpenAI published this number.\nZero point seven six one.",
+      "startSec": 0.45,
+      "endSec": 4.353,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 0.45,
+          "endSec": 1.1
+        },
+        {
+          "text": "published",
+          "startSec": 1.1,
+          "endSec": 1.621
+        },
+        {
+          "text": "this",
+          "startSec": 1.621,
+          "endSec": 1.881
+        },
+        {
+          "text": "number.",
+          "startSec": 1.881,
+          "endSec": 2.25
+        },
+        {
+          "text": "Zero",
+          "startSec": 2.25,
+          "endSec": 2.67
+        },
+        {
+          "text": "point",
+          "startSec": 2.67,
+          "endSec": 3.196
+        },
+        {
+          "text": "seven",
+          "startSec": 3.196,
+          "endSec": 3.722
+        },
+        {
+          "text": "six",
+          "startSec": 3.722,
+          "endSec": 4.037
+        },
+        {
+          "text": "one.",
+          "startSec": 4.037,
+          "endSec": 4.353
+        }
+      ]
+    },
+    {
+      "stationId": "charts",
+      "id": "later",
+      "clipStartSec": 5.142,
+      "clipEndSec": 8.549,
+      "text": "Twelve days later, Anthropic\npublished a chart of its own.",
+      "startSec": 5.142,
+      "endSec": 8.368,
+      "words": [
+        {
+          "text": "Twelve",
+          "startSec": 5.142,
+          "endSec": 5.418
+        },
+        {
+          "text": "days",
+          "startSec": 5.418,
+          "endSec": 5.673
+        },
+        {
+          "text": "later,",
+          "startSec": 5.673,
+          "endSec": 6.182
+        },
+        {
+          "text": "Anthropic",
+          "startSec": 6.564,
+          "endSec": 6.989
+        },
+        {
+          "text": "published",
+          "startSec": 6.989,
+          "endSec": 7.456
+        },
+        {
+          "text": "a",
+          "startSec": 7.456,
+          "endSec": 7.562
+        },
+        {
+          "text": "chart",
+          "startSec": 7.562,
+          "endSec": 7.859
+        },
+        {
+          "text": "of",
+          "startSec": 7.859,
+          "endSec": 8.007
+        },
+        {
+          "text": "its",
+          "startSec": 8.007,
+          "endSec": 8.156
+        },
+        {
+          "text": "own.",
+          "startSec": 8.156,
+          "endSec": 8.368
+        }
+      ]
+    },
+    {
+      "stationId": "charts",
+      "id": "other",
+      "clipStartSec": 8.869,
+      "clipEndSec": 12.355,
+      "text": "Look at this point.\nZero point two three seven.",
+      "startSec": 8.869,
+      "endSec": 12.183,
+      "words": [
+        {
+          "text": "Look",
+          "startSec": 8.869,
+          "endSec": 9.045
+        },
+        {
+          "text": "at",
+          "startSec": 9.045,
+          "endSec": 9.176
+        },
+        {
+          "text": "this",
+          "startSec": 9.176,
+          "endSec": 9.352
+        },
+        {
+          "text": "point.",
+          "startSec": 9.352,
+          "endSec": 9.659
+        },
+        {
+          "text": "Zero",
+          "startSec": 10.274,
+          "endSec": 10.621
+        },
+        {
+          "text": "point",
+          "startSec": 10.621,
+          "endSec": 11.055
+        },
+        {
+          "text": "two",
+          "startSec": 11.055,
+          "endSec": 11.315
+        },
+        {
+          "text": "three",
+          "startSec": 11.315,
+          "endSec": 11.749
+        },
+        {
+          "text": "seven.",
+          "startSec": 11.749,
+          "endSec": 12.183
+        }
+      ]
+    },
+    {
+      "stationId": "charts",
+      "id": "lower",
+      "clipStartSec": 12.915,
+      "clipEndSec": 15.707,
+      "text": "Lower is better.\nSo did Anthropic win?",
+      "startSec": 12.915,
+      "endSec": 15.53,
+      "words": [
+        {
+          "text": "Lower",
+          "startSec": 12.915,
+          "endSec": 13.239
+        },
+        {
+          "text": "is",
+          "startSec": 13.239,
+          "endSec": 13.477
+        },
+        {
+          "text": "better.",
+          "startSec": 13.477,
+          "endSec": 13.823
+        },
+        {
+          "text": "So",
+          "startSec": 14.104,
+          "endSec": 14.514
+        },
+        {
+          "text": "did",
+          "startSec": 14.514,
+          "endSec": 14.73
+        },
+        {
+          "text": "Anthropic",
+          "startSec": 14.73,
+          "endSec": 15.206
+        },
+        {
+          "text": "win?",
+          "startSec": 15.206,
+          "endSec": 15.53
+        }
+      ]
+    },
+    {
+      "stationId": "charts",
+      "id": "trick",
+      "clipStartSec": 16.547,
+      "clipEndSec": 21.713,
+      "text": "You can't tell.\nWatch how perplexity changes\nwhen we count one word two ways.",
+      "startSec": 16.547,
+      "endSec": 21.469,
+      "words": [
+        {
+          "text": "You",
+          "startSec": 16.547,
+          "endSec": 16.674
+        },
+        {
+          "text": "can't",
+          "startSec": 16.674,
+          "endSec": 17.014
+        },
+        {
+          "text": "tell.",
+          "startSec": 17.014,
+          "endSec": 17.332
+        },
+        {
+          "text": "Watch",
+          "startSec": 17.608,
+          "endSec": 18.138
+        },
+        {
+          "text": "how",
+          "startSec": 18.138,
+          "endSec": 18.329
+        },
+        {
+          "text": "perplexity",
+          "startSec": 18.329,
+          "endSec": 19.029
+        },
+        {
+          "text": "changes",
+          "startSec": 19.029,
+          "endSec": 19.453
+        },
+        {
+          "text": "when",
+          "startSec": 19.453,
+          "endSec": 19.75
+        },
+        {
+          "text": "we",
+          "startSec": 19.75,
+          "endSec": 19.877
+        },
+        {
+          "text": "count",
+          "startSec": 19.877,
+          "endSec": 20.153
+        },
+        {
+          "text": "one",
+          "startSec": 20.153,
+          "endSec": 20.429
+        },
+        {
+          "text": "word",
+          "startSec": 20.429,
+          "endSec": 20.768
+        },
+        {
+          "text": "two",
+          "startSec": 20.768,
+          "endSec": 21.065
+        },
+        {
+          "text": "ways.",
+          "startSec": 21.065,
+          "endSec": 21.469
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "sentence",
+      "clipStartSec": 22.953,
+      "clipEndSec": 27.279,
+      "text": "Imagine a model reading this sentence.\nThe room filled with sunlight.",
+      "startSec": 22.953,
+      "endSec": 26.919,
+      "words": [
+        {
+          "text": "Imagine",
+          "startSec": 22.953,
+          "endSec": 23.292
+        },
+        {
+          "text": "a",
+          "startSec": 23.292,
+          "endSec": 23.483
+        },
+        {
+          "text": "model",
+          "startSec": 23.483,
+          "endSec": 23.759
+        },
+        {
+          "text": "reading",
+          "startSec": 23.759,
+          "endSec": 24.247
+        },
+        {
+          "text": "this",
+          "startSec": 24.247,
+          "endSec": 24.48
+        },
+        {
+          "text": "sentence.",
+          "startSec": 24.48,
+          "endSec": 24.968
+        },
+        {
+          "text": "The",
+          "startSec": 25.286,
+          "endSec": 25.795
+        },
+        {
+          "text": "room",
+          "startSec": 25.795,
+          "endSec": 26.007
+        },
+        {
+          "text": "filled",
+          "startSec": 26.007,
+          "endSec": 26.304
+        },
+        {
+          "text": "with",
+          "startSec": 26.304,
+          "endSec": 26.516
+        },
+        {
+          "text": "sunlight.",
+          "startSec": 26.516,
+          "endSec": 26.919
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "pieces",
+      "clipStartSec": 27.879,
+      "clipEndSec": 32.23,
+      "text": "It reads in pieces called tokens.\nLet's split sunlight in two.",
+      "startSec": 27.879,
+      "endSec": 31.998,
+      "words": [
+        {
+          "text": "It",
+          "startSec": 27.879,
+          "endSec": 28.028
+        },
+        {
+          "text": "reads",
+          "startSec": 28.028,
+          "endSec": 28.304
+        },
+        {
+          "text": "in",
+          "startSec": 28.304,
+          "endSec": 28.473
+        },
+        {
+          "text": "pieces",
+          "startSec": 28.473,
+          "endSec": 28.792
+        },
+        {
+          "text": "called",
+          "startSec": 28.792,
+          "endSec": 29.153
+        },
+        {
+          "text": "tokens.",
+          "startSec": 29.153,
+          "endSec": 29.599
+        },
+        {
+          "text": "Let's",
+          "startSec": 30.278,
+          "endSec": 30.83
+        },
+        {
+          "text": "split",
+          "startSec": 30.83,
+          "endSec": 31.042
+        },
+        {
+          "text": "sunlight",
+          "startSec": 31.042,
+          "endSec": 31.488
+        },
+        {
+          "text": "in",
+          "startSec": 31.488,
+          "endSec": 31.764
+        },
+        {
+          "text": "two.",
+          "startSec": 31.764,
+          "endSec": 31.998
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "chance",
+      "clipStartSec": 32.66,
+      "clipEndSec": 37.544,
+      "text": "Suppose the model gave the first piece,\nsun, a fifty-fifty chance.",
+      "startSec": 32.66,
+      "endSec": 37.137,
+      "words": [
+        {
+          "text": "Suppose",
+          "startSec": 32.66,
+          "endSec": 33.125
+        },
+        {
+          "text": "the",
+          "startSec": 33.125,
+          "endSec": 33.303
+        },
+        {
+          "text": "model",
+          "startSec": 33.303,
+          "endSec": 33.524
+        },
+        {
+          "text": "gave",
+          "startSec": 33.524,
+          "endSec": 33.813
+        },
+        {
+          "text": "the",
+          "startSec": 33.813,
+          "endSec": 34.012
+        },
+        {
+          "text": "first",
+          "startSec": 34.012,
+          "endSec": 34.322
+        },
+        {
+          "text": "piece,",
+          "startSec": 34.322,
+          "endSec": 34.721
+        },
+        {
+          "text": "sun,",
+          "startSec": 35.032,
+          "endSec": 35.564
+        },
+        {
+          "text": "a",
+          "startSec": 35.94,
+          "endSec": 36.118
+        },
+        {
+          "text": "fifty-fifty",
+          "startSec": 36.118,
+          "endSec": 36.76
+        },
+        {
+          "text": "chance.",
+          "startSec": 36.76,
+          "endSec": 37.137
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "bit",
+      "clipStartSec": 38.024,
+      "clipEndSec": 39.93,
+      "text": "We call that one bit of surprise.",
+      "startSec": 38.024,
+      "endSec": 39.5,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 38.024,
+          "endSec": 38.152
+        },
+        {
+          "text": "call",
+          "startSec": 38.152,
+          "endSec": 38.409
+        },
+        {
+          "text": "that",
+          "startSec": 38.409,
+          "endSec": 38.602
+        },
+        {
+          "text": "one",
+          "startSec": 38.602,
+          "endSec": 38.88
+        },
+        {
+          "text": "bit",
+          "startSec": 38.88,
+          "endSec": 39.072
+        },
+        {
+          "text": "of",
+          "startSec": 39.072,
+          "endSec": 39.222
+        },
+        {
+          "text": "surprise.",
+          "startSec": 39.222,
+          "endSec": 39.5
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "next",
+      "clipStartSec": 40.6,
+      "clipEndSec": 45.656,
+      "text": "After sun, what comes next?\nRise? Set? Light?",
+      "startSec": 40.6,
+      "endSec": 45.323,
+      "words": [
+        {
+          "text": "After",
+          "startSec": 40.6,
+          "endSec": 40.933
+        },
+        {
+          "text": "sun,",
+          "startSec": 40.933,
+          "endSec": 41.265
+        },
+        {
+          "text": "what",
+          "startSec": 41.509,
+          "endSec": 41.819
+        },
+        {
+          "text": "comes",
+          "startSec": 41.819,
+          "endSec": 42.086
+        },
+        {
+          "text": "next?",
+          "startSec": 42.086,
+          "endSec": 42.529
+        },
+        {
+          "text": "Rise?",
+          "startSec": 42.906,
+          "endSec": 43.571
+        },
+        {
+          "text": "Set?",
+          "startSec": 43.859,
+          "endSec": 44.347
+        },
+        {
+          "text": "Light?",
+          "startSec": 45.057,
+          "endSec": 45.323
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "eight",
+      "clipStartSec": 46.186,
+      "clipEndSec": 48.698,
+      "text": "Say it gave light one chance in eight.",
+      "startSec": 46.186,
+      "endSec": 48.432,
+      "words": [
+        {
+          "text": "Say",
+          "startSec": 46.186,
+          "endSec": 46.535
+        },
+        {
+          "text": "it",
+          "startSec": 46.535,
+          "endSec": 46.753
+        },
+        {
+          "text": "gave",
+          "startSec": 46.753,
+          "endSec": 47.015
+        },
+        {
+          "text": "light",
+          "startSec": 47.015,
+          "endSec": 47.298
+        },
+        {
+          "text": "one",
+          "startSec": 47.298,
+          "endSec": 47.604
+        },
+        {
+          "text": "chance",
+          "startSec": 47.604,
+          "endSec": 48.04
+        },
+        {
+          "text": "in",
+          "startSec": 48.04,
+          "endSec": 48.192
+        },
+        {
+          "text": "eight.",
+          "startSec": 48.192,
+          "endSec": 48.432
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "half",
+      "clipStartSec": 49.548,
+      "clipEndSec": 54.856,
+      "text": "Start at certainty.\nEach time we halve the probability,\nwe add one bit of surprise.",
+      "startSec": 49.548,
+      "endSec": 54.432,
+      "words": [
+        {
+          "text": "Start",
+          "startSec": 49.548,
+          "endSec": 49.803
+        },
+        {
+          "text": "at",
+          "startSec": 49.803,
+          "endSec": 50.015
+        },
+        {
+          "text": "certainty.",
+          "startSec": 50.015,
+          "endSec": 50.482
+        },
+        {
+          "text": "Each",
+          "startSec": 50.801,
+          "endSec": 51.247
+        },
+        {
+          "text": "time",
+          "startSec": 51.247,
+          "endSec": 51.459
+        },
+        {
+          "text": "we",
+          "startSec": 51.459,
+          "endSec": 51.65
+        },
+        {
+          "text": "halve",
+          "startSec": 51.65,
+          "endSec": 52.032
+        },
+        {
+          "text": "the",
+          "startSec": 52.032,
+          "endSec": 52.16
+        },
+        {
+          "text": "probability,",
+          "startSec": 52.16,
+          "endSec": 52.733
+        },
+        {
+          "text": "we",
+          "startSec": 53.051,
+          "endSec": 53.349
+        },
+        {
+          "text": "add",
+          "startSec": 53.349,
+          "endSec": 53.54
+        },
+        {
+          "text": "one",
+          "startSec": 53.54,
+          "endSec": 53.795
+        },
+        {
+          "text": "bit",
+          "startSec": 53.795,
+          "endSec": 53.964
+        },
+        {
+          "text": "of",
+          "startSec": 53.964,
+          "endSec": 54.113
+        },
+        {
+          "text": "surprise.",
+          "startSec": 54.113,
+          "endSec": 54.432
+        }
+      ]
+    },
+    {
+      "stationId": "surprise",
+      "id": "third",
+      "clipStartSec": 55.336,
+      "clipEndSec": 59.328,
+      "text": "A half. A quarter. An eighth.\nThat's three bits.",
+      "startSec": 55.336,
+      "endSec": 58.941,
+      "words": [
+        {
+          "text": "A",
+          "startSec": 55.336,
+          "endSec": 55.563
+        },
+        {
+          "text": "half.",
+          "startSec": 55.563,
+          "endSec": 55.903
+        },
+        {
+          "text": "A",
+          "startSec": 56.039,
+          "endSec": 56.152
+        },
+        {
+          "text": "quarter.",
+          "startSec": 56.152,
+          "endSec": 56.515
+        },
+        {
+          "text": "An",
+          "startSec": 56.923,
+          "endSec": 57.127
+        },
+        {
+          "text": "eighth.",
+          "startSec": 57.127,
+          "endSec": 57.558
+        },
+        {
+          "text": "That's",
+          "startSec": 57.853,
+          "endSec": 58.375
+        },
+        {
+          "text": "three",
+          "startSec": 58.375,
+          "endSec": 58.601
+        },
+        {
+          "text": "bits.",
+          "startSec": 58.601,
+          "endSec": 58.941
+        }
+      ]
+    },
+    {
+      "stationId": "average",
+      "id": "add",
+      "clipStartSec": 60.978,
+      "clipEndSec": 65.092,
+      "text": "One bit for sun, three for light.\nFour bits in all.",
+      "startSec": 60.978,
+      "endSec": 64.947,
+      "words": [
+        {
+          "text": "One",
+          "startSec": 60.978,
+          "endSec": 61.2
+        },
+        {
+          "text": "bit",
+          "startSec": 61.2,
+          "endSec": 61.421
+        },
+        {
+          "text": "for",
+          "startSec": 61.421,
+          "endSec": 61.621
+        },
+        {
+          "text": "sun,",
+          "startSec": 61.621,
+          "endSec": 61.931
+        },
+        {
+          "text": "three",
+          "startSec": 62.331,
+          "endSec": 62.708
+        },
+        {
+          "text": "for",
+          "startSec": 62.708,
+          "endSec": 62.996
+        },
+        {
+          "text": "light.",
+          "startSec": 62.996,
+          "endSec": 63.395
+        },
+        {
+          "text": "Four",
+          "startSec": 64.082,
+          "endSec": 64.26
+        },
+        {
+          "text": "bits",
+          "startSec": 64.26,
+          "endSec": 64.57
+        },
+        {
+          "text": "in",
+          "startSec": 64.57,
+          "endSec": 64.748
+        },
+        {
+          "text": "all.",
+          "startSec": 64.748,
+          "endSec": 64.947
+        }
+      ]
+    },
+    {
+      "stationId": "average",
+      "id": "divide",
+      "clipStartSec": 65.692,
+      "clipEndSec": 69.5,
+      "text": "Divide by the two predictions,\nand we get two bits per token.",
+      "startSec": 65.692,
+      "endSec": 69.256,
+      "words": [
+        {
+          "text": "Divide",
+          "startSec": 65.692,
+          "endSec": 66.121
+        },
+        {
+          "text": "by",
+          "startSec": 66.121,
+          "endSec": 66.272
+        },
+        {
+          "text": "the",
+          "startSec": 66.272,
+          "endSec": 66.422
+        },
+        {
+          "text": "two",
+          "startSec": 66.422,
+          "endSec": 66.594
+        },
+        {
+          "text": "predictions,",
+          "startSec": 66.594,
+          "endSec": 67.109
+        },
+        {
+          "text": "and",
+          "startSec": 67.109,
+          "endSec": 67.646
+        },
+        {
+          "text": "we",
+          "startSec": 67.646,
+          "endSec": 67.774
+        },
+        {
+          "text": "get",
+          "startSec": 67.774,
+          "endSec": 67.989
+        },
+        {
+          "text": "two",
+          "startSec": 67.989,
+          "endSec": 68.268
+        },
+        {
+          "text": "bits",
+          "startSec": 68.268,
+          "endSec": 68.612
+        },
+        {
+          "text": "per",
+          "startSec": 68.612,
+          "endSec": 68.869
+        },
+        {
+          "text": "token.",
+          "startSec": 68.869,
+          "endSec": 69.256
+        }
+      ]
+    },
+    {
+      "stationId": "average",
+      "id": "loss",
+      "clipStartSec": 70.0,
+      "clipEndSec": 74.408,
+      "text": "That average surprise is the loss.\nWe used a logarithm to count halvings.",
+      "startSec": 70.0,
+      "endSec": 74.285,
+      "words": [
+        {
+          "text": "That",
+          "startSec": 70.0,
+          "endSec": 70.179
+        },
+        {
+          "text": "average",
+          "startSec": 70.179,
+          "endSec": 70.583
+        },
+        {
+          "text": "surprise",
+          "startSec": 70.583,
+          "endSec": 71.01
+        },
+        {
+          "text": "is",
+          "startSec": 71.01,
+          "endSec": 71.413
+        },
+        {
+          "text": "the",
+          "startSec": 71.413,
+          "endSec": 71.548
+        },
+        {
+          "text": "loss.",
+          "startSec": 71.548,
+          "endSec": 71.907
+        },
+        {
+          "text": "We",
+          "startSec": 72.086,
+          "endSec": 72.221
+        },
+        {
+          "text": "used",
+          "startSec": 72.221,
+          "endSec": 72.445
+        },
+        {
+          "text": "a",
+          "startSec": 72.445,
+          "endSec": 72.558
+        },
+        {
+          "text": "logarithm",
+          "startSec": 72.558,
+          "endSec": 73.141
+        },
+        {
+          "text": "to",
+          "startSec": 73.141,
+          "endSec": 73.32
+        },
+        {
+          "text": "count",
+          "startSec": 73.32,
+          "endSec": 73.59
+        },
+        {
+          "text": "halvings.",
+          "startSec": 73.59,
+          "endSec": 74.285
+        }
+      ]
+    },
+    {
+      "stationId": "average",
+      "id": "power",
+      "clipStartSec": 74.918,
+      "clipEndSec": 81.175,
+      "text": "To get perplexity, we undo the log.\nWe're counting in bits,\nso we raise two to that power.",
+      "startSec": 74.918,
+      "endSec": 80.946,
+      "words": [
+        {
+          "text": "To",
+          "startSec": 74.918,
+          "endSec": 75.045
+        },
+        {
+          "text": "get",
+          "startSec": 75.045,
+          "endSec": 75.173
+        },
+        {
+          "text": "perplexity,",
+          "startSec": 75.173,
+          "endSec": 75.979
+        },
+        {
+          "text": "we",
+          "startSec": 76.234,
+          "endSec": 76.574
+        },
+        {
+          "text": "undo",
+          "startSec": 76.574,
+          "endSec": 76.956
+        },
+        {
+          "text": "the",
+          "startSec": 76.956,
+          "endSec": 77.147
+        },
+        {
+          "text": "log.",
+          "startSec": 77.147,
+          "endSec": 77.507
+        },
+        {
+          "text": "We're",
+          "startSec": 77.656,
+          "endSec": 77.974
+        },
+        {
+          "text": "counting",
+          "startSec": 77.974,
+          "endSec": 78.272
+        },
+        {
+          "text": "in",
+          "startSec": 78.272,
+          "endSec": 78.505
+        },
+        {
+          "text": "bits,",
+          "startSec": 78.505,
+          "endSec": 78.866
+        },
+        {
+          "text": "so",
+          "startSec": 79.078,
+          "endSec": 79.439
+        },
+        {
+          "text": "we",
+          "startSec": 79.439,
+          "endSec": 79.566
+        },
+        {
+          "text": "raise",
+          "startSec": 79.566,
+          "endSec": 79.906
+        },
+        {
+          "text": "two",
+          "startSec": 79.906,
+          "endSec": 80.203
+        },
+        {
+          "text": "to",
+          "startSec": 80.203,
+          "endSec": 80.436
+        },
+        {
+          "text": "that",
+          "startSec": 80.436,
+          "endSec": 80.606
+        },
+        {
+          "text": "power.",
+          "startSec": 80.606,
+          "endSec": 80.946
+        }
+      ]
+    },
+    {
+      "stationId": "average",
+      "id": "square",
+      "clipStartSec": 81.595,
+      "clipEndSec": 83.128,
+      "text": "Two squared is four.",
+      "startSec": 81.595,
+      "endSec": 82.912,
+      "words": [
+        {
+          "text": "Two",
+          "startSec": 81.595,
+          "endSec": 81.845
+        },
+        {
+          "text": "squared",
+          "startSec": 81.845,
+          "endSec": 82.095
+        },
+        {
+          "text": "is",
+          "startSec": 82.095,
+          "endSec": 82.504
+        },
+        {
+          "text": "four.",
+          "startSec": 82.504,
+          "endSec": 82.912
+        }
+      ]
+    },
+    {
+      "stationId": "average",
+      "id": "meaning",
+      "clipStartSec": 84.238,
+      "clipEndSec": 88.957,
+      "text": "We'd get the same score\nif the model faced four equally likely\nchoices at every step.",
+      "startSec": 84.238,
+      "endSec": 88.827,
+      "words": [
+        {
+          "text": "We'd",
+          "startSec": 84.238,
+          "endSec": 84.41
+        },
+        {
+          "text": "get",
+          "startSec": 84.41,
+          "endSec": 84.538
+        },
+        {
+          "text": "the",
+          "startSec": 84.538,
+          "endSec": 84.688
+        },
+        {
+          "text": "same",
+          "startSec": 84.688,
+          "endSec": 84.946
+        },
+        {
+          "text": "score",
+          "startSec": 84.946,
+          "endSec": 85.374
+        },
+        {
+          "text": "if",
+          "startSec": 85.374,
+          "endSec": 85.632
+        },
+        {
+          "text": "the",
+          "startSec": 85.632,
+          "endSec": 85.76
+        },
+        {
+          "text": "model",
+          "startSec": 85.76,
+          "endSec": 85.975
+        },
+        {
+          "text": "faced",
+          "startSec": 85.975,
+          "endSec": 86.361
+        },
+        {
+          "text": "four",
+          "startSec": 86.361,
+          "endSec": 86.747
+        },
+        {
+          "text": "equally",
+          "startSec": 86.747,
+          "endSec": 87.176
+        },
+        {
+          "text": "likely",
+          "startSec": 87.176,
+          "endSec": 87.476
+        },
+        {
+          "text": "choices",
+          "startSec": 87.476,
+          "endSec": 87.948
+        },
+        {
+          "text": "at",
+          "startSec": 87.948,
+          "endSec": 88.269
+        },
+        {
+          "text": "every",
+          "startSec": 88.269,
+          "endSec": 88.569
+        },
+        {
+          "text": "step.",
+          "startSec": 88.569,
+          "endSec": 88.827
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "second",
+      "clipStartSec": 90.607,
+      "clipEndSec": 95.764,
+      "text": "Give a second model the same sentence.\nThis one reads sunlight as a single token.",
+      "startSec": 90.607,
+      "endSec": 95.532,
+      "words": [
+        {
+          "text": "Give",
+          "startSec": 90.607,
+          "endSec": 90.777
+        },
+        {
+          "text": "a",
+          "startSec": 90.777,
+          "endSec": 90.925
+        },
+        {
+          "text": "second",
+          "startSec": 90.925,
+          "endSec": 91.201
+        },
+        {
+          "text": "model",
+          "startSec": 91.201,
+          "endSec": 91.52
+        },
+        {
+          "text": "the",
+          "startSec": 91.52,
+          "endSec": 91.753
+        },
+        {
+          "text": "same",
+          "startSec": 91.753,
+          "endSec": 91.987
+        },
+        {
+          "text": "sentence.",
+          "startSec": 91.987,
+          "endSec": 92.433
+        },
+        {
+          "text": "This",
+          "startSec": 92.793,
+          "endSec": 93.239
+        },
+        {
+          "text": "one",
+          "startSec": 93.239,
+          "endSec": 93.409
+        },
+        {
+          "text": "reads",
+          "startSec": 93.409,
+          "endSec": 93.706
+        },
+        {
+          "text": "sunlight",
+          "startSec": 93.706,
+          "endSec": 94.131
+        },
+        {
+          "text": "as",
+          "startSec": 94.131,
+          "endSec": 94.683
+        },
+        {
+          "text": "a",
+          "startSec": 94.683,
+          "endSec": 94.789
+        },
+        {
+          "text": "single",
+          "startSec": 94.789,
+          "endSec": 95.128
+        },
+        {
+          "text": "token.",
+          "startSec": 95.128,
+          "endSec": 95.532
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "one",
+      "clipStartSec": 96.234,
+      "clipEndSec": 98.786,
+      "text": "It gives that token\none chance in sixteen.",
+      "startSec": 96.234,
+      "endSec": 98.456,
+      "words": [
+        {
+          "text": "It",
+          "startSec": 96.234,
+          "endSec": 96.403
+        },
+        {
+          "text": "gives",
+          "startSec": 96.403,
+          "endSec": 96.636
+        },
+        {
+          "text": "that",
+          "startSec": 96.636,
+          "endSec": 96.848
+        },
+        {
+          "text": "token",
+          "startSec": 96.848,
+          "endSec": 97.186
+        },
+        {
+          "text": "one",
+          "startSec": 97.186,
+          "endSec": 97.461
+        },
+        {
+          "text": "chance",
+          "startSec": 97.461,
+          "endSec": 97.863
+        },
+        {
+          "text": "in",
+          "startSec": 97.863,
+          "endSec": 98.096
+        },
+        {
+          "text": "sixteen.",
+          "startSec": 98.096,
+          "endSec": 98.456
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "product",
+      "clipStartSec": 99.326,
+      "clipEndSec": 104.242,
+      "text": "That's exactly what the first model\ngave the pair.\nA half times an eighth.",
+      "startSec": 99.326,
+      "endSec": 104.068,
+      "words": [
+        {
+          "text": "That's",
+          "startSec": 99.326,
+          "endSec": 99.589
+        },
+        {
+          "text": "exactly",
+          "startSec": 99.589,
+          "endSec": 100.051
+        },
+        {
+          "text": "what",
+          "startSec": 100.051,
+          "endSec": 100.336
+        },
+        {
+          "text": "the",
+          "startSec": 100.336,
+          "endSec": 100.468
+        },
+        {
+          "text": "first",
+          "startSec": 100.468,
+          "endSec": 100.797
+        },
+        {
+          "text": "model",
+          "startSec": 100.797,
+          "endSec": 101.148
+        },
+        {
+          "text": "gave",
+          "startSec": 101.148,
+          "endSec": 101.434
+        },
+        {
+          "text": "the",
+          "startSec": 101.434,
+          "endSec": 101.631
+        },
+        {
+          "text": "pair.",
+          "startSec": 101.631,
+          "endSec": 101.939
+        },
+        {
+          "text": "A",
+          "startSec": 102.312,
+          "endSec": 102.839
+        },
+        {
+          "text": "half",
+          "startSec": 102.839,
+          "endSec": 103.212
+        },
+        {
+          "text": "times",
+          "startSec": 103.212,
+          "endSec": 103.629
+        },
+        {
+          "text": "an",
+          "startSec": 103.629,
+          "endSec": 103.849
+        },
+        {
+          "text": "eighth.",
+          "startSec": 103.849,
+          "endSec": 104.068
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "still",
+      "clipStartSec": 104.972,
+      "clipEndSec": 108.933,
+      "text": "Same four bits of surprise.\nBut this time we divide by one.",
+      "startSec": 104.972,
+      "endSec": 108.764,
+      "words": [
+        {
+          "text": "Same",
+          "startSec": 104.972,
+          "endSec": 105.336
+        },
+        {
+          "text": "four",
+          "startSec": 105.336,
+          "endSec": 105.615
+        },
+        {
+          "text": "bits",
+          "startSec": 105.615,
+          "endSec": 105.829
+        },
+        {
+          "text": "of",
+          "startSec": 105.829,
+          "endSec": 105.979
+        },
+        {
+          "text": "surprise.",
+          "startSec": 105.979,
+          "endSec": 106.429
+        },
+        {
+          "text": "But",
+          "startSec": 106.879,
+          "endSec": 107.286
+        },
+        {
+          "text": "this",
+          "startSec": 107.286,
+          "endSec": 107.479
+        },
+        {
+          "text": "time",
+          "startSec": 107.479,
+          "endSec": 107.714
+        },
+        {
+          "text": "we",
+          "startSec": 107.714,
+          "endSec": 107.886
+        },
+        {
+          "text": "divide",
+          "startSec": 107.886,
+          "endSec": 108.25
+        },
+        {
+          "text": "by",
+          "startSec": 108.25,
+          "endSec": 108.464
+        },
+        {
+          "text": "one.",
+          "startSec": 108.464,
+          "endSec": 108.764
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "sixteen",
+      "clipStartSec": 109.433,
+      "clipEndSec": 113.194,
+      "text": "Four bits per token.\nA perplexity of sixteen.",
+      "startSec": 109.433,
+      "endSec": 112.777,
+      "words": [
+        {
+          "text": "Four",
+          "startSec": 109.433,
+          "endSec": 109.721
+        },
+        {
+          "text": "bits",
+          "startSec": 109.721,
+          "endSec": 110.009
+        },
+        {
+          "text": "per",
+          "startSec": 110.009,
+          "endSec": 110.252
+        },
+        {
+          "text": "token.",
+          "startSec": 110.252,
+          "endSec": 110.717
+        },
+        {
+          "text": "A",
+          "startSec": 111.16,
+          "endSec": 111.537
+        },
+        {
+          "text": "perplexity",
+          "startSec": 111.537,
+          "endSec": 112.223
+        },
+        {
+          "text": "of",
+          "startSec": 112.223,
+          "endSec": 112.445
+        },
+        {
+          "text": "sixteen.",
+          "startSec": 112.445,
+          "endSec": 112.777
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "double",
+      "clipStartSec": 113.714,
+      "clipEndSec": 120.814,
+      "text": "Each extra bit per token\ndoubles perplexity.\nFour becomes eight.\nEight becomes sixteen.",
+      "startSec": 113.714,
+      "endSec": 120.491,
+      "words": [
+        {
+          "text": "Each",
+          "startSec": 113.714,
+          "endSec": 113.948
+        },
+        {
+          "text": "extra",
+          "startSec": 113.948,
+          "endSec": 114.309
+        },
+        {
+          "text": "bit",
+          "startSec": 114.309,
+          "endSec": 114.564
+        },
+        {
+          "text": "per",
+          "startSec": 114.564,
+          "endSec": 114.84
+        },
+        {
+          "text": "token",
+          "startSec": 114.84,
+          "endSec": 115.222
+        },
+        {
+          "text": "doubles",
+          "startSec": 115.222,
+          "endSec": 115.69
+        },
+        {
+          "text": "perplexity.",
+          "startSec": 115.69,
+          "endSec": 116.54
+        },
+        {
+          "text": "Four",
+          "startSec": 116.858,
+          "endSec": 117.559
+        },
+        {
+          "text": "becomes",
+          "startSec": 117.559,
+          "endSec": 117.942
+        },
+        {
+          "text": "eight.",
+          "startSec": 117.942,
+          "endSec": 118.611
+        },
+        {
+          "text": "Eight",
+          "startSec": 118.611,
+          "endSec": 119.28
+        },
+        {
+          "text": "becomes",
+          "startSec": 119.28,
+          "endSec": 119.832
+        },
+        {
+          "text": "sixteen.",
+          "startSec": 119.832,
+          "endSec": 120.491
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "puzzle",
+      "clipStartSec": 121.644,
+      "clipEndSec": 126.733,
+      "text": "Did either model predict sunlight better?\nNo. We changed the size of a token.",
+      "startSec": 121.644,
+      "endSec": 126.528,
+      "words": [
+        {
+          "text": "Did",
+          "startSec": 121.644,
+          "endSec": 121.814
+        },
+        {
+          "text": "either",
+          "startSec": 121.814,
+          "endSec": 122.132
+        },
+        {
+          "text": "model",
+          "startSec": 122.132,
+          "endSec": 122.387
+        },
+        {
+          "text": "predict",
+          "startSec": 122.387,
+          "endSec": 122.706
+        },
+        {
+          "text": "sunlight",
+          "startSec": 122.706,
+          "endSec": 123.088
+        },
+        {
+          "text": "better?",
+          "startSec": 123.088,
+          "endSec": 123.513
+        },
+        {
+          "text": "No.",
+          "startSec": 123.916,
+          "endSec": 124.468
+        },
+        {
+          "text": "We",
+          "startSec": 124.744,
+          "endSec": 125.232
+        },
+        {
+          "text": "changed",
+          "startSec": 125.232,
+          "endSec": 125.551
+        },
+        {
+          "text": "the",
+          "startSec": 125.551,
+          "endSec": 125.721
+        },
+        {
+          "text": "size",
+          "startSec": 125.721,
+          "endSec": 125.976
+        },
+        {
+          "text": "of",
+          "startSec": 125.976,
+          "endSec": 126.124
+        },
+        {
+          "text": "a",
+          "startSec": 126.124,
+          "endSec": 126.23
+        },
+        {
+          "text": "token.",
+          "startSec": 126.23,
+          "endSec": 126.528
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "byte",
+      "clipStartSec": 127.293,
+      "clipEndSec": 130.596,
+      "text": "Try counting bytes.\nThese eight letters take eight bytes.",
+      "startSec": 127.293,
+      "endSec": 130.241,
+      "words": [
+        {
+          "text": "Try",
+          "startSec": 127.293,
+          "endSec": 127.59
+        },
+        {
+          "text": "counting",
+          "startSec": 127.59,
+          "endSec": 127.972
+        },
+        {
+          "text": "bytes.",
+          "startSec": 127.972,
+          "endSec": 128.417
+        },
+        {
+          "text": "These",
+          "startSec": 128.629,
+          "endSec": 128.756
+        },
+        {
+          "text": "eight",
+          "startSec": 128.756,
+          "endSec": 128.99
+        },
+        {
+          "text": "letters",
+          "startSec": 128.99,
+          "endSec": 129.35
+        },
+        {
+          "text": "take",
+          "startSec": 129.35,
+          "endSec": 129.647
+        },
+        {
+          "text": "eight",
+          "startSec": 129.647,
+          "endSec": 129.902
+        },
+        {
+          "text": "bytes.",
+          "startSec": 129.902,
+          "endSec": 130.241
+        }
+      ]
+    },
+    {
+      "stationId": "whole",
+      "id": "tie",
+      "clipStartSec": 131.056,
+      "clipEndSec": 135.509,
+      "text": "Four bits divided by eight bytes.\nBoth score half a bit per byte.",
+      "startSec": 131.056,
+      "endSec": 135.335,
+      "words": [
+        {
+          "text": "Four",
+          "startSec": 131.056,
+          "endSec": 131.341
+        },
+        {
+          "text": "bits",
+          "startSec": 131.341,
+          "endSec": 131.605
+        },
+        {
+          "text": "divided",
+          "startSec": 131.605,
+          "endSec": 132.022
+        },
+        {
+          "text": "by",
+          "startSec": 132.022,
+          "endSec": 132.307
+        },
+        {
+          "text": "eight",
+          "startSec": 132.307,
+          "endSec": 132.614
+        },
+        {
+          "text": "bytes.",
+          "startSec": 132.614,
+          "endSec": 133.097
+        },
+        {
+          "text": "Both",
+          "startSec": 133.316,
+          "endSec": 133.821
+        },
+        {
+          "text": "score",
+          "startSec": 133.821,
+          "endSec": 134.172
+        },
+        {
+          "text": "half",
+          "startSec": 134.172,
+          "endSec": 134.523
+        },
+        {
+          "text": "a",
+          "startSec": 134.523,
+          "endSec": 134.699
+        },
+        {
+          "text": "bit",
+          "startSec": 134.699,
+          "endSec": 134.83
+        },
+        {
+          "text": "per",
+          "startSec": 134.83,
+          "endSec": 135.094
+        },
+        {
+          "text": "byte.",
+          "startSec": 135.094,
+          "endSec": 135.335
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "return",
+      "clipStartSec": 136.909,
+      "clipEndSec": 139.994,
+      "text": "Back to the charts.\nNotice both numbers are below one.",
+      "startSec": 136.909,
+      "endSec": 139.772,
+      "words": [
+        {
+          "text": "Back",
+          "startSec": 136.909,
+          "endSec": 137.1
+        },
+        {
+          "text": "to",
+          "startSec": 137.1,
+          "endSec": 137.248
+        },
+        {
+          "text": "the",
+          "startSec": 137.248,
+          "endSec": 137.376
+        },
+        {
+          "text": "charts.",
+          "startSec": 137.376,
+          "endSec": 137.757
+        },
+        {
+          "text": "Notice",
+          "startSec": 138.012,
+          "endSec": 138.287
+        },
+        {
+          "text": "both",
+          "startSec": 138.287,
+          "endSec": 138.563
+        },
+        {
+          "text": "numbers",
+          "startSec": 138.563,
+          "endSec": 138.945
+        },
+        {
+          "text": "are",
+          "startSec": 138.945,
+          "endSec": 139.136
+        },
+        {
+          "text": "below",
+          "startSec": 139.136,
+          "endSec": 139.39
+        },
+        {
+          "text": "one.",
+          "startSec": 139.39,
+          "endSec": 139.772
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "floor",
+      "clipStartSec": 140.494,
+      "clipEndSec": 142.971,
+      "text": "Perplexity itself can never go that low.",
+      "startSec": 140.494,
+      "endSec": 142.768,
+      "words": [
+        {
+          "text": "Perplexity",
+          "startSec": 140.494,
+          "endSec": 141.165
+        },
+        {
+          "text": "itself",
+          "startSec": 141.165,
+          "endSec": 141.534
+        },
+        {
+          "text": "can",
+          "startSec": 141.534,
+          "endSec": 141.837
+        },
+        {
+          "text": "never",
+          "startSec": 141.837,
+          "endSec": 142.075
+        },
+        {
+          "text": "go",
+          "startSec": 142.075,
+          "endSec": 142.292
+        },
+        {
+          "text": "that",
+          "startSec": 142.292,
+          "endSec": 142.53
+        },
+        {
+          "text": "low.",
+          "startSec": 142.53,
+          "endSec": 142.768
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "log",
+      "clipStartSec": 143.501,
+      "clipEndSec": 149.032,
+      "text": "OpenAI calls this log perplexity.\nAnthropic calls it pretraining loss.",
+      "startSec": 143.501,
+      "endSec": 148.791,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 143.501,
+          "endSec": 144.117
+        },
+        {
+          "text": "calls",
+          "startSec": 144.117,
+          "endSec": 144.563
+        },
+        {
+          "text": "this",
+          "startSec": 144.563,
+          "endSec": 144.776
+        },
+        {
+          "text": "log",
+          "startSec": 144.776,
+          "endSec": 145.137
+        },
+        {
+          "text": "perplexity.",
+          "startSec": 145.137,
+          "endSec": 146.029
+        },
+        {
+          "text": "Anthropic",
+          "startSec": 146.518,
+          "endSec": 147.007
+        },
+        {
+          "text": "calls",
+          "startSec": 147.007,
+          "endSec": 147.495
+        },
+        {
+          "text": "it",
+          "startSec": 147.495,
+          "endSec": 147.665
+        },
+        {
+          "text": "pretraining",
+          "startSec": 147.665,
+          "endSec": 148.43
+        },
+        {
+          "text": "loss.",
+          "startSec": 148.43,
+          "endSec": 148.791
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "base",
+      "clipStartSec": 149.612,
+      "clipEndSec": 154.621,
+      "text": "Both labs measured base models,\nbefore the training that turns them\ninto assistants.",
+      "startSec": 149.612,
+      "endSec": 154.198,
+      "words": [
+        {
+          "text": "Both",
+          "startSec": 149.612,
+          "endSec": 149.888
+        },
+        {
+          "text": "labs",
+          "startSec": 149.888,
+          "endSec": 150.313
+        },
+        {
+          "text": "measured",
+          "startSec": 150.313,
+          "endSec": 150.737
+        },
+        {
+          "text": "base",
+          "startSec": 150.737,
+          "endSec": 151.056
+        },
+        {
+          "text": "models,",
+          "startSec": 151.056,
+          "endSec": 151.502
+        },
+        {
+          "text": "before",
+          "startSec": 151.502,
+          "endSec": 152.351
+        },
+        {
+          "text": "the",
+          "startSec": 152.351,
+          "endSec": 152.563
+        },
+        {
+          "text": "training",
+          "startSec": 152.563,
+          "endSec": 152.903
+        },
+        {
+          "text": "that",
+          "startSec": 152.903,
+          "endSec": 153.115
+        },
+        {
+          "text": "turns",
+          "startSec": 153.115,
+          "endSec": 153.413
+        },
+        {
+          "text": "them",
+          "startSec": 153.413,
+          "endSec": 153.583
+        },
+        {
+          "text": "into",
+          "startSec": 153.583,
+          "endSec": 153.795
+        },
+        {
+          "text": "assistants.",
+          "startSec": 153.795,
+          "endSec": 154.198
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "code",
+      "clipStartSec": 155.191,
+      "clipEndSec": 160.217,
+      "text": "Each lab tested on its own code.\nAnthropic says the units differ, too.",
+      "startSec": 155.191,
+      "endSec": 160.006,
+      "words": [
+        {
+          "text": "Each",
+          "startSec": 155.191,
+          "endSec": 155.467
+        },
+        {
+          "text": "lab",
+          "startSec": 155.467,
+          "endSec": 155.742
+        },
+        {
+          "text": "tested",
+          "startSec": 155.742,
+          "endSec": 156.124
+        },
+        {
+          "text": "on",
+          "startSec": 156.124,
+          "endSec": 156.358
+        },
+        {
+          "text": "its",
+          "startSec": 156.358,
+          "endSec": 156.527
+        },
+        {
+          "text": "own",
+          "startSec": 156.527,
+          "endSec": 156.782
+        },
+        {
+          "text": "code.",
+          "startSec": 156.782,
+          "endSec": 157.248
+        },
+        {
+          "text": "Anthropic",
+          "startSec": 157.673,
+          "endSec": 158.224
+        },
+        {
+          "text": "says",
+          "startSec": 158.224,
+          "endSec": 158.585
+        },
+        {
+          "text": "the",
+          "startSec": 158.585,
+          "endSec": 158.776
+        },
+        {
+          "text": "units",
+          "startSec": 158.776,
+          "endSec": 159.115
+        },
+        {
+          "text": "differ,",
+          "startSec": 159.115,
+          "endSec": 159.539
+        },
+        {
+          "text": "too.",
+          "startSec": 159.688,
+          "endSec": 160.006
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "cause",
+      "clipStartSec": 160.767,
+      "clipEndSec": 164.779,
+      "text": "We don't know how much of the gap,\nif any, comes from tokenisation.",
+      "startSec": 160.767,
+      "endSec": 164.31,
+      "words": [
+        {
+          "text": "We",
+          "startSec": 160.767,
+          "endSec": 160.916
+        },
+        {
+          "text": "don't",
+          "startSec": 160.916,
+          "endSec": 161.213
+        },
+        {
+          "text": "know",
+          "startSec": 161.213,
+          "endSec": 161.425
+        },
+        {
+          "text": "how",
+          "startSec": 161.425,
+          "endSec": 161.743
+        },
+        {
+          "text": "much",
+          "startSec": 161.743,
+          "endSec": 162.019
+        },
+        {
+          "text": "of",
+          "startSec": 162.019,
+          "endSec": 162.167
+        },
+        {
+          "text": "the",
+          "startSec": 162.167,
+          "endSec": 162.273
+        },
+        {
+          "text": "gap,",
+          "startSec": 162.273,
+          "endSec": 162.57
+        },
+        {
+          "text": "if",
+          "startSec": 162.613,
+          "endSec": 162.91
+        },
+        {
+          "text": "any,",
+          "startSec": 162.91,
+          "endSec": 163.143
+        },
+        {
+          "text": "comes",
+          "startSec": 163.292,
+          "endSec": 163.461
+        },
+        {
+          "text": "from",
+          "startSec": 163.461,
+          "endSec": 163.674
+        },
+        {
+          "text": "tokenisation.",
+          "startSec": 163.674,
+          "endSec": 164.31
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "scale",
+      "clipStartSec": 165.249,
+      "clipEndSec": 169.93,
+      "text": "Follow one lab at a time.\nIn both, the best loss falls over time.",
+      "startSec": 165.249,
+      "endSec": 169.685,
+      "words": [
+        {
+          "text": "Follow",
+          "startSec": 165.249,
+          "endSec": 165.589
+        },
+        {
+          "text": "one",
+          "startSec": 165.589,
+          "endSec": 165.886
+        },
+        {
+          "text": "lab",
+          "startSec": 165.886,
+          "endSec": 166.119
+        },
+        {
+          "text": "at",
+          "startSec": 166.119,
+          "endSec": 166.332
+        },
+        {
+          "text": "a",
+          "startSec": 166.332,
+          "endSec": 166.395
+        },
+        {
+          "text": "time.",
+          "startSec": 166.395,
+          "endSec": 166.714
+        },
+        {
+          "text": "In",
+          "startSec": 167.244,
+          "endSec": 167.414
+        },
+        {
+          "text": "both,",
+          "startSec": 167.414,
+          "endSec": 167.732
+        },
+        {
+          "text": "the",
+          "startSec": 167.732,
+          "endSec": 167.966
+        },
+        {
+          "text": "best",
+          "startSec": 167.966,
+          "endSec": 168.242
+        },
+        {
+          "text": "loss",
+          "startSec": 168.242,
+          "endSec": 168.603
+        },
+        {
+          "text": "falls",
+          "startSec": 168.603,
+          "endSec": 169.133
+        },
+        {
+          "text": "over",
+          "startSec": 169.133,
+          "endSec": 169.431
+        },
+        {
+          "text": "time.",
+          "startSec": 169.431,
+          "endSec": 169.685
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "flat",
+      "clipStartSec": 171.04,
+      "clipEndSec": 177.295,
+      "text": "See that flat stretch on OpenAI\u2019s chart?\nIt takes about a year for a release\nto beat GPT-4.5.",
+      "startSec": 171.04,
+      "endSec": 177.171,
+      "words": [
+        {
+          "text": "See",
+          "startSec": 171.04,
+          "endSec": 171.276
+        },
+        {
+          "text": "that",
+          "startSec": 171.276,
+          "endSec": 171.49
+        },
+        {
+          "text": "flat",
+          "startSec": 171.49,
+          "endSec": 171.812
+        },
+        {
+          "text": "stretch",
+          "startSec": 171.812,
+          "endSec": 172.176
+        },
+        {
+          "text": "on",
+          "startSec": 172.176,
+          "endSec": 172.455
+        },
+        {
+          "text": "OpenAI\u2019s",
+          "startSec": 172.455,
+          "endSec": 173.226
+        },
+        {
+          "text": "chart?",
+          "startSec": 173.226,
+          "endSec": 173.569
+        },
+        {
+          "text": "It",
+          "startSec": 173.762,
+          "endSec": 173.87
+        },
+        {
+          "text": "takes",
+          "startSec": 173.87,
+          "endSec": 174.127
+        },
+        {
+          "text": "about",
+          "startSec": 174.127,
+          "endSec": 174.363
+        },
+        {
+          "text": "a",
+          "startSec": 174.363,
+          "endSec": 174.513
+        },
+        {
+          "text": "year",
+          "startSec": 174.513,
+          "endSec": 174.748
+        },
+        {
+          "text": "for",
+          "startSec": 174.748,
+          "endSec": 174.963
+        },
+        {
+          "text": "a",
+          "startSec": 174.963,
+          "endSec": 175.07
+        },
+        {
+          "text": "release",
+          "startSec": 175.07,
+          "endSec": 175.37
+        },
+        {
+          "text": "to",
+          "startSec": 175.37,
+          "endSec": 175.542
+        },
+        {
+          "text": "beat",
+          "startSec": 175.542,
+          "endSec": 175.734
+        },
+        {
+          "text": "GPT-4.5.",
+          "startSec": 175.734,
+          "endSec": 177.171
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "stairs",
+      "clipStartSec": 177.865,
+      "clipEndSec": 180.267,
+      "text": "That\u2019s the first of five new lows\nin a row.",
+      "startSec": 177.865,
+      "endSec": 180.074,
+      "words": [
+        {
+          "text": "That\u2019s",
+          "startSec": 177.865,
+          "endSec": 178.125
+        },
+        {
+          "text": "the",
+          "startSec": 178.125,
+          "endSec": 178.255
+        },
+        {
+          "text": "first",
+          "startSec": 178.255,
+          "endSec": 178.58
+        },
+        {
+          "text": "of",
+          "startSec": 178.58,
+          "endSec": 178.753
+        },
+        {
+          "text": "five",
+          "startSec": 178.753,
+          "endSec": 179.013
+        },
+        {
+          "text": "new",
+          "startSec": 179.013,
+          "endSec": 179.294
+        },
+        {
+          "text": "lows",
+          "startSec": 179.294,
+          "endSec": 179.619
+        },
+        {
+          "text": "in",
+          "startSec": 179.619,
+          "endSec": 179.792
+        },
+        {
+          "text": "a",
+          "startSec": 179.792,
+          "endSec": 179.879
+        },
+        {
+          "text": "row.",
+          "startSec": 179.879,
+          "endSec": 180.074
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "common",
+      "clipStartSec": 181.407,
+      "clipEndSec": 186.386,
+      "text": "For a head-to-head test,\ngive both models the same unseen text\nand the same context.",
+      "startSec": 181.407,
+      "endSec": 185.994,
+      "words": [
+        {
+          "text": "For",
+          "startSec": 181.407,
+          "endSec": 181.577
+        },
+        {
+          "text": "a",
+          "startSec": 181.577,
+          "endSec": 181.704
+        },
+        {
+          "text": "head-to-head",
+          "startSec": 181.704,
+          "endSec": 182.108
+        },
+        {
+          "text": "test,",
+          "startSec": 182.108,
+          "endSec": 182.532
+        },
+        {
+          "text": "give",
+          "startSec": 182.702,
+          "endSec": 182.851
+        },
+        {
+          "text": "both",
+          "startSec": 182.851,
+          "endSec": 183.148
+        },
+        {
+          "text": "models",
+          "startSec": 183.148,
+          "endSec": 183.509
+        },
+        {
+          "text": "the",
+          "startSec": 183.509,
+          "endSec": 183.722
+        },
+        {
+          "text": "same",
+          "startSec": 183.722,
+          "endSec": 183.955
+        },
+        {
+          "text": "unseen",
+          "startSec": 183.955,
+          "endSec": 184.38
+        },
+        {
+          "text": "text",
+          "startSec": 184.38,
+          "endSec": 184.826
+        },
+        {
+          "text": "and",
+          "startSec": 184.826,
+          "endSec": 185.293
+        },
+        {
+          "text": "the",
+          "startSec": 185.293,
+          "endSec": 185.399
+        },
+        {
+          "text": "same",
+          "startSec": 185.399,
+          "endSec": 185.612
+        },
+        {
+          "text": "context.",
+          "startSec": 185.612,
+          "endSec": 185.994
+        }
+      ]
+    },
+    {
+      "stationId": "units",
+      "id": "rule",
+      "clipStartSec": 186.746,
+      "clipEndSec": 189.388,
+      "text": "Agree on a scoring rule,\nlike bits per byte.",
+      "startSec": 186.746,
+      "endSec": 189.144,
+      "words": [
+        {
+          "text": "Agree",
+          "startSec": 186.746,
+          "endSec": 187.001
+        },
+        {
+          "text": "on",
+          "startSec": 187.001,
+          "endSec": 187.234
+        },
+        {
+          "text": "a",
+          "startSec": 187.234,
+          "endSec": 187.34
+        },
+        {
+          "text": "scoring",
+          "startSec": 187.34,
+          "endSec": 187.722
+        },
+        {
+          "text": "rule,",
+          "startSec": 187.722,
+          "endSec": 188.062
+        },
+        {
+          "text": "like",
+          "startSec": 188.062,
+          "endSec": 188.359
+        },
+        {
+          "text": "bits",
+          "startSec": 188.359,
+          "endSec": 188.635
+        },
+        {
+          "text": "per",
+          "startSec": 188.635,
+          "endSec": 188.847
+        },
+        {
+          "text": "byte.",
+          "startSec": 188.847,
+          "endSec": 189.144
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "debate",
+      "clipStartSec": 190.598,
+      "clipEndSec": 192.385,
+      "text": "Why publish these numbers at all?",
+      "startSec": 190.598,
+      "endSec": 192.222,
+      "words": [
+        {
+          "text": "Why",
+          "startSec": 190.598,
+          "endSec": 190.833
+        },
+        {
+          "text": "publish",
+          "startSec": 190.833,
+          "endSec": 191.261
+        },
+        {
+          "text": "these",
+          "startSec": 191.261,
+          "endSec": 191.538
+        },
+        {
+          "text": "numbers",
+          "startSec": 191.538,
+          "endSec": 191.838
+        },
+        {
+          "text": "at",
+          "startSec": 191.838,
+          "endSec": 191.987
+        },
+        {
+          "text": "all?",
+          "startSec": 191.987,
+          "endSec": 192.222
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "proposal",
+      "clipStartSec": 193.005,
+      "clipEndSec": 197.504,
+      "text": "OpenAI wants to use loss as one signal\nfor when to slow down training.",
+      "startSec": 193.005,
+      "endSec": 197.188,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 193.005,
+          "endSec": 193.713
+        },
+        {
+          "text": "wants",
+          "startSec": 193.713,
+          "endSec": 194.099
+        },
+        {
+          "text": "to",
+          "startSec": 194.099,
+          "endSec": 194.249
+        },
+        {
+          "text": "use",
+          "startSec": 194.249,
+          "endSec": 194.485
+        },
+        {
+          "text": "loss",
+          "startSec": 194.485,
+          "endSec": 194.85
+        },
+        {
+          "text": "as",
+          "startSec": 194.85,
+          "endSec": 195.064
+        },
+        {
+          "text": "one",
+          "startSec": 195.064,
+          "endSec": 195.322
+        },
+        {
+          "text": "signal",
+          "startSec": 195.322,
+          "endSec": 195.751
+        },
+        {
+          "text": "for",
+          "startSec": 195.751,
+          "endSec": 196.008
+        },
+        {
+          "text": "when",
+          "startSec": 196.008,
+          "endSec": 196.18
+        },
+        {
+          "text": "to",
+          "startSec": 196.18,
+          "endSec": 196.351
+        },
+        {
+          "text": "slow",
+          "startSec": 196.351,
+          "endSec": 196.609
+        },
+        {
+          "text": "down",
+          "startSec": 196.609,
+          "endSec": 196.823
+        },
+        {
+          "text": "training.",
+          "startSec": 196.823,
+          "endSec": 197.188
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "response",
+      "clipStartSec": 197.974,
+      "clipEndSec": 201.951,
+      "text": "Anthropic points to a catch.\nLook at these three versions of Sonnet.",
+      "startSec": 197.974,
+      "endSec": 201.787,
+      "words": [
+        {
+          "text": "Anthropic",
+          "startSec": 197.974,
+          "endSec": 198.461
+        },
+        {
+          "text": "points",
+          "startSec": 198.461,
+          "endSec": 198.885
+        },
+        {
+          "text": "to",
+          "startSec": 198.885,
+          "endSec": 199.033
+        },
+        {
+          "text": "a",
+          "startSec": 199.033,
+          "endSec": 199.139
+        },
+        {
+          "text": "catch.",
+          "startSec": 199.139,
+          "endSec": 199.478
+        },
+        {
+          "text": "Look",
+          "startSec": 199.711,
+          "endSec": 200.156
+        },
+        {
+          "text": "at",
+          "startSec": 200.156,
+          "endSec": 200.283
+        },
+        {
+          "text": "these",
+          "startSec": 200.283,
+          "endSec": 200.495
+        },
+        {
+          "text": "three",
+          "startSec": 200.495,
+          "endSec": 200.728
+        },
+        {
+          "text": "versions",
+          "startSec": 200.728,
+          "endSec": 201.194
+        },
+        {
+          "text": "of",
+          "startSec": 201.194,
+          "endSec": 201.406
+        },
+        {
+          "text": "Sonnet.",
+          "startSec": 201.406,
+          "endSec": 201.787
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "same",
+      "clipStartSec": 202.411,
+      "clipEndSec": 205.106,
+      "text": "Their pretraining losses\nare almost identical.",
+      "startSec": 202.411,
+      "endSec": 204.658,
+      "words": [
+        {
+          "text": "Their",
+          "startSec": 202.411,
+          "endSec": 202.604
+        },
+        {
+          "text": "pretraining",
+          "startSec": 202.604,
+          "endSec": 203.181
+        },
+        {
+          "text": "losses",
+          "startSec": 203.181,
+          "endSec": 203.503
+        },
+        {
+          "text": "are",
+          "startSec": 203.503,
+          "endSec": 203.931
+        },
+        {
+          "text": "almost",
+          "startSec": 203.931,
+          "endSec": 204.273
+        },
+        {
+          "text": "identical.",
+          "startSec": 204.273,
+          "endSec": 204.658
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "spread",
+      "clipStartSec": 205.726,
+      "clipEndSec": 211.292,
+      "text": "But on Anthropic's index\nof performance across tasks,\nthey spread out by about ten points.",
+      "startSec": 205.726,
+      "endSec": 211.015,
+      "words": [
+        {
+          "text": "But",
+          "startSec": 205.726,
+          "endSec": 205.875
+        },
+        {
+          "text": "on",
+          "startSec": 205.875,
+          "endSec": 206.087
+        },
+        {
+          "text": "Anthropic's",
+          "startSec": 206.087,
+          "endSec": 206.788
+        },
+        {
+          "text": "index",
+          "startSec": 206.788,
+          "endSec": 207.043
+        },
+        {
+          "text": "of",
+          "startSec": 207.043,
+          "endSec": 207.298
+        },
+        {
+          "text": "performance",
+          "startSec": 207.298,
+          "endSec": 207.786
+        },
+        {
+          "text": "across",
+          "startSec": 207.786,
+          "endSec": 208.126
+        },
+        {
+          "text": "tasks,",
+          "startSec": 208.126,
+          "endSec": 208.785
+        },
+        {
+          "text": "they",
+          "startSec": 209.018,
+          "endSec": 209.294
+        },
+        {
+          "text": "spread",
+          "startSec": 209.294,
+          "endSec": 209.634
+        },
+        {
+          "text": "out",
+          "startSec": 209.634,
+          "endSec": 209.804
+        },
+        {
+          "text": "by",
+          "startSec": 209.804,
+          "endSec": 210.017
+        },
+        {
+          "text": "about",
+          "startSec": 210.017,
+          "endSec": 210.293
+        },
+        {
+          "text": "ten",
+          "startSec": 210.293,
+          "endSec": 210.59
+        },
+        {
+          "text": "points.",
+          "startSec": 210.59,
+          "endSec": 211.015
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "later-training",
+      "clipStartSec": 212.252,
+      "clipEndSec": 215.673,
+      "text": "Training after that first stage\ncan change what a model can do.",
+      "startSec": 212.252,
+      "endSec": 215.456,
+      "words": [
+        {
+          "text": "Training",
+          "startSec": 212.252,
+          "endSec": 212.676
+        },
+        {
+          "text": "after",
+          "startSec": 212.676,
+          "endSec": 212.995
+        },
+        {
+          "text": "that",
+          "startSec": 212.995,
+          "endSec": 213.186
+        },
+        {
+          "text": "first",
+          "startSec": 213.186,
+          "endSec": 213.462
+        },
+        {
+          "text": "stage",
+          "startSec": 213.462,
+          "endSec": 213.822
+        },
+        {
+          "text": "can",
+          "startSec": 213.822,
+          "endSec": 214.098
+        },
+        {
+          "text": "change",
+          "startSec": 214.098,
+          "endSec": 214.438
+        },
+        {
+          "text": "what",
+          "startSec": 214.438,
+          "endSec": 214.65
+        },
+        {
+          "text": "a",
+          "startSec": 214.65,
+          "endSec": 214.799
+        },
+        {
+          "text": "model",
+          "startSec": 214.799,
+          "endSec": 214.99
+        },
+        {
+          "text": "can",
+          "startSec": 214.99,
+          "endSec": 215.202
+        },
+        {
+          "text": "do.",
+          "startSec": 215.202,
+          "endSec": 215.456
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "ask",
+      "clipStartSec": 216.303,
+      "clipEndSec": 223.088,
+      "text": "So when you see a perplexity chart,\nask what text the model predicted,\nand what counted as one piece.",
+      "startSec": 216.303,
+      "endSec": 222.869,
+      "words": [
+        {
+          "text": "So",
+          "startSec": 216.303,
+          "endSec": 216.475
+        },
+        {
+          "text": "when",
+          "startSec": 216.475,
+          "endSec": 216.646
+        },
+        {
+          "text": "you",
+          "startSec": 216.646,
+          "endSec": 216.775
+        },
+        {
+          "text": "see",
+          "startSec": 216.775,
+          "endSec": 216.947
+        },
+        {
+          "text": "a",
+          "startSec": 216.947,
+          "endSec": 217.075
+        },
+        {
+          "text": "perplexity",
+          "startSec": 217.075,
+          "endSec": 217.741
+        },
+        {
+          "text": "chart,",
+          "startSec": 217.741,
+          "endSec": 218.127
+        },
+        {
+          "text": "ask",
+          "startSec": 218.427,
+          "endSec": 219.05
+        },
+        {
+          "text": "what",
+          "startSec": 219.05,
+          "endSec": 219.307
+        },
+        {
+          "text": "text",
+          "startSec": 219.307,
+          "endSec": 219.779
+        },
+        {
+          "text": "the",
+          "startSec": 219.779,
+          "endSec": 220.208
+        },
+        {
+          "text": "model",
+          "startSec": 220.208,
+          "endSec": 220.466
+        },
+        {
+          "text": "predicted,",
+          "startSec": 220.466,
+          "endSec": 220.938
+        },
+        {
+          "text": "and",
+          "startSec": 220.938,
+          "endSec": 221.582
+        },
+        {
+          "text": "what",
+          "startSec": 221.582,
+          "endSec": 221.775
+        },
+        {
+          "text": "counted",
+          "startSec": 221.775,
+          "endSec": 222.139
+        },
+        {
+          "text": "as",
+          "startSec": 222.139,
+          "endSec": 222.333
+        },
+        {
+          "text": "one",
+          "startSec": 222.333,
+          "endSec": 222.547
+        },
+        {
+          "text": "piece.",
+          "startSec": 222.547,
+          "endSec": 222.869
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "tests",
+      "clipStartSec": 224.098,
+      "clipEndSec": 226.692,
+      "text": "Did it fix your bug?\nRun the tests.",
+      "startSec": 224.098,
+      "endSec": 226.377,
+      "words": [
+        {
+          "text": "Did",
+          "startSec": 224.098,
+          "endSec": 224.253
+        },
+        {
+          "text": "it",
+          "startSec": 224.253,
+          "endSec": 224.363
+        },
+        {
+          "text": "fix",
+          "startSec": 224.363,
+          "endSec": 224.629
+        },
+        {
+          "text": "your",
+          "startSec": 224.629,
+          "endSec": 224.784
+        },
+        {
+          "text": "bug?",
+          "startSec": 224.784,
+          "endSec": 225.071
+        },
+        {
+          "text": "Run",
+          "startSec": 225.359,
+          "endSec": 225.846
+        },
+        {
+          "text": "the",
+          "startSec": 225.846,
+          "endSec": 226.001
+        },
+        {
+          "text": "tests.",
+          "startSec": 226.001,
+          "endSec": 226.377
+        }
+      ]
+    }
+  ]
+}

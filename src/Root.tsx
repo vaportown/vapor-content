@@ -6,6 +6,7 @@ import { AtmosphereStudy } from "./engine/AtmosphereStudy";
 import { coverId, type CoverEpisode, films, narrated, previews } from "./episodes/catalog";
 import { covers } from "./episodes/Covers";
 import sun from "./episodes/sun-path/narration.generated.json";
+import perplexity from "./episodes/perplexity/narration.generated.json";
 import shtuka from "./episodes/absolute-shtuka/narration.generated.json";
 import {
   OCEAN_SIM_FPS,
@@ -34,6 +35,10 @@ import {
 // Only load the selected film's cues and score. Between a retake and its
 // rescore the other films and the studies must remain renderable.
 const performances = {
+  perplexity: {
+    cut: perplexity,
+    lazyComponent: () => import("./episodes/perplexity/Perplexity").then(m => ({ default: m.Perplexity })),
+  },
   "absolute-shtuka": {
     cut: shtuka,
     lazyComponent: () => import("./episodes/absolute-shtuka/AbsoluteShtukaSpatial")

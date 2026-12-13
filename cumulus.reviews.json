@@ -11,6 +11,12 @@
     "evidence": "Vapor 4a06517 LICENSE lines 3 to 5 give FSL-1.1-MIT. Rendered both social cards from vapor-content b78f44f. Inspected each PNG and the first, middle, and last frames of both six-second videos. All four footers matched. OCR confirmed the abbreviation across 360 frames after rechecking two ambiguous readings separately.",
     "fingerprint": "81d9be24d43298113767a10ab04c8d872ce90233cb4e4f4c7d7fc125af25771e"
   },
+  "perplexity.loss": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Pachocki 2026-11-22 SHA-256 2f9752069dce8d663e9729872b958f9227251f1692dac36db265a630c50da28c and Kaplan 2026-12-04 SHA-256 12656559b2a4034715f44c2a4e2455ade56acd792c6ea8c5ccae9fb0f0f31617, retrieved 2026-12-13. npm run perplexity -- --verify matched 14 OpenAI and 22 Anthropic loss labels and three Figure 2 AECI values. Kept 0.986 from OpenAI and the Sonnet scores from the chart labels. Figure 1 states that units and datasets differ. The five record steps use the released series and omit the internal points. Compared the timed lines, speech inputs, plotted dates, near-final 3.7 checkpoint, and separate scales against both articles.",
+    "fingerprint": "965d4362ed3844ee920a69fd508a092cdf7adfb85b0cbcc702dea61e81dcaed4"
+  },
   "shtuka.archive": {
     "assessment": "supported",
     "date": "2026-12-13",

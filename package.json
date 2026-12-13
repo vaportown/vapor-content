@@ -12,6 +12,7 @@
     "sfx": "node scripts/generate-sfx.mjs",
     "studio": "npm run sfx && remotion studio src/index.ts",
     "graphics": "node scripts/graphics.mjs",
+    "perplexity": "node scripts/perplexity.mjs",
     "render": "npm run sfx && node scripts/render-episode.mjs",
     "render:og": "node scripts/render-og.mjs",
     "narrate": "uv run --python 3.12 --with mlx-audio==0.6.10 --with mlx-whisper==0.4.3 --with soundfile --with scipy python scripts/narrate.py",

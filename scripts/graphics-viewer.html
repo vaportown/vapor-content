@@ -74,7 +74,7 @@ pre{font:inherit;font-size:.94em;white-space:pre-wrap;overflow-wrap:anywhere;use
 #sample label{display:flex;align-items:center;gap:7px;margin-top:12px;color:var(--quiet)}
 #alpha{accent-color:var(--ice);margin:0}
 #clip{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
-#strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:11px;margin:24px 0 32px}
+#strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:11px;margin:24px 0 32px}
 #strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 #strip button{display:flex;flex-direction:column;border-top:2px solid var(--rule);min-width:0;color:var(--quiet)}
 #strip button[aria-pressed=true]{border-color:var(--copper);color:var(--copper)}
@@ -272,6 +272,7 @@ function select(item, view = "", seek) {
   $("angles").hidden = item.id !== "armillary" || !assets.cpp;
   for (const b of $("angles").children) b.setAttribute("aria-pressed", b.dataset.angle === view);
   const { poster, clip, frame: sample } = assets[view || item.id];
+  $("play").textContent = "▶ Play";
   $("play").hidden = $("scrub").hidden = !clip;
   $("stage").replaceChildren();
   $("name").replaceChildren();

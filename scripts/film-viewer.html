@@ -207,7 +207,9 @@ for (let i = 0; i < energy.length; i++) {
 }
 pen.fillStyle = "#dfe9df70";
 for (const item of chapters) pen.fillRect(x(item.first / fps), 0, 2, height);
-function show(t) {
+@@CLOCK@@
+function show(time) {
+  const t = recordingTime(time);
   position = t;
   frame = Math.max(0, Math.min(totalFrames - 1, Math.floor(t * fps + 1e-6)));
   $("frame").textContent = "f" + String(frame).padStart(5,"0");

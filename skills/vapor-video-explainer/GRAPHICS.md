@@ -24,9 +24,12 @@ Search words match together. Use `--list` to see every hit. Each Vapor result ha
 | One possibility becomes many | `sea-fan` | The root as the tips open |
 | A word has a visible echo | `night-tide` | The horizon as the rings expand |
 | A pulse propagates through a body | `jelly` | The camera through one contraction |
+| A number is about to change meaning | `corona` | The type at the centre as the filaments move |
 | The last word has landed | `signature` | The final vector mark |
 
 Start with the silhouette at phone size. Add a second scale of motion only when it helps explain the first. In the armillary, changing reflections reveal the engraved divisions. In the jellyfish, the bell contracts before the threads respond. On the sea, a small patch of slopes glitters while the path of light holds its direction.
+
+In [the chart opening](../../src/episodes/perplexity/Charts.tsx), keep the corona at the same scale and position as the two labs exchange places. The reported number sits in the dark centre. The halo carries no magnitude. Use a different mark for measurement, such as the divided arc in [the word experiment](../../scripts/perplexity-lab.html). Label its unit and show what fills the arc.
 
 Use a large figure for a question, analogy, or moment of recognition. Measure with axes, captions, and a computed drawing. In [Primes](../../src/episodes/absolute-shtuka/Primes.tsx) the viewer follows four plus one on clocks of five and seven positions. Only then do the rings turn together. Each ring carries a prime count of major marks. The object illustrates a goal. Keep the question mark when the claim is open.
 

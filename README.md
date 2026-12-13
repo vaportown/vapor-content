@@ -9,6 +9,17 @@ node scripts/scene-frame.mjs 555 --forum --episode=sun-path
 
 The metadata check reads the tracked script, recording times, references, and score. It runs without dependencies, audio, or a GPU.
 
+## Try the perplexity lesson
+
+Split the word “sunlight” into tokens and watch the score change. The film, calculator, and charts use the same [measurements](src/episodes/perplexity/measurements.ts). Node 24 builds a single offline page with the typefaces and references included.
+
+```sh
+npm run perplexity
+npm run check-film -- --episode=perplexity --metadata-only
+```
+
+Open `out/Perplexity-16x9.lab.html`. Choose **Give B better odds** to see why the model with lower perplexity can spend more bits on the same word. Use the two chart sliders to inspect individual releases. Switch on the extra points to see the unreleased models. The steps follow the lowest loss among releases on each lab’s own test.
+
 ## Find a graphic
 
 Search the [Vapor studies](src/engine/studies/catalog.ts) by subject, material, or movement. The offline index also covers 653 [GLSL studies](https://github.com/gokayfem/glsl-studies), 347 showcases, 22 [Shader Skills guides](https://github.com/gokayfem/shader-skills/tree/main/skills/shader-art-coding), [Cloud Lab](https://github.com/lovisdotio/cloud-lab), and 630 styles and 15 films from [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles). Node 24 runs the search without installing dependencies.
@@ -21,7 +32,7 @@ npm run graphics -- --kind=film sea
 npm run --silent graphics -- --kind=vapor brass --json
 ```
 
-After `npm ci`, make an offline viewer with `npm run graphics -- --gallery`. Open `out/VaporGraphics.html` and inspect the nine posters. Add `--motion` to render `out/VaporStudies-16x9.mp4` and embed the clips in the viewer. Scrub a clip, copy the exact still command, or copy the React component. Only the Vapor studies render locally. The other collections open at their sources.
+After `npm ci`, make an offline viewer with `npm run graphics -- --gallery`. Open `out/VaporGraphics.html` and inspect the ten posters. Add `--motion` to render `out/VaporStudies-16x9.mp4` and embed the clips in the viewer. Scrub a clip, copy the exact still command, or copy the React component. Only the Vapor studies render locally. The other collections open at their sources.
 
 ```sh
 npm run graphics -- --render=night-tide --at=2.3
@@ -86,6 +97,7 @@ Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 
 | `Scene.tsx`, `Plot.tsx`, and `SplitEditorialScene.tsx` | Position layers, trace curves, and pair a subject with a short line of type |
 | `TerminalCaptions.tsx` | Keep a clause in view while the spoken word changes colour |
 | `sound.ts` and `shore.ts` | Reserve speech intervals, schedule listening examples, tie surf to words, and measure stereo energy per frame |
+| `prediction.ts` | Calculate surprise, perplexity, and bits per UTF-8 byte for a sequence of conditional probabilities |
 | `SpatialCamera.tsx` | Continuous 2D infinite canvas with damped spring camera pans, transit pull-back zoom, and ambient mood interpolation |
 | `LivingDotField.tsx` | Custom GLSL WebGL2 micro-LED dot-matrix shader (oozing FBM pools, counter-rotating spiral interference, aurora sweeps, narrative-synced ripples) |
 | `TemporalCaptions.tsx` | Top-anchored **Temporal Focus Ribbon** captions with 2-word parafoveal preview horizon and exact monospace `ch`-calibrated sliding focus underline |
@@ -98,6 +110,7 @@ Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 
 
 - [sun-path](src/episodes/sun-path/) follows a reflected ray from a tilted mirror to a moving sea. Use this four-chapter example for the next scored film.
 - [absolute-shtuka](src/episodes/absolute-shtuka/) opens a Lean archive, works through a numerical example of abc, and plays three audible components of a chord. The viewing notes distinguish public statements, diagrams, and hypotheses.
+- [perplexity](src/episodes/perplexity/) reads two labs’ charts, works through a word prediction, and asks what a model can do on a task. Render with `--episode=perplexity` for `out/Perplexity-16x9.mp4`. Try [the companion](#try-the-perplexity-lesson) without rendering.
 - [atmosphere](src/engine/AtmosphereStudy.tsx) is a silent 14-second lighting study. Run `npm run render -- --episode=atmosphere --stills-only --frames=0,84,300`, inspect the images, then render with `--videos-only`. The procedural sky draws inspiration from [Cloud Lab](https://github.com/lovisdotio/cloud-lab).
 
 ### Spatial tours

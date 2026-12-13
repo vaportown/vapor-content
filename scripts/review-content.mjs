@@ -18,6 +18,7 @@ const archiveScript = shtuka + "/script.json";
 const archiveNarration = shtuka + "/narration.generated.json";
 const archiveScreen = shtuka + "/Archive.tsx";
 const archiveSource = shtuka + "/archive.json";
+const lesson = "src/episodes/perplexity";
 
 function read(path) {
   return readFileSync(join(root, path), "utf8");
@@ -41,6 +42,9 @@ function fixture(t) {
     "cumulus.json", "cumulus.reviews.json", ".github/workflows/content.yml",
     "README.md", "AGENTS.md", "skills/vapor-video-explainer/SKILL.md", script, generated,
     archiveScript, archiveNarration, archiveScreen, archiveSource,
+    ...["measurements.ts", "sources.json", "script.json", "narration.generated.json",
+      "Charts.tsx", "Tasks.tsx"].map(file => lesson + "/" + file),
+    "scripts/perplexity-lab.html",
     example, "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
@@ -58,6 +62,22 @@ function chunks(cwd) {
 function pending(cwd) {
   return JSON.parse(run(cwd, ["check", "--summary", "--json"], 1));
 }
+
+test("an edited chart point reopens the film, captions, and companion together", t => {
+  const cwd = fixture(t);
+  const rows = chunks(cwd).filter(row => row.claim === "perplexity.loss");
+  assert.deepEqual(new Set(rows.map(row => row.scene)), new Set(["charts", "units", "tasks"]));
+  assert(rows.some(r => r.path === "scripts/perplexity-lab.html"));
+  assert(rows.every(row => row.status === "ok" && row.assessment === "supported"));
+  const script = lesson + "/script.json";
+  const performance = JSON.parse(read(script));
+  performance.stations[0].cues[0].pause_after += .2;
+  writeFileSync(join(cwd, script), JSON.stringify(performance));
+  run(cwd, ["check"]);
+  const path = lesson + "/measurements.ts";
+  writeFileSync(join(cwd, path), read(path).replace(".986]", ".987]"));
+  assert.deepEqual(pending(cwd).map(row => [row.id, row.status]), [["perplexity.loss", "review"]]);
+});
 
 test("the archive claim tracks each opening cue and its generated words", () => {
   const archive = JSON.parse(read(archiveSource));

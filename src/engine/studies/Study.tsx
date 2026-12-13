@@ -7,6 +7,7 @@ import { Filaments } from "../Filaments";
 import { useFilmFonts } from "../fonts";
 import { armillary } from "./armillary";
 import { ringSize } from "./rings";
+import { Corona } from "./Corona";
 import { studyFps, studyShots, type StudyId } from "./catalog";
 import { Glints } from "./Glints";
 import { Jelly } from "./Jelly";
@@ -18,6 +19,7 @@ type Shot = { time: number; energy?: number; transparent?: boolean };
 // Figures fit the artwork slot in SplitEditorialScene. Fields fill the
 // composition. All times are local seconds, including after a backward seek.
 const library = {
+  corona: Corona,
   filaments: Filaments,
   "sea-fan": SeaFan,
   jelly: Jelly,

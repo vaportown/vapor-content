@@ -5,6 +5,7 @@ import { VaporMark } from "../engine/brand";
 import { useFilmFonts } from "../engine/fonts";
 import { COPPER, DISPLAY, INK, Label } from "../engine/SplitEditorialScene";
 import { Study } from "../engine/studies/Study";
+import { Corona } from "../engine/studies/Corona";
 import { coverText, type CoverEpisode } from "./catalog";
 
 function Cover({ sky, art, children }: {
@@ -51,7 +52,22 @@ function SunCover() {
   </Cover>;
 }
 
+function PerplexityCover() {
+  const [start, subject, end] = coverText.perplexity;
+  return <Cover
+    sky={<AsciiFluidBackdrop timeSec={11.2} seed={92} centre={[.739,.16]} zoom={.38}
+      horizon={.72} dusk={.96} print={.66} waveMix={.62} intensity={.27}/>}
+    art={<div style={{position:"absolute",left:846,top:-11,transform:"scale(1.06)"}}>
+      <Corona time={2.6} energy={.55}/>
+    </div>}>
+    <span style={{fontSize:116}}>{start}</span>
+    <i style={{fontSize:201,color:COPPER}}>{subject}</i>
+    <span style={{fontSize:167}}>{end}</span>
+  </Cover>;
+}
+
 export const covers = {
   "absolute-shtuka": ShtukaCover,
   "sun-path": SunCover,
+  perplexity: PerplexityCover,
 } satisfies Record<CoverEpisode, React.FC>;

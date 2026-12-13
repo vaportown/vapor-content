@@ -1,0 +1,45 @@
+{
+  "episode": "perplexity",
+  "title": "The-Denominator",
+  "settings": "key=G/auto=off/seed=761/human=12/space=hall.decay49/echo=8d.fb16/master=tape14.glue24",
+  "parts": [
+    "bell:vibes.lp2650.pan-18.rev42.dly10.vol-2",
+    "wood:marimba.lp2120.pan19.rev27.dly6.vol-2",
+    "keys:epiano.lp1470.pan9.rev39.vol-5",
+    "swell:viola.lp975.pan-12.rev40.vol-10",
+    "bass:ubass.lp370.rev22.vol-5"
+  ],
+  "speechLufs": -16.4,
+  "bedLufs": -33.1,
+  "liftDb": 8,
+  "stations": {
+    "charts": {
+      "tempo": 67,
+      "music": "chords:Em9,Em9,Cmaj7,Am9,D6,Dsus2;bell:E4---B3--,D4---B3--,.,.,.A3--D4--.,.;keys:o,.,o,o,.,o;bass:E2,.,C2,A2,D2,.;swell:.,B3,C4,.,A3,."
+    },
+    "surprise": {
+      "tempo": 79,
+      "music": "chords:Gmaj7,Bm7,Cmaj9,Am9,Em7,Cmaj7,Am7,Dsus2;wood:G3--.D4--,B3---....,C4-..E4--.,A3--.E4--,E3---B3--,C4---....,A3--.E4--,.;bell:..B4---A4-.,.,..G4----.,...E4----,..D4---B3-.,.,..C4---E4-.,A3-------;keys:o,.,o,.,o,.,o,.;bass:G2,B2,C3,A2,E2,C2,A2,D2"
+    },
+    "average": {
+      "tempo": 76,
+      "music": "chords:Cmaj7,D6,Bm7,Em7,Cmaj7,D6,Gmaj9,G6;wood:E4-..B3--.,D4-..B3--.,D4-..A3--.,B3---....,E4-..B3--.,D4---....,B3--.D4--,.;keys:o,x,o,.,o,x,o,.;swell:.,.,Fs3,G3,E3,.,D3,.;bass:C2,D2,B2,E2,C2,D2,G2,.",
+      "levelDb": -0.55
+    },
+    "whole": {
+      "tempo": 76,
+      "music": "chords:Cmaj7,D6,Bm7,Em7,Am9,Bm7,Cmaj9,D6;bell:E4+B3------.,D4+B3------.,.,.,C4+E4------.,D4---....,E4+B3------.,.;keys:o,x,o,.,o,.,o,.;swell:E3,Fs3,.,G3,.,Fs3,G3,A3;bass:C2,D2,B2,E2,A2,B2,C3,D2",
+      "levelDb": -0.4
+    },
+    "units": {
+      "tempo": 82,
+      "music": "chords:Em9,D6,Cmaj7,Bm7,Am9,Cmaj7,Gmaj7,Dsus2;wood:E3--B3--..,D3--A3--..,C3--G3--..,B2---....,A2--E3--..,C3--G3--..,G3--D4--..,D3---....;keys:o,.,o,o,o,.,o,.;bell:.,..Fs4----.,.,.D4---...,...C4----,.,B3--.D4--,.;bass:E2,D2,.,B2,A2,C2,G2,D2",
+      "levelDb": -1.5
+    },
+    "tasks": {
+      "tempo": 71,
+      "music": "chords:Am9,Em7,Cmaj7,Bm7,Am7,D6,Gmaj9,G6,Cmaj7,D6,Gadd9,G;bell:.,E4---B3--,D4---B3--,.,.,A3--.D4--,..B4----.,A4----...,E4---B3--,D4---B3--,D4--.A3--,G3+B3+D4-------;keys:o,o,.,o,.,o,o,x,o,.,.,o;swell:C4,B3,.,D4,C4,A3,G3,.,E3,Fs3,G3,.;bass:A2,E2,C2,B2,A2,D2,G2,.,C2,D2,G2,."
+    }
+  },
+  "examples": []
+}

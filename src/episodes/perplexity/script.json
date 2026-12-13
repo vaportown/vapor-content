@@ -1,0 +1,355 @@
+{
+  "episode": "perplexity",
+  "title": "How to read a perplexity chart",
+  "fps": 30,
+  "stations": [
+    {
+      "id": "charts",
+      "pause_before": 0.45,
+      "preview": {
+        "cue": "lower",
+        "offset": 1.02
+      },
+      "cues": [
+        {
+          "id": "point",
+          "display": "OpenAI published this number.\nZero point seven six one.",
+          "pause_after": 0.58,
+          "speed": 0.92,
+          "speak": "Open A I published this number. Zero point seven six one."
+        },
+        {
+          "id": "later",
+          "display": "Twelve days later, Anthropic\npublished a chart of its own.",
+          "pause_after": 0.32,
+          "speed": 0.94
+        },
+        {
+          "id": "other",
+          "display": "Look at this point.\nZero point two three seven.",
+          "pause_after": 0.56,
+          "speed": 0.91
+        },
+        {
+          "id": "lower",
+          "display": "Lower is better.\nSo did Anthropic win?",
+          "pause_after": 0.84,
+          "speed": 0.92
+        },
+        {
+          "id": "trick",
+          "display": "You can't tell.\nWatch how perplexity changes\nwhen we count one word two ways.",
+          "pause_after": 1.12,
+          "speed": 0.94
+        }
+      ]
+    },
+    {
+      "id": "surprise",
+      "pause_before": 0.12,
+      "preview": {
+        "cue": "third",
+        "offset": 1.96
+      },
+      "cues": [
+        {
+          "id": "sentence",
+          "display": "Imagine a model reading this sentence.\nThe room filled with sunlight.",
+          "pause_after": 0.6,
+          "speed": 0.94
+        },
+        {
+          "id": "pieces",
+          "display": "It reads in pieces called tokens.\nLet's split sunlight in two.",
+          "pause_after": 0.43,
+          "speed": 0.94
+        },
+        {
+          "id": "chance",
+          "display": "Suppose the model gave the first piece,\nsun, a fifty-fifty chance.",
+          "pause_after": 0.48,
+          "speed": 0.9
+        },
+        {
+          "id": "bit",
+          "display": "We call that one bit of surprise.",
+          "pause_after": 0.67,
+          "speed": 0.93
+        },
+        {
+          "id": "next",
+          "display": "After sun, what comes next?\nRise? Set? Light?",
+          "pause_after": 0.53,
+          "speed": 0.9
+        },
+        {
+          "id": "eight",
+          "display": "Say it gave light one chance in eight.",
+          "pause_after": 0.85,
+          "speed": 0.91,
+          "take": 2
+        },
+        {
+          "id": "half",
+          "display": "Start at certainty.\nEach time we halve the probability,\nwe add one bit of surprise.",
+          "pause_after": 0.48,
+          "speed": 0.94
+        },
+        {
+          "id": "third",
+          "display": "A half. A quarter. An eighth.\nThat's three bits.",
+          "pause_after": 1.53,
+          "speed": 0.88
+        }
+      ]
+    },
+    {
+      "id": "average",
+      "pause_before": 0.12,
+      "preview": {
+        "cue": "square",
+        "offset": 1.53
+      },
+      "cues": [
+        {
+          "id": "add",
+          "display": "One bit for sun, three for light.\nFour bits in all.",
+          "pause_after": 0.6,
+          "speed": 0.9
+        },
+        {
+          "id": "divide",
+          "display": "Divide by the two predictions,\nand we get two bits per token.",
+          "pause_after": 0.5,
+          "speed": 0.93
+        },
+        {
+          "id": "loss",
+          "display": "That average surprise is the loss.\nWe used a logarithm to count halvings.",
+          "pause_after": 0.51,
+          "speed": 0.89
+        },
+        {
+          "id": "power",
+          "display": "To get perplexity, we undo the log.\nWe're counting in bits,\nso we raise two to that power.",
+          "pause_after": 0.42,
+          "speed": 0.94
+        },
+        {
+          "id": "square",
+          "display": "Two squared is four.",
+          "pause_after": 1.11,
+          "speed": 0.87
+        },
+        {
+          "id": "meaning",
+          "display": "We'd get the same score\nif the model faced four equally likely\nchoices at every step.",
+          "pause_after": 1.53,
+          "speed": 0.93
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "pause_before": 0.12,
+      "preview": {
+        "cue": "sixteen",
+        "offset": 3.11
+      },
+      "cues": [
+        {
+          "id": "second",
+          "display": "Give a second model the same sentence.\nThis one reads sunlight as a single token.",
+          "pause_after": 0.47,
+          "speed": 0.94
+        },
+        {
+          "id": "one",
+          "display": "It gives that token\none chance in sixteen.",
+          "pause_after": 0.54,
+          "speed": 0.94
+        },
+        {
+          "id": "product",
+          "display": "That's exactly what the first model\ngave the pair.\nA half times an eighth.",
+          "pause_after": 0.73,
+          "speed": 0.91
+        },
+        {
+          "id": "still",
+          "display": "Same four bits of surprise.\nBut this time we divide by one.",
+          "pause_after": 0.5,
+          "speed": 0.93
+        },
+        {
+          "id": "sixteen",
+          "display": "Four bits per token.\nA perplexity of sixteen.",
+          "pause_after": 0.52,
+          "speed": 0.9
+        },
+        {
+          "id": "double",
+          "display": "Each extra bit per token\ndoubles perplexity.\nFour becomes eight.\nEight becomes sixteen.",
+          "pause_after": 0.83,
+          "speed": 0.94
+        },
+        {
+          "id": "puzzle",
+          "display": "Did either model predict sunlight better?\nNo. We changed the size of a token.",
+          "pause_after": 0.56,
+          "speed": 0.94,
+          "take": 2
+        },
+        {
+          "id": "byte",
+          "display": "Try counting bytes.\nThese eight letters take eight bytes.",
+          "pause_after": 0.46,
+          "speed": 0.94
+        },
+        {
+          "id": "tie",
+          "display": "Four bits divided by eight bytes.\nBoth score half a bit per byte.",
+          "pause_after": 1.28,
+          "speed": 0.91
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "pause_before": 0.12,
+      "preview": {
+        "cue": "scale",
+        "offset": 3.34
+      },
+      "cues": [
+        {
+          "id": "return",
+          "display": "Back to the charts.\nNotice both numbers are below one.",
+          "pause_after": 0.5,
+          "speed": 0.94
+        },
+        {
+          "id": "floor",
+          "display": "Perplexity itself can never go that low.",
+          "pause_after": 0.53,
+          "speed": 0.92
+        },
+        {
+          "id": "log",
+          "display": "OpenAI calls this log perplexity.\nAnthropic calls it pretraining loss.",
+          "pause_after": 0.58,
+          "speed": 0.94,
+          "speak": "Open A I calls this log perplexity. Anthropic calls it pre-training loss."
+        },
+        {
+          "id": "base",
+          "display": "Both labs measured base models,\nbefore the training that turns them\ninto assistants.",
+          "pause_after": 0.57,
+          "speed": 0.94
+        },
+        {
+          "id": "code",
+          "display": "Each lab tested on its own code.\nAnthropic says the units differ, too.",
+          "pause_after": 0.55,
+          "speed": 0.94
+        },
+        {
+          "id": "cause",
+          "display": "We don't know how much of the gap,\nif any, comes from tokenisation.",
+          "pause_after": 0.47,
+          "speed": 0.94
+        },
+        {
+          "id": "scale",
+          "display": "Follow one lab at a time.\nIn both, the best loss falls over time.",
+          "pause_after": 1.11,
+          "speed": 0.94
+        },
+        {
+          "id": "flat",
+          "display": "See that flat stretch on OpenAI’s chart?\nIt takes about a year for a release\nto beat GPT-4.5.",
+          "pause_after": 0.57,
+          "speed": 0.93,
+          "speak": "See that flat stretch on Open A I's chart? It takes about a year for a release to beat G P T four point five."
+        },
+        {
+          "id": "stairs",
+          "display": "That’s the first of five new lows\nin a row.",
+          "pause_after": 1.14,
+          "speed": 0.92
+        },
+        {
+          "id": "common",
+          "display": "For a head-to-head test,\ngive both models the same unseen text\nand the same context.",
+          "pause_after": 0.36,
+          "speed": 0.94
+        },
+        {
+          "id": "rule",
+          "display": "Agree on a scoring rule,\nlike bits per byte.",
+          "pause_after": 1.09,
+          "speed": 0.94
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "pause_before": 0.12,
+      "preview": {
+        "cue": "spread",
+        "offset": 4.56
+      },
+      "cues": [
+        {
+          "id": "debate",
+          "display": "Why publish these numbers at all?",
+          "pause_after": 0.62,
+          "speed": 0.93
+        },
+        {
+          "id": "proposal",
+          "display": "OpenAI wants to use loss as one signal\nfor when to slow down training.",
+          "pause_after": 0.47,
+          "speed": 0.93,
+          "speak": "Open A I wants to use loss as one signal for when to slow down training."
+        },
+        {
+          "id": "response",
+          "display": "Anthropic points to a catch.\nLook at these three versions of Sonnet.",
+          "pause_after": 0.46,
+          "speed": 0.94
+        },
+        {
+          "id": "same",
+          "display": "Their pretraining losses\nare almost identical.",
+          "pause_after": 0.62,
+          "speed": 0.93
+        },
+        {
+          "id": "spread",
+          "display": "But on Anthropic's index\nof performance across tasks,\nthey spread out by about ten points.",
+          "pause_after": 0.96,
+          "speed": 0.94
+        },
+        {
+          "id": "later-training",
+          "display": "Training after that first stage\ncan change what a model can do.",
+          "pause_after": 0.63,
+          "speed": 0.94
+        },
+        {
+          "id": "ask",
+          "display": "So when you see a perplexity chart,\nask what text the model predicted,\nand what counted as one piece.",
+          "pause_after": 1.01,
+          "speed": 0.93
+        },
+        {
+          "id": "tests",
+          "display": "Did it fix your bug?\nRun the tests.",
+          "pause_after": 3.57,
+          "speed": 0.9
+        }
+      ]
+    }
+  ]
+}

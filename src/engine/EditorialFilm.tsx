@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { AsciiFluidBackdrop, type BackdropProps, type FluidPulseEvent } from "./AsciiFluidBackdrop";
-import { ease, editClock, type Cut } from "./edit";
+import { editClock, type Cut } from "./edit";
+import { fadeToBlack } from "./closing";
 import { useFilmFonts } from "./fonts";
 import { TerminalCaptions } from "./TerminalCaptions";
 import { timeAtFrame } from "./timing";
@@ -39,7 +40,7 @@ export function editorialFilm({ cut, music, scenes, pulses = [] }: Performance):
     const grade = typeof background === "function" ? background({ time, energy }) : background;
     const skyTime = grade === "paper" ? time : grade.timeSec ?? time;
     const events = pulses.map(ev => ({ ...ev, triggerSec: ev.triggerSec + skyTime - time }));
-    const fade = ease(time, cut.totalDurationSec - .98, .92);
+    const fade = fadeToBlack(time, cut.totalDurationSec);
     return (
       <AbsoluteFill style={{ background: "#04090d", overflow: "hidden" }}>
         <Audio src={staticFile(music.audioFile)} />
