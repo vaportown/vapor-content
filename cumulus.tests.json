@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "cases": {
+    "module.rename": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "MODULE PoolLease ",
+      "after": "MODULE SessionLease ------------------------------\n\\* Previous name: MODULE PoolLease ",
+      "expect": ["tla101.pool.model"]
+    },
+    "init.token": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ next_token = 1\n",
+      "after": "\\* /\\ next_token = 1\n    /\\ next_token = 2\n",
+      "expect": ["tla101.pool.init"]
+    },
+    "init.indentation": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ next_token = 1\n",
+      "after": "    /\\ next_token = 1  \n",
+      "expect": []
+    },
+    "init.readiness": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ readiness = [a \\in Accounts |-> \"ready\"]",
+      "after": "/\\ readiness = [a \\in Accounts |-> \"held\"]",
+      "expect": ["tla101.pool.init"]
+    },
+    "acquire.ready": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ readiness[a] = \"ready\"",
+      "after": "/\\ readiness[a] # \"held\"",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "acquire.duplicate-session": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ ~\\E l \\in leases : l.session = s",
+      "after": "/\\ TRUE",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "acquire.token": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ LET tok == next_token",
+      "after": "/\\ LET tok == last_issued_token",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "acquire.increment": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ next_token' = next_token + 1",
+      "after": "/\\ next_token' = next_token",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "acquire.lease": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ leases' = leases \\cup {new_lease}",
+      "after": "/\\ leases' = leases",
+      "expect": ["tla101.pool.acquire"]
+    },
+    "acquire.duration": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "expires_at  |-> now + LeaseTTL",
+      "after": "expires_at  |-> now + 2 * LeaseTTL",
+      "expect": []
+    },
+    "spec.stutter": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "Spec == Init /\\ [][Next]_vars",
+      "after": "Spec == Init /\\ [][Next]_<<now>>",
+      "expect": ["tla101.pool.steps"]
+    },
+    "spec.vars": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "vars == <<\n    now,",
+      "after": "vars == <<",
+      "expect": ["tla101.pool.steps"]
+    },
+    "spec.neighbor": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "TypeOK ==\n    /\\ now \\in 0..MaxTime",
+      "after": "TypeOK ==\n    /\\ now \\in 1..MaxTime",
+      "expect": []
+    },
+    "unique.pairs": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "\\A l1, l2 \\in leases :",
+      "after": "\\E l1, l2 \\in leases :",
+      "expect": ["tla101.pool.unique"]
+    },
+    "unique.sessions": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "l1.token # l2.token /\\ l1.session # l2.session",
+      "after": "l1.token # l2.token",
+      "expect": ["tla101.pool.unique"]
+    },
+    "unique.comment": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "No two active leases share",
+      "after": "No pair of active leases shares",
+      "expect": []
+    },
+    "license.abbreviation": {
+      "repository": "vapor",
+      "path": "LICENSE",
+      "before": "## Abbreviation\n\nFSL-1.1-MIT",
+      "after": "## Abbreviation\n\nMIT",
+      "expect": ["og.vapor.license"]
+    },
+    "license.notice": {
+      "repository": "vapor",
+      "path": "LICENSE",
+      "before": "## Notice\n\nCopyright",
+      "after": "## Notice\n\nCopyright (c)",
+      "expect": []
+    },
+    "scene.neighbor": {
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"id\": \"state_machine\"",
+      "after": "\"id\": \"diagram\"",
+      "expect": []
+    },
+    "scene.identity": {
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"id\": \"vapor_spec\"",
+      "after": "\"id\": \"other_scene\"",
+      "expect": [
+        "tla101.pool.scene",
+        "tla101.pool.model",
+        "tla101.pool.init",
+        "tla101.pool.acquire",
+        "tla101.pool.steps",
+        "tla101.pool.unique"
+      ]
+    }
+  }
+}

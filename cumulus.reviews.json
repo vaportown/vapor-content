@@ -1,32 +1,44 @@
 {
+  "og.vapor.license": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Vapor 4a06517 LICENSE lines 3 to 5 give FSL-1.1-MIT. Rendered both social cards from vapor-content b78f44f. Inspected each PNG and the first, middle, and last frames of both six-second videos. All four footers matched. OCR confirmed the abbreviation across 360 frames after rechecking two ambiguous readings separately.",
+    "fingerprint": "81d9be24d43298113767a10ab04c8d872ce90233cb4e4f4c7d7fc125af25771e"
+  },
   "tla101.pool.acquire": {
     "assessment": "supported",
-    "date": "2026-12-12",
-    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L76-L94 requires readiness, increments next_token, and inserts new_lease. Both cues and the generated phrase match the example, which omits the tier and record details.",
-    "fingerprint": "01b27b4c8c3d8bfdd08214aa861a3f9724d010cb45245369aad5fa38b1ae3452"
+    "date": "2026-12-13",
+    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L76-L94 guards readiness and duplicate sessions, assigns the next token, increments it, and adds a lease. The shortened example shows the token and session. The display and speech inputs and phrase 13 agree on readiness, increment, and insertion.",
+    "fingerprint": "c05ebe653c6ecdcc009289e158a0051d51870e80d2a341aaf19d7838c0da7c08"
   },
   "tla101.pool.init": {
     "assessment": "supported",
-    "date": "2026-12-12",
-    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L61-L66 sets next_token to 1 and leases to {}. Both cues, the generated phrase, and the Init example agree.",
-    "fingerprint": "52965d6db935bc5583c9e0485d814084f0db314daf9f47b049a6169a7c9d72ea"
+    "date": "2026-12-13",
+    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L61-L69 initializes time to zero, next_token to one, leases to the empty set, and accounts to ready. The example shows all four. The display and speech inputs and phrase 12 match the lease count and token.",
+    "fingerprint": "be711d120599b55060d34d8922669a78de7eb11a6def916c65d7892222031ce2"
   },
   "tla101.pool.model": {
     "assessment": "supported",
-    "date": "2026-12-12",
-    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L1 names PoolLease. Both cues, the generated phrase, and the code block name this module. The README describes the shortened example, which omits the tier from AcquireLease.",
-    "fingerprint": "cfc498fc7f29e79b6c06f761ecbc0d4fdb10bab763787febb4cc91436e1bfb85"
+    "date": "2026-12-13",
+    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L1 names PoolLease. The display and speech inputs, phrase 11, module header, and code title identify that model. README.md L21 describes the example as abbreviated.",
+    "fingerprint": "fb632fe2312961589ce70d377db8a7275a0f9c4cf57898a1c940b7c952c3f4bc"
+  },
+  "tla101.pool.scene": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "vaportown/vapor-content@b78f44f3f1bd3ab307ed13029efff90e7a0d0946 identifies tla101 and station 3 (zero-based) as vapor_spec in the script and generated stations. Tla101Spatial.tsx L430-L434 displays PoolLease.tla there. Phrases 11 through 15 use that station ID and match all five captions word for word.",
+    "fingerprint": "88ebc27cb3ab7ce3c6a5f365d297efd4e01638713894e91c5a3578a950ed3904"
   },
   "tla101.pool.steps": {
     "assessment": "supported",
-    "date": "2026-12-12",
-    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L171 permits a Next step or unchanged vars. The script, generated phrase, and abbreviated example agree on stuttering.",
-    "fingerprint": "8d3f7b60e4edede02ac8ea05014d9e5f2ef4d2606c229e07c5884929c61427af"
+    "date": "2026-12-13",
+    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L34-L43 and L171 allow Next or a step preserving all eight variables. The display and speech inputs and phrase 14 describe stuttering. The shortened example uses the same Spec formula and lists four of the variables.",
+    "fingerprint": "d8b59a63814da7293f2276b7fb9baef5f94c2b1b657c4e61d28c90aad48af1e6"
   },
   "tla101.pool.unique": {
     "assessment": "supported",
-    "date": "2026-12-12",
-    "evidence": "vaportown/vapor@e50e182e10c7ce65c65f2814b557ef205bb350a0 specs/PoolLease.tla L187-L189 compares each distinct pair of leases for unequal tokens and sessions. Both cues, the generated phrase, and the example include both comparisons.",
-    "fingerprint": "87713fd8ff67ae49d93bfbcf5948646929b515474cd5aff1ffa18b1dd6ed58ed"
+    "date": "2026-12-13",
+    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L187-L189 compares every pair of distinct leases and requires different tokens and sessions. The display and speech inputs, phrase 15, and all three lines of the example match.",
+    "fingerprint": "f7219f4b26284066a0224039dcca168e739ba11357b18ce2c1e86c5b7989de51"
   }
 }
