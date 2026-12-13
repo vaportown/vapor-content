@@ -7,12 +7,13 @@
     "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs",
     "README.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "skills/vapor-video-explainer/SKILL.md"
   ],
   "claims": {
     "caption.review": {
-      "statement": "The caption review requires Cumulus 0.7 or later for document cases. The commands read Vapor from ../vapor.",
-      "review": "Run the README commands with the minimum version. Compare the sibling checkout and commands with the workflow. Verify the preceding release rejects a document case.",
+      "statement": "The release lookup requires Cumulus 0.9 or later. The plan reads only the registry. The full lookup finds quotes in the episode files. The review checks read Vapor from ../vapor.",
+      "review": "Run the README and agent commands with the minimum release. Verify the preceding version rejects the repository lookup. Compare the registry alone with the full report after restoring the generated phrases. Match the cue locations to chunks and verify the workflow uses the same sibling checkout.",
       "maxAgeDays": 180,
       "sources": [
         {
@@ -33,7 +34,7 @@
         },
         {
           "path": ".github/workflows/content.yml",
-          "line": "- uses: vaportown/cumulus@b884d19e71ff6d456b3a3a2b00d5d14f363adf6c # v0.7.0"
+          "line": "- uses: vaportown/cumulus@82e37f0fac4b3bce1fa1c36a1c11e6b2d81fcfb5 # v0.9.0"
         },
         {
           "path": ".github/workflows/content.yml",
@@ -42,6 +43,10 @@
         {
           "path": ".github/workflows/content.yml",
           "line": "cumulus test --repo vapor=../vapor"
+        },
+        {
+          "path": ".github/workflows/content.yml",
+          "line": "run: node --test scripts/review-content.mjs"
         }
       ],
       "targets": [
@@ -72,8 +77,8 @@
       ]
     },
     "tla101.pool.scene": {
-      "statement": "The fourth station in tla101 is vapor_spec.",
-      "review": "Match the station ID to the code block before changing the cue pointers.",
+      "statement": "The fourth station in tla101 is vapor_spec. The code panel uses that station’s coordinates and the PoolLease excerpt.",
+      "review": "Compare the fourth station ID in the script and narration with the spatial layout. Trace both coordinates and the excerpt array into the visible code block. Check for comments that preserve a match.",
       "sources": [
         {
           "path": "src/episodes/tla101/script.json",
@@ -89,6 +94,22 @@
           "path": "src/episodes/tla101/narration.generated.json",
           "pointer": "/stations/3/id",
           "equals": "vapor_spec"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "contains": "{ id: \"vapor_spec\","
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "contains": "left: BY_ID.vapor_spec!.x, top: BY_ID.vapor_spec!.y"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "const VAPOR_POOL_LEASE_LINES = ["
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "lines={VAPOR_POOL_LEASE_LINES}"
         }
       ],
       "maxAgeDays": 180

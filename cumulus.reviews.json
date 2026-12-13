@@ -2,8 +2,8 @@
   "caption.review": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The 0.6.0 and 0.6.1 release binaries both exited 2 on the kind field in caption.acquire. Cumulus 0.7.0 from the workflow pin b884d19 read the two cue fields, generated phrase, and two code lines for tla101.pool.init. They match Init in Vapor b32b461. The sibling checkout and review commands match content.yml, and the document cases passed.",
-    "fingerprint": "adbf8bfc046905619c1d89829a6ddddf9b97a11867eb0cbd8f95552b3743e4dd"
+    "evidence": "The 0.8.0 CLI rejected references --in vapor with exit 2. The signed 0.9.0 binary matches action 82e37f0. With only cumulus.json it listed six claims without locations. After restoring the generated narration, all 33 locations matched chunks, including five for tla101.pool.init. The workflow compares the same sibling checkout. Vapor 9cbb130 supplies the model and license.",
+    "fingerprint": "d4668b0d9a154ddf8f2296e0e6e4138f4720a5317dfc5f05b0ae46dfa82c3f7a"
   },
   "og.vapor.license": {
     "assessment": "supported",
@@ -14,37 +14,37 @@
   "tla101.pool.acquire": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L76-L94 guards readiness and duplicate sessions, assigns the next token, increments it, and adds a lease. The shortened example shows the token and session. The display and speech inputs and phrase 13 agree on readiness, increment, and insertion.",
-    "fingerprint": "c05ebe653c6ecdcc009289e158a0051d51870e80d2a341aaf19d7838c0da7c08"
+    "evidence": "Vapor 9cbb130 checks account readiness and session uniqueness in PoolLease.tla lines 76 to 94. The action increments next_token and adds a lease. The caption, speech input, and phrase 13 agree with those operations. The on-screen excerpt omits tier and bookkeeping.",
+    "fingerprint": "fb0246104aa4170dce78493d32d3951da5c2ff2641299d3d56a274451c5d0860"
   },
   "tla101.pool.init": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L61-L69 initializes time to zero, next_token to one, leases to the empty set, and accounts to ready. The example shows all four. The display and speech inputs and phrase 12 match the lease count and token.",
-    "fingerprint": "be711d120599b55060d34d8922669a78de7eb11a6def916c65d7892222031ce2"
+    "evidence": "Vapor 9cbb130 initializes time to zero, the token to one, leases to the empty set, and all accounts to ready in PoolLease.tla lines 61 to 69. The spatial example includes all four. Both cue inputs and phrase 12 match the token and lease count.",
+    "fingerprint": "c5c042ad3c33691a4813878ddd4ca782f522c4cadf06f956a6b8504798b713f6"
   },
   "tla101.pool.model": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L1 names PoolLease. The display and speech inputs, phrase 11, module header, and code title identify that model. README.md L21 describes the example as abbreviated.",
-    "fingerprint": "fb632fe2312961589ce70d377db8a7275a0f9c4cf57898a1c940b7c952c3f4bc"
+    "evidence": "Vapor 9cbb130 names PoolLease in specs/PoolLease.tla line 1. Both cue inputs and phrase 11 name that file. The panel at vapor_spec uses the same title and module. The README labels the excerpt as abbreviated.",
+    "fingerprint": "51514831126a4f848bd6e32fc75d9dd05e5d596cf5c907f945fbc9f7f5338977"
   },
   "tla101.pool.scene": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "vaportown/vapor-content@b78f44f3f1bd3ab307ed13029efff90e7a0d0946 identifies tla101 and station 3 (zero-based) as vapor_spec in the script and generated stations. Tla101Spatial.tsx L430-L434 displays PoolLease.tla there. Phrases 11 through 15 use that station ID and match all five captions word for word.",
-    "fingerprint": "88ebc27cb3ab7ce3c6a5f365d297efd4e01638713894e91c5a3578a950ed3904"
+    "evidence": "In vapor-content 8392415, the fourth station in both JSON files and the spatial layout is vapor_spec. Tla101Spatial.tsx uses that station for both panel coordinates and passes VAPOR_POOL_LEASE_LINES to CodeBlock. Reassigning a coordinate breaks the scene selector and reopens all five cues. A neighbor and a width edit leave it intact.",
+    "fingerprint": "689a6cc04f7ead0d2f289eae96cf38d7448b68b5368d6f6157e4df84f85cd128"
   },
   "tla101.pool.steps": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L34-L43 and L171 allow Next or a step preserving all eight variables. The display and speech inputs and phrase 14 describe stuttering. The shortened example uses the same Spec formula and lists four of the variables.",
-    "fingerprint": "d8b59a63814da7293f2276b7fb9baef5f94c2b1b657c4e61d28c90aad48af1e6"
+    "evidence": "Vapor 9cbb130 defines Spec in PoolLease.tla line 171. Each step follows Next or preserves all eight variables in vars. The abbreviated panel lists four variables. Its Spec formula and the two cue inputs and phrase 14 agree on stuttering.",
+    "fingerprint": "11013a11e58831706b2a6c67cc98a74e01bf0fbb813d59adde6fec80bcee5fbd"
   },
   "tla101.pool.unique": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "vaportown/vapor@4a06517236ec6814517afcda22c837b6554eea63 specs/PoolLease.tla L187-L189 compares every pair of distinct leases and requires different tokens and sessions. The display and speech inputs, phrase 15, and all three lines of the example match.",
-    "fingerprint": "f7219f4b26284066a0224039dcca168e739ba11357b18ce2c1e86c5b7989de51"
+    "evidence": "Vapor 9cbb130 compares the token and session of every pair of distinct active leases in PoolLease.tla lines 187 to 189. The panel shows the quantifier and both comparisons. Phrase 15, the caption, and the speech input agree.",
+    "fingerprint": "059673e65db9c83cc525844ba9987ccb40e84952c5d009724ae7e1112a32098e"
   }
 }

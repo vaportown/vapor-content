@@ -18,10 +18,12 @@ function read(path) {
   return readFileSync(join(root, path), "utf8");
 }
 
-function run(cwd, args, code = 0) {
-  const result = spawnSync("cumulus", [...args, "--repo", "vapor=../vapor"], { cwd, encoding: "utf8" });
+function run(cwd, args, code = 0, message) {
+  const argv = args[0] === "references" ? args : [...args, "--repo", "vapor=../vapor"];
+  const result = spawnSync("cumulus", argv, { cwd, encoding: "utf8" });
   if (result.error) throw result.error;
   assert.equal(result.status, code, result.stderr || result.stdout);
+  if (message) assert.match(result.stderr, message);
   return result.stdout;
 }
 
@@ -32,7 +34,7 @@ function fixture(t) {
   const cwd = join(dir, "content");
   for (const path of [
     "cumulus.json", "cumulus.reviews.json", ".github/workflows/content.yml",
-    "README.md", "AGENTS.md", script, generated,
+    "README.md", "AGENTS.md", "skills/vapor-video-explainer/SKILL.md", script, generated,
     example, "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
@@ -50,6 +52,77 @@ function chunks(cwd) {
 function pending(cwd) {
   return JSON.parse(run(cwd, ["check", "--summary", "--json"], 1));
 }
+
+test("a release plan reaches the same cue locations before and after narration", t => {
+  const cwd = fixture(t);
+  const registry = JSON.parse(read("cumulus.json"));
+  const bare = join(cwd, "unbuilt");
+  mkdirSync(bare);
+  const index = chunks(cwd);
+  function lookup(alias, expected) {
+    const args = ["references", "--in", alias, "--json"];
+    for (const dir of [bare, cwd]) writeFileSync(join(dir, "cumulus.json"), JSON.stringify(registry));
+    const plan = JSON.parse(run(bare, [...args, "--registry-only"]));
+    assert.equal(run(bare, args, 2, /document missing/), "");
+    const report = JSON.parse(run(cwd, args));
+    assert.deepEqual(plan, report.map(row => ({ ...row, occurrences: null })));
+    assert.deepEqual(report.map(row => row.id).sort(), expected.toSorted());
+    for (const { id, occurrences } of report) {
+      const passages = index.filter(row => row.claim === id);
+      assert.equal(occurrences.length, passages.length, id);
+      for (const [i, hit] of occurrences.entries()) {
+        const passage = passages[i];
+        for (const field of ["path", "scene", "line", "pointer", "kind"]) {
+          assert.equal(hit[field], passage[field], id + " " + field);
+        }
+        // A quote can select part of a longer caption or spoken sentence.
+        assert.ok(passage.text.includes(hit.text), id);
+      }
+    }
+    return report;
+  }
+  const direct = lookup("vapor", [...cueClaims, "og.vapor.license"]);
+  for (const row of direct) {
+    const sources = registry.claims[row.id].sources;
+    assert.deepEqual(row.direct, sources.flatMap(({ repository, path, url }, index) =>
+      repository === "vapor" ? [{ index, path, repository, url: url ?? null }] : []));
+  }
+  assert.deepEqual(JSON.parse(run(bare, ["references", "--in", "vap", "--registry-only", "--json"], 1)), []);
+
+  const lookupVapor = ["references", "--in", "vapor", "--json"];
+  rmSync(join(cwd, generated));
+  assert.equal(run(cwd, lookupVapor, 2, /narration\.generated\.json: document missing/), "");
+  const beforeNarration = JSON.parse(run(cwd, [...lookupVapor, "--registry-only"]));
+  assert.deepEqual(beforeNarration, direct.map(row => ({ ...row, occurrences: null })));
+  copyFileSync(join(root, generated), join(cwd, generated));
+  assert.deepEqual(JSON.parse(run(cwd, lookupVapor)), direct);
+
+  // Give the station table its own checkout in this fixture. Only the scene
+  // cites it. The five cues inherit that evidence and the cards stay out.
+  const parent = "tla101.pool.scene";
+  registry.claims[parent].sources.find(source => source.path === generated).repository = "voice";
+  const [station, ...cues] = lookup("voice", [parent, ...cueClaims]);
+  assert.equal(station.id, parent);
+  assert.deepEqual(station.direct.map(hit => hit.path), [generated]);
+  assert.deepEqual(station.occurrences, []);
+  for (const row of cues) {
+    assert.deepEqual(row.via, [parent]);
+    assert.deepEqual(row.direct, []);
+  }
+});
+
+test("a misplaced code panel reopens the five cues even when the script stays the same", t => {
+  const cwd = fixture(t);
+  const original = read(example);
+  const move = original.replace("left: BY_ID.vapor_spec!.x", "left: BY_ID.history!.x");
+  assert.notEqual(move, original);
+  writeFileSync(join(cwd, example), move);
+  const rows = pending(cwd);
+  assert.deepEqual(rows.filter(row => row.status === "failed").map(row => row.id), ["tla101.pool.scene"]);
+  assert.deepEqual(rows.filter(row => row.status === "review").map(row => row.id).sort(), [...cueClaims].sort());
+  writeFileSync(join(cwd, example), original.replace("left: BY_ID.history!.x", "left: BY_ID.behaviors!.x"));
+  run(cwd, ["check"]);
+});
 
 test("each claim links its caption, speech input, generated phrase, and on-screen example", () => {
   const { stations } = JSON.parse(read(script));

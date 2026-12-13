@@ -22,10 +22,26 @@ Read [skills/vapor-video-explainer/SKILL.md](skills/vapor-video-explainer/SKILL.
 ## Review the PoolLease explanation and social cards
 
 <!-- claim[caption.review] -->
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later and check out [Vapor](https://github.com/vaportown/vapor) beside this repository. From the episode repository root, compare the working model with a local revision.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.9 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
+
+<!-- watch[caption.review] -->
+```sh
+cumulus references --in vapor --registry-only
+```
+
+<!-- watch[caption.review] -->
+The plan reads only `cumulus.json`. A result of `passages=unscanned` means the locations are unknown. After generating the captions, run the full lookup to find each quote, scene, and JSON pointer.
+
+<!-- watch[caption.review] -->
+```sh
+cumulus references --in vapor
+```
+
+<!-- watch[caption.review] -->
+Neither lookup verifies a claim. Check out the new Vapor revision at `../vapor`. From the episode root, compare it with the previous revision. Replace `origin/main` with the earlier tag or commit when comparing releases.
 
 ```sh
-cumulus affected --repo vapor=../vapor --in vapor --since origin/main --selectors
+cumulus affected --repo vapor=../vapor --in vapor --since origin/main --changes-only --selectors
 cumulus chunks tla101.pool.init --repo vapor=../vapor --jsonl
 node scripts/render-og.mjs --list --only=vapor-default,vapor-cli,vapor-vlint
 ```
@@ -33,7 +49,7 @@ node scripts/render-og.mjs --list --only=vapor-default,vapor-cli,vapor-vlint
 When a [registered claim](cumulus.json) changes, review its sources before recording support.
 
 1. Read the named definition in `specs/PoolLease.tla` or the abbreviation in `LICENSE`. A complete line ignores indentation. A range includes indentation and every line between its boundaries. A comment can preserve a match.
-2. For `tla101`, compare the `display` and `speak` fields with the generated phrase, word list, and shortened code example. A quote must occur once within its JSON pointer. If a scene moves, update the station and each phrase’s `stationId` and `text` pointers together.
+2. For `tla101`, compare the `display` and `speak` fields with the generated phrase, word list, and shortened code example. A quote must occur once within its JSON pointer. If a scene moves, check the code panel’s coordinates and update the station and each phrase’s `stationId` and `text` pointers together.
 3. After changing a script, regenerate the narration and listen to the affected cues. The checks cover speech inputs and caption text. Audio and rendered images need separate review.
 4. Use `cumulus record` with the claim ID, assessment, `--repo vapor=../vapor`, and `--evidence` naming the source revision and result. Inspect the output in a separate file before replacing `cumulus.reviews.json`. Episode reviews expire after 180 days.
 5. Run the same checks as CI with Node 24 or later.
