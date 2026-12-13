@@ -16,7 +16,7 @@
   "claims": {
     "caption.review": {
       "statement": "The release lookup requires Cumulus 0.9 or later. The plan reads only the registry. The full lookup finds quotes in the episode files. The review checks read Vapor from ../vapor.",
-      "review": "Run the README and agent commands with the minimum release. Verify the preceding version rejects the repository lookup. Compare the registry alone with the full report after restoring the generated phrases. Match the cue locations to chunks and verify the workflow uses the same sibling checkout.",
+      "review": "Run the README and agent commands with the minimum release. Verify the preceding version rejects the repository lookup. Compare the registry alone with the full report after restoring the generated phrases. Match the cue locations to chunks and verify the workflow uses the same sibling checkout. Check the sibling path on every command. Save a decision separately and verify the original file stays intact.",
       "maxAgeDays": 180,
       "sources": [
         {
@@ -55,11 +55,11 @@
       "targets": [
         {
           "path": "README.md",
-          "quote": "tla101.pool.init"
+          "quote": "cumulus chunks"
         },
         {
           "path": "AGENTS.md",
-          "quote": "cumulus affected",
+          "quote": "--in vapor --since",
           "context": "line"
         },
         {
@@ -69,12 +69,17 @@
         },
         {
           "path": "AGENTS.md",
-          "quote": "cumulus check",
+          "quote": "cumulus check ",
           "context": "line"
         },
         {
           "path": "AGENTS.md",
           "quote": "cumulus test",
+          "context": "line"
+        },
+        {
+          "path": "AGENTS.md",
+          "quote": "naming the source revision and result",
           "context": "line"
         }
       ]
