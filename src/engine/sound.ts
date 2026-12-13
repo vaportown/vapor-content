@@ -43,6 +43,14 @@ export function toneLevel(tone: Tone, time: number) {
   return attack * release * tone.gain;
 }
 
+// Use the note envelope for movement. Crossfade the light independently
+// so the zero crossing between notes can't extinguish every trace at once.
+export function toneFocus(tones: readonly Tone[], time: number) {
+  const active = tones.map(t => ease(time, t.startSec - .12, .24) * (1 - ease(time, t.endSec - .12, .24)));
+  const shared = Math.max(0, 1 - active.reduce((sum, value) => sum + value, 0));
+  return active.map(value => value + shared);
+}
+
 export function component(hz: number, seconds: number) {
   return Math.sin(2 * Math.PI * hz * seconds);
 }

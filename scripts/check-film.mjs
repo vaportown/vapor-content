@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import { notes, subtitles } from "./film-delivery.mjs";
 import { readFilm } from "./film.mjs";
 import { checkPicture } from "./film-picture.mjs";
+import { writeReview } from "./film-review.mjs";
 import { compositions } from "../src/episodes/catalog.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -67,15 +68,16 @@ export async function checkVideo(film, stem) {
   console.log("[film] Decoded audio", lufs, "LUFS,", peak, "dBTP, mix correlation", same.toFixed(5));
   assert(Number.isFinite(peak) && peak <= -1 && Math.abs(lufs - film.score.masterLufs) < 1,
     "Review peak headroom and the change in loudness after encoding.");
-  return checkPicture(film, stem);
+  return { ...await checkPicture(film, stem), lufs, peak };
 }
 
 async function main() {
   const { values: options } = parseArgs({ options: {
     episode: { type: "string" }, composition: { type: "string" },
-    video: { type: "boolean" }, "metadata-only": { type: "boolean" },
+    video: { type: "boolean" }, "metadata-only": { type: "boolean" }, review: { type: "boolean" },
   } });
   assert(!(options.video && options["metadata-only"]), "Choose either --video or --metadata-only.");
+  assert(!options.review || options.video, "Use --review with --video to check the exported film.");
   const film = readFilm(options.episode, { audio: !options["metadata-only"] });
   const { cut, lines, warnings } = film;
   console.log("[film]", film.script.title, "|", cut.stations.length, "chapters,", cut.phrases.length,
@@ -84,7 +86,9 @@ async function main() {
   if (options.video) {
     const id = options.composition ?? compositions.get(options.episode);
     assert(id && /^[\w-]+$/.test(id), "Supply --composition=<id>.");
-    await checkVideo(film, resolve(root, "out", id));
+    const stem = resolve(root, "out", id);
+    const report = await checkVideo(film, stem);
+    if (options.review) writeReview(film, stem, report);
   }
 }
 

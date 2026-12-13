@@ -63,6 +63,7 @@ export function Branches({ time, energy }: { time: number; energy: number }) {
 3. Bring up the ASCII texture where the silhouette survives. Try `cellPx={8.8}` and `print={.83}` for night water. Leave brighter daylight near `.02`. Use `hold` and `focus` to lower contrast behind the text. Judge glyph density in the encoded clip at full size and half size.
 4. Spend full brightness on a reveal. Give the cloud time to move without numbers competing for attention. Tie a ripple to a named word. Keep the ring below the horizon, check the near and far arcs, and leave room for the wash to die away. Check both the sound and the reflected light at the same frame.
 5. Preserve the darkest parts of an image. Apply glow to light sources before tone mapping. Keep the caption band separate from glow, camera movement, and texture. Listen with the picture hidden and watch the shot muted.
+6. In a listening example, let the amplitude drive movement and use [`toneFocus`](../../src/engine/sound.ts) to pass light between notes. A brief silence makes a poor cue to darken the entire diagram. Watch the frames on both sides of each attack.
 
 ## Take a still or clip into an edit
 

@@ -14,28 +14,38 @@ import { readFilm } from "./film.mjs";
 import { renderFilm } from "./film-capture.mjs";
 import { stillsFor } from "./film-previews.mjs";
 import { finishFilm } from "./film-delivery.mjs";
-import { compositions } from "../src/episodes/catalog.ts";
+import { compositions, films } from "../src/episodes/catalog.ts";
 
 const REPO_ROOT = resolve(import.meta.dirname, "..");
 const OUT_DIR = resolve(REPO_ROOT, "out");
 const STILLS_DIR = resolve(OUT_DIR, "stills");
 
+const owners = new Map([...compositions].map(([episode, id]) => [id, episode]));
+
+function checkComposition(episode, id) {
+  const owner = owners.get(id);
+  if (owner && episode !== owner) {
+    throw new Error("Use --episode=" + owner + " with --composition=" + id + ".");
+  }
+}
+
 export function renderOptions(args) {
   const { values } = parseArgs({
     args,
     options: {
-      episode: { type: "string", default: "ocean-sim" },
+      episode: { type: "string" },
       composition: { type: "string" },
       "stills-only": { type: "boolean" },
       "videos-only": { type: "boolean" },
       frames: { type: "string", multiple: true, default: [] },
     },
   });
-  const { episode } = values;
+  const episode = values.episode ?? owners.get(values.composition) ?? "ocean-sim";
   const id = values.composition ?? compositions.get(episode);
   if (!/^[\w-]+$/.test(episode) || !id || !/^[\w-]+$/.test(id)) {
     throw new Error("Supply an episode ID and a registered composition ID with --composition.");
   }
+  checkComposition(episode, id);
   if (values["videos-only"] && (values["stills-only"] || values.frames.length)) {
     throw new Error("Remove --videos-only to request stills.");
   }
@@ -49,10 +59,12 @@ export function renderOptions(args) {
 }
 
 export async function renderEpisode({ episode, id, frames, stills, video, previews, artwork }) {
+  checkComposition(episode, id);
   const dir = resolve(REPO_ROOT, "src/episodes", episode);
   const path = resolve(dir, "narration.generated.json");
-  const film = ["soundtrack.json", "score.generated.json", "sources.json"].some(file => existsSync(resolve(dir, file)))
-    ? readFilm(episode, { audio: video }) : null;
+  const scored = Object.hasOwn(films, episode) ||
+    ["soundtrack.json", "score.generated.json", "sources.json"].some(file => existsSync(resolve(dir, file)));
+  const film = scored ? readFilm(episode, { audio: video }) : null;
   for (const warning of film?.warnings ?? []) console.warn("[render]", warning);
   const narration = film?.cut ?? (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null);
   const script = film?.script ?? (narration && JSON.parse(readFileSync(resolve(dir, "script.json"), "utf8")));

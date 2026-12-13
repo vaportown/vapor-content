@@ -4,7 +4,8 @@ import { StudyReel } from "./engine/studies/Study";
 import { studyFps, studyLength } from "./engine/studies/catalog";
 import { AtmosphereStudy } from "./engine/AtmosphereStudy";
 import { films, narrated, previews } from "./episodes/catalog";
-import { SUN_FPS, SUN_FRAMES, SunPath } from "./episodes/sun-path/SunPath";
+import sun from "./episodes/sun-path/narration.generated.json";
+import shtuka from "./episodes/absolute-shtuka/narration.generated.json";
 import {
   OCEAN_SIM_FPS,
   OCEAN_SIM_FRAMES,
@@ -29,24 +30,30 @@ import {
   TLA101_FRAMES,
   Tla101SpatialComposition,
 } from "./episodes/tla101/Tla101Spatial";
-import {
-  ABSOLUTE_SHTUKA_FPS,
-  ABSOLUTE_SHTUKA_FRAMES,
-  AbsoluteShtukaSpatial,
-} from "./episodes/absolute-shtuka/AbsoluteShtukaSpatial";
-
+// Only load the selected film's cues and score. Between a retake and its
+// rescore the other films and the studies must remain renderable.
 const performances = {
-  "absolute-shtuka": { component: AbsoluteShtukaSpatial, fps: ABSOLUTE_SHTUKA_FPS, frames: ABSOLUTE_SHTUKA_FRAMES },
-  "sun-path": { component: SunPath, fps: SUN_FPS, frames: SUN_FRAMES },
-} satisfies Record<keyof typeof films, { component: React.FC; fps: number; frames: number }>;
+  "absolute-shtuka": {
+    cut: shtuka,
+    lazyComponent: () => import("./episodes/absolute-shtuka/AbsoluteShtukaSpatial")
+      .then(m => ({ default: m.AbsoluteShtukaSpatial })),
+  },
+  "sun-path": {
+    cut: sun,
+    lazyComponent: () => import("./episodes/sun-path/SunPath").then(m => ({ default: m.SunPath })),
+  },
+} satisfies Record<keyof typeof films, {
+  cut: { fps: number; totalFrames: number };
+  lazyComponent: () => Promise<{ default: React.FC }>;
+}>;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       {(Object.keys(films) as (keyof typeof films)[]).map(episode => {
-        const { component, fps, frames } = performances[episode];
-        return <Composition key={episode} id={films[episode]} component={component}
-          durationInFrames={frames} fps={fps} width={1920} height={1080} />;
+        const { cut, lazyComponent } = performances[episode];
+        return <Composition key={episode} id={films[episode]} lazyComponent={lazyComponent}
+          durationInFrames={cut.totalFrames} fps={cut.fps} width={1920} height={1080} />;
       })}
       <Composition id={previews.studies} component={StudyReel} defaultProps={{transparent: false}}
         durationInFrames={studyLength} fps={studyFps} width={1920} height={1080} />

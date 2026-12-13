@@ -52,6 +52,14 @@ npm run check-film -- --episode=sun-path --video
 
 Open `out/SunPath-16x9.mp4`. The player can jump between chapters. The matching `.en.vtt` and `.notes.md` files carry the timed captions, sources, and credits. The video check decodes the picture and soundtrack, compares previews and audio with the edit, measures loudness and peak, and flags low caption contrast and single-frame flashes. Inspect flagged frames and their neighbours.
 
+Add `--review` to the video check for a local player that links each spoken line to its evidence. Switch between the film, voice, and score at the same point. Use the motion menu to inspect flagged frames and the arrows to step through them.
+
+```sh
+npm run check-film -- --episode=absolute-shtuka --video --review
+```
+
+Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 with the previews in `out/stills/` and the WAVs in `public/audio/`. The page reads those files locally. Generate a fresh page after each export.
+
 ## Engine modules
 
 | Module | Role |

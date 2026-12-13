@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: 'self'; media-src file: 'self'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Vapor · Film review</title>
+<style>
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,@@MONO@@)}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ROMAN@@);font-weight:200 800}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ITALIC@@);font-style:italic;font-weight:200 800}
+:root{--ink:#f5f0df;--ice:#86e0df;--copper:#ffb879;--quiet:#a5babc;--rule:#2a3c41;--page:#071015;--serif:News,Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1740px;padding:0 clamp(18px,4vw,84px) 40px;background:var(--page);color:var(--ink);font:clamp(12px,.94vw,15px)/1.52 Mono,monospace}
+button,select{color:inherit;background:transparent;font:inherit;cursor:pointer;text-align:left;border:0;padding:0}
+button:hover,button:hover *,a:hover{color:var(--copper)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
+a{color:var(--ice);text-underline-offset:4px;overflow-wrap:anywhere}
+header,.logo,.row,.modes,.steps,footer{display:flex;align-items:center;gap:14px}
+header,.row,footer{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);min-height:76px;padding:8px 0}
+.logo{font:500 32px/1 var(--serif);letter-spacing:-.045em}
+.logo svg{width:54px;height:54px;margin:0 -10px 6px -14px}
+.logo span{font:13px/1.5 Mono,monospace;letter-spacing:0;color:var(--quiet);border-left:1px solid var(--rule);padding-left:18px;margin-left:6px}
+#stats,footer,summary,small,.steps,select{color:var(--quiet)}
+h1{font:400 clamp(32px,3.35vw,58px)/1.1 var(--serif);letter-spacing:-.044em;margin:.62em 0 .48em}
+main{display:grid;grid-template-columns:minmax(0,2.17fr) minmax(320px,1fr);gap:clamp(21px,3.2vw,63px)}
+.stage{position:relative;aspect-ratio:16/9;background:#050b0f}
+video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#listen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:radial-gradient(ellipse at top,#163036,#050b0f)}
+#listening{font:400 clamp(19px,2.4vw,42px)/1.13 var(--serif);letter-spacing:-.024em;max-width:82%;margin:0;text-wrap:balance}
+#stem,#counter,.modes button[aria-pressed=true],#chapter{color:var(--ice)}
+#issue{position:absolute;inset:12% 3% 20%;background:var(--page);padding:5%;z-index:1;overflow:auto;overflow-wrap:anywhere}
+.modes button,.steps button{border-bottom:2px solid transparent;padding:11px 0 9px}
+.modes button[aria-pressed=true]{border-color:var(--ice)}
+.transport{display:flex;align-items:center;gap:18px;color:var(--quiet)}
+#play{text-align:center;background:var(--ice);color:var(--page);padding:7px 0;width:8ch}
+#play:hover{background:var(--copper)}
+#modes{border-left:1px solid var(--rule);padding-left:18px}
+.steps{gap:8px;margin-left:auto}
+.steps button{padding-inline:10px;font-size:1.24em;line-height:1}
+#frame{min-width:8ch;text-align:center;color:var(--ink)}
+#timeline{height:52px;width:100%;display:block;cursor:pointer;touch-action:pan-y;background:#0c171d}
+.tracks{font-size:.92em;padding-top:8px}
+#chapter{margin:1px 0 16px}
+h2{font:420 clamp(22px,2.15vw,36px)/1.08 var(--serif);letter-spacing:-.032em;margin:0}
+#lines{max-height:clamp(226px,21vw,344px);overflow-y:auto;scrollbar-color:#334851 transparent;scrollbar-width:thin;margin:16px 0 0;overscroll-behavior:contain;border-bottom:1px solid var(--rule)}
+#lines button{padding:12px 12px 12px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:6ch 1fr;gap:8px;width:100%;align-items:baseline}
+#lines span{font:400 clamp(18px,1.38vw,24px)/1.19 var(--serif);color:var(--quiet);letter-spacing:-.009em}
+#lines [aria-current] span{color:var(--ink)}
+#lines [aria-current] time,#evidence,#lines button:hover *,#motion{color:var(--copper)}
+#lines time{color:var(--quiet)}
+#notes{margin-top:21px;overflow-wrap:anywhere}
+#note{font:390 clamp(17px,1.34vw,23px)/1.26 var(--serif);margin:10px 0}
+#sources a{display:block;margin:8px 0;line-height:1.42}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:35px;border-top:1px solid var(--rule);padding-top:24px}
+nav button{align-self:start;line-height:1.3}
+nav img{width:100%;display:block;aspect-ratio:16/9;background:#0e1a21;border-bottom:2px solid transparent}
+nav [aria-current] img{border-bottom-color:var(--ice)}
+nav [aria-current]{color:var(--ice)}
+nav time{color:var(--copper);display:block;margin:.5em 0 .28em}
+details,footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:18px}
+summary{cursor:pointer}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+p,pre{max-width:900px}
+@media(max-width:950px){
+ main{grid-template-columns:minmax(0,1fr);gap:24px}
+ header{gap:0}#stats{font-size:11px}
+ #chapter{margin-bottom:10px}
+ #lines span,#note{font-size:20px}
+ #lines{max-height:34vh}
+ nav{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+ #listen{gap:8px}
+}
+@media(max-width:660px){
+ header{padding-bottom:13px}
+ .row,.modes,.transport{gap:10px}
+ .controls{display:grid;grid-template-columns:1fr 1fr auto 1fr;justify-items:center;margin-top:9px;row-gap:0}
+ .transport{display:contents}
+ #modes{grid-column:1/3;justify-self:start;border:0;padding:0}
+ .steps{grid-column:3/5;gap:2px}
+ #expand{white-space:nowrap}
+ .steps button{padding-inline:10px}
+ #listening{font-size:clamp(14px,4.6vw,20px)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <defs><mask id="middle" maskUnits="userSpaceOnUse"><rect width="100" height="100" fill="white"/>
+      <path d="@@CENTRE@@" fill="black" stroke="black" stroke-width="@@KNOCKOUT@@" stroke-linejoin="round" stroke-linecap="round"/></mask></defs>
+      <path d="@@CENTRE@@"/><path d="@@LEFT@@" mask="url(#middle)"/><path d="@@RIGHT@@" mask="url(#middle)"/>
+    </svg>Vapor <span>Film review</span>
+  </div>
+  <div id="stats"></div>
+</header>
+<h1 id="title"></h1>
+<main>
+  <section aria-label="Playback">
+    <div class="stage">
+      <video id="video" playsinline preload="auto" aria-label="Film with captions"></video>
+      <div id="listen" hidden><span id="stem"></span><p id="listening"></p><audio id="solo" aria-label="Isolated track"></audio></div>
+      <div id="issue" role="alert" hidden></div>
+    </div>
+    <div class="row controls">
+      <div class="transport">
+        <button id="play">Play</button>
+        <button id="mute">Mute</button>
+        <select id="speed" aria-label="Playback speed">
+          <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option>
+        </select>
+        <button id="expand">Full screen</button>
+        <div class="modes" id="modes" role="group" aria-label="Listen to"><button>Film</button><button>Voice</button><button>Score</button></div>
+      </div>
+      <div class="steps">
+        <button id="previous" aria-label="Previous frame">←</button>
+        <output id="frame"></output>
+        <button id="next" aria-label="Next frame">→</button>
+      </div>
+    </div>
+    <canvas id="timeline" width="1800" height="104" role="slider" tabindex="0" aria-label="Seek by frame" aria-valuemin="0"></canvas>
+    <div class="row tracks">
+      <span><span style="color:var(--ice)">Speech</span> · <span style="color:var(--copper)">Score energy</span></span>
+      <label id="motion">Motion <select id="flags" aria-label="Inspect transient frames"><option>Jump to frames</option></select></label>
+    </div>
+  </section>
+  <aside>
+    <div class="row" id="chapter"><span id="counter"></span><span id="clock"></span></div>
+    <h2 id="name"></h2>
+    <div id="lines" aria-label="Seek to a line"></div>
+    <section id="notes"><div id="evidence"></div><p id="note"></p><div id="sources"></div></section>
+  </aside>
+</main>
+<nav aria-label="Jump to a chapter" id="chapters"></nav>
+<details><summary>Playback, sources, and credits</summary>
+<p id="help"></p>
+<p>The timeline shows the length of each spoken line and how the score’s energy changes. Listen to the isolated WAVs for timing and texture. Judge the balance in Film. The tracks can have different levels.</p>
+<p>Click a line to seek. The arrows pause and step one frame. The motion menu jumps to changes flagged for inspection, including fast movement. Open the cited sources to check the evidence for each line.</p>
+<div id="credits"></div>
+</details>
+<footer><span id="date"></span><a id="movie">Open the master ↗</a></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const $ = id => document.getElementById(id);
+const { title, fps, totalFrames, tracks, chapters, flags, cues, sources, energy, peak, lufs, licenses } =
+  JSON.parse($("data").textContent);
+const duration = totalFrames / fps;
+const format = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+const mark = (button, active) => active ? button.setAttribute("aria-current", "true") : button.removeAttribute("aria-current");
+const make = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+const player = $("video"), solo = $("solo"), rail = $("timeline");
+const context = rail.getContext("2d");
+let current, chapter, cue, medium = player, position = 0, frame = 0;
+document.title = title + " · Vapor";
+$("title").textContent = title;
+$("stats").textContent = [format(duration), fps + " fps", lufs + " LUFS", peak + " dBTP"].join("  ·  ");
+$("date").textContent = "Sources reviewed " + sources.reviewed;
+$("movie").href = tracks[0];
+$("help").textContent = "Keep this page beside " + tracks[0] + " in out/. Regenerate it after an edit. Source links open online.";
+for (const text of sources.credits) $("credits").append(make("p", text));
+for (const text of licenses) $("credits").append(make("pre", text));
+rail.setAttribute("aria-valuemax", totalFrames - 1);
+
+function buttonAt(parent, time, label) {
+  const button = make("button", "");
+  button.append(make("time", format(time)), make("span", label));
+  button.onclick = () => seek(time);
+  $(parent).append(button);
+  return button;
+}
+for (const {title, startSec, poster} of chapters) {
+  const button = buttonAt("chapters", startSec, title);
+  button.prepend(Object.assign(new Image(), {src:poster, alt:""}));
+}
+for (const range of flags) $("flags").add(new Option(range, range.split("-")[0]));
+$("motion").hidden = flags.length === 0;
+$("flags").onchange = () => {
+  if ($("flags").selectedIndex) {
+    medium.pause();
+    listen(0);
+    inspect(Number($("flags").value));
+  }
+  $("flags").selectedIndex = 0;
+};
+
+// Speech spans and stereo energy have different units and separate tracks.
+// Draw the static timeline once, then move the head with the current frame.
+const background = document.createElement("canvas");
+const { width, height } = rail;
+background.width = width;
+background.height = height;
+const pen = background.getContext("2d");
+const x = time => time * width / duration;
+pen.fillStyle = "#86e0df";
+for (const line of cues) pen.fillRect(x(line.start), 19, Math.max(1, x(line.end-line.start)), 10);
+pen.fillStyle = "#ffb879";
+for (let i = 0; i < energy.length; i++) {
+  const level = 29 * energy[i];
+  pen.fillRect(i / totalFrames * width, 65 - level, Math.ceil(width / totalFrames), 2 * level);
+}
+pen.fillStyle = "#dfe9df70";
+for (const item of chapters) pen.fillRect(x(item.startSec), 0, 2, height);
+function show(t) {
+  position = t;
+  frame = Math.max(0, Math.min(totalFrames - 1, Math.floor(t * fps + 1e-6)));
+  $("frame").textContent = "f" + String(frame).padStart(5,"0");
+  $("clock").textContent = format(t) + " / " + format(duration);
+  $("previous").disabled = !frame;
+  $("next").disabled = frame === totalFrames - 1;
+  rail.setAttribute("aria-valuenow", frame);
+  context.clearRect(0,0,width,height);
+  context.drawImage(background,0,0);
+  context.fillStyle = "#fffceb";
+  context.fillRect(Math.min(width - 4, x(t)),0,4,height);
+  const book = chapters.findLastIndex(s => s.startSec <= t);
+  if (book !== chapter) {
+    chapter = book;
+    $("counter").textContent = "Chapter " + (book + 1) + " / " + chapters.length;
+    $("name").textContent = chapters[book].title;
+    [...$("chapters").children].forEach((el, i) => mark(el, book === i));
+    $("lines").replaceChildren();
+    for (const item of cues.filter(c => c.chapter === book)) {
+      buttonAt("lines", item.start, item.text).dataset.cue = item.id;
+    }
+  }
+  const next = cues.findLast(c => c.chapter === book && c.start <= t) || cues.find(c => c.chapter === book);
+  if (cue === next) return;
+  cue = next;
+  $("listening").textContent = cue.text;
+  for (const el of $("lines").children) {
+    mark(el, el.dataset.cue === cue.id);
+    if (el.dataset.cue === cue.id) {
+      const list = $("lines");
+      list.scrollTop += el.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight * .28;
+    }
+  }
+  const note = sources.notes[cue.note];
+  $("evidence").textContent = note.kind[0].toUpperCase() + note.kind.slice(1) + " · " + cue.id;
+  $("note").textContent = note.text;
+  $("sources").replaceChildren();
+  for (const key of note.references) {
+    const [name,url] = sources.references[key];
+    $("sources").append(Object.assign(make("a",name + " ↗"),{href:url,target:"_blank",rel:"noopener noreferrer"}));
+  }
+}
+
+function seek(t) {
+  show(Math.max(0, Math.min(duration, t)));
+  medium.currentTime = position;
+}
+function inspect(index) {
+  medium.pause();
+  // Seek just inside each frame so the decoder won't choose its predecessor.
+  seek((Math.max(0, Math.min(totalFrames - 1, index)) + .25) / fps);
+}
+$("previous").onclick = () => inspect(frame - 1);
+$("next").onclick = () => inspect(frame + 1);
+const drag = event => inspect(Math.floor(event.offsetX * totalFrames / rail.clientWidth));
+rail.onpointerdown = event => {
+  rail.setPointerCapture(event.pointerId);
+  drag(event);
+};
+rail.onpointermove = event => { if (rail.hasPointerCapture(event.pointerId)) drag(event) };
+rail.onkeydown = event => {
+  const targets = {ArrowLeft:frame - 1, ArrowRight:frame + 1, Home:0, End:totalFrames - 1};
+  if (!Object.hasOwn(targets,event.key)) return;
+  event.preventDefault();
+  inspect(targets[event.key]);
+};
+function update() {
+  if (medium.readyState && !medium.seeking) show(medium.currentTime);
+}
+function tick() {
+  if (medium.paused) return;
+  update();
+  animation = requestAnimationFrame(tick);
+}
+let animation;
+function controls() {
+  $("play").textContent = medium.paused ? "Play" : "Pause";
+  $("mute").textContent = medium.muted ? "Unmute" : "Mute";
+  $("speed").value = [...$("speed").options].find(o => Number(o.value) === medium.playbackRate)?.value ?? "1";
+}
+$("play").onclick = player.onclick = () => {
+  if (player.controls) return;
+  if (medium.paused) medium.play().catch(controls);
+  else medium.pause();
+};
+$("mute").onclick = () => { medium.muted = !medium.muted };
+$("speed").onchange = () => { medium.playbackRate = Number($("speed").value) };
+$("expand").onclick = async () => {
+  try {
+    if (document.fullscreenEnabled) {
+      player.controls = true;
+      await player.requestFullscreen();
+    } else player.webkitEnterFullscreen();
+  } catch { player.controls = false }
+};
+document.addEventListener("fullscreenchange", () => { player.controls = document.fullscreenElement === player });
+for (const track of [player, solo]) {
+  track.onvolumechange = track.onratechange = track.onplay = controls;
+  track.onplaying = () => {
+    if (track !== medium) return;
+    cancelAnimationFrame(animation);
+    tick();
+  };
+  track.onseeked = track.onpause = track.onended = () => {
+    if (track === medium) {
+      controls();
+      update();
+    }
+  };
+  track.onerror = () => {
+    if (track !== medium) return;
+    $("issue").textContent = "Cannot play " + tracks[current] + ". Open this page in out/ with the matching MP4 and WAVs in place.";
+    $("issue").hidden = false;
+  };
+}
+function listen(index) {
+  if (index === current) return;
+  const playing = !medium.paused;
+  const { playbackRate, muted } = medium;
+  if (medium.readyState) position = medium.currentTime;
+  medium.pause();
+  current = index;
+  medium = index ? solo : player;
+  player.hidden = !!index;
+  $("listen").hidden = !index;
+  $("expand").hidden = !!index || !(document.fullscreenEnabled || player.webkitEnterFullscreen);
+  $("issue").hidden = true;
+  [...$("modes").children].forEach((el,i) => el.setAttribute("aria-pressed", i === index));
+  $("stem").textContent = index === 1 ? "Voice alone" : "Score and sound effects";
+  if (medium.error || medium.getAttribute("src") !== tracks[index]) medium.src = tracks[index];
+  medium.playbackRate = playbackRate;
+  medium.muted = muted;
+  seek(position);
+  controls();
+  if (playing) medium.play().catch(controls);
+}
+[...$("modes").children].forEach((button,i) => button.onclick = () => listen(i));
+listen(0);
+</script>
+</body>
+</html>

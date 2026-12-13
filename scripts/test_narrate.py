@@ -60,11 +60,50 @@ class NarrationTests(unittest.TestCase):
             return
         result = json.loads((self.episode / "narration.generated.json").read_text())
         audio = self.root / "public" / result["audioFile"]
-        self.assertEqual(round(sf.info(audio).duration, 3), result["totalDurationSec"])
+        self.assertAlmostEqual(sf.info(audio).duration, result["totalDurationSec"], delta=.0005)
         if "id" in cues[0]:
             self.assertEqual(result["scriptSha256"], sha256(source.read_bytes()).hexdigest())
             self.assertEqual(result["audioSha256"], sha256(audio.read_bytes()).hexdigest())
         return result["phrases"]
+
+    def test_last_sample_keeps_its_frame_inside_the_last_station(self):
+        # A take ending one sample past a frame would round down to the
+        # previous boundary at millisecond precision.
+        for extra in [0, 1, 12, 13]:
+            samples = np.sin(2 * np.pi * 330 * np.arange(24000 + extra) / 24000).astype("float32") * 0.2
+            self.model.generate.return_value = [SimpleNamespace(audio=samples)]
+            self.record({"id": "cue", "display": "One two.", "pause_after": .75, "take": extra + 1})
+            data = json.loads((self.episode / "narration.generated.json").read_text())
+            self.assertEqual(data["totalFrames"], 61 if extra else 60)
+            self.assertEqual(data["totalDurationSec"], data["stations"][-1]["endSec"])
+            self.assertGreater(data["totalDurationSec"], (data["totalFrames"] - 1) / data["fps"])
+
+    def test_exact_frame_count_does_not_gain_an_extra_frame_from_float_error(self):
+        # 24800 / 24000 * 30 is 31.000000000000004 in binary floating point.
+        samples = np.sin(2 * np.pi * 330 * np.arange(18800) / 24000).astype("float32") * 0.2
+        self.model.generate.return_value = [SimpleNamespace(audio=samples)]
+        self.record({"id": "cue", "display": "One two.", "pause_after": 0})
+        data = json.loads((self.episode / "narration.generated.json").read_text())
+        self.assertEqual(data["totalFrames"], 31)
+
+    def test_script_edit_during_recording_keeps_the_previous_master(self):
+        cue = {"id": "a", "display": "One two."}
+        self.record(cue)
+        files = [self.root / "out/takes/test/index.json", self.episode / "narration.generated.json",
+                 self.root / "public/audio/test-narration.wav"]
+        before = [f.read_bytes() for f in files]
+
+        def edit(**kwargs):
+            path = self.episode / "script.json"
+            cfg = json.loads(path.read_text())
+            cfg["stations"][0]["cues"][0]["pause_after"] = 2
+            path.write_text(json.dumps(cfg))
+            return self.model.generate.return_value
+
+        self.model.generate.side_effect = edit
+        with self.assertRaisesRegex(ValueError, "script changed"):
+            self.record(dict(cue, take=2))
+        self.assertEqual(before, [f.read_bytes() for f in files])
 
     def test_reordering_and_caption_edits_keep_takes(self):
         a = {"id": "a", "display": "One two."}

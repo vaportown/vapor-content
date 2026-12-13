@@ -1,14 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { markPaths } from "../src/engine/mark.ts";
+import { studioPage } from "./studio-page.mjs";
 import { studyFps, studyLength } from "../src/engine/studies/catalog.ts";
 import { referenceSources } from "./graphic-references.mjs";
 import { verifyGraphic } from "./check-graphic.mjs";
 
 const project = resolve(import.meta.dirname, "..");
 const out = resolve(project, "out");
-const font = name => readFileSync(resolve(project, "public/fonts", name));
 const ffmpeg = args => execFileSync("ffmpeg", ["-nostdin", "-v", "error", "-xerror", ...args]);
 
 function media(id, shot, motion, dir) {
@@ -26,21 +25,8 @@ function media(id, shot, motion, dir) {
 }
 
 export function galleryPage({ library, searchGraphics, assets }) {
-  const licenses = ["OFL.txt", "NERD-FONTS.md", "newsreader/OFL.txt"].map(file => font(file).toString());
-  const json = JSON.stringify({ library, assets, sources: referenceSources, licenses, fps: studyFps })
-    .replaceAll("<", "\\u003c");
-  const slots = {
-    MONO: font("OpenMonoNerd-Regular.woff2").toString("base64"),
-    ROMAN: font("newsreader/Newsreader-normal-latin.woff2").toString("base64"),
-    ITALIC: font("newsreader/Newsreader-italic-latin.woff2").toString("base64"),
-    LEFT: markPaths.left, CENTRE: markPaths.middle, RIGHT: markPaths.right, KNOCKOUT: markPaths.knockout,
-    SEARCH: searchGraphics.toString(), DATA: json,
-  };
-  return readFileSync(new URL("graphics-viewer.html", import.meta.url), "utf8")
-    .replace(/@@([A-Z]+)@@/g, (_, key) => {
-      if (!Object.hasOwn(slots, key)) throw new Error("Missing gallery value " + key);
-      return slots[key];
-    });
+  return studioPage("graphics-viewer.html", { library, assets, sources: referenceSources, fps: studyFps },
+    { SEARCH: searchGraphics.toString() });
 }
 
 export function writeGallery({ library, searchGraphics, motion, id }) {

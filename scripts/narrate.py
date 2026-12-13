@@ -250,7 +250,11 @@ def main() -> None:
     if not script_path.exists():
         raise SystemExit(f"Missing episode script: {script_path}")
 
-    script_cfg = json.loads(script_path.read_text(encoding="utf-8"))
+    script_bytes = script_path.read_bytes()
+    script_cfg = json.loads(script_bytes)
+    fps = script_cfg.get("fps", 30)
+    if type(fps) is not int or fps <= 0:
+        parser.error("Choose a positive integer frame rate.")
     stations: list[dict[str, Any]] = script_cfg["stations"]
     semantic_tones: dict[str, str] = {
         k.lower(): v for k, v in script_cfg.get("semanticTones", {}).items()
@@ -440,33 +444,44 @@ def main() -> None:
 
     if args.audition:
         return
-    (cache / "index.json").write_text(json.dumps(takes, indent=2) + "\n", encoding="utf-8")
 
     master = np.concatenate(audio_chunks)
     peak = float(np.max(np.abs(master))) or 1.0
     target_peak = 10 ** ((-3 if directed else -1.2) / 20.0)
     master = (master / peak) * target_peak
 
-    sf.write(str(out_wav), master, sample_rate, subtype="PCM_16")
-
+    # Count whole frames using integer samples. Rounding the exclusive
+    # end to milliseconds can put the last frame outside the last station.
+    total_frames = (len(master) * fps + sample_rate - 1) // sample_rate
     total_sec = len(master) / sample_rate
-    fps = int(script_cfg.get("fps", 30))
-    total_frames = math.ceil(total_sec * fps)
+    boundary = round(total_sec, 3)
+    if boundary <= (total_frames - 1) / fps:
+        boundary = total_sec
+    stations_meta[-1]["endSec"] = boundary
 
-    manifest = {
-        "engine": "qwen3-tts-1.7b-mlx",
-        **({"scriptSha256": hashlib.sha256(script_path.read_bytes()).hexdigest(),
-            "audioSha256": hashlib.sha256(out_wav.read_bytes()).hexdigest(),
-            "modelRevision": VOICE_REV, "alignmentRevision": WHISPER_REV} if directed else {}),
-        "voice": voice_label,
-        "sampleRate": sample_rate,
-        "fps": fps,
-        "totalDurationSec": round(total_sec, 3),
-        "totalFrames": total_frames,
-        "audioFile": f"audio/{args.episode}-narration.wav",
-        "stations": stations_meta,
-        "phrases": phrases_meta,
-    }
+    # Publish only the script we performed. A direction may change
+    # during a long session even if every displayed word stays the same.
+    with tempfile.TemporaryDirectory(dir=audio_dir) as tmp:
+        wav = Path(tmp) / out_wav.name
+        sf.write(str(wav), master, sample_rate, subtype="PCM_16")
+        manifest = {
+            "engine": "qwen3-tts-1.7b-mlx",
+            **({"scriptSha256": hashlib.sha256(script_bytes).hexdigest(),
+                "audioSha256": hashlib.sha256(wav.read_bytes()).hexdigest(),
+                "modelRevision": VOICE_REV, "alignmentRevision": WHISPER_REV} if directed else {}),
+            "voice": voice_label,
+            "sampleRate": sample_rate,
+            "fps": fps,
+            "totalDurationSec": boundary,
+            "totalFrames": total_frames,
+            "audioFile": f"audio/{args.episode}-narration.wav",
+            "stations": stations_meta,
+            "phrases": phrases_meta,
+        }
+        if script_path.read_bytes() != script_bytes:
+            raise ValueError("The script changed during recording. Rerun narration to use the new directions.")
+        wav.replace(out_wav)
+    (cache / "index.json").write_text(json.dumps(takes, indent=2) + "\n", encoding="utf-8")
     out_json.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"\n[narrate] Wrote {out_wav} ({total_sec:.2f}s, {total_frames} frames @ {fps}fps)")
     print(f"[narrate] Wrote {out_json} ({len(phrases_meta)} phrases)")

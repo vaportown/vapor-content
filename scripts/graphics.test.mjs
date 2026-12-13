@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Script } from "node:vm";
 import { studyFps, studyFrame, studyLength, studyShots } from "../src/engine/studies/catalog.ts";
@@ -109,6 +109,13 @@ test("offline gallery embeds all data, escapes </script>, and compiles without a
   assert.deepEqual(data.library, library);
   assert.equal(data.assets.example, escaped);
   assert.equal(data.fps, studyFps);
+  const index = readFileSync(new URL("../public/fonts/NERD-FONTS.md", import.meta.url), "utf8");
+  const files = [...index.matchAll(/licenses\/[a-z0-9-]+\.txt/g)];
+  assert(files.length >= 16);
+  for (const [file] of files) {
+    const text = readFileSync(new URL("../public/fonts/" + file, import.meta.url), "utf8");
+    assert(data.licenses.some(notice => notice.includes(text)), file);
+  }
   const js = html.split("<script>")[1].split("</script>")[0];
   assert(js.includes(searchGraphics.toString()));
   new Script(js);

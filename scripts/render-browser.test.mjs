@@ -103,3 +103,12 @@ test("fail before rendering on invalid IDs, conflicting flags, or malformed fram
   assert.throws(() => renderOptions(["--composition=../other"]));
   assert.throws(() => renderOptions(["--browser-executable=chrome"]));
 });
+
+test("a composition selects its own episode and cannot overwrite a different movie", () => {
+  for (const name of ["atmosphere", "studies", "sun-pat", "absolute-shtuka"]) {
+    assert.throws(() => renderOptions(["--episode=" + name, "--composition=SunPath-16x9", "--videos-only"]));
+  }
+  assert.equal(renderOptions(["--composition=SunPath-16x9"]).episode, "sun-path");
+  assert.equal(renderOptions(["--episode=sun-path", "--composition=SunPath-16x9"]).id, "SunPath-16x9");
+  assert.equal(renderOptions(["--episode=custom", "--composition=Custom-16x9"]).id, "Custom-16x9");
+});

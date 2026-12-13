@@ -2,7 +2,7 @@ import React from "react";
 import { ease } from "../../engine/edit";
 import { trace } from "../../engine/Plot";
 import { At, Layer } from "../../engine/Scene";
-import { component, toneLevel } from "../../engine/sound";
+import { component, toneFocus, toneLevel } from "../../engine/sound";
 import { COPPER, Display, ICE, INK, Label } from "../../engine/SplitEditorialScene";
 import { beat, music, type Shot } from "./clock";
 
@@ -19,7 +19,7 @@ function Wave({ time }: Shot) {
     (1 - ease(time, beat("together", "together"), .95));
   const together = music.tones.find(t => t.after === "together")!;
   const intensity = Math.max(toneLevel(chord, time) / chord.gain, toneLevel(together, time) / together.gain);
-  const activeSolo = solo.some(t => time >= t.startSec && time <= t.endSec);
+  const focus = toneFocus(solo, time);
   const active = solo.map(t => toneLevel(t, time) / t.gain);
   // In each view the horizontal axis is the same 36.36 ms of sound.
   // Sweep the phase slowly. Sampling 330 Hz at video rate aliases to DC.
@@ -38,7 +38,7 @@ function Wave({ time }: Shot) {
           const gain = 1 + .085 * (active[i]! + intensity);
           return [x + (1770 - x) * u, y - (76 + k) * gain * wave];
         }, 680);
-        const show = (i === 0 ? 1 : split) * (activeSolo ? .24 + .76 * active[i]! : 1);
+        const show = (i === 0 ? 1 : split) * (.24 + .76 * focus[i]!);
         const color = split < .04 ? INK : colours[i]!;
         return <g key={tone.hz} opacity={show}>
           <path d={"M" + x + " " + y + "H1770"} strokeWidth="1.5" stroke={color} opacity=".38"/>
@@ -48,7 +48,7 @@ function Wave({ time }: Shot) {
         </g>;
       })}
     </svg>
-    {solo.map((tone, i) => <At x={213} y={510 + (i - 1) * split * 214} opacity={ease(split, .78, .22) * (activeSolo ? .49 + .51 * active[i]! : 1)}
+    {solo.map((tone, i) => <At x={213} y={510 + (i - 1) * split * 214} opacity={ease(split, .78, .22) * (.49 + .51 * focus[i]!)}
       key={tone.hz}><Label color={colours[i]} size={39}>{tone.hz} Hz</Label></At>)}
     <At x={960} y={867} opacity={ease(time, beat("air", "wave") - .5)}>
       <Label color={INK} size={29}>{number.format(1000 * windowSec)} milliseconds</Label>

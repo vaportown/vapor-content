@@ -67,6 +67,7 @@ details{margin-top:1em}
 summary{color:var(--ice);cursor:pointer}
 pre{font:inherit;font-size:.94em;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;line-height:1.5}
 #code{padding:13px;background:#102127;color:var(--ink)}
+#selection{display:block;width:100%;font:inherit;color:var(--ink);background:#102127;border:1px solid var(--ice);margin-top:13px;padding:12px;resize:vertical}
 #sample label{display:flex;align-items:center;gap:7px;margin-top:12px;color:var(--quiet)}
 #alpha{accent-color:var(--ice);margin:0}
 #clip{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
@@ -141,6 +142,7 @@ footer div{display:flex;gap:18px;flex-wrap:wrap}
       <div class="refs"><a id="file" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="#library" id="related">Related studies ↓</a></div>
       <details id="sample">
         <summary>Code and export options</summary>
+        <textarea id="selection" aria-label="Text to copy" readonly hidden></textarea>
         <label id="cutout"><input type="checkbox" id="alpha"> Transparent PNG and ProRes 4444</label>
         <pre id="code"></pre><button id="clip">Copy motion command</button>
       </details>
@@ -185,6 +187,7 @@ const index = new Map(library.map(entry => [entry.id, entry]));
 const native = library.filter(entry => entry.kind === "vapor");
 const number = item => String(native.indexOf(item) + 1).padStart(2, "0");
 let kind = "vapor", crossSearch = true, page = 0, items = [], current, video, frame;
+let copyVersion = 0;
 const pageSize = 12;
 
 function command() {
@@ -247,6 +250,7 @@ function playback(el) {
 }
 
 function select(item) {
+  resetCopy();
   video?.pause();
   video = null;
   current = item;
@@ -299,29 +303,42 @@ $("expand").onclick = async () => {
 document.addEventListener("fullscreenchange", () => {
   if (!document.fullscreenElement && video) video.controls = false;
 });
-const resetTexts = new Map();
+let feedback;
+function resetCopy() {
+  ++copyVersion;
+  $("selection").hidden = true;
+  if (feedback) feedback.button.textContent = feedback.label;
+  feedback = null;
+}
 async function copy(button, text) {
-  const label = resetTexts.get(button) || button.textContent;
-  resetTexts.set(button, label);
+  resetCopy();
+  const version = copyVersion;
+  const label = button.textContent;
   try {
     await navigator.clipboard.writeText(text);
+    if (version !== copyVersion) return;
     button.textContent = "Copied";
   } catch {
+    if (version !== copyVersion) return;
+    // The playhead can move while the clipboard prompt is open.
+    // Keep a separate snapshot for manual copying as the code updates.
     $("sample").open = true;
-    const range = new Range();
-    range.selectNodeContents($("code"));
-    const offset = $("code").textContent.indexOf(text);
-    range.setStart($("code").firstChild, offset);
-    range.setEnd($("code").firstChild, offset + text.length);
-    const selection = getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
+    const selection = $("selection");
+    selection.value = text;
+    selection.rows = Math.max(3, text.split("\n").length + 1);
+    selection.hidden = false;
+    selection.focus();
+    selection.select();
     button.textContent = "Selected below";
   }
-  setTimeout(() => {button.textContent = label}, 1700);
+  feedback = {button, label};
+  setTimeout(() => {if (version === copyVersion) button.textContent = label}, 1700);
 }
 $("copy").onclick = () => copy($("copy"), current.snippet);
-$("render").onclick = () => copy($("render"), stillCommand());
+$("render").onclick = () => {
+  video?.pause();
+  copy($("render"), stillCommand());
+};
 $("clip").onclick = () => copy($("clip"), clipCommand());
 $("alpha").onchange = () => showFrame(frame);
 

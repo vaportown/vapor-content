@@ -75,7 +75,7 @@ In `soundtrack.json`, define the episode, title, Vapor Music settings, instrumen
 1. Import the two generated manifests in `clock.ts` and create `editClock(cut)`. Use `beat("tilt", "ten")` to anchor a motion to a word. Give a one-based occurrence for a repeated word. Use `cue(id).clipEndSec` for the end of a take. A failed lookup means the shot needs attention.
 2. Build each scene as a React component receiving `{time, energy}`. Both the camera and the subject must support a seek to any frame. Derive motion from absolute time, seeded inputs, and the recorded clock. Avoid wall clocks and accumulated state.
 3. Call `editorialFilm({cut, music, scenes, pulses})` once at module scope. Each station ID maps to `{picture, background}`. Supply backdrop settings, a function of the shot, or `"paper"` with a `<Paper/>` layer in the picture. The wrapper loads fonts, mounts the mix, resolves the station, draws the atmosphere, adds captions, and fades out.
-4. Register the ID and composition name in `films` in [catalog.ts](../../src/episodes/catalog.ts) and the component, fps, and frame count in `performances` in [Root.tsx](../../src/Root.tsx). The same catalog feeds the renderer, Forum frame reader, and tests.
+4. Register the ID and composition name in `films` in [catalog.ts](../../src/episodes/catalog.ts). In `performances` in [Root.tsx](../../src/Root.tsx), import the narration JSON for the frame count and fps, and load the film with `lazyComponent`. That keeps the other films available between a retake and its rescore. The same catalog feeds the renderer, Forum frame reader, and tests.
 
 ### Frame the idea
 
@@ -107,9 +107,11 @@ Use FFmpeg with libx264 and ffprobe. The scored renderer inspects batches of los
 
 ```sh
 npm run render -- --episode=sun-path --videos-only
-npm run check-film -- --episode=sun-path --video
+npm run check-film -- --episode=sun-path --video --review
 node scripts/scene-frame.mjs 555 --forum --episode=sun-path
 ```
+
+Open `out/SunPath-16x9.review.html` beside the master. Select a chapter and click a line to compare the claim with its evidence. Switch to Voice to judge the read, then Score to hear the space left for the words. Return to Film at the same point to check their balance. The two timeline rows show recording intervals and score energy. Use Motion to find flagged changes and the arrows to inspect individual frames. Regenerate the page with the MP4. It uses the local WAVs and station PNGs.
 
 Watch the finished MP4 with sound. Inspect any transient frame and both neighbours. Verify the first and last syllables, transitions, stereo image, true peak, caption readability, chapter starts, WebVTT, and source notes. Listen once with the picture hidden. Watch the explanation muted. Use the [repository checks](../../AGENTS.md) before committing. Keep `out/`, `public/audio/`, `public/media/`, credentials, and private inputs out of Git.
 

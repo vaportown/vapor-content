@@ -4,13 +4,15 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import test from "node:test";
+import { Script } from "node:vm";
 import { captionLines, ease, editClock, handoff, lineAt } from "../src/engine/edit.ts";
 import { planShore, renderShore } from "../src/engine/shore.ts";
-import { component, frameRms, musicGain, planTones, toneLevel } from "../src/engine/sound.ts";
+import { component, frameRms, musicGain, planTones, toneFocus, toneLevel } from "../src/engine/sound.ts";
 import { doubled, original, polynomial, power, products } from "../src/episodes/absolute-shtuka/examples.ts";
 import { incident, radians, reflected, tiltDensity } from "../src/episodes/sun-path/optics.ts";
 import { checkStreams, correlation } from "./check-film.mjs";
 import { checkCut, readFilm, storyDigest } from "./film.mjs";
+import { reviewPage } from "./film-review.mjs";
 import { chapterMetadata, notes, subtitles } from "./film-delivery.mjs";
 import { brokenWash, comparePicture, flashPixels, frameRanges, missingInk } from "./film-picture.mjs";
 import { batches, reviewBatch } from "./film-capture.mjs";
@@ -227,6 +229,56 @@ test("the exact tones heard in each gap govern the display", () => {
   assert.throws(() => planTones(cut, [entry, entry]), /one listening/);
   assert.throws(() => planTones(cut, [{ ...entry, hz: [17000] }]), /Invalid/);
   assert.throws(() => planTones(cut, [{ ...entry, after: "files" }]), /longer pause/);
+});
+
+test("a solo hands the light to the next wave without a dark frame at the attack", () => {
+  const tones = score.tones.filter(t => t.after === "air");
+  const { startSec, endSec } = tones[0];
+  assert.deepEqual(toneFocus(tones, startSec - .2), [1, 1, 1]);
+  assert.deepEqual(toneFocus(tones, startSec + .2), [1, 0, 0]);
+  assert.deepEqual(toneFocus(tones, endSec + .2), [0, 1, 0]);
+  assert.deepEqual(toneFocus(tones, tones.at(-1).endSec + .2), [1, 1, 1]);
+  for (const fps of [24, 30, 60]) {
+    let last = [1, 1, 1];
+    for (let i = Math.floor((startSec - .2) * fps); i <= (tones.at(-1).endSec + .2) * fps; i++) {
+      const light = toneFocus(tones, i / fps);
+      assert(light.reduce((sum, x) => sum + x, 0) >= .999);
+      assert(light.every((x, j) => x >= 0 && x <= 1 && Math.abs(x - last[j]) < .26));
+      last = light;
+    }
+  }
+});
+
+test("review pages seek by recording, link each line to its evidence, and keep relative tracks", () => {
+  for (const [episode, id] of Object.entries(films)) {
+    const movie = readFilm(episode, { audio: false });
+    const { cut, score, sources } = movie;
+    const flashes = episode === "sun-path" ? [] : [6, 7, 8, 22];
+    const title = "</script><script>invalid()";
+    movie.script.title = title;
+    const html = reviewPage(movie, id, { flashes, lufs: -16, peak: -2 });
+    assert(!html.includes(title));
+    assert(!/@@[A-Z]+@@/.test(html));
+    const data = JSON.parse(html.match(/id="data">(.*?)<\/script>/s)[1]);
+    assert.equal(data.title, title);
+    assert.equal(data.totalFrames, cut.totalFrames);
+    assert.deepEqual(data.flags, flashes.length ? ["6-8", "22"] : []);
+    assert.deepEqual(data.energy, score.frameEnergy);
+    assert.deepEqual(data.tracks, [id + ".mp4", "../public/audio/" + episode + "-narration.wav",
+      "../public/audio/" + episode + "-score.wav"]);
+    assert.equal(data.cues.length, cut.phrases.length);
+    for (const [i, cue] of data.cues.entries()) {
+      const chapter = data.chapters[cue.chapter];
+      const p = cut.phrases[i];
+      assert.equal(chapter.id, p.stationId);
+      assert(chapter.poster.startsWith("stills/" + id + "-") && chapter.poster.endsWith("-" + p.stationId + ".png"));
+      assert.deepEqual([cue.start, cue.end, cue.id, cue.text], [p.clipStartSec, p.clipEndSec, p.id, p.text]);
+      assert(sources.notes[cue.note].cues.includes(cue.id));
+    }
+    const js = html.split("<script>")[1].split("</script>")[0];
+    new Script(js);
+    for (const [,key] of js.matchAll(/\$\("([-\w]+)"\)/g)) assert(html.includes('id="' + key + '"'), key);
+  }
 });
 
 test("the release includes synchronized tone subtitles, chapter marks, and evidence", () => {
