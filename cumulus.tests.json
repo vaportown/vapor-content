@@ -162,6 +162,90 @@
       "after": "npm run preview",
       "expect": []
     },
+    "guide.record-verb": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Use `cumulus record`",
+      "after": "Use `cumulus check`",
+      "expect": ["caption.review"]
+    },
+    "guide.record-evidence": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "`--evidence` naming",
+      "after": "`--note` naming",
+      "expect": ["caption.review"]
+    },
+    "guide.record-repo": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "`--repo vapor=../vapor`",
+      "after": "`--repo vapor=../content`",
+      "expect": ["caption.review"]
+    },
+    "guide.record-path": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "before replacing `cumulus.reviews.json`",
+      "after": "before replacing `cumulus.tests.json`",
+      "expect": ["caption.review"]
+    },
+    "guide.record-age": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Episode reviews expire after 180 days",
+      "after": "Episode reviews expire after 365 days",
+      "expect": ["caption.review"]
+    },
+    "guide.record-control": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "listen to the affected cues",
+      "after": "listen to the changed cues",
+      "expect": []
+    },
+    "guide.check-options": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus check --repo",
+      "after": "cumulus check --bad-option --repo",
+      "expect": ["caption.review"]
+    },
+    "guide.check-reviews": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--require-reviews --summary",
+      "after": "--summary",
+      "expect": ["caption.review"]
+    },
+    "guide.chunks-id": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus chunks tla101.pool.init",
+      "after": "cumulus chunks tla101.pool.steps",
+      "expect": ["caption.review"]
+    },
+    "guide.chunks-readme": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "cumulus chunks tla101.pool.init",
+      "after": "cumulus chunks tla101.pool.steps",
+      "expect": ["caption.review"]
+    },
+    "guide.rename-affected": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus affected --repo",
+      "after": "cumulus affect --repo",
+      "expect": ["caption.review"]
+    },
+    "guide.heading": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "## Review the PoolLease explanation and social cards",
+      "after": "## Check the episode and social cards",
+      "expect": []
+    },
     "guide.agent": {
       "kind": "document",
       "path": "AGENTS.md",

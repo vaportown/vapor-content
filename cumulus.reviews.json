@@ -2,8 +2,8 @@
   "caption.review": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The 0.8.0 CLI rejected references --in vapor with exit 2. The signed 0.9.0 binary matches action 82e37f0. With only cumulus.json it listed six claims without locations. After restoring the generated narration, all 33 locations matched chunks, including five for tla101.pool.init. The workflow compares the same sibling checkout. Vapor 9cbb130 supplies the model and license.",
-    "fingerprint": "d4668b0d9a154ddf8f2296e0e6e4138f4720a5317dfc5f05b0ae46dfa82c3f7a"
+    "evidence": "The signed Cumulus 0.9.0 binary matched action 82e37f0. Version 0.8.0 rejected references --in vapor. The registry listed six claims. The full lookup matched 33 locations in chunks, five for tla101.pool.init. The checks read the model and license at Vapor 68f2496 through ../vapor. A wrong checkout failed. Recording to a separate file preserved the input.",
+    "fingerprint": "417578f268c7223ea0338a82210130236bb64b36c604c80ffc0fe5172e4af1b1"
   },
   "og.vapor.license": {
     "assessment": "supported",
