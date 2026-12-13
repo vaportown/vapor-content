@@ -38,7 +38,8 @@ Create `src/episodes/<episode-id>/` with:
 
 For an episode that cites a release or model, add the claim to [the content registry](../../cumulus.json). Match a short quote inside each relevant `display` or `speak` field by JSON pointer. Check the station ID with `equals` so a reordered scene calls for review. Include the on-screen example and the generated phrase when they repeat the claim.
 
-After generating narration, follow [the review procedure](../../AGENTS.md#review-the-poollease-explanation-and-social-cards) before rendering. Check audio separately from the text.
+<!-- watch[caption.review] -->
+For a Vapor release, start [the review procedure](../../AGENTS.md#review-the-poollease-explanation-and-social-cards) with the registry alone before generating narration. After generation, find the matching passages and compare the captions with their sources before rendering. Listen to the audio separately.
 
 ## 3. End-to-End Production Workflow
 
