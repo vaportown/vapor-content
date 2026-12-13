@@ -42,12 +42,12 @@ export const ogSeascapeSchema = z.object({
    * "backdrop": pure full-bleed seascape with atmospheric readability scrim only (for compositing 100+ static OG PNGs)
    */
   variant: z.enum(["hero", "page", "backdrop"]).default("hero"),
-  eyebrow: z.string().default("Apps · TUI · Browser"),
-  title: z.string().default("Keep coding agents running across every subscription"),
+  eyebrow: z.string().default("Apps · CLI · Browser"),
+  title: z.string().default("Run your coding agents on your own hardware"),
   subtitle: z
     .string()
     .default(
-      "Pool Claude Code, Codex, and Antigravity logins, swap stalled sessions in the same pane, and share WebKit sign-ins.",
+      "Start Claude Code, Codex, or Antigravity on your Mac or Linux host. Follow the work from a paired device.",
     ),
   pathLabel: z.string().default("vapor.town"),
   footerLeft: z.string().default("Claude Code · Codex · Antigravity"),
@@ -62,10 +62,10 @@ export type OgSeascapeProps = z.infer<typeof ogSeascapeSchema>;
 
 export const DEFAULT_HOMEPAGE_OG_PROPS: OgSeascapeProps = {
   variant: "hero",
-  eyebrow: "Apps · TUI · Browser",
-  title: "Keep coding agents running across every subscription",
+  eyebrow: "Apps · CLI · Browser",
+  title: "Run your coding agents on your own hardware",
   subtitle:
-    "Pool Claude Code, Codex, and Antigravity logins, swap stalled sessions in the same pane, and share WebKit sign-ins.",
+    "Start Claude Code, Codex, or Antigravity on your Mac or Linux host. Follow the work from a paired device.",
   pathLabel: "vapor.town",
   footerLeft: "Claude Code · Codex · Antigravity",
   footerRight: HOMEPAGE_FOOTER,
@@ -339,6 +339,7 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
             <div
               style={{
                 fontSize: titleFontSize,
+                textWrap: "balance",
                 fontWeight: 700,
                 lineHeight: 1.14,
                 letterSpacing: "-0.015em",
@@ -355,6 +356,7 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
                   fontSize: 21,
                   lineHeight: 1.4,
                   maxWidth: 820,
+                  textWrap: "balance",
                   color: "rgba(245, 245, 242, 0.86)",
                   textShadow: "0 2px 16px rgba(4, 8, 18, 0.88)",
                 }}
