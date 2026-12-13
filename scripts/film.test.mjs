@@ -266,6 +266,13 @@ test("review pages seek by recording, link each line to its evidence, and keep r
     assert.deepEqual(data.energy, score.frameEnergy);
     assert.deepEqual(data.tracks, [id + ".mp4", "../public/audio/" + episode + "-narration.wav",
       "../public/audio/" + episode + "-score.wav"]);
+    const { station } = editClock(cut);
+    for (const chapter of data.chapters) {
+      const visible = chapter.first;
+      assert(Number.isSafeInteger(visible));
+      assert.equal(station(visible / cut.fps).id, chapter.id);
+      if (visible) assert.notEqual(station((visible - 1) / cut.fps).id, chapter.id);
+    }
     assert.equal(data.cues.length, cut.phrases.length);
     for (const [i, cue] of data.cues.entries()) {
       const chapter = data.chapters[cue.chapter];

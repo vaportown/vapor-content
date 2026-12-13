@@ -173,8 +173,10 @@ function buttonAt(parent, time, label) {
   $(parent).append(button);
   return button;
 }
-for (const {title, startSec, poster} of chapters) {
-  const button = buttonAt("chapters", startSec, title);
+// Seek inside each frame. Media clocks can round its exact boundary down.
+const inside = index => index === 0 ? 0 : (index + .25) / fps;
+for (const {title, first, poster} of chapters) {
+  const button = buttonAt("chapters", inside(first), title);
   button.prepend(Object.assign(new Image(), {src:poster, alt:""}));
 }
 for (const range of flags) $("flags").add(new Option(range, range.split("-")[0]));
@@ -204,7 +206,7 @@ for (let i = 0; i < energy.length; i++) {
   pen.fillRect(i / totalFrames * width, 65 - level, Math.ceil(width / totalFrames), 2 * level);
 }
 pen.fillStyle = "#dfe9df70";
-for (const item of chapters) pen.fillRect(x(item.startSec), 0, 2, height);
+for (const item of chapters) pen.fillRect(x(item.first / fps), 0, 2, height);
 function show(t) {
   position = t;
   frame = Math.max(0, Math.min(totalFrames - 1, Math.floor(t * fps + 1e-6)));
@@ -217,7 +219,7 @@ function show(t) {
   context.drawImage(background,0,0);
   context.fillStyle = "#fffceb";
   context.fillRect(Math.min(width - 4, x(t)),0,4,height);
-  const book = chapters.findLastIndex(s => s.startSec <= t);
+  const book = chapters.findLastIndex(s => s.first <= frame);
   if (book !== chapter) {
     chapter = book;
     $("counter").textContent = "Chapter " + (book + 1) + " / " + chapters.length;
@@ -255,8 +257,7 @@ function seek(t) {
 }
 function inspect(index) {
   medium.pause();
-  // Seek just inside each frame so the decoder won't choose its predecessor.
-  seek((Math.max(0, Math.min(totalFrames - 1, index)) + .25) / fps);
+  seek(inside(Math.max(0, Math.min(totalFrames - 1, index))));
 }
 $("previous").onclick = () => inspect(frame - 1);
 $("next").onclick = () => inspect(frame + 1);

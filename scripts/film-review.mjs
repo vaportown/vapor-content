@@ -11,9 +11,13 @@ export function reviewPage({ cut, script, score, sources }, id, { flashes, lufs,
   const { fps, totalFrames, stations, phrases } = cut;
   const previews = [...stillsFor(cut, [], totalFrames, script)]
     .flatMap(([,names]) => [...names].map(name => "stills/" + id + "-" + name + ".png"));
-  const chapters = stations.map(({ id, startSec }, i) => ({
-    id, startSec, title: sources.chapters[id], poster: previews[i],
-  }));
+  const chapters = stations.map(({ id, startSec }, i) => {
+    // A station can start between frames. A chapter jump needs the first
+    // picture in that station. A cue jump keeps the exact audio timestamp.
+    const frame = Math.floor(startSec * fps);
+    const first = frame / fps < startSec ? frame + 1 : frame;
+    return { id, first, title: sources.chapters[id], poster: previews[i] };
+  });
   const cues = phrases.map(({ id, clipStartSec, clipEndSec, text, stationId }) => ({
     id, start: clipStartSec, end: clipEndSec, text,
     chapter: stations.findIndex(s => s.id === stationId),
