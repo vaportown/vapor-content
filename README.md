@@ -39,11 +39,12 @@ npm run studio
 
 ## Check a caption against its source
 
-Use [Cumulus](https://github.com/vaportown/cumulus) with a [Vapor](https://github.com/vaportown/vapor) checkout at `../vapor`. Inspect a claim’s caption, speech input, generated phrase, and on-screen example before [reviewing the episode](AGENTS.md#review-the-poollease-explanation-and-social-cards).
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.6 or later with a [Vapor](https://github.com/vaportown/vapor) checkout at `../vapor`. Inspect a claim’s caption, speech input, generated phrase, and on-screen example before [reviewing the episode](AGENTS.md#review-the-poollease-explanation-and-social-cards).
 
 ```sh
 cumulus chunks tla101.pool.init --repo vapor=../vapor --jsonl
-cumulus check --repo vapor=../vapor --summary
+cumulus check --repo vapor=../vapor --require-reviews --summary
+cumulus test --repo vapor=../vapor
 ```
 
 ## Agent Skill

@@ -11,7 +11,7 @@ Read [skills/vapor-video-explainer/SKILL.md](skills/vapor-video-explainer/SKILL.
 
 ## Review the PoolLease explanation and social cards
 
-Use the [Cumulus CLI](https://github.com/vaportown/cumulus) and check out [Vapor](https://github.com/vaportown/vapor) beside this repository. From the episode repository root, inspect the inputs and compare the working model with a local revision.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.6 or later and check out [Vapor](https://github.com/vaportown/vapor) beside this repository. From the episode repository root, compare the working model with a local revision.
 
 ```sh
 cumulus affected --repo vapor=../vapor --in vapor --since origin/main --summary
@@ -21,15 +21,18 @@ node scripts/render-og.mjs --list --only=vapor-default,vapor-cli,vapor-vlint
 
 When a [registered claim](cumulus.json) changes, review its sources before recording support.
 
-1. Read the named definition in `specs/PoolLease.tla` or the abbreviation in `LICENSE`. Cumulus ignores indentation when matching a complete model line. Block comments and unreachable code can preserve a match after the surrounding logic changes.
-2. For `tla101`, compare the `display` and `speak` fields with the generated phrase, word list, and shortened code example. A quote must occur once within its JSON pointer. Update the station and phrase pointers together if scenes move.
+1. Read the named definition in `specs/PoolLease.tla` or the abbreviation in `LICENSE`. A complete line ignores indentation. A range includes indentation and every line between its boundaries. A comment can preserve a match.
+2. For `tla101`, compare the `display` and `speak` fields with the generated phrase, word list, and shortened code example. A quote must occur once within its JSON pointer. If a scene moves, update the station and each phrase’s `stationId` and `text` pointers together.
 3. After changing a script, regenerate the narration and listen to the affected cues. The checks cover speech inputs and caption text. Audio and rendered images need separate review.
 4. Use `cumulus record` with the claim ID, assessment, `--repo vapor=../vapor`, and `--evidence` naming the source revision and result. Inspect the output in a separate file before replacing `cumulus.reviews.json`. Episode reviews expire after 180 days.
 5. Run the same checks as CI with Node 24 or later.
 
 ```sh
-cumulus check --repo vapor=../vapor --summary
+cumulus check --repo vapor=../vapor --require-reviews --summary
+cumulus test --repo vapor=../vapor
 node --test scripts/review-content.mjs
 ```
 
-CI reads the model and license from Vapor’s `main` on each pull request and push to `main`. To recheck after an upstream change, run **Review video claims** from Actions.
+Pair each risky source edit with a nearby harmless edit in [cumulus.tests.json](cumulus.tests.json). Predict every affected claim, including dependents. If a case stops matching, inspect the upstream change before replacing its example. Use the Node tests for edits to the passages themselves.
+
+CI requires a current review for every claim. It reads the model and license from Vapor’s `main` on each pull request and push to `main`. To recheck after an upstream change, run **Review video claims** from Actions.

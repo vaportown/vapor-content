@@ -28,7 +28,8 @@
           "pointer": "/stations/3/id",
           "equals": "vapor_spec"
         }
-      ]
+      ],
+      "maxAgeDays": 180
     },
     "tla101.pool.model": {
       "statement": "The episode uses Vapor’s PoolLease model.",
@@ -41,7 +42,12 @@
         {
           "repository": "vapor",
           "path": "specs/PoolLease.tla",
-          "contains": "MODULE PoolLease "
+          "line": "------------------------------ MODULE PoolLease ------------------------------"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/phrases/11/stationId",
+          "equals": "vapor_spec"
         }
       ],
       "targets": [
@@ -71,6 +77,11 @@
         {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "scene": "vapor_spec",
+          "quote": "title=\"vapor / specs /"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "scene": "vapor_spec",
           "quote": "lines={VAPOR_POOL_LEASE_LINES}"
         },
         {
@@ -81,12 +92,22 @@
     },
     "tla101.pool.init": {
       "statement": "Init starts with no leases and the next token set to one.",
-      "review": "Read Init and compare both starting values with the caption, narration, and example.",
+      "review": "Match the clock, token, empty leases, and initial account readiness in the example to Init. Compare the lease count and token with both cues.",
       "maxAgeDays": 180,
       "dependsOn": [
         "tla101.pool.scene"
       ],
       "sources": [
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "line": "Init =="
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "line": "/\\ now = 0"
+        },
         {
           "repository": "vapor",
           "path": "specs/PoolLease.tla",
@@ -96,6 +117,16 @@
           "repository": "vapor",
           "path": "specs/PoolLease.tla",
           "line": "/\\ leases = {}"
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "line": "/\\ readiness = [a \\in Accounts |-> \"ready\"]"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/phrases/12/stationId",
+          "equals": "vapor_spec"
         }
       ],
       "targets": [
@@ -121,12 +152,17 @@
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "scene": "vapor_spec",
           "quote": "next_token = 1"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "scene": "vapor_spec",
+          "quote": "readiness = [a"
         }
       ]
     },
     "tla101.pool.acquire": {
       "statement": "AcquireLease requires a ready account, increments the token counter, and adds the lease.",
-      "review": "Check the readiness guard, token increment, and lease insertion in both cues and the shortened example. The example omits the tier parameter.",
+      "review": "Check account readiness, the duplicate session guard, token assignment, and lease insertion. The example omits the tier parameter and shows only the token and session fields.",
       "maxAgeDays": 180,
       "dependsOn": [
         "tla101.pool.scene"
@@ -135,7 +171,10 @@
         {
           "repository": "vapor",
           "path": "specs/PoolLease.tla",
-          "line": "/\\ readiness[a] = \"ready\""
+          "range": {
+            "start": "AcquireLease(s, h, a, tier) ==",
+            "end": "session     |-> s,"
+          }
         },
         {
           "repository": "vapor",
@@ -146,6 +185,11 @@
           "repository": "vapor",
           "path": "specs/PoolLease.tla",
           "line": "/\\ leases' = leases \\cup {new_lease}"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/phrases/13/stationId",
+          "equals": "vapor_spec"
         }
       ],
       "targets": [
@@ -170,7 +214,17 @@
         {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "scene": "vapor_spec",
+          "quote": "AcquireLease(s, h, a)"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "scene": "vapor_spec",
           "quote": "readiness[a] = \"ready\""
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "scene": "vapor_spec",
+          "quote": "l.session "
         },
         {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
@@ -195,7 +249,20 @@
         {
           "repository": "vapor",
           "path": "specs/PoolLease.tla",
+          "range": {
+            "start": "vars == <<",
+            "end": "readiness"
+          }
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
           "line": "Spec == Init /\\ [][Next]_vars"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/phrases/14/stationId",
+          "equals": "vapor_spec"
         }
       ],
       "targets": [
@@ -221,6 +288,11 @@
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "scene": "vapor_spec",
           "quote": "[][Next]_vars"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "scene": "vapor_spec",
+          "quote": "VARIABLES now, next_token"
         }
       ]
     },
@@ -235,7 +307,15 @@
         {
           "repository": "vapor",
           "path": "specs/PoolLease.tla",
-          "line": "(l1 # l2) => (l1.token # l2.token /\\ l1.session # l2.session)"
+          "range": {
+            "start": "NoDoubleLease ==",
+            "end": "(l1 # l2) => (l1.token # l2.token /\\ l1.session # l2.session)"
+          }
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/phrases/15/stationId",
+          "equals": "vapor_spec"
         }
       ],
       "targets": [
@@ -256,6 +336,16 @@
           "scene": "vapor_spec",
           "pointer": "/phrases/15/text",
           "quote": "Finally, NoDoubleLease"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "scene": "vapor_spec",
+          "quote": "NoDoubleLease =="
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "scene": "vapor_spec",
+          "quote": "l1, l2 "
         },
         {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",

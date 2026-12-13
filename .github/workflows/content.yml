@@ -34,16 +34,17 @@ jobs:
           sparse-checkout: |
             /specs/PoolLease.tla
             /LICENSE
-      - uses: vaportown/cumulus@b698067ba6b4e47f7c8be0d29ef7161b4a8dd7c2 # v0.2.0
+      - uses: vaportown/cumulus@7baa4ac78d3521cc61953a7327b236bb307bf1de # v0.6.0
       - name: Compare claims with the selected source revision
         working-directory: content
         run: |
           git -C ../vapor rev-parse HEAD
-          cumulus check --repo vapor=../vapor --summary
+          cumulus check --repo vapor=../vapor --require-reviews --summary
+          cumulus test --repo vapor=../vapor
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
           package-manager-cache: false
-      - name: Replay cue, model, and license edits in disposable copies
+      - name: Check the cues, generated captions, example code, and card footers
         working-directory: content
         run: node --test scripts/review-content.mjs

@@ -9,8 +9,10 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const script = "src/episodes/tla101/script.json";
 const generated = "src/episodes/tla101/narration.generated.json";
+const example = "src/episodes/tla101/Tla101Spatial.tsx";
 const scene = "vapor_spec";
 const model = "../vapor/specs/PoolLease.tla";
+const cueClaims = ["model", "init", "acquire", "steps", "unique"].map(id => "tla101.pool." + id);
 
 function read(path) {
   return readFileSync(join(root, path), "utf8");
@@ -30,7 +32,7 @@ function fixture(t) {
   const cwd = join(dir, "content");
   for (const path of [
     "cumulus.json", "cumulus.reviews.json", "README.md", script, generated,
-    "src/episodes/tla101/Tla101Spatial.tsx", "src/og/OgSeascapeBanner.tsx",
+    example, "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
     const dest = join(cwd, path);
@@ -58,17 +60,19 @@ test("each claim links its caption, speech input, generated phrase, and on-scree
   assert.equal(new Set(rows.map(row => row.key)).size, rows.length);
   const indexes = phrases.flatMap((p, index) => p.stationId === scene ? [index] : []);
   assert.equal(indexes.length, station.cues.length);
+  assert.equal(indexes.length, cueClaims.length);
   for (const [i, cue] of station.cues.entries()) {
     const phrase = phrases[indexes[i]];
     assert.equal(phrase.text, cue.display);
     assert.deepEqual(phrase.words.map(word => word.text), cue.display.split(/\s+/));
     const pointer = "/stations/" + position + "/cues/" + i;
     const caption = rows.find(row => row.pointer === pointer + "/display");
+    assert.equal(caption.claim, cueClaims[i]);
     assert.equal(caption.text, cue.display);
     const claim = rows.filter(row => row.claim === caption.claim);
     assert.equal(claim.find(row => row.pointer === pointer + "/speak").text, cue.speak);
     assert.equal(claim.find(row => row.pointer === "/phrases/" + indexes[i] + "/text").text, phrase.text);
-    assert.ok(claim.some(row => row.path.endsWith("/Tla101Spatial.tsx")));
+    assert.ok(claim.some(row => row.path === example));
     for (const row of claim) {
       assert.equal(row.status, "ok");
       assert.equal(row.assessment, "supported");
@@ -87,7 +91,11 @@ test("editing one field invalidates its own review while retiming preserves ever
   const write = () => writeFileSync(join(cwd, script), JSON.stringify(data));
   write();
   run(cwd, ["check"]);
-  assert.deepEqual(chunks(cwd).map(row => row.key), before.map(row => row.key));
+  const compact = chunks(cwd);
+  assert.deepEqual(compact.map(row => row.key), before.map(row => row.key));
+  for (const row of compact.filter(row => row.path === script)) {
+    assert.equal(row.line, 1);
+  }
   for (const [i, cue] of station.cues.entries()) {
     for (const field of ["display", "speak"]) {
       const pointer = "/stations/" + position + "/cues/" + i + "/" + field;
@@ -106,34 +114,66 @@ test("editing one field invalidates its own review while retiming preserves ever
   const rows = pending(cwd);
   assert.deepEqual(rows.filter(row => row.status === "failed").map(row => row.id), ["tla101.pool.scene"]);
   assert.equal(rows.filter(row => row.status === "review").length, station.cues.length);
+
+  station.id = scene;
+  [data.stations[position], data.stations[position + 1]] = [data.stations[position + 1], station];
+  write();
+  // Reordering removes the quoted text at the old pointers, so the registry needs repair.
+  run(cwd, ["check"], 2);
 });
 
-test("the generated caption and example can drift independently from the script", t => {
+test("retiming and adjacent captions preserve the index, but reassigning a phrase flags its cue", t => {
   const cwd = fixture(t);
   const data = JSON.parse(read(generated));
-  const example = "src/episodes/tla101/Tla101Spatial.tsx";
-  const phrase = data.phrases.find(p => p.stationId === scene && p.text.startsWith("Init "));
-  phrase.text = "Correction: " + phrase.text;
-  writeFileSync(join(cwd, generated), JSON.stringify(data));
-  assert.deepEqual(pending(cwd).map(row => row.id), ["tla101.pool.init"]);
-  writeFileSync(join(cwd, generated), read(generated));
-  writeFileSync(join(cwd, example), read(example).replace("leases = {}", "leases = {old}"));
-  assert.deepEqual(pending(cwd).map(row => row.id), ["tla101.pool.init"]);
+  const write = () => writeFileSync(join(cwd, generated), JSON.stringify(data));
+  const keys = () => chunks(cwd).map(row => row.key);
+  const before = keys();
+  const first = data.phrases.findIndex(p => p.stationId === scene);
+  data.phrases[first - 1].text += " Edited.";
+  data.phrases[first].words[0].startSec += 0.01;
+  write();
+  run(cwd, ["check"]);
+  assert.deepEqual(keys(), before);
+  for (const [i, id] of cueClaims.entries()) {
+    const phrase = data.phrases[first + i];
+    const text = phrase.text;
+    phrase.text = "Correction: " + text;
+    write();
+    assert.deepEqual(pending(cwd).map(row => row.id), [id]);
+    const changed = chunks(cwd).filter((row, index) => row.key !== before[index]);
+    assert.deepEqual(changed.map(row => row.pointer), ["/phrases/" + (first + i) + "/text"]);
+    phrase.text = text;
+    phrase.stationId = "another_scene";
+    write();
+    assert.deepEqual(pending(cwd).map(row => [row.id, row.status]), [[id, "failed"]]);
+    phrase.stationId = scene;
+  }
 });
 
-test("an editorial note stays quiet and a changed initial token flags only Init", t => {
+test("changes in the displayed code reach the matching cue", t => {
   const cwd = fixture(t);
-  const file = join(cwd, model);
-  const lines = read(model).split("\n");
-  const index = lines.findIndex(line => line.trim() === "/\\ next_token = 1");
-  assert.notEqual(index, -1);
-  lines[index] = "        /\\ next_token = 1  ";
-  writeFileSync(file, "\\* Editorial note\r\n" + lines.join("\r\n"));
-  run(cwd, ["check"]);
-  // The previous expression can survive in a migration note.
-  lines[index] = "    \\* /\\ next_token = 1\n    /\\ next_token = 2";
-  writeFileSync(file, lines.join("\n"));
-  assert.deepEqual(pending(cwd).map(row => row.id), ["tla101.pool.init"]);
+  for (const [from, to, claim] of [
+    ["vapor / specs / PoolLease.tla", "vapor / specs / Pool.tla", "model"],
+    ["leases = {}", "leases = {old}", "init"],
+    ["l.session = s", "l.session # s", "acquire"],
+    ["actions or stuttering steps", "actions only", "steps"],
+    ["\\\\A l1, l2", "\\\\E l1, l2", "unique"],
+  ]) {
+    writeFileSync(join(cwd, example), read(example).replace(from, to));
+    assert.deepEqual(pending(cwd).map(row => row.id), ["tla101.pool." + claim]);
+  }
+});
+
+test("a changed model reopens its passages without invalidating their text keys", t => {
+  const cwd = fixture(t);
+  const before = chunks(cwd);
+  const source = read(model).replace("\\A l1, l2", "\\E l1, l2");
+  writeFileSync(join(cwd, model), source.replaceAll("\n", "\r\n"));
+  const after = chunks(cwd);
+  assert.deepEqual(after.map(row => row.key), before.map(row => row.key));
+  for (const row of after) {
+    assert.equal(row.status, row.claim === "tla101.pool.unique" ? "review" : "ok");
+  }
 });
 
 function cards(...args) {
@@ -148,13 +188,13 @@ test("the card generator uses the vlint URL for new and legacy filenames", () =>
   assert.deepEqual(cards("--only=vapor-ra"), [{ ...current, id: "vapor-ra" }]);
 });
 
-test("the homepage uses the default license and the CLI uses Vapor’s abbreviation", t => {
+test("the homepage uses the default license and the CLI uses Vapor’s abbreviation", () => {
   const pages = cards("--group=pages");
   const license = read("../vapor/LICENSE").match(/## Abbreviation\s+(\S+)/)[1];
   assert.equal(pages.find(p => p.id === "vapor-default").footerRight, undefined);
   assert.ok(read("src/og/OgSeascapeBanner.tsx").includes("footerRight: z.string().default(HOMEPAGE_FOOTER)"));
   assert.ok(pages.find(p => p.id === "vapor-cli").footerRight.endsWith(" · " + license));
-  const cwd = fixture(t);
-  writeFileSync(join(cwd, "../vapor/LICENSE"), read("../vapor/LICENSE").replace(license, "other-license"));
-  assert.deepEqual(pending(cwd).map(row => row.id), ["og.vapor.license"]);
+  const footers = chunks(root).filter(row => row.claim === "og.vapor.license");
+  assert.deepEqual(footers.map(row => row.scene).sort(), ["vapor-cli", "vapor-default"]);
+  for (const row of footers) assert.ok(row.text.includes(license));
 });
