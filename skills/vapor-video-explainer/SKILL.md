@@ -21,12 +21,38 @@ Choose a renderer per shot. Draft timing in the live edit. For a change of focus
 4. Let the viewer try something before naming the concept. Work one numerical example all the way through. Change one condition to show why it matters. Keep landmarks fixed during the change. Give the result a beat before the next question.
 5. Bring the opening object back at the end. State the answer or the precise limit of the evidence. Give conjecture a conditional verb and a visual cue. Leave room for the final consonant, the score to resolve, and a small Vapor mark.
 
+### Test the story against the viewer’s question
+
+- Write the question in the viewer’s words. Watch the first 20 seconds with the sound off. Show the object of the question and enough context to make a prediction. With sound on, give one answer early and say why the rest of the film matters. Cut a preamble, analogy, or second example if the answer would survive without it.
+- In `sources.json`, copy the `story` shape from [Perplexity](../../src/episodes/perplexity/sources.json). Write `question`, then set `id` to a cue and `shot` to the action a viewer can check for each of `evidence`, `finding`, `test`, `limit`, and `payoff`. Anchor the first two in cited evidence. A prediction belongs under `hypothesis`. Keep one unresolved point visible when the data run out.
+- Run `npm run check-film -- --episode=perplexity --metadata-only` with the film ID. The report follows the recorded voice. Review the opening if evidence arrives after five seconds or the first finding takes more than 25 seconds or a quarter of the film. Check that the payoff lands in the final 30 percent. These are review prompts. The check rejects broken references and missing evidence.
+- Check each change of shot against the narration. Give the eye time to find the point before moving the camera. Let the voice call out a consequence while the picture carries the numbers. Cut repeated setup before speeding up a take. Repeat the musical figure for a replay, change a note at the reversal, and clear space around the answer.
+- End with a decision, experiment, or open question that follows from the evidence. Rewatch the first and last lines together. A viewer should be able to say what changed their mind and what they would check next.
+
 ### Build the evidence alongside the script
 
 - Read the primary release, source code, or paper. Save the date and an immutable revision or checksum where one exists. Check the exact word, count, units, and scope the viewer will see. A missing file establishes only what that download contains.
 - In `sources.json`, set `reviewed`, a `chapters` title for each station ID, `references` mapping keys to `[title, httpsURL]`, and `credits`. Write an ordered `notes` entry for each group of cues with `kind`, `cues`, `references`, and `text`. Cover each cue once. The text becomes a timestamped viewing note.
 - Use `record` for primary evidence, `report` for attributed claims, `model` for simplifications, `example` for a worked case, `caution` for a limit, `question` for a prompt, and `hypothesis` for speculation. Cite records, reports, models, and cautions. Mark reconstructions on screen. Compute diagram values from the example and test the result.
 - Run `npm run check-film -- --episode=sun-path --metadata-only` with the new ID after narration and scoring. If the words changed, compare both the displayed and spoken script against the sources before recording the printed `storySha256`. The digest tracks cue order, identity, and words. It ignores manual line wraps and performance choices.
+
+### Compare two measurements
+
+1. Start with the tempting comparison. Name the measured object, the axis, the unit, the sample, and the checkpoint behind each value. Check what a date means. Mark the missing information and explain which conclusion depends on it.
+2. Show each author’s original figure at reading size with dates, units, and credit. Verify labels before redrawing. Keep the legend visible until you explain the marks. For a close-up use [SourceCamera](../../src/engine/SourceCamera.tsx) with a fixed aspect ratio, crop in source pixels, and marks on a separate layer. Inspect the start, middle, and end of a zoom.
+3. Return to the primary figures. Show a comparison that survives the differences. Draw steps for records and dots for observations. Keep the points above the record. Use separate scales for incompatible units and distinguish internal checkpoints. Name the experiment that could settle the opening question, then show a task the measurement leaves open.
+4. Let the viewer change one assumption. In [Perplexity](../../src/episodes/perplexity/Race.tsx), count the striped point and run the same interval again. Use [the same calculation](../../src/episodes/perplexity/measurements.ts) in the companion. Show the date rule, absolute change, elapsed months, denominators, and settings. Test ties, changed endpoints, and missing values. Check an independent task where the ranking could reverse. Separate progress per month, output per second, and time per successful task.
+
+For this episode, save the source HTML of [OpenAI’s article](https://openai.com/index/perplexity-and-intelligence/) as `pachocki.html` and [Anthropic’s response](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) as `kaplan.html` in a temporary directory. Use the response bodies with the chart data. Compare the chart labels before recording support for `perplexity.loss`.
+
+```sh
+npm run figures -- --episode=perplexity --capture
+npm run figures -- --episode=perplexity
+npm run perplexity -- --verify=/path/to/articles --figures
+node --test scripts/perplexity.test.mjs
+```
+
+Use `--capture` once. Keep the ignored PNGs and their receipt together. To repeat, move the old directory aside first. Use a public article, confirm credits, and keep a substitute image’s attribution and added annotations visible. The chart with green shading is [METR’s light version](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/). If a source layout changes, inspect the new figure and update [the anchors](../../src/episodes/perplexity/figures.ts) and camera moves together. Verify the offline lab at phone width, including zoom and reset. Run `npm run perplexity` for the edition without screenshots.
 
 ## Check claims before narration
 
@@ -106,6 +132,10 @@ npm run render -- --episode=sun-path --stills-only --frames=0,210,555,921,1656
 Open **every station PNG** in `out/stills/`. Choose previews where the idea is legible. Check the [cover](GRAPHICS.md#compose-the-cover) at full size and thumbnail size. Also inspect frame zero, cuts, peak motion, the busiest frame, and the ending. Watch for clipped labels, missing glyphs, a hidden plot, a flat sky, and foreground motion that competes with speech. Fix and rerender before export.
 
 Use FFmpeg with libx264 and ffprobe. The scored renderer inspects batches of lossless frames before encoding. It recaptures suspect frames at their original times, stops if a caption loses contrast, and reports transient changes for inspection. A scrolling file list can trigger the same test as a dropped tile. Inspect the range in motion and compare frames on both sides. Do not substitute a neighbouring frame for a missing word.
+
+Check the entire frame for repeated sky, clipped type, and seams. The renderer retries posters and scored frames that repeat a patch in two dimensions. The movie check also decodes the finished picture. If a check flags repetition, inspect that frame and both neighbours before publishing a replacement. Intentional periodic artwork can trigger this check. Watch the closing mark through the fade. The reel, standalone signature, and three scored edits check the symbol and the address separately.
+
+Keep live WebGL in its own `Layer` with `keepCanvas`. Put type on a separate full-size `Layer` that repaints on each seek. A disappearing number can last several frames and escape the flash check. For a critical reading over a dark field, register a planner in `printChecks` in `scripts/film-print.mjs`. Follow [the opening charts](../../src/episodes/perplexity/opening.ts). Anchor each sampling rectangle to the edit in 1920 × 1080 coordinates and keep it inside the type, away from moving highlights. Measure the fraction of the area above the luma threshold on both PNG and H.264. Leave room for the shortest label and skip the black midpoint of a dissolve. Test a missing layer, two consecutive failures, and out-of-order frames. Coverage cannot verify spelling or arithmetic.
 
 ```sh
 npm run render -- --episode=sun-path --videos-only

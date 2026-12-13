@@ -1,0 +1,3921 @@
+{
+  "engine": "qwen3-tts-1.7b-mlx",
+  "scriptSha256": "a9f5a2c1c616248628438e2e7b5416571c8fdd48a3c2e75973537ac7c29b0850",
+  "audioSha256": "d936798a874bbff1ba3cbbc2b38c0538a041cf90e655f152bb3094bd0e8c5c69",
+  "modelRevision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+  "alignmentRevision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "voice": "openslr83-uk-southern-male-4310",
+  "sampleRate": 24000,
+  "fps": 30,
+  "totalDurationSec": 239.519,
+  "totalFrames": 7186,
+  "audioFile": "audio/perplexity-narration.wav",
+  "stations": [
+    {
+      "id": "dates",
+      "startSec": 0.0,
+      "endSec": 21.323
+    },
+    {
+      "id": "loss",
+      "startSec": 21.323,
+      "endSec": 61.197
+    },
+    {
+      "id": "pace",
+      "startSec": 61.197,
+      "endSec": 81.342
+    },
+    {
+      "id": "ceiling",
+      "startSec": 81.342,
+      "endSec": 116.984
+    },
+    {
+      "id": "race",
+      "startSec": 116.984,
+      "endSec": 155.516
+    },
+    {
+      "id": "gap",
+      "startSec": 155.516,
+      "endSec": 178.351
+    },
+    {
+      "id": "tasks",
+      "startSec": 178.351,
+      "endSec": 206.349
+    },
+    {
+      "id": "clock",
+      "startSec": 206.349,
+      "endSec": 239.519
+    }
+  ],
+  "phrases": [
+    {
+      "stationId": "dates",
+      "id": "read",
+      "clipStartSec": 0.22,
+      "clipEndSec": 5.25,
+      "text": "Read this chart from Anthropic,\nand you might give Claude a two-month lead\nover OpenAI.",
+      "startSec": 0.22,
+      "endSec": 4.96,
+      "words": [
+        {
+          "text": "Read",
+          "startSec": 0.22,
+          "endSec": 0.471
+        },
+        {
+          "text": "this",
+          "startSec": 0.471,
+          "endSec": 0.663
+        },
+        {
+          "text": "chart",
+          "startSec": 0.663,
+          "endSec": 0.952
+        },
+        {
+          "text": "from",
+          "startSec": 0.952,
+          "endSec": 1.164
+        },
+        {
+          "text": "Anthropic,",
+          "startSec": 1.164,
+          "endSec": 1.646
+        },
+        {
+          "text": "and",
+          "startSec": 1.646,
+          "endSec": 2.282
+        },
+        {
+          "text": "you",
+          "startSec": 2.282,
+          "endSec": 2.398
+        },
+        {
+          "text": "might",
+          "startSec": 2.398,
+          "endSec": 2.571
+        },
+        {
+          "text": "give",
+          "startSec": 2.571,
+          "endSec": 2.802
+        },
+        {
+          "text": "Claude",
+          "startSec": 2.802,
+          "endSec": 3.149
+        },
+        {
+          "text": "a",
+          "startSec": 3.149,
+          "endSec": 3.245
+        },
+        {
+          "text": "two-month",
+          "startSec": 3.245,
+          "endSec": 3.65
+        },
+        {
+          "text": "lead",
+          "startSec": 3.65,
+          "endSec": 3.958
+        },
+        {
+          "text": "over",
+          "startSec": 3.958,
+          "endSec": 4.325
+        },
+        {
+          "text": "OpenAI.",
+          "startSec": 4.325,
+          "endSec": 4.96
+        }
+      ]
+    },
+    {
+      "stationId": "dates",
+      "id": "spots",
+      "clipStartSec": 5.49,
+      "clipEndSec": 8.827,
+      "text": "Fable lands in September.\nAstra gets close in November.",
+      "startSec": 5.49,
+      "endSec": 8.458,
+      "words": [
+        {
+          "text": "Fable",
+          "startSec": 5.49,
+          "endSec": 5.844
+        },
+        {
+          "text": "lands",
+          "startSec": 5.844,
+          "endSec": 6.158
+        },
+        {
+          "text": "in",
+          "startSec": 6.158,
+          "endSec": 6.296
+        },
+        {
+          "text": "September.",
+          "startSec": 6.296,
+          "endSec": 6.728
+        },
+        {
+          "text": "Astra",
+          "startSec": 7.239,
+          "endSec": 7.495
+        },
+        {
+          "text": "gets",
+          "startSec": 7.495,
+          "endSec": 7.731
+        },
+        {
+          "text": "close",
+          "startSec": 7.731,
+          "endSec": 8.045
+        },
+        {
+          "text": "in",
+          "startSec": 8.045,
+          "endSec": 8.242
+        },
+        {
+          "text": "November.",
+          "startSec": 8.242,
+          "endSec": 8.458
+        }
+      ]
+    },
+    {
+      "stationId": "dates",
+      "id": "headstart",
+      "clipStartSec": 8.987,
+      "clipEndSec": 11.113,
+      "text": "How far apart were the public releases?",
+      "startSec": 8.987,
+      "endSec": 10.83,
+      "words": [
+        {
+          "text": "How",
+          "startSec": 8.987,
+          "endSec": 9.185
+        },
+        {
+          "text": "far",
+          "startSec": 9.185,
+          "endSec": 9.462
+        },
+        {
+          "text": "apart",
+          "startSec": 9.462,
+          "endSec": 9.76
+        },
+        {
+          "text": "were",
+          "startSec": 9.76,
+          "endSec": 9.978
+        },
+        {
+          "text": "the",
+          "startSec": 9.978,
+          "endSec": 10.077
+        },
+        {
+          "text": "public",
+          "startSec": 10.077,
+          "endSec": 10.374
+        },
+        {
+          "text": "releases?",
+          "startSec": 10.374,
+          "endSec": 10.83
+        }
+      ]
+    },
+    {
+      "stationId": "dates",
+      "id": "public",
+      "clipStartSec": 11.503,
+      "clipEndSec": 12.312,
+      "text": "Eight days.",
+      "startSec": 11.503,
+      "endSec": 11.989,
+      "words": [
+        {
+          "text": "Eight",
+          "startSec": 11.503,
+          "endSec": 11.726
+        },
+        {
+          "text": "days.",
+          "startSec": 11.726,
+          "endSec": 11.989
+        }
+      ]
+    },
+    {
+      "stationId": "dates",
+      "id": "footnote",
+      "clipStartSec": 13.082,
+      "clipEndSec": 18.079,
+      "text": "Look at the fine print.\nThat September date is when Anthropic\nreleased Fable to its own staff.",
+      "startSec": 13.082,
+      "endSec": 17.858,
+      "words": [
+        {
+          "text": "Look",
+          "startSec": 13.082,
+          "endSec": 13.236
+        },
+        {
+          "text": "at",
+          "startSec": 13.236,
+          "endSec": 13.351
+        },
+        {
+          "text": "the",
+          "startSec": 13.351,
+          "endSec": 13.428
+        },
+        {
+          "text": "fine",
+          "startSec": 13.428,
+          "endSec": 13.678
+        },
+        {
+          "text": "print.",
+          "startSec": 13.678,
+          "endSec": 13.967
+        },
+        {
+          "text": "That",
+          "startSec": 14.238,
+          "endSec": 14.565
+        },
+        {
+          "text": "September",
+          "startSec": 14.565,
+          "endSec": 14.95
+        },
+        {
+          "text": "date",
+          "startSec": 14.95,
+          "endSec": 15.277
+        },
+        {
+          "text": "is",
+          "startSec": 15.277,
+          "endSec": 15.566
+        },
+        {
+          "text": "when",
+          "startSec": 15.566,
+          "endSec": 15.739
+        },
+        {
+          "text": "Anthropic",
+          "startSec": 15.739,
+          "endSec": 16.183
+        },
+        {
+          "text": "released",
+          "startSec": 16.183,
+          "endSec": 16.607
+        },
+        {
+          "text": "Fable",
+          "startSec": 16.607,
+          "endSec": 17.05
+        },
+        {
+          "text": "to",
+          "startSec": 17.05,
+          "endSec": 17.261
+        },
+        {
+          "text": "its",
+          "startSec": 17.261,
+          "endSec": 17.396
+        },
+        {
+          "text": "own",
+          "startSec": 17.396,
+          "endSec": 17.55
+        },
+        {
+          "text": "staff.",
+          "startSec": 17.55,
+          "endSec": 17.858
+        }
+      ]
+    },
+    {
+      "stationId": "dates",
+      "id": "race",
+      "clipStartSec": 18.359,
+      "clipEndSec": 20.843,
+      "text": "So who\u2019s ahead?\nAnd who\u2019s moving faster?",
+      "startSec": 18.359,
+      "endSec": 20.419,
+      "words": [
+        {
+          "text": "So",
+          "startSec": 18.359,
+          "endSec": 18.498
+        },
+        {
+          "text": "who\u2019s",
+          "startSec": 18.498,
+          "endSec": 18.775
+        },
+        {
+          "text": "ahead?",
+          "startSec": 18.775,
+          "endSec": 19.112
+        },
+        {
+          "text": "And",
+          "startSec": 19.112,
+          "endSec": 19.706
+        },
+        {
+          "text": "who\u2019s",
+          "startSec": 19.706,
+          "endSec": 19.963
+        },
+        {
+          "text": "moving",
+          "startSec": 19.963,
+          "endSec": 20.181
+        },
+        {
+          "text": "faster?",
+          "startSec": 20.181,
+          "endSec": 20.419
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "original",
+      "clipStartSec": 21.493,
+      "clipEndSec": 24.498,
+      "text": "Here\u2019s the chart that started it all,\ntwelve days earlier.",
+      "startSec": 21.493,
+      "endSec": 24.286,
+      "words": [
+        {
+          "text": "Here\u2019s",
+          "startSec": 21.493,
+          "endSec": 21.724
+        },
+        {
+          "text": "the",
+          "startSec": 21.724,
+          "endSec": 21.84
+        },
+        {
+          "text": "chart",
+          "startSec": 21.84,
+          "endSec": 22.071
+        },
+        {
+          "text": "that",
+          "startSec": 22.071,
+          "endSec": 22.206
+        },
+        {
+          "text": "started",
+          "startSec": 22.206,
+          "endSec": 22.552
+        },
+        {
+          "text": "it",
+          "startSec": 22.552,
+          "endSec": 22.726
+        },
+        {
+          "text": "all,",
+          "startSec": 22.726,
+          "endSec": 22.938
+        },
+        {
+          "text": "twelve",
+          "startSec": 23.13,
+          "endSec": 23.689
+        },
+        {
+          "text": "days",
+          "startSec": 23.689,
+          "endSec": 23.901
+        },
+        {
+          "text": "earlier.",
+          "startSec": 23.901,
+          "endSec": 24.286
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "bend",
+      "clipStartSec": 24.678,
+      "clipEndSec": 31.113,
+      "text": "At about point seven six, OpenAI says\nits models began solving open problems\nin mathematics.",
+      "startSec": 24.678,
+      "endSec": 30.478,
+      "words": [
+        {
+          "text": "At",
+          "startSec": 24.678,
+          "endSec": 24.873
+        },
+        {
+          "text": "about",
+          "startSec": 24.873,
+          "endSec": 25.147
+        },
+        {
+          "text": "point",
+          "startSec": 25.147,
+          "endSec": 25.477
+        },
+        {
+          "text": "seven",
+          "startSec": 25.477,
+          "endSec": 25.808
+        },
+        {
+          "text": "six,",
+          "startSec": 25.808,
+          "endSec": 26.006
+        },
+        {
+          "text": "OpenAI",
+          "startSec": 26.514,
+          "endSec": 27.47
+        },
+        {
+          "text": "says",
+          "startSec": 27.47,
+          "endSec": 27.939
+        },
+        {
+          "text": "its",
+          "startSec": 27.939,
+          "endSec": 28.193
+        },
+        {
+          "text": "models",
+          "startSec": 28.193,
+          "endSec": 28.505
+        },
+        {
+          "text": "began",
+          "startSec": 28.505,
+          "endSec": 28.779
+        },
+        {
+          "text": "solving",
+          "startSec": 28.779,
+          "endSec": 29.247
+        },
+        {
+          "text": "open",
+          "startSec": 29.247,
+          "endSec": 29.638
+        },
+        {
+          "text": "problems",
+          "startSec": 29.638,
+          "endSec": 30.107
+        },
+        {
+          "text": "in",
+          "startSec": 30.107,
+          "endSec": 30.263
+        },
+        {
+          "text": "mathematics.",
+          "startSec": 30.263,
+          "endSec": 30.478
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "question",
+      "clipStartSec": 31.303,
+      "clipEndSec": 34.23,
+      "text": "Down here? A question mark.\nWhat are we measuring?",
+      "startSec": 31.303,
+      "endSec": 33.981,
+      "words": [
+        {
+          "text": "Down",
+          "startSec": 31.303,
+          "endSec": 31.541
+        },
+        {
+          "text": "here?",
+          "startSec": 31.541,
+          "endSec": 31.859
+        },
+        {
+          "text": "A",
+          "startSec": 32.057,
+          "endSec": 32.235
+        },
+        {
+          "text": "question",
+          "startSec": 32.235,
+          "endSec": 32.513
+        },
+        {
+          "text": "mark.",
+          "startSec": 32.513,
+          "endSec": 32.87
+        },
+        {
+          "text": "What",
+          "startSec": 33.049,
+          "endSec": 33.406
+        },
+        {
+          "text": "are",
+          "startSec": 33.406,
+          "endSec": 33.505
+        },
+        {
+          "text": "we",
+          "startSec": 33.505,
+          "endSec": 33.624
+        },
+        {
+          "text": "measuring?",
+          "startSec": 33.624,
+          "endSec": 33.981
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "cover",
+      "clipStartSec": 34.46,
+      "clipEndSec": 38.187,
+      "text": "Take a line of code.\nHide the next token, a piece of text.",
+      "startSec": 34.46,
+      "endSec": 37.953,
+      "words": [
+        {
+          "text": "Take",
+          "startSec": 34.46,
+          "endSec": 34.672
+        },
+        {
+          "text": "a",
+          "startSec": 34.672,
+          "endSec": 34.807
+        },
+        {
+          "text": "line",
+          "startSec": 34.807,
+          "endSec": 35.0
+        },
+        {
+          "text": "of",
+          "startSec": 35.0,
+          "endSec": 35.097
+        },
+        {
+          "text": "code.",
+          "startSec": 35.097,
+          "endSec": 35.464
+        },
+        {
+          "text": "Hide",
+          "startSec": 35.792,
+          "endSec": 36.158
+        },
+        {
+          "text": "the",
+          "startSec": 36.158,
+          "endSec": 36.255
+        },
+        {
+          "text": "next",
+          "startSec": 36.255,
+          "endSec": 36.448
+        },
+        {
+          "text": "token,",
+          "startSec": 36.448,
+          "endSec": 36.892
+        },
+        {
+          "text": "a",
+          "startSec": 37.065,
+          "endSec": 37.355
+        },
+        {
+          "text": "piece",
+          "startSec": 37.355,
+          "endSec": 37.567
+        },
+        {
+          "text": "of",
+          "startSec": 37.567,
+          "endSec": 37.664
+        },
+        {
+          "text": "text.",
+          "startSec": 37.664,
+          "endSec": 37.953
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "choices",
+      "clipStartSec": 38.297,
+      "clipEndSec": 43.094,
+      "text": "Imagine the model\u2019s always torn\nbetween four equally likely options,\nincluding the right one.",
+      "startSec": 38.297,
+      "endSec": 42.906,
+      "words": [
+        {
+          "text": "Imagine",
+          "startSec": 38.297,
+          "endSec": 38.662
+        },
+        {
+          "text": "the",
+          "startSec": 38.662,
+          "endSec": 38.758
+        },
+        {
+          "text": "model\u2019s",
+          "startSec": 38.758,
+          "endSec": 39.027
+        },
+        {
+          "text": "always",
+          "startSec": 39.027,
+          "endSec": 39.43
+        },
+        {
+          "text": "torn",
+          "startSec": 39.43,
+          "endSec": 39.737
+        },
+        {
+          "text": "between",
+          "startSec": 39.737,
+          "endSec": 39.987
+        },
+        {
+          "text": "four",
+          "startSec": 39.987,
+          "endSec": 40.448
+        },
+        {
+          "text": "equally",
+          "startSec": 40.448,
+          "endSec": 40.87
+        },
+        {
+          "text": "likely",
+          "startSec": 40.87,
+          "endSec": 41.158
+        },
+        {
+          "text": "options,",
+          "startSec": 41.158,
+          "endSec": 41.696
+        },
+        {
+          "text": "including",
+          "startSec": 41.869,
+          "endSec": 42.368
+        },
+        {
+          "text": "the",
+          "startSec": 42.368,
+          "endSec": 42.541
+        },
+        {
+          "text": "right",
+          "startSec": 42.541,
+          "endSec": 42.733
+        },
+        {
+          "text": "one.",
+          "startSec": 42.733,
+          "endSec": 42.906
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "four",
+      "clipStartSec": 43.234,
+      "clipEndSec": 44.872,
+      "text": "That\u2019s a perplexity of four.",
+      "startSec": 43.234,
+      "endSec": 44.714,
+      "words": [
+        {
+          "text": "That\u2019s",
+          "startSec": 43.234,
+          "endSec": 43.471
+        },
+        {
+          "text": "a",
+          "startSec": 43.471,
+          "endSec": 43.569
+        },
+        {
+          "text": "perplexity",
+          "startSec": 43.569,
+          "endSec": 44.26
+        },
+        {
+          "text": "of",
+          "startSec": 44.26,
+          "endSec": 44.477
+        },
+        {
+          "text": "four.",
+          "startSec": 44.477,
+          "endSec": 44.714
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "narrow",
+      "clipStartSec": 45.122,
+      "clipEndSec": 48.597,
+      "text": "Narrow it to two each time,\nand perplexity falls to two.",
+      "startSec": 45.122,
+      "endSec": 48.412,
+      "words": [
+        {
+          "text": "Narrow",
+          "startSec": 45.122,
+          "endSec": 45.507
+        },
+        {
+          "text": "it",
+          "startSec": 45.507,
+          "endSec": 45.622
+        },
+        {
+          "text": "to",
+          "startSec": 45.622,
+          "endSec": 45.776
+        },
+        {
+          "text": "two",
+          "startSec": 45.776,
+          "endSec": 46.007
+        },
+        {
+          "text": "each",
+          "startSec": 46.007,
+          "endSec": 46.296
+        },
+        {
+          "text": "time,",
+          "startSec": 46.296,
+          "endSec": 46.681
+        },
+        {
+          "text": "and",
+          "startSec": 46.681,
+          "endSec": 47.085
+        },
+        {
+          "text": "perplexity",
+          "startSec": 47.085,
+          "endSec": 47.7
+        },
+        {
+          "text": "falls",
+          "startSec": 47.7,
+          "endSec": 48.008
+        },
+        {
+          "text": "to",
+          "startSec": 48.008,
+          "endSec": 48.201
+        },
+        {
+          "text": "two.",
+          "startSec": 48.201,
+          "endSec": 48.412
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "log",
+      "clipStartSec": 48.777,
+      "clipEndSec": 53.553,
+      "text": "OpenAI plots the logarithm of perplexity.\nThat\u2019s the loss on this axis.",
+      "startSec": 48.777,
+      "endSec": 53.223,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 48.777,
+          "endSec": 49.37
+        },
+        {
+          "text": "plots",
+          "startSec": 49.37,
+          "endSec": 49.824
+        },
+        {
+          "text": "the",
+          "startSec": 49.824,
+          "endSec": 50.022
+        },
+        {
+          "text": "logarithm",
+          "startSec": 50.022,
+          "endSec": 50.555
+        },
+        {
+          "text": "of",
+          "startSec": 50.555,
+          "endSec": 50.733
+        },
+        {
+          "text": "perplexity.",
+          "startSec": 50.733,
+          "endSec": 51.425
+        },
+        {
+          "text": "That\u2019s",
+          "startSec": 51.504,
+          "endSec": 52.136
+        },
+        {
+          "text": "the",
+          "startSec": 52.136,
+          "endSec": 52.255
+        },
+        {
+          "text": "loss",
+          "startSec": 52.255,
+          "endSec": 52.571
+        },
+        {
+          "text": "on",
+          "startSec": 52.571,
+          "endSec": 52.749
+        },
+        {
+          "text": "this",
+          "startSec": 52.749,
+          "endSec": 52.907
+        },
+        {
+          "text": "axis.",
+          "startSec": 52.907,
+          "endSec": 53.223
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "scale",
+      "clipStartSec": 53.803,
+      "clipEndSec": 58.608,
+      "text": "And here\u2019s Anthropic\u2019s answer.\nBoth labs use their own code,\nand even the units differ.",
+      "startSec": 53.803,
+      "endSec": 58.404,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 53.803,
+          "endSec": 53.919
+        },
+        {
+          "text": "here\u2019s",
+          "startSec": 53.919,
+          "endSec": 54.207
+        },
+        {
+          "text": "Anthropic\u2019s",
+          "startSec": 54.207,
+          "endSec": 54.843
+        },
+        {
+          "text": "answer.",
+          "startSec": 54.843,
+          "endSec": 55.247
+        },
+        {
+          "text": "Both",
+          "startSec": 55.459,
+          "endSec": 55.844
+        },
+        {
+          "text": "labs",
+          "startSec": 55.844,
+          "endSec": 56.152
+        },
+        {
+          "text": "use",
+          "startSec": 56.152,
+          "endSec": 56.383
+        },
+        {
+          "text": "their",
+          "startSec": 56.383,
+          "endSec": 56.537
+        },
+        {
+          "text": "own",
+          "startSec": 56.537,
+          "endSec": 56.749
+        },
+        {
+          "text": "code,",
+          "startSec": 56.749,
+          "endSec": 57.114
+        },
+        {
+          "text": "and",
+          "startSec": 57.114,
+          "endSec": 57.403
+        },
+        {
+          "text": "even",
+          "startSec": 57.403,
+          "endSec": 57.692
+        },
+        {
+          "text": "the",
+          "startSec": 57.692,
+          "endSec": 57.846
+        },
+        {
+          "text": "units",
+          "startSec": 57.846,
+          "endSec": 58.135
+        },
+        {
+          "text": "differ.",
+          "startSec": 58.135,
+          "endSec": 58.404
+        }
+      ]
+    },
+    {
+      "stationId": "loss",
+      "id": "compare",
+      "clipStartSec": 58.768,
+      "clipEndSec": 60.827,
+      "text": "So compare each lab to itself.",
+      "startSec": 58.768,
+      "endSec": 60.491,
+      "words": [
+        {
+          "text": "So",
+          "startSec": 58.768,
+          "endSec": 58.946
+        },
+        {
+          "text": "compare",
+          "startSec": 58.946,
+          "endSec": 59.362
+        },
+        {
+          "text": "each",
+          "startSec": 59.362,
+          "endSec": 59.758
+        },
+        {
+          "text": "lab",
+          "startSec": 59.758,
+          "endSec": 60.016
+        },
+        {
+          "text": "to",
+          "startSec": 60.016,
+          "endSec": 60.194
+        },
+        {
+          "text": "itself.",
+          "startSec": 60.194,
+          "endSec": 60.491
+        }
+      ]
+    },
+    {
+      "stationId": "pace",
+      "id": "pin",
+      "clipStartSec": 61.367,
+      "clipEndSec": 66.442,
+      "text": "Stop the clock every November.\nMark the lowest loss each lab has shown\nfor a released model.",
+      "startSec": 61.367,
+      "endSec": 66.252,
+      "words": [
+        {
+          "text": "Stop",
+          "startSec": 61.367,
+          "endSec": 61.617
+        },
+        {
+          "text": "the",
+          "startSec": 61.617,
+          "endSec": 61.752
+        },
+        {
+          "text": "clock",
+          "startSec": 61.752,
+          "endSec": 62.021
+        },
+        {
+          "text": "every",
+          "startSec": 62.021,
+          "endSec": 62.348
+        },
+        {
+          "text": "November.",
+          "startSec": 62.348,
+          "endSec": 62.752
+        },
+        {
+          "text": "Mark",
+          "startSec": 63.04,
+          "endSec": 63.483
+        },
+        {
+          "text": "the",
+          "startSec": 63.483,
+          "endSec": 63.637
+        },
+        {
+          "text": "lowest",
+          "startSec": 63.637,
+          "endSec": 63.925
+        },
+        {
+          "text": "loss",
+          "startSec": 63.925,
+          "endSec": 64.31
+        },
+        {
+          "text": "each",
+          "startSec": 64.31,
+          "endSec": 64.617
+        },
+        {
+          "text": "lab",
+          "startSec": 64.617,
+          "endSec": 64.887
+        },
+        {
+          "text": "has",
+          "startSec": 64.887,
+          "endSec": 65.079
+        },
+        {
+          "text": "shown",
+          "startSec": 65.079,
+          "endSec": 65.329
+        },
+        {
+          "text": "for",
+          "startSec": 65.329,
+          "endSec": 65.541
+        },
+        {
+          "text": "a",
+          "startSec": 65.541,
+          "endSec": 65.656
+        },
+        {
+          "text": "released",
+          "startSec": 65.656,
+          "endSec": 65.945
+        },
+        {
+          "text": "model.",
+          "startSec": 65.945,
+          "endSec": 66.252
+        }
+      ]
+    },
+    {
+      "stationId": "pace",
+      "id": "small",
+      "clipStartSec": 66.672,
+      "clipEndSec": 70.798,
+      "text": "In the first year here,\nOpenAI shaved off 28 thousandths.",
+      "startSec": 66.672,
+      "endSec": 70.63,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 66.672,
+          "endSec": 66.791
+        },
+        {
+          "text": "the",
+          "startSec": 66.791,
+          "endSec": 66.871
+        },
+        {
+          "text": "first",
+          "startSec": 66.871,
+          "endSec": 67.169
+        },
+        {
+          "text": "year",
+          "startSec": 67.169,
+          "endSec": 67.408
+        },
+        {
+          "text": "here,",
+          "startSec": 67.408,
+          "endSec": 67.667
+        },
+        {
+          "text": "OpenAI",
+          "startSec": 67.865,
+          "endSec": 68.343
+        },
+        {
+          "text": "shaved",
+          "startSec": 68.343,
+          "endSec": 69.099
+        },
+        {
+          "text": "off",
+          "startSec": 69.099,
+          "endSec": 69.278
+        },
+        {
+          "text": "28",
+          "startSec": 69.278,
+          "endSec": 69.835
+        },
+        {
+          "text": "thousandths.",
+          "startSec": 69.835,
+          "endSec": 70.63
+        }
+      ]
+    },
+    {
+      "stationId": "pace",
+      "id": "big",
+      "clipStartSec": 70.978,
+      "clipEndSec": 73.46,
+      "text": "In the next year, it knocked off 115.",
+      "startSec": 70.978,
+      "endSec": 72.724,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 70.978,
+          "endSec": 71.117
+        },
+        {
+          "text": "the",
+          "startSec": 71.117,
+          "endSec": 71.196
+        },
+        {
+          "text": "next",
+          "startSec": 71.196,
+          "endSec": 71.454
+        },
+        {
+          "text": "year,",
+          "startSec": 71.454,
+          "endSec": 71.712
+        },
+        {
+          "text": "it",
+          "startSec": 71.712,
+          "endSec": 71.931
+        },
+        {
+          "text": "knocked",
+          "startSec": 71.931,
+          "endSec": 72.149
+        },
+        {
+          "text": "off",
+          "startSec": 72.149,
+          "endSec": 72.387
+        },
+        {
+          "text": "115.",
+          "startSec": 72.387,
+          "endSec": 72.724
+        }
+      ]
+    },
+    {
+      "stationId": "pace",
+      "id": "double",
+      "clipStartSec": 73.75,
+      "clipEndSec": 77.118,
+      "text": "Four times the drop.\nAnthropic\u2019s annual drop nearly doubled.",
+      "startSec": 73.75,
+      "endSec": 76.865,
+      "words": [
+        {
+          "text": "Four",
+          "startSec": 73.75,
+          "endSec": 74.026
+        },
+        {
+          "text": "times",
+          "startSec": 74.026,
+          "endSec": 74.322
+        },
+        {
+          "text": "the",
+          "startSec": 74.322,
+          "endSec": 74.499
+        },
+        {
+          "text": "drop.",
+          "startSec": 74.499,
+          "endSec": 74.815
+        },
+        {
+          "text": "Anthropic\u2019s",
+          "startSec": 75.209,
+          "endSec": 75.801
+        },
+        {
+          "text": "annual",
+          "startSec": 75.801,
+          "endSec": 75.998
+        },
+        {
+          "text": "drop",
+          "startSec": 75.998,
+          "endSec": 76.294
+        },
+        {
+          "text": "nearly",
+          "startSec": 76.294,
+          "endSec": 76.57
+        },
+        {
+          "text": "doubled.",
+          "startSec": 76.57,
+          "endSec": 76.865
+        }
+      ]
+    },
+    {
+      "stationId": "pace",
+      "id": "stair",
+      "clipStartSec": 77.438,
+      "clipEndSec": 80.952,
+      "text": "But what if the loss stays put,\nand the model gets better anyway?",
+      "startSec": 77.438,
+      "endSec": 80.658,
+      "words": [
+        {
+          "text": "But",
+          "startSec": 77.438,
+          "endSec": 77.573
+        },
+        {
+          "text": "what",
+          "startSec": 77.573,
+          "endSec": 77.747
+        },
+        {
+          "text": "if",
+          "startSec": 77.747,
+          "endSec": 77.881
+        },
+        {
+          "text": "the",
+          "startSec": 77.881,
+          "endSec": 77.997
+        },
+        {
+          "text": "loss",
+          "startSec": 77.997,
+          "endSec": 78.209
+        },
+        {
+          "text": "stays",
+          "startSec": 78.209,
+          "endSec": 78.498
+        },
+        {
+          "text": "put,",
+          "startSec": 78.498,
+          "endSec": 78.884
+        },
+        {
+          "text": "and",
+          "startSec": 78.884,
+          "endSec": 79.482
+        },
+        {
+          "text": "the",
+          "startSec": 79.482,
+          "endSec": 79.578
+        },
+        {
+          "text": "model",
+          "startSec": 79.578,
+          "endSec": 79.81
+        },
+        {
+          "text": "gets",
+          "startSec": 79.81,
+          "endSec": 80.06
+        },
+        {
+          "text": "better",
+          "startSec": 80.06,
+          "endSec": 80.407
+        },
+        {
+          "text": "anyway?",
+          "startSec": 80.407,
+          "endSec": 80.658
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "twins",
+      "clipStartSec": 81.512,
+      "clipEndSec": 85.646,
+      "text": "OpenAI puts GPT-4o and o1\non a single dot.",
+      "startSec": 81.512,
+      "endSec": 85.468,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 81.512,
+          "endSec": 82.145
+        },
+        {
+          "text": "puts",
+          "startSec": 82.145,
+          "endSec": 82.62
+        },
+        {
+          "text": "GPT-4o",
+          "startSec": 82.62,
+          "endSec": 83.826
+        },
+        {
+          "text": "and",
+          "startSec": 83.826,
+          "endSec": 84.084
+        },
+        {
+          "text": "o1",
+          "startSec": 84.084,
+          "endSec": 84.38
+        },
+        {
+          "text": "on",
+          "startSec": 84.38,
+          "endSec": 84.717
+        },
+        {
+          "text": "a",
+          "startSec": 84.717,
+          "endSec": 84.855
+        },
+        {
+          "text": "single",
+          "startSec": 84.855,
+          "endSec": 85.171
+        },
+        {
+          "text": "dot.",
+          "startSec": 85.171,
+          "endSec": 85.468
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "rotate",
+      "clipStartSec": 85.876,
+      "clipEndSec": 89.554,
+      "text": "Turn to Anthropic\u2019s third figure.\nKeep loss across the bottom.",
+      "startSec": 85.876,
+      "endSec": 89.284,
+      "words": [
+        {
+          "text": "Turn",
+          "startSec": 85.876,
+          "endSec": 86.107
+        },
+        {
+          "text": "to",
+          "startSec": 86.107,
+          "endSec": 86.261
+        },
+        {
+          "text": "Anthropic\u2019s",
+          "startSec": 86.261,
+          "endSec": 86.897
+        },
+        {
+          "text": "third",
+          "startSec": 86.897,
+          "endSec": 87.07
+        },
+        {
+          "text": "figure.",
+          "startSec": 87.07,
+          "endSec": 87.436
+        },
+        {
+          "text": "Keep",
+          "startSec": 87.917,
+          "endSec": 88.379
+        },
+        {
+          "text": "loss",
+          "startSec": 88.379,
+          "endSec": 88.61
+        },
+        {
+          "text": "across",
+          "startSec": 88.61,
+          "endSec": 88.841
+        },
+        {
+          "text": "the",
+          "startSec": 88.841,
+          "endSec": 89.053
+        },
+        {
+          "text": "bottom.",
+          "startSec": 89.053,
+          "endSec": 89.284
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "up",
+      "clipStartSec": 89.724,
+      "clipEndSec": 93.993,
+      "text": "Up the side goes a score\nacross a mix of tests.\nHigher is better.",
+      "startSec": 89.724,
+      "endSec": 93.76,
+      "words": [
+        {
+          "text": "Up",
+          "startSec": 89.724,
+          "endSec": 89.935
+        },
+        {
+          "text": "the",
+          "startSec": 89.935,
+          "endSec": 90.07
+        },
+        {
+          "text": "side",
+          "startSec": 90.07,
+          "endSec": 90.339
+        },
+        {
+          "text": "goes",
+          "startSec": 90.339,
+          "endSec": 90.531
+        },
+        {
+          "text": "a",
+          "startSec": 90.531,
+          "endSec": 90.704
+        },
+        {
+          "text": "score",
+          "startSec": 90.704,
+          "endSec": 90.992
+        },
+        {
+          "text": "across",
+          "startSec": 90.992,
+          "endSec": 91.3
+        },
+        {
+          "text": "a",
+          "startSec": 91.3,
+          "endSec": 91.473
+        },
+        {
+          "text": "mix",
+          "startSec": 91.473,
+          "endSec": 91.742
+        },
+        {
+          "text": "of",
+          "startSec": 91.742,
+          "endSec": 91.915
+        },
+        {
+          "text": "tests.",
+          "startSec": 91.915,
+          "endSec": 92.376
+        },
+        {
+          "text": "Higher",
+          "startSec": 92.895,
+          "endSec": 93.337
+        },
+        {
+          "text": "is",
+          "startSec": 93.337,
+          "endSec": 93.529
+        },
+        {
+          "text": "better.",
+          "startSec": 93.529,
+          "endSec": 93.76
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "split",
+      "clipStartSec": 94.193,
+      "clipEndSec": 97.748,
+      "text": "That dot splits in two.\nLook at the gap. Fifteen points.",
+      "startSec": 94.193,
+      "endSec": 97.515,
+      "words": [
+        {
+          "text": "That",
+          "startSec": 94.193,
+          "endSec": 94.391
+        },
+        {
+          "text": "dot",
+          "startSec": 94.391,
+          "endSec": 94.549
+        },
+        {
+          "text": "splits",
+          "startSec": 94.549,
+          "endSec": 94.925
+        },
+        {
+          "text": "in",
+          "startSec": 94.925,
+          "endSec": 95.142
+        },
+        {
+          "text": "two.",
+          "startSec": 95.142,
+          "endSec": 95.34
+        },
+        {
+          "text": "Look",
+          "startSec": 95.636,
+          "endSec": 95.953
+        },
+        {
+          "text": "at",
+          "startSec": 95.953,
+          "endSec": 96.032
+        },
+        {
+          "text": "the",
+          "startSec": 96.032,
+          "endSec": 96.131
+        },
+        {
+          "text": "gap.",
+          "startSec": 96.131,
+          "endSec": 96.407
+        },
+        {
+          "text": "Fifteen",
+          "startSec": 96.645,
+          "endSec": 97.06
+        },
+        {
+          "text": "points.",
+          "startSec": 97.06,
+          "endSec": 97.515
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "train",
+      "clipStartSec": 98.088,
+      "clipEndSec": 103.527,
+      "text": "After pretraining, you can reward\na model for solving problems.\nPretraining loss is already in the books.",
+      "startSec": 98.088,
+      "endSec": 103.297,
+      "words": [
+        {
+          "text": "After",
+          "startSec": 98.088,
+          "endSec": 98.396
+        },
+        {
+          "text": "pretraining,",
+          "startSec": 98.396,
+          "endSec": 98.953
+        },
+        {
+          "text": "you",
+          "startSec": 98.953,
+          "endSec": 99.164
+        },
+        {
+          "text": "can",
+          "startSec": 99.164,
+          "endSec": 99.299
+        },
+        {
+          "text": "reward",
+          "startSec": 99.299,
+          "endSec": 99.626
+        },
+        {
+          "text": "a",
+          "startSec": 99.626,
+          "endSec": 99.76
+        },
+        {
+          "text": "model",
+          "startSec": 99.76,
+          "endSec": 99.972
+        },
+        {
+          "text": "for",
+          "startSec": 99.972,
+          "endSec": 100.164
+        },
+        {
+          "text": "solving",
+          "startSec": 100.164,
+          "endSec": 100.472
+        },
+        {
+          "text": "problems.",
+          "startSec": 100.472,
+          "endSec": 101.01
+        },
+        {
+          "text": "Pretraining",
+          "startSec": 101.164,
+          "endSec": 101.932
+        },
+        {
+          "text": "loss",
+          "startSec": 101.932,
+          "endSec": 102.202
+        },
+        {
+          "text": "is",
+          "startSec": 102.202,
+          "endSec": 102.394
+        },
+        {
+          "text": "already",
+          "startSec": 102.394,
+          "endSec": 102.759
+        },
+        {
+          "text": "in",
+          "startSec": 102.759,
+          "endSec": 102.932
+        },
+        {
+          "text": "the",
+          "startSec": 102.932,
+          "endSec": 103.009
+        },
+        {
+          "text": "books.",
+          "startSec": 103.009,
+          "endSec": 103.297
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "rule",
+      "clipStartSec": 103.827,
+      "clipEndSec": 107.7,
+      "text": "OpenAI wants to use loss as one\nearly warning for when to slow down.",
+      "startSec": 103.827,
+      "endSec": 107.451,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 103.827,
+          "endSec": 104.405
+        },
+        {
+          "text": "wants",
+          "startSec": 104.405,
+          "endSec": 104.714
+        },
+        {
+          "text": "to",
+          "startSec": 104.714,
+          "endSec": 104.849
+        },
+        {
+          "text": "use",
+          "startSec": 104.849,
+          "endSec": 105.061
+        },
+        {
+          "text": "loss",
+          "startSec": 105.061,
+          "endSec": 105.408
+        },
+        {
+          "text": "as",
+          "startSec": 105.408,
+          "endSec": 105.658
+        },
+        {
+          "text": "one",
+          "startSec": 105.658,
+          "endSec": 105.89
+        },
+        {
+          "text": "early",
+          "startSec": 105.89,
+          "endSec": 106.159
+        },
+        {
+          "text": "warning",
+          "startSec": 106.159,
+          "endSec": 106.487
+        },
+        {
+          "text": "for",
+          "startSec": 106.487,
+          "endSec": 106.776
+        },
+        {
+          "text": "when",
+          "startSec": 106.776,
+          "endSec": 106.911
+        },
+        {
+          "text": "to",
+          "startSec": 106.911,
+          "endSec": 107.046
+        },
+        {
+          "text": "slow",
+          "startSec": 107.046,
+          "endSec": 107.258
+        },
+        {
+          "text": "down.",
+          "startSec": 107.258,
+          "endSec": 107.451
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "gate",
+      "clipStartSec": 107.9,
+      "clipEndSec": 113.097,
+      "text": "Here\u2019s Anthropic\u2019s objection.\nSet a limit here, and you stop GPT-4.5.",
+      "startSec": 107.9,
+      "endSec": 112.973,
+      "words": [
+        {
+          "text": "Here\u2019s",
+          "startSec": 107.9,
+          "endSec": 108.211
+        },
+        {
+          "text": "Anthropic\u2019s",
+          "startSec": 108.211,
+          "endSec": 108.755
+        },
+        {
+          "text": "objection.",
+          "startSec": 108.755,
+          "endSec": 109.086
+        },
+        {
+          "text": "Set",
+          "startSec": 109.513,
+          "endSec": 110.038
+        },
+        {
+          "text": "a",
+          "startSec": 110.038,
+          "endSec": 110.174
+        },
+        {
+          "text": "limit",
+          "startSec": 110.174,
+          "endSec": 110.407
+        },
+        {
+          "text": "here,",
+          "startSec": 110.407,
+          "endSec": 110.699
+        },
+        {
+          "text": "and",
+          "startSec": 110.699,
+          "endSec": 111.107
+        },
+        {
+          "text": "you",
+          "startSec": 111.107,
+          "endSec": 111.224
+        },
+        {
+          "text": "stop",
+          "startSec": 111.224,
+          "endSec": 111.554
+        },
+        {
+          "text": "GPT-4.5.",
+          "startSec": 111.554,
+          "endSec": 112.973
+        }
+      ]
+    },
+    {
+      "stationId": "ceiling",
+      "id": "pass",
+      "clipStartSec": 113.307,
+      "clipEndSec": 116.604,
+      "text": "The higher scoring model, o3,\ngoes straight through.",
+      "startSec": 113.307,
+      "endSec": 116.323,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 113.307,
+          "endSec": 113.445
+        },
+        {
+          "text": "higher",
+          "startSec": 113.445,
+          "endSec": 113.622
+        },
+        {
+          "text": "scoring",
+          "startSec": 113.622,
+          "endSec": 113.977
+        },
+        {
+          "text": "model,",
+          "startSec": 113.977,
+          "endSec": 114.352
+        },
+        {
+          "text": "o3,",
+          "startSec": 114.529,
+          "endSec": 114.963
+        },
+        {
+          "text": "goes",
+          "startSec": 115.476,
+          "endSec": 115.693
+        },
+        {
+          "text": "straight",
+          "startSec": 115.693,
+          "endSec": 115.988
+        },
+        {
+          "text": "through.",
+          "startSec": 115.988,
+          "endSec": 116.323
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "back",
+      "clipStartSec": 117.154,
+      "clipEndSec": 119.835,
+      "text": "Let\u2019s race the two labs\non that test index instead.",
+      "startSec": 117.154,
+      "endSec": 119.568,
+      "words": [
+        {
+          "text": "Let\u2019s",
+          "startSec": 117.154,
+          "endSec": 117.424
+        },
+        {
+          "text": "race",
+          "startSec": 117.424,
+          "endSec": 117.675
+        },
+        {
+          "text": "the",
+          "startSec": 117.675,
+          "endSec": 117.811
+        },
+        {
+          "text": "two",
+          "startSec": 117.811,
+          "endSec": 117.984
+        },
+        {
+          "text": "labs",
+          "startSec": 117.984,
+          "endSec": 118.255
+        },
+        {
+          "text": "on",
+          "startSec": 118.255,
+          "endSec": 118.486
+        },
+        {
+          "text": "that",
+          "startSec": 118.486,
+          "endSec": 118.68
+        },
+        {
+          "text": "test",
+          "startSec": 118.68,
+          "endSec": 118.95
+        },
+        {
+          "text": "index",
+          "startSec": 118.95,
+          "endSec": 119.22
+        },
+        {
+          "text": "instead.",
+          "startSec": 119.22,
+          "endSec": 119.568
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "spring",
+      "clipStartSec": 120.015,
+      "clipEndSec": 122.338,
+      "text": "Follow the solid lines\nfrom April to September.",
+      "startSec": 120.015,
+      "endSec": 121.923,
+      "words": [
+        {
+          "text": "Follow",
+          "startSec": 120.015,
+          "endSec": 120.285
+        },
+        {
+          "text": "the",
+          "startSec": 120.285,
+          "endSec": 120.439
+        },
+        {
+          "text": "solid",
+          "startSec": 120.439,
+          "endSec": 120.69
+        },
+        {
+          "text": "lines",
+          "startSec": 120.69,
+          "endSec": 121.036
+        },
+        {
+          "text": "from",
+          "startSec": 121.036,
+          "endSec": 121.229
+        },
+        {
+          "text": "April",
+          "startSec": 121.229,
+          "endSec": 121.48
+        },
+        {
+          "text": "to",
+          "startSec": 121.48,
+          "endSec": 121.692
+        },
+        {
+          "text": "September.",
+          "startSec": 121.692,
+          "endSec": 121.923
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "cross",
+      "clipStartSec": 122.508,
+      "clipEndSec": 127.149,
+      "text": "OpenAI picks up eleven points.\nAnthropic gains over eighteen\nand takes the lead.",
+      "startSec": 122.508,
+      "endSec": 126.979,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 122.508,
+          "endSec": 123.116
+        },
+        {
+          "text": "picks",
+          "startSec": 123.116,
+          "endSec": 123.508
+        },
+        {
+          "text": "up",
+          "startSec": 123.508,
+          "endSec": 123.665
+        },
+        {
+          "text": "eleven",
+          "startSec": 123.665,
+          "endSec": 123.959
+        },
+        {
+          "text": "points.",
+          "startSec": 123.959,
+          "endSec": 124.469
+        },
+        {
+          "text": "Anthropic",
+          "startSec": 124.783,
+          "endSec": 125.116
+        },
+        {
+          "text": "gains",
+          "startSec": 125.116,
+          "endSec": 125.449
+        },
+        {
+          "text": "over",
+          "startSec": 125.449,
+          "endSec": 125.724
+        },
+        {
+          "text": "eighteen",
+          "startSec": 125.724,
+          "endSec": 126.116
+        },
+        {
+          "text": "and",
+          "startSec": 126.116,
+          "endSec": 126.332
+        },
+        {
+          "text": "takes",
+          "startSec": 126.332,
+          "endSec": 126.587
+        },
+        {
+          "text": "the",
+          "startSec": 126.587,
+          "endSec": 126.763
+        },
+        {
+          "text": "lead.",
+          "startSec": 126.763,
+          "endSec": 126.979
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "stripe",
+      "clipStartSec": 127.429,
+      "clipEndSec": 129.636,
+      "text": "Hang on. What\u2019s that striped dot?",
+      "startSec": 127.429,
+      "endSec": 129.437,
+      "words": [
+        {
+          "text": "Hang",
+          "startSec": 127.429,
+          "endSec": 127.687
+        },
+        {
+          "text": "on.",
+          "startSec": 127.687,
+          "endSec": 127.906
+        },
+        {
+          "text": "What\u2019s",
+          "startSec": 128.323,
+          "endSec": 128.542
+        },
+        {
+          "text": "that",
+          "startSec": 128.542,
+          "endSec": 128.661
+        },
+        {
+          "text": "striped",
+          "startSec": 128.661,
+          "endSec": 129.138
+        },
+        {
+          "text": "dot?",
+          "startSec": 129.138,
+          "endSec": 129.437
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "preview",
+      "clipStartSec": 130.096,
+      "clipEndSec": 132.75,
+      "text": "That\u2019s Mythos Preview.\nIt sits off the line.",
+      "startSec": 130.096,
+      "endSec": 132.557,
+      "words": [
+        {
+          "text": "That\u2019s",
+          "startSec": 130.096,
+          "endSec": 130.374
+        },
+        {
+          "text": "Mythos",
+          "startSec": 130.374,
+          "endSec": 130.731
+        },
+        {
+          "text": "Preview.",
+          "startSec": 130.731,
+          "endSec": 131.227
+        },
+        {
+          "text": "It",
+          "startSec": 131.406,
+          "endSec": 131.723
+        },
+        {
+          "text": "sits",
+          "startSec": 131.723,
+          "endSec": 131.961
+        },
+        {
+          "text": "off",
+          "startSec": 131.961,
+          "endSec": 132.14
+        },
+        {
+          "text": "the",
+          "startSec": 132.14,
+          "endSec": 132.259
+        },
+        {
+          "text": "line.",
+          "startSec": 132.259,
+          "endSec": 132.557
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "count",
+      "clipStartSec": 133.01,
+      "clipEndSec": 136.516,
+      "text": "Count it as their best showing in April,\nand run that race again.",
+      "startSec": 133.01,
+      "endSec": 136.315,
+      "words": [
+        {
+          "text": "Count",
+          "startSec": 133.01,
+          "endSec": 133.279
+        },
+        {
+          "text": "it",
+          "startSec": 133.279,
+          "endSec": 133.433
+        },
+        {
+          "text": "as",
+          "startSec": 133.433,
+          "endSec": 133.625
+        },
+        {
+          "text": "their",
+          "startSec": 133.625,
+          "endSec": 133.74
+        },
+        {
+          "text": "best",
+          "startSec": 133.74,
+          "endSec": 134.048
+        },
+        {
+          "text": "showing",
+          "startSec": 134.048,
+          "endSec": 134.355
+        },
+        {
+          "text": "in",
+          "startSec": 134.355,
+          "endSec": 134.528
+        },
+        {
+          "text": "April,",
+          "startSec": 134.528,
+          "endSec": 134.855
+        },
+        {
+          "text": "and",
+          "startSec": 134.855,
+          "endSec": 135.469
+        },
+        {
+          "text": "run",
+          "startSec": 135.469,
+          "endSec": 135.681
+        },
+        {
+          "text": "that",
+          "startSec": 135.681,
+          "endSec": 135.854
+        },
+        {
+          "text": "race",
+          "startSec": 135.854,
+          "endSec": 136.103
+        },
+        {
+          "text": "again.",
+          "startSec": 136.103,
+          "endSec": 136.315
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "again",
+      "clipStartSec": 136.836,
+      "clipEndSec": 141.723,
+      "text": "Claude was already ahead.\nIt gains eleven point four,\nto OpenAI\u2019s eleven.",
+      "startSec": 136.836,
+      "endSec": 141.431,
+      "words": [
+        {
+          "text": "Claude",
+          "startSec": 136.836,
+          "endSec": 137.113
+        },
+        {
+          "text": "was",
+          "startSec": 137.113,
+          "endSec": 137.272
+        },
+        {
+          "text": "already",
+          "startSec": 137.272,
+          "endSec": 137.688
+        },
+        {
+          "text": "ahead.",
+          "startSec": 137.688,
+          "endSec": 138.024
+        },
+        {
+          "text": "It",
+          "startSec": 138.024,
+          "endSec": 138.322
+        },
+        {
+          "text": "gains",
+          "startSec": 138.322,
+          "endSec": 138.619
+        },
+        {
+          "text": "eleven",
+          "startSec": 138.619,
+          "endSec": 139.054
+        },
+        {
+          "text": "point",
+          "startSec": 139.054,
+          "endSec": 139.418
+        },
+        {
+          "text": "four,",
+          "startSec": 139.418,
+          "endSec": 139.708
+        },
+        {
+          "text": "to",
+          "startSec": 139.708,
+          "endSec": 140.283
+        },
+        {
+          "text": "OpenAI\u2019s",
+          "startSec": 140.283,
+          "endSec": 140.901
+        },
+        {
+          "text": "eleven.",
+          "startSec": 140.901,
+          "endSec": 141.431
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "year",
+      "clipStartSec": 142.063,
+      "clipEndSec": 147.965,
+      "text": "In the twelve months to November,\nClaude gains about 28 points.\nOpenAI gains 25.",
+      "startSec": 142.063,
+      "endSec": 147.572,
+      "words": [
+        {
+          "text": "In",
+          "startSec": 142.063,
+          "endSec": 142.202
+        },
+        {
+          "text": "the",
+          "startSec": 142.202,
+          "endSec": 142.281
+        },
+        {
+          "text": "twelve",
+          "startSec": 142.281,
+          "endSec": 142.519
+        },
+        {
+          "text": "months",
+          "startSec": 142.519,
+          "endSec": 142.875
+        },
+        {
+          "text": "to",
+          "startSec": 142.875,
+          "endSec": 143.054
+        },
+        {
+          "text": "November,",
+          "startSec": 143.054,
+          "endSec": 143.51
+        },
+        {
+          "text": "Claude",
+          "startSec": 143.847,
+          "endSec": 144.263
+        },
+        {
+          "text": "gains",
+          "startSec": 144.263,
+          "endSec": 144.54
+        },
+        {
+          "text": "about",
+          "startSec": 144.54,
+          "endSec": 144.778
+        },
+        {
+          "text": "28",
+          "startSec": 144.778,
+          "endSec": 145.194
+        },
+        {
+          "text": "points.",
+          "startSec": 145.194,
+          "endSec": 145.709
+        },
+        {
+          "text": "OpenAI",
+          "startSec": 146.086,
+          "endSec": 146.799
+        },
+        {
+          "text": "gains",
+          "startSec": 146.799,
+          "endSec": 147.196
+        },
+        {
+          "text": "25.",
+          "startSec": 147.196,
+          "endSec": 147.572
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "factor",
+      "clipStartSec": 148.165,
+      "clipEndSec": 151.98,
+      "text": "That\u2019s about 45 percent more points\nthan a year earlier, for both labs.",
+      "startSec": 148.165,
+      "endSec": 151.768,
+      "words": [
+        {
+          "text": "That\u2019s",
+          "startSec": 148.165,
+          "endSec": 148.376
+        },
+        {
+          "text": "about",
+          "startSec": 148.376,
+          "endSec": 148.548
+        },
+        {
+          "text": "45",
+          "startSec": 148.548,
+          "endSec": 148.989
+        },
+        {
+          "text": "percent",
+          "startSec": 148.989,
+          "endSec": 149.353
+        },
+        {
+          "text": "more",
+          "startSec": 149.353,
+          "endSec": 149.736
+        },
+        {
+          "text": "points",
+          "startSec": 149.736,
+          "endSec": 150.062
+        },
+        {
+          "text": "than",
+          "startSec": 150.062,
+          "endSec": 150.216
+        },
+        {
+          "text": "a",
+          "startSec": 150.216,
+          "endSec": 150.331
+        },
+        {
+          "text": "year",
+          "startSec": 150.331,
+          "endSec": 150.503
+        },
+        {
+          "text": "earlier,",
+          "startSec": 150.503,
+          "endSec": 150.905
+        },
+        {
+          "text": "for",
+          "startSec": 150.905,
+          "endSec": 151.231
+        },
+        {
+          "text": "both",
+          "startSec": 151.231,
+          "endSec": 151.48
+        },
+        {
+          "text": "labs.",
+          "startSec": 151.48,
+          "endSec": 151.768
+        }
+      ]
+    },
+    {
+      "stationId": "race",
+      "id": "timing",
+      "clipStartSec": 152.28,
+      "clipEndSec": 155.196,
+      "text": "One release either side of the cutoff\ncan move that estimate.",
+      "startSec": 152.28,
+      "endSec": 154.846,
+      "words": [
+        {
+          "text": "One",
+          "startSec": 152.28,
+          "endSec": 152.466
+        },
+        {
+          "text": "release",
+          "startSec": 152.466,
+          "endSec": 152.745
+        },
+        {
+          "text": "either",
+          "startSec": 152.745,
+          "endSec": 153.024
+        },
+        {
+          "text": "side",
+          "startSec": 153.024,
+          "endSec": 153.284
+        },
+        {
+          "text": "of",
+          "startSec": 153.284,
+          "endSec": 153.433
+        },
+        {
+          "text": "the",
+          "startSec": 153.433,
+          "endSec": 153.507
+        },
+        {
+          "text": "cutoff",
+          "startSec": 153.507,
+          "endSec": 153.879
+        },
+        {
+          "text": "can",
+          "startSec": 153.879,
+          "endSec": 154.103
+        },
+        {
+          "text": "move",
+          "startSec": 154.103,
+          "endSec": 154.344
+        },
+        {
+          "text": "that",
+          "startSec": 154.344,
+          "endSec": 154.53
+        },
+        {
+          "text": "estimate.",
+          "startSec": 154.53,
+          "endSec": 154.846
+        }
+      ]
+    },
+    {
+      "stationId": "gap",
+      "id": "three",
+      "clipStartSec": 155.686,
+      "clipEndSec": 158.99,
+      "text": "Back to our two models.\nClaude finishes three points higher.",
+      "startSec": 155.686,
+      "endSec": 158.806,
+      "words": [
+        {
+          "text": "Back",
+          "startSec": 155.686,
+          "endSec": 155.879
+        },
+        {
+          "text": "to",
+          "startSec": 155.879,
+          "endSec": 156.033
+        },
+        {
+          "text": "our",
+          "startSec": 156.033,
+          "endSec": 156.148
+        },
+        {
+          "text": "two",
+          "startSec": 156.148,
+          "endSec": 156.322
+        },
+        {
+          "text": "models.",
+          "startSec": 156.322,
+          "endSec": 156.726
+        },
+        {
+          "text": "Claude",
+          "startSec": 157.207,
+          "endSec": 157.477
+        },
+        {
+          "text": "finishes",
+          "startSec": 157.477,
+          "endSec": 157.824
+        },
+        {
+          "text": "three",
+          "startSec": 157.824,
+          "endSec": 158.19
+        },
+        {
+          "text": "points",
+          "startSec": 158.19,
+          "endSec": 158.517
+        },
+        {
+          "text": "higher.",
+          "startSec": 158.517,
+          "endSec": 158.806
+        }
+      ]
+    },
+    {
+      "stationId": "gap",
+      "id": "settings",
+      "clipStartSec": 159.18,
+      "clipEndSec": 163.71,
+      "text": "Anthropic tested Claude on its best\ninternal settings, and Astra\non public ones.",
+      "startSec": 159.18,
+      "endSec": 163.477,
+      "words": [
+        {
+          "text": "Anthropic",
+          "startSec": 159.18,
+          "endSec": 159.643
+        },
+        {
+          "text": "tested",
+          "startSec": 159.643,
+          "endSec": 160.028
+        },
+        {
+          "text": "Claude",
+          "startSec": 160.028,
+          "endSec": 160.452
+        },
+        {
+          "text": "on",
+          "startSec": 160.452,
+          "endSec": 160.625
+        },
+        {
+          "text": "its",
+          "startSec": 160.625,
+          "endSec": 160.76
+        },
+        {
+          "text": "best",
+          "startSec": 160.76,
+          "endSec": 161.03
+        },
+        {
+          "text": "internal",
+          "startSec": 161.03,
+          "endSec": 161.415
+        },
+        {
+          "text": "settings,",
+          "startSec": 161.415,
+          "endSec": 161.955
+        },
+        {
+          "text": "and",
+          "startSec": 161.955,
+          "endSec": 162.418
+        },
+        {
+          "text": "Astra",
+          "startSec": 162.418,
+          "endSec": 162.726
+        },
+        {
+          "text": "on",
+          "startSec": 162.726,
+          "endSec": 162.919
+        },
+        {
+          "text": "public",
+          "startSec": 162.919,
+          "endSec": 163.227
+        },
+        {
+          "text": "ones.",
+          "startSec": 163.227,
+          "endSec": 163.477
+        }
+      ]
+    },
+    {
+      "stationId": "gap",
+      "id": "rings",
+      "clipStartSec": 163.94,
+      "clipEndSec": 167.336,
+      "text": "And these hollow circles?\nThose are Anthropic\u2019s internal models.",
+      "startSec": 163.94,
+      "endSec": 167.003,
+      "words": [
+        {
+          "text": "And",
+          "startSec": 163.94,
+          "endSec": 164.056
+        },
+        {
+          "text": "these",
+          "startSec": 164.056,
+          "endSec": 164.21
+        },
+        {
+          "text": "hollow",
+          "startSec": 164.21,
+          "endSec": 164.441
+        },
+        {
+          "text": "circles?",
+          "startSec": 164.441,
+          "endSec": 164.961
+        },
+        {
+          "text": "Those",
+          "startSec": 165.115,
+          "endSec": 165.5
+        },
+        {
+          "text": "are",
+          "startSec": 165.5,
+          "endSec": 165.635
+        },
+        {
+          "text": "Anthropic\u2019s",
+          "startSec": 165.635,
+          "endSec": 166.213
+        },
+        {
+          "text": "internal",
+          "startSec": 166.213,
+          "endSec": 166.637
+        },
+        {
+          "text": "models.",
+          "startSec": 166.637,
+          "endSec": 167.003
+        }
+      ]
+    },
+    {
+      "stationId": "gap",
+      "id": "square",
+      "clipStartSec": 167.536,
+      "clipEndSec": 170.705,
+      "text": "OpenAI shows us the loss\nfor its own unreleased model.",
+      "startSec": 167.536,
+      "endSec": 170.513,
+      "words": [
+        {
+          "text": "OpenAI",
+          "startSec": 167.536,
+          "endSec": 168.189
+        },
+        {
+          "text": "shows",
+          "startSec": 168.189,
+          "endSec": 168.573
+        },
+        {
+          "text": "us",
+          "startSec": 168.573,
+          "endSec": 168.765
+        },
+        {
+          "text": "the",
+          "startSec": 168.765,
+          "endSec": 168.9
+        },
+        {
+          "text": "loss",
+          "startSec": 168.9,
+          "endSec": 169.169
+        },
+        {
+          "text": "for",
+          "startSec": 169.169,
+          "endSec": 169.38
+        },
+        {
+          "text": "its",
+          "startSec": 169.38,
+          "endSec": 169.514
+        },
+        {
+          "text": "own",
+          "startSec": 169.514,
+          "endSec": 169.764
+        },
+        {
+          "text": "unreleased",
+          "startSec": 169.764,
+          "endSec": 170.263
+        },
+        {
+          "text": "model.",
+          "startSec": 170.263,
+          "endSec": 170.513
+        }
+      ]
+    },
+    {
+      "stationId": "gap",
+      "id": "hole",
+      "clipStartSec": 170.865,
+      "clipEndSec": 173.83,
+      "text": "Its score on this test index?\nThat\u2019s missing.",
+      "startSec": 170.865,
+      "endSec": 173.579,
+      "words": [
+        {
+          "text": "Its",
+          "startSec": 170.865,
+          "endSec": 171.103
+        },
+        {
+          "text": "score",
+          "startSec": 171.103,
+          "endSec": 171.439
+        },
+        {
+          "text": "on",
+          "startSec": 171.439,
+          "endSec": 171.697
+        },
+        {
+          "text": "this",
+          "startSec": 171.697,
+          "endSec": 171.895
+        },
+        {
+          "text": "test",
+          "startSec": 171.895,
+          "endSec": 172.172
+        },
+        {
+          "text": "index?",
+          "startSec": 172.172,
+          "endSec": 172.529
+        },
+        {
+          "text": "That\u2019s",
+          "startSec": 172.826,
+          "endSec": 173.301
+        },
+        {
+          "text": "missing.",
+          "startSec": 173.301,
+          "endSec": 173.579
+        }
+      ]
+    },
+    {
+      "stationId": "gap",
+      "id": "verdict",
+      "clipStartSec": 174.11,
+      "clipEndSec": 177.971,
+      "text": "I\u2019d call the released pair close,\nand the private race wide open.",
+      "startSec": 174.11,
+      "endSec": 177.705,
+      "words": [
+        {
+          "text": "I\u2019d",
+          "startSec": 174.11,
+          "endSec": 174.289
+        },
+        {
+          "text": "call",
+          "startSec": 174.289,
+          "endSec": 174.467
+        },
+        {
+          "text": "the",
+          "startSec": 174.467,
+          "endSec": 174.606
+        },
+        {
+          "text": "released",
+          "startSec": 174.606,
+          "endSec": 174.964
+        },
+        {
+          "text": "pair",
+          "startSec": 174.964,
+          "endSec": 175.262
+        },
+        {
+          "text": "close,",
+          "startSec": 175.262,
+          "endSec": 175.679
+        },
+        {
+          "text": "and",
+          "startSec": 175.679,
+          "endSec": 176.275
+        },
+        {
+          "text": "the",
+          "startSec": 176.275,
+          "endSec": 176.394
+        },
+        {
+          "text": "private",
+          "startSec": 176.394,
+          "endSec": 176.771
+        },
+        {
+          "text": "race",
+          "startSec": 176.771,
+          "endSec": 177.069
+        },
+        {
+          "text": "wide",
+          "startSec": 177.069,
+          "endSec": 177.407
+        },
+        {
+          "text": "open.",
+          "startSec": 177.407,
+          "endSec": 177.705
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "outside",
+      "clipStartSec": 178.521,
+      "clipEndSec": 181.17,
+      "text": "Let\u2019s check that against\nan independent set of tests.",
+      "startSec": 178.521,
+      "endSec": 180.866,
+      "words": [
+        {
+          "text": "Let\u2019s",
+          "startSec": 178.521,
+          "endSec": 178.771
+        },
+        {
+          "text": "check",
+          "startSec": 178.771,
+          "endSec": 178.982
+        },
+        {
+          "text": "that",
+          "startSec": 178.982,
+          "endSec": 179.155
+        },
+        {
+          "text": "against",
+          "startSec": 179.155,
+          "endSec": 179.463
+        },
+        {
+          "text": "an",
+          "startSec": 179.463,
+          "endSec": 179.655
+        },
+        {
+          "text": "independent",
+          "startSec": 179.655,
+          "endSec": 180.039
+        },
+        {
+          "text": "set",
+          "startSec": 180.039,
+          "endSec": 180.405
+        },
+        {
+          "text": "of",
+          "startSec": 180.405,
+          "endSec": 180.52
+        },
+        {
+          "text": "tests.",
+          "startSec": 180.52,
+          "endSec": 180.866
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "epoch",
+      "clipStartSec": 181.34,
+      "clipEndSec": 185.419,
+      "text": "On Epoch\u2019s own index,\nFable and Astra sit a single point apart.",
+      "startSec": 181.34,
+      "endSec": 185.045,
+      "words": [
+        {
+          "text": "On",
+          "startSec": 181.34,
+          "endSec": 181.534
+        },
+        {
+          "text": "Epoch\u2019s",
+          "startSec": 181.534,
+          "endSec": 182.0
+        },
+        {
+          "text": "own",
+          "startSec": 182.0,
+          "endSec": 182.194
+        },
+        {
+          "text": "index,",
+          "startSec": 182.194,
+          "endSec": 182.581
+        },
+        {
+          "text": "Fable",
+          "startSec": 182.95,
+          "endSec": 183.28
+        },
+        {
+          "text": "and",
+          "startSec": 183.28,
+          "endSec": 183.493
+        },
+        {
+          "text": "Astra",
+          "startSec": 183.493,
+          "endSec": 183.842
+        },
+        {
+          "text": "sit",
+          "startSec": 183.842,
+          "endSec": 184.153
+        },
+        {
+          "text": "a",
+          "startSec": 184.153,
+          "endSec": 184.289
+        },
+        {
+          "text": "single",
+          "startSec": 184.289,
+          "endSec": 184.541
+        },
+        {
+          "text": "point",
+          "startSec": 184.541,
+          "endSec": 184.812
+        },
+        {
+          "text": "apart.",
+          "startSec": 184.812,
+          "endSec": 185.045
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "clone",
+      "clipStartSec": 185.669,
+      "clipEndSec": 190.013,
+      "text": "Now give them a working program,\nhide the source code,\nand ask them to rebuild it.",
+      "startSec": 185.669,
+      "endSec": 189.918,
+      "words": [
+        {
+          "text": "Now",
+          "startSec": 185.669,
+          "endSec": 185.9
+        },
+        {
+          "text": "give",
+          "startSec": 185.9,
+          "endSec": 186.092
+        },
+        {
+          "text": "them",
+          "startSec": 186.092,
+          "endSec": 186.207
+        },
+        {
+          "text": "a",
+          "startSec": 186.207,
+          "endSec": 186.342
+        },
+        {
+          "text": "working",
+          "startSec": 186.342,
+          "endSec": 186.669
+        },
+        {
+          "text": "program,",
+          "startSec": 186.669,
+          "endSec": 187.111
+        },
+        {
+          "text": "hide",
+          "startSec": 187.322,
+          "endSec": 187.745
+        },
+        {
+          "text": "the",
+          "startSec": 187.745,
+          "endSec": 187.88
+        },
+        {
+          "text": "source",
+          "startSec": 187.88,
+          "endSec": 188.13
+        },
+        {
+          "text": "code,",
+          "startSec": 188.13,
+          "endSec": 188.495
+        },
+        {
+          "text": "and",
+          "startSec": 188.63,
+          "endSec": 188.822
+        },
+        {
+          "text": "ask",
+          "startSec": 188.822,
+          "endSec": 189.091
+        },
+        {
+          "text": "them",
+          "startSec": 189.091,
+          "endSec": 189.206
+        },
+        {
+          "text": "to",
+          "startSec": 189.206,
+          "endSec": 189.36
+        },
+        {
+          "text": "rebuild",
+          "startSec": 189.36,
+          "endSec": 189.725
+        },
+        {
+          "text": "it.",
+          "startSec": 189.725,
+          "endSec": 189.918
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "solve",
+      "clipStartSec": 190.223,
+      "clipEndSec": 193.292,
+      "text": "A solution has to pass every test,\neven the hidden ones.",
+      "startSec": 190.223,
+      "endSec": 193.079,
+      "words": [
+        {
+          "text": "A",
+          "startSec": 190.223,
+          "endSec": 190.397
+        },
+        {
+          "text": "solution",
+          "startSec": 190.397,
+          "endSec": 190.725
+        },
+        {
+          "text": "has",
+          "startSec": 190.725,
+          "endSec": 190.976
+        },
+        {
+          "text": "to",
+          "startSec": 190.976,
+          "endSec": 191.091
+        },
+        {
+          "text": "pass",
+          "startSec": 191.091,
+          "endSec": 191.362
+        },
+        {
+          "text": "every",
+          "startSec": 191.362,
+          "endSec": 191.69
+        },
+        {
+          "text": "test,",
+          "startSec": 191.69,
+          "endSec": 192.056
+        },
+        {
+          "text": "even",
+          "startSec": 192.249,
+          "endSec": 192.442
+        },
+        {
+          "text": "the",
+          "startSec": 192.442,
+          "endSec": 192.577
+        },
+        {
+          "text": "hidden",
+          "startSec": 192.577,
+          "endSec": 192.751
+        },
+        {
+          "text": "ones.",
+          "startSec": 192.751,
+          "endSec": 193.079
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "rates",
+      "clipStartSec": 193.462,
+      "clipEndSec": 197.395,
+      "text": "Fable solves 99 percent.\nAstra, 68.",
+      "startSec": 193.462,
+      "endSec": 197.063,
+      "words": [
+        {
+          "text": "Fable",
+          "startSec": 193.462,
+          "endSec": 193.878
+        },
+        {
+          "text": "solves",
+          "startSec": 193.878,
+          "endSec": 194.333
+        },
+        {
+          "text": "99",
+          "startSec": 194.333,
+          "endSec": 195.441
+        },
+        {
+          "text": "percent.",
+          "startSec": 195.441,
+          "endSec": 195.471
+        },
+        {
+          "text": "Astra,",
+          "startSec": 195.471,
+          "endSec": 196.331
+        },
+        {
+          "text": "68.",
+          "startSec": 196.529,
+          "endSec": 197.063
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "reverse",
+      "clipStartSec": 197.745,
+      "clipEndSec": 202.066,
+      "text": "Switch to playing two strategy games\non the hardest setting,\nand the order flips.",
+      "startSec": 197.745,
+      "endSec": 201.736,
+      "words": [
+        {
+          "text": "Switch",
+          "startSec": 197.745,
+          "endSec": 198.111
+        },
+        {
+          "text": "to",
+          "startSec": 198.111,
+          "endSec": 198.266
+        },
+        {
+          "text": "playing",
+          "startSec": 198.266,
+          "endSec": 198.555
+        },
+        {
+          "text": "two",
+          "startSec": 198.555,
+          "endSec": 198.805
+        },
+        {
+          "text": "strategy",
+          "startSec": 198.805,
+          "endSec": 199.153
+        },
+        {
+          "text": "games",
+          "startSec": 199.153,
+          "endSec": 199.538
+        },
+        {
+          "text": "on",
+          "startSec": 199.538,
+          "endSec": 199.731
+        },
+        {
+          "text": "the",
+          "startSec": 199.731,
+          "endSec": 199.827
+        },
+        {
+          "text": "hardest",
+          "startSec": 199.827,
+          "endSec": 200.117
+        },
+        {
+          "text": "setting,",
+          "startSec": 200.117,
+          "endSec": 200.56
+        },
+        {
+          "text": "and",
+          "startSec": 200.56,
+          "endSec": 201.042
+        },
+        {
+          "text": "the",
+          "startSec": 201.042,
+          "endSec": 201.158
+        },
+        {
+          "text": "order",
+          "startSec": 201.158,
+          "endSec": 201.408
+        },
+        {
+          "text": "flips.",
+          "startSec": 201.408,
+          "endSec": 201.736
+        }
+      ]
+    },
+    {
+      "stationId": "tasks",
+      "id": "won",
+      "clipStartSec": 202.276,
+      "clipEndSec": 205.999,
+      "text": "Astra wins 41 percent of the time.\nFable, 15.",
+      "startSec": 202.276,
+      "endSec": 205.68,
+      "words": [
+        {
+          "text": "Astra",
+          "startSec": 202.276,
+          "endSec": 202.612
+        },
+        {
+          "text": "wins",
+          "startSec": 202.612,
+          "endSec": 202.949
+        },
+        {
+          "text": "41",
+          "startSec": 202.949,
+          "endSec": 203.463
+        },
+        {
+          "text": "percent",
+          "startSec": 203.463,
+          "endSec": 203.741
+        },
+        {
+          "text": "of",
+          "startSec": 203.741,
+          "endSec": 203.998
+        },
+        {
+          "text": "the",
+          "startSec": 203.998,
+          "endSec": 204.117
+        },
+        {
+          "text": "time.",
+          "startSec": 204.117,
+          "endSec": 204.394
+        },
+        {
+          "text": "Fable,",
+          "startSec": 204.869,
+          "endSec": 205.205
+        },
+        {
+          "text": "15.",
+          "startSec": 205.403,
+          "endSec": 205.68
+        }
+      ]
+    },
+    {
+      "stationId": "clock",
+      "id": "time",
+      "clipStartSec": 206.519,
+      "clipEndSec": 207.822,
+      "text": "Which would you rather wait for?",
+      "startSec": 206.519,
+      "endSec": 207.66,
+      "words": [
+        {
+          "text": "Which",
+          "startSec": 206.519,
+          "endSec": 206.712
+        },
+        {
+          "text": "would",
+          "startSec": 206.712,
+          "endSec": 206.809
+        },
+        {
+          "text": "you",
+          "startSec": 206.809,
+          "endSec": 206.925
+        },
+        {
+          "text": "rather",
+          "startSec": 206.925,
+          "endSec": 207.157
+        },
+        {
+          "text": "wait",
+          "startSec": 207.157,
+          "endSec": 207.428
+        },
+        {
+          "text": "for?",
+          "startSec": 207.428,
+          "endSec": 207.66
+        }
+      ]
+    },
+    {
+      "stationId": "clock",
+      "id": "throughput",
+      "clipStartSec": 208.052,
+      "clipEndSec": 215.309,
+      "text": "At maximum effort, Artificial Analysis\nclocks Fable at 109 tokens a second.\nAstra manages forty.",
+      "startSec": 208.052,
+      "endSec": 215.084,
+      "words": [
+        {
+          "text": "At",
+          "startSec": 208.052,
+          "endSec": 208.228
+        },
+        {
+          "text": "maximum",
+          "startSec": 208.228,
+          "endSec": 208.64
+        },
+        {
+          "text": "effort,",
+          "startSec": 208.64,
+          "endSec": 209.11
+        },
+        {
+          "text": "Artificial",
+          "startSec": 209.462,
+          "endSec": 209.933
+        },
+        {
+          "text": "Analysis",
+          "startSec": 209.933,
+          "endSec": 210.579
+        },
+        {
+          "text": "clocks",
+          "startSec": 210.579,
+          "endSec": 211.03
+        },
+        {
+          "text": "Fable",
+          "startSec": 211.03,
+          "endSec": 211.46
+        },
+        {
+          "text": "at",
+          "startSec": 211.46,
+          "endSec": 211.676
+        },
+        {
+          "text": "109",
+          "startSec": 211.676,
+          "endSec": 212.401
+        },
+        {
+          "text": "tokens",
+          "startSec": 212.401,
+          "endSec": 212.753
+        },
+        {
+          "text": "a",
+          "startSec": 212.753,
+          "endSec": 212.91
+        },
+        {
+          "text": "second.",
+          "startSec": 212.91,
+          "endSec": 213.243
+        },
+        {
+          "text": "Astra",
+          "startSec": 213.713,
+          "endSec": 214.262
+        },
+        {
+          "text": "manages",
+          "startSec": 214.262,
+          "endSec": 214.653
+        },
+        {
+          "text": "forty.",
+          "startSec": 214.653,
+          "endSec": 215.084
+        }
+      ]
+    },
+    {
+      "stationId": "clock",
+      "id": "work",
+      "clipStartSec": 215.539,
+      "clipEndSec": 220.042,
+      "text": "But on their tests,\nFable uses nearly seven times\nas many tokens per task.",
+      "startSec": 215.539,
+      "endSec": 219.865,
+      "words": [
+        {
+          "text": "But",
+          "startSec": 215.539,
+          "endSec": 215.654
+        },
+        {
+          "text": "on",
+          "startSec": 215.654,
+          "endSec": 215.789
+        },
+        {
+          "text": "their",
+          "startSec": 215.789,
+          "endSec": 215.943
+        },
+        {
+          "text": "tests,",
+          "startSec": 215.943,
+          "endSec": 216.385
+        },
+        {
+          "text": "Fable",
+          "startSec": 216.866,
+          "endSec": 217.116
+        },
+        {
+          "text": "uses",
+          "startSec": 217.116,
+          "endSec": 217.443
+        },
+        {
+          "text": "nearly",
+          "startSec": 217.443,
+          "endSec": 217.769
+        },
+        {
+          "text": "seven",
+          "startSec": 217.769,
+          "endSec": 218.116
+        },
+        {
+          "text": "times",
+          "startSec": 218.116,
+          "endSec": 218.423
+        },
+        {
+          "text": "as",
+          "startSec": 218.423,
+          "endSec": 218.654
+        },
+        {
+          "text": "many",
+          "startSec": 218.654,
+          "endSec": 218.846
+        },
+        {
+          "text": "tokens",
+          "startSec": 218.846,
+          "endSec": 219.231
+        },
+        {
+          "text": "per",
+          "startSec": 219.231,
+          "endSec": 219.5
+        },
+        {
+          "text": "task.",
+          "startSec": 219.5,
+          "endSec": 219.865
+        }
+      ]
+    },
+    {
+      "stationId": "clock",
+      "id": "wait",
+      "clipStartSec": 220.242,
+      "clipEndSec": 226.061,
+      "text": "The faster talker takes longer.\nAn estimated 42 minutes of model time,\nagainst seventeen.",
+      "startSec": 220.242,
+      "endSec": 225.654,
+      "words": [
+        {
+          "text": "The",
+          "startSec": 220.242,
+          "endSec": 220.401
+        },
+        {
+          "text": "faster",
+          "startSec": 220.401,
+          "endSec": 220.698
+        },
+        {
+          "text": "talker",
+          "startSec": 220.698,
+          "endSec": 221.094
+        },
+        {
+          "text": "takes",
+          "startSec": 221.094,
+          "endSec": 221.352
+        },
+        {
+          "text": "longer.",
+          "startSec": 221.352,
+          "endSec": 221.768
+        },
+        {
+          "text": "An",
+          "startSec": 221.986,
+          "endSec": 222.502
+        },
+        {
+          "text": "estimated",
+          "startSec": 222.502,
+          "endSec": 222.997
+        },
+        {
+          "text": "42",
+          "startSec": 222.997,
+          "endSec": 223.552
+        },
+        {
+          "text": "minutes",
+          "startSec": 223.552,
+          "endSec": 223.85
+        },
+        {
+          "text": "of",
+          "startSec": 223.85,
+          "endSec": 224.028
+        },
+        {
+          "text": "model",
+          "startSec": 224.028,
+          "endSec": 224.246
+        },
+        {
+          "text": "time,",
+          "startSec": 224.246,
+          "endSec": 224.583
+        },
+        {
+          "text": "against",
+          "startSec": 224.583,
+          "endSec": 225.217
+        },
+        {
+          "text": "seventeen.",
+          "startSec": 225.217,
+          "endSec": 225.654
+        }
+      ]
+    },
+    {
+      "stationId": "clock",
+      "id": "bug",
+      "clipStartSec": 226.401,
+      "clipEndSec": 229.878,
+      "text": "Here\u2019s the race I\u2019d run.\nSame bug. Same budget.",
+      "startSec": 226.401,
+      "endSec": 229.651,
+      "words": [
+        {
+          "text": "Here\u2019s",
+          "startSec": 226.401,
+          "endSec": 226.67
+        },
+        {
+          "text": "the",
+          "startSec": 226.67,
+          "endSec": 226.766
+        },
+        {
+          "text": "race",
+          "startSec": 226.766,
+          "endSec": 227.016
+        },
+        {
+          "text": "I\u2019d",
+          "startSec": 227.016,
+          "endSec": 227.247
+        },
+        {
+          "text": "run.",
+          "startSec": 227.247,
+          "endSec": 227.497
+        },
+        {
+          "text": "Same",
+          "startSec": 227.843,
+          "endSec": 228.344
+        },
+        {
+          "text": "bug.",
+          "startSec": 228.344,
+          "endSec": 228.632
+        },
+        {
+          "text": "Same",
+          "startSec": 228.863,
+          "endSec": 229.401
+        },
+        {
+          "text": "budget.",
+          "startSec": 229.401,
+          "endSec": 229.651
+        }
+      ]
+    },
+    {
+      "stationId": "clock",
+      "id": "start",
+      "clipStartSec": 230.208,
+      "clipEndSec": 232.295,
+      "text": "Start both clocks when I file the bug.",
+      "startSec": 230.208,
+      "endSec": 232.132,
+      "words": [
+        {
+          "text": "Start",
+          "startSec": 230.208,
+          "endSec": 230.554
+        },
+        {
+          "text": "both",
+          "startSec": 230.554,
+          "endSec": 230.843
+        },
+        {
+          "text": "clocks",
+          "startSec": 230.843,
+          "endSec": 231.189
+        },
+        {
+          "text": "when",
+          "startSec": 231.189,
+          "endSec": 231.42
+        },
+        {
+          "text": "I",
+          "startSec": 231.42,
+          "endSec": 231.516
+        },
+        {
+          "text": "file",
+          "startSec": 231.516,
+          "endSec": 231.805
+        },
+        {
+          "text": "the",
+          "startSec": 231.805,
+          "endSec": 231.94
+        },
+        {
+          "text": "bug.",
+          "startSec": 231.94,
+          "endSec": 232.132
+        }
+      ]
+    },
+    {
+      "stationId": "clock",
+      "id": "tests",
+      "clipStartSec": 232.495,
+      "clipEndSec": 235.949,
+      "text": "Stop each one when a patch passes\nthe tests I kept secret.",
+      "startSec": 232.495,
+      "endSec": 235.796,
+      "words": [
+        {
+          "text": "Stop",
+          "startSec": 232.495,
+          "endSec": 232.791
+        },
+        {
+          "text": "each",
+          "startSec": 232.791,
+          "endSec": 233.128
+        },
+        {
+          "text": "one",
+          "startSec": 233.128,
+          "endSec": 233.384
+        },
+        {
+          "text": "when",
+          "startSec": 233.384,
+          "endSec": 233.562
+        },
+        {
+          "text": "a",
+          "startSec": 233.562,
+          "endSec": 233.701
+        },
+        {
+          "text": "patch",
+          "startSec": 233.701,
+          "endSec": 233.938
+        },
+        {
+          "text": "passes",
+          "startSec": 233.938,
+          "endSec": 234.314
+        },
+        {
+          "text": "the",
+          "startSec": 234.314,
+          "endSec": 234.511
+        },
+        {
+          "text": "tests",
+          "startSec": 234.511,
+          "endSec": 234.907
+        },
+        {
+          "text": "I",
+          "startSec": 234.907,
+          "endSec": 235.223
+        },
+        {
+          "text": "kept",
+          "startSec": 235.223,
+          "endSec": 235.44
+        },
+        {
+          "text": "secret.",
+          "startSec": 235.44,
+          "endSec": 235.796
+        }
+      ]
+    }
+  ]
+}

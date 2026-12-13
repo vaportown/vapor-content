@@ -4,6 +4,14 @@ import { frameRanges } from "./film-picture.mjs";
 import { stillsFor } from "./film-previews.mjs";
 import { studioPage } from "./studio-page.mjs";
 
+// Recordings use milliseconds. Chrome can return the microsecond before
+// an exact seek (32.659999 for a 32.660 cue), selecting the previous line.
+// Preserve sub-frame seeks everywhere except at these rounding boundaries.
+export function recordingTime(time) {
+  const stamped = Math.round(time * 1000) / 1000;
+  return Math.abs(time - stamped) < .000002 ? stamped : time;
+}
+
 // Use relative links to the verified 1080p master and full-rate WAVs.
 // The page carries no recording, voice reference, or absolute machine path.
 export function reviewPage({ cut, script, score, sources }, id, { flashes, lufs, peak }) {
@@ -27,7 +35,7 @@ export function reviewPage({ cut, script, score, sources }, id, { flashes, lufs,
     title: script.title, fps, totalFrames, chapters, cues, sources, lufs, peak,
     energy: score.frameEnergy, flags: flashes.length ? frameRanges(flashes).split(", ") : [],
     tracks: [id + ".mp4", "../public/" + cut.audioFile, "../public/audio/" + score.episode + "-score.wav"],
-  });
+  }, { CLOCK: recordingTime.toString() });
 }
 
 export function writeReview(film, stem, report) {

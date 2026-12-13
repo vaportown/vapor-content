@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Vapor · How to read a perplexity chart</title>
+<style>
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,@@MONO@@)}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ROMAN@@);font-weight:200 800}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ITALIC@@);font-weight:200 800;font-style:italic}
+:root{--ink:#f5f0df;--ice:#85e5e5;--copper:#ffba78;--quiet:#adc1c2;--rule:#30454a;--page:#071015;
+--mono:Mono,monospace;--serif:News,Georgia,serif;--gap:clamp(20px,3vw,46px);--small:clamp(12px,1vw,15px)}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1390px;padding:0 clamp(16px,4vw,76px) 38px;background:var(--page);color:var(--ink);font:var(--small)/1.55 var(--mono)}
+[hidden]{display:none!important}
+button,input{color:inherit;font:inherit;cursor:pointer}
+button{padding:0;border:0;background:transparent}
+a,button{text-underline-offset:5px;color:var(--ice)}
+a:hover,button:hover{color:white}
+button:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+input{accent-color:var(--accent,var(--ice))}
+input[type=range]{display:block;min-width:0;width:100%;margin:0;height:38px}
+p,h1,h2,h3{margin:0}
+p,.prose{font:400 clamp(20px,1.75vw,26px)/1.3 var(--serif);letter-spacing:-.012em;text-wrap:pretty}
+h1,h2,h3{font:450 clamp(48px,5.7vw,88px)/1 var(--serif);letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(40px,4.3vw,65px)}
+h3{font-size:clamp(33px,3vw,46px);letter-spacing:-.033em}
+em{font-weight:400;color:var(--copper)}
+header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer{padding:14px 0;border-bottom:1px solid var(--rule)}
+nav{gap:var(--gap)}
+nav a{color:var(--quiet);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:12px;font:500 32px/1 var(--serif);letter-spacing:-.04em}
+.brand svg{width:53px;height:53px;margin:-5px -9px 0 -14px}
+.brand span{font:var(--small)/1.5 var(--mono);color:var(--quiet);letter-spacing:0;border-left:1px solid var(--rule);padding-left:20px;margin-left:7px}
+section{scroll-margin-top:12px;padding:clamp(35px,4vw,64px) 0;border-bottom:1px solid var(--rule)}
+.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gap);align-items:center;margin-bottom:var(--gap)}
+.lead p{max-width:41ch;color:#d8e1de}
+.experiment{display:grid;grid-template-columns:4fr 6fr;gap:var(--gap)}
+.b{--accent:var(--copper)}
+.a{--accent:var(--ice)}
+.tint{color:var(--accent)}
+.quiet{color:var(--quiet)}
+.setting{display:block;border-top:1px solid var(--rule);padding:12px 0 4px}
+.setting output{white-space:nowrap;color:var(--accent)}
+#linked{margin:0 9px 0 0;width:17px;height:17px;vertical-align:text-bottom}
+#letters{line-height:1.15;display:flex;margin:21px 0;align-items:center;justify-content:center;color:var(--ice);position:relative}
+#letters span{font-size:clamp(25px,3vw,44px);width:12.5%;text-align:center;background:linear-gradient(0deg,#1c5059,transparent 1px)}
+#boundaries{display:grid;position:absolute;inset:-5px 6.25% -6px;grid-template-columns:repeat(7,1fr)}
+#boundaries button{position:relative;color:var(--quiet)}
+#boundaries button:after{position:absolute;content:"";width:6px;height:6px;bottom:4px;background:currentColor;left:calc(50% - 3px);border-radius:50%}
+#boundaries button:before{position:absolute;content:"";height:100%;left:calc(50% - 1px);bottom:4px;border-left:1px dotted var(--rule)}
+#boundaries button:hover:before,#boundaries [aria-pressed=true]:before{border-left:2px solid var(--copper)}
+#boundaries button:hover:after,#boundaries [aria-pressed=true]:after{background:var(--copper)}
+.shortcuts{display:flex;gap:6px 20px;flex-wrap:wrap;margin:0 0 20px}
+.shortcuts button{padding:4px 0;text-decoration:underline;text-decoration-color:var(--rule)}
+.shortcuts button:hover{text-decoration-color:currentColor}
+.caption{margin:10px 0 0;color:var(--quiet)}
+#result{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;column-gap:14px}
+.name{color:var(--accent)}
+.tokens{color:var(--accent);font-size:clamp(13px,1.44vw,21px);white-space:pre}
+.dial{position:relative;width:min(100%,288px);aspect-ratio:1;margin:-4px auto}
+.dial svg{display:block;width:100%;height:auto;overflow:visible;color:var(--accent)}
+.reading{position:absolute;inset:12%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.value{font:400 clamp(38px,5.4vw,82px)/.96 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.long .value{font-size:clamp(27px,3.9vw,61px)}
+.stat{display:flex;flex-direction:column;align-items:center;color:var(--quiet);gap:3px}
+.stat b{font-weight:400;color:var(--ink)}
+.stat .byte{color:var(--accent)}
+#finding{grid-column:1/-1;margin:18px auto 0;padding-top:20px;border-top:1px solid var(--rule);max-width:45ch;min-height:3.7em;text-wrap:balance}
+details{color:var(--quiet);margin-top:18px}
+summary{color:var(--ink);cursor:pointer;text-underline-offset:4px}
+summary:hover{text-decoration:underline}
+details p{margin-top:14px;max-width:62ch}
+#math p{font:inherit;letter-spacing:0}
+.mode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:var(--gap);border-block:1px solid var(--rule);padding:12px 0}
+.mode label{margin-right:auto;cursor:pointer}
+.mode input{width:16px;height:16px;vertical-align:text-bottom;margin:0 8px 0 0}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--gap) * 1.5)}
+.charts article{min-width:0}
+.charts .tint{margin:10px 0}
+.charts svg{width:100%;height:auto;display:block;margin-top:22px;overflow:visible;color:var(--accent)}
+.charts output{display:block;color:var(--accent)}
+.charts b{display:block;font:450 clamp(22px,2.2vw,34px)/1.3 var(--serif);color:var(--ink);margin:8px 0}
+.charts a{color:var(--accent)}
+.charts .dates{color:var(--quiet);margin:9px 0}
+.charts p{margin:21px 0 16px}
+.charts .selection{color:var(--quiet);border-top:1px solid var(--rule);padding-top:13px}
+.coda{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--gap) * 1.5);align-items:center}
+.coda p{margin:16px 0;color:#d8e1de}
+table{border-collapse:collapse;width:100%;text-align:right}
+td,th{font-weight:400;padding:9px 0;border-bottom:1px solid var(--rule)}
+td{font:400 clamp(21px,2.2vw,33px)/1.4 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+th{color:var(--quiet)}
+td:first-child,th:first-child{text-align:left}
+td:last-child{color:var(--copper)}
+footer{border:0;color:var(--quiet)}
+footer a{display:inline-block;margin-top:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 var(--mono)}
+@media(max-width:920px){
+.experiment,.coda{grid-template-columns:1fr}.lead{grid-template-columns:1fr;gap:14px}
+.lead p{max-width:62ch}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+#seams{grid-row:1/5;align-self:start}
+.setting{padding-top:6px}
+#letters span{font-size:clamp(24px,4vw,36px)}
+.charts{gap:32px}.value{font-size:clamp(39px,10vw,78px)}.long .value{font-size:clamp(24px,7.5vw,55px)}
+#result{max-width:640px;margin:auto;width:100%}.tokens{font-size:clamp(14px,3vw,21px)}
+}
+@media(max-width:680px){
+.charts,.coda{grid-template-columns:1fr;gap:38px}.brand span{display:none}
+#controls{grid-template-columns:1fr 1fr;gap:0 14px}#seams,#bControl{grid-column:1/-1;grid-row:auto}
+#letters{margin:14px 0 9px}#letters span{font-size:31px}
+.shortcuts{gap:2px 18px;margin-bottom:12px}
+.setting{padding-top:7px}
+.setting .row{flex-wrap:wrap;gap:0 5px}
+.charts b{font-size:25px}.caption{margin-top:8px}
+section{padding:26px 0}.lead{gap:8px}.lead p{font-size:19px}
+nav{gap:15px}
+.dial{margin:0 auto}
+.reading span:last-child{font-size:clamp(10px,2.6vw,12px)}
+.stat{font-size:clamp(11px,2.8vw,13px)}
+#result{column-gap:6px}
+}
+@media(max-width:380px){.brand{font-size:25px}.brand svg{width:45px;height:45px}nav{gap:10px}h1{font-size:40px}.tokens{font-size:12px}.shortcuts{gap:3px 13px}}
+.race-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(316px,1fr);gap:var(--gap)}
+.race-layout .row,#race .mode{flex-wrap:wrap}
+#race .mode button{padding:4px 0;text-decoration:underline;text-decoration-color:var(--rule)}
+#race .mode button:hover{text-decoration-color:currentColor}
+#race .controls{margin-top:8px}
+.controls label{flex:1;min-width:115px}
+.controls output{float:right;color:var(--ice)}
+#indexPlot{width:100%;margin:10px 0 0;display:block;aspect-ratio:540/297;overflow:visible}
+.changes{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;border-top:1px solid var(--rule);padding:13px 0}
+.changes b{font:430 clamp(47px,5.8vw,82px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--accent);letter-spacing:-.04em}
+.changes .row{grid-column:1/-1;color:var(--accent)}
+.changes span{display:block}
+#scoreMoves>.row{margin-bottom:13px}
+#lead{padding-top:12px;border-top:1px solid var(--rule)}
+.raw{max-height:28rem;overflow:auto}
+.raw :is(td,th){font:inherit;min-width:7em;padding-right:12px}
+.raw thead{position:sticky;top:0;background:var(--page);color:var(--ink)}
+.raw tr td:last-child{color:var(--accent)}
+.raw td:nth-child(2),.raw th:nth-child(2){min-width:17em;text-align:left}
+.captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.captures figure{margin:0;min-width:0;overflow:auto}
+.captures figure button,.captures img{width:100%;display:block}
+.captures figcaption{padding-bottom:8px;text-align:left}
+.captures button{cursor:zoom-in;min-height:34px}
+.captures .enlarged{grid-column:1/-1}
+.captures .enlarged button{cursor:zoom-out}
+.captures .enlarged img{min-width:920px}
+.captures figure:focus-within{outline:1px solid var(--copper)}
+.captures:has(figure:only-child){grid-template-columns:1fr}
+#wait table td{font-size:clamp(20px,2vw,29px)}
+#wait td:nth-child(2),#wait th:nth-child(2){color:var(--copper)}
+#wait td:last-child,#wait th:last-child{color:var(--ice)}
+#wait td:first-child{font:var(--small)/1.5 var(--mono);color:var(--quiet)}
+#wait th{max-width:10em}
+#barrier{margin-top:18px}
+#barrier label{display:block;padding:15px 0 0}
+#barrier table{max-width:700px}
+#barrier td{font-size:clamp(18px,2vw,28px)}
+#barrier td:last-child{color:var(--ice)}
+#barrier tr[data-blocked] td:last-child{color:var(--copper)}
+#barrier output{color:var(--ice)}
+#links a{overflow-wrap:anywhere}
+@media(max-width:920px){.race-layout{grid-template-columns:minmax(0,1fr)}.captures{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){header{flex-wrap:wrap}nav{flex-wrap:wrap;row-gap:8px}.raw td:nth-child(2){min-width:12em}}
+@media(max-width:390px){.controls label{min-width:100px}.controls output{float:none;display:block}.changes{gap:6px}.changes b{font-size:44px}#wait th{max-width:7em}.row{flex-wrap:wrap}#barrier th{max-width:6em}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <defs><mask id="middle" maskUnits="userSpaceOnUse"><rect width="100" height="100" fill="white"/>
+      <path d="@@CENTRE@@" fill="black" stroke="black" stroke-width="@@KNOCKOUT@@" stroke-linejoin="round" stroke-linecap="round"/></mask></defs>
+      <path d="@@CENTRE@@"/><path d="@@LEFT@@" mask="url(#middle)"/><path d="@@RIGHT@@" mask="url(#middle)"/>
+    </svg>Vapor <span>Perplexity</span>
+  </div>
+  <nav><a href="#race">Pace</a><a href="#charts">Loss</a><a href="#barrier">Limits</a><a href="#wait">Speed</a><a href="#word">Tokens</a><a href="#sources">Sources</a></nav>
+</header>
+<main>
+<section id="race">
+  <div class="lead">
+    <h1>Who’s moving <em>faster?</em></h1>
+    <p>Follow the solid lines from April to September. Then count the striped point for Mythos Preview. How much faster was Claude improving?</p>
+  </div>
+  <div class="mode">
+    <label><input type="checkbox" id="preview">Count the other releases, including Mythos Preview</label>
+    <button id="spring">April to Sept</button><button id="annual">Last 12 months</button><button id="allTime">All dates</button>
+  </div>
+  <div class="race-layout">
+    <div>
+      <div class="row"><span>Anthropic’s AECI ↑</span><span class="quiet" id="interval"></span></div>
+      <svg id="indexPlot" role="img" aria-labelledby="indexLabel indexText"></svg>
+      <div class="row controls">
+        <label>From <output id="startText" for="fromMonth"></output><input id="fromMonth" type="range" min="0" step="1"></label>
+        <label>To <output id="endText" for="toMonth"></output><input id="toMonth" type="range" min="1" step="1"></label>
+      </div>
+    </div>
+    <div id="scoreMoves" aria-live="polite">
+      <div class="row"><span>Gains on the index</span><span class="quiet" id="elapsed"></span></div>
+      <div class="changes b" id="claudeMove"></div>
+      <div class="changes a" id="gptMove"></div>
+      <p id="lead"></p>
+    </div>
+  </div>
+  <div class="caption">Each step holds the best released score through the end of that month. The points come from Kaplan’s Figure 2. Claude used internal dates and best internal settings, except for Claude 2’s public date. OpenAI scores use public settings. Fable 5.1 used an earlier version.</div>
+  <details><summary>See each observation, including internal models</summary>
+    <p>The solid series are Kaplan’s top releases. The extra points cover Mythos Preview and Opus 4.1 without thinking. Internal scores never enter the calculation. There’s no corresponding private OpenAI score.</p>
+    <div class="raw" id="raw" tabindex="0" role="region" aria-label="Dated scores"></div>
+  </details>
+  <details id="prior"><summary>How much faster than the preceding interval?</summary>
+    <p id="previous"></p>
+    <p id="changes"></p>
+    <p>Moving the cutoff changes which releases count. Treat each estimate as a description of these observations. A percentage change in points gained doesn’t measure a percentage change in intelligence.</p>
+  </details>
+  <details id="raceSource" hidden><summary>Check the dates against the original charts</summary>
+    <p>Anthropic’s plot puts Fable 5.2 in September and Astra in November. Read the public dates in Epoch’s table. November 9 to 17 is eight days. Neither interval tells us how long it took to train the models.</p>
+    <div class="captures"></div>
+  </details>
+</section>
+<section id="charts">
+  <div class="lead">
+    <h2>Can you compare <em>the curves?</em></h2>
+    <p>Both labs scored predictions on their own code, with different units. These values are losses. Perplexity itself starts at one. Follow each lab’s best score on its own scale.</p>
+  </div>
+  <div class="mode">
+    <label><input type="checkbox" id="extra">Show internal models and other releases</label>
+    <span class="quiet">Steps follow released lows · linear scales</span>
+    <span id="key" hidden>◆ Internal model</span>
+  </div>
+  <div class="charts">
+    <article class="a">
+      <h3>OpenAI</h3>
+      <div class="tint">Base model log-perplexity</div>
+      <svg viewBox="0 0 480 194" aria-hidden="true"></svg>
+      <div class="row dates"></div>
+      <div class="selection">
+        <div class="row"><label for="chart0">Explore the points</label><span></span></div>
+        <input id="chart0" type="range" min="0" aria-label="OpenAI chart point">
+        <output for="chart0"></output>
+      </div>
+      <p>Each dot represents one or more models. After GPT-4.5 set a low in February 2025, the next three dots sat above it. A year later came the first of five new lows in a row.</p>
+      <div class="drop caption"></div>
+      <a id="pachocki" target="_blank" rel="noopener">Pachocki · 22 Nov 2026 ↗</a>
+    </article>
+    <article class="b">
+      <h3>Anthropic</h3>
+      <div class="tint">Pretraining loss</div>
+      <svg viewBox="0 0 480 194" aria-hidden="true"></svg>
+      <div class="row dates"></div>
+      <div class="selection">
+        <div class="row"><label for="chart1">Explore the points</label><span></span></div>
+        <input id="chart1" type="range" min="0" aria-label="Anthropic chart point">
+        <output for="chart1"></output>
+      </div>
+      <p>Anthropic dates Claude 1 and 2 by public release. Later dates refer to internal versions. Fable 5.1 uses an earlier version. Claude 1, Claude 3 Opus, and 3.7 Sonnet use near-final checkpoints.</p>
+      <div class="drop caption"></div>
+      <a id="kaplan" target="_blank" rel="noopener">Kaplan · 4 Dec 2026 ↗</a>
+    </article>
+  </div>
+  <details id="lossSource" hidden><summary>Compare both articles side by side</summary>
+    <p>Look at the spacing of the tick marks. OpenAI shows log-perplexity on a linear scale. Anthropic’s Figure 1 puts loss itself on logarithmic axes. These redrawings use linear loss and calendar months. Each view preserves the printed numbers.</p>
+    <div class="captures"></div>
+  </details>
+  <details><summary>What would make a head-to-head test fair?</summary>
+    <p>Give both models the same unseen bytes, the same context, and the same targets. Agree on preprocessing and on where each window begins. Score every target once. Compare total bits per byte. Changing units alone cannot put these two private tests on one scale.</p>
+  </details>
+</section>
+<section id="barrier">
+  <div class="lead">
+    <h2>Where would you <em>draw the line?</em></h2>
+    <p>OpenAI proposed using loss as a signal to slow down. Move this hypothetical threshold. Can it catch a high score without stopping a lower one too?</p>
+  </div>
+  <div class="coda">
+    <div>
+      <label>Stop when loss is at or below <output id="limitText" for="limit"></output>
+        <input type="range" id="limit" min="870" max="910" step="1"></label>
+      <button id="example">Try the film’s limit</button>
+      <p id="verdict" aria-live="polite"></p>
+    </div>
+    <div>
+      <table><thead><tr><th>OpenAI</th><th>Loss</th><th>AECI</th><th>Decision</th></tr></thead>
+        <tbody id="limits"></tbody></table>
+      <div class="caption">OpenAI loss to three decimals. Kaplan’s Figure 3 for AECI. The rule here is a thought experiment.</div>
+    </div>
+  </div>
+  <details id="splitSource" hidden><summary>See the two scatter plots</summary>
+    <p>Read Figure 3 from left to right as loss falls. Read up for higher capability. At the same loss, look for vertical gaps between scores.</p>
+    <div class="captures"></div>
+  </details>
+</section>
+<section id="wait" class="coda">
+  <div>
+    <h2>Which finishes <em>first?</em></h2>
+    <p>Epoch’s index puts the pair one point apart. Pick a task and the answer swings. MirrorCode asks for a working copy of a program. SpireClimb measures wins in two games at the highest difficulty.</p>
+    <p>At maximum effort Fable produces tokens faster. It uses so many more per task that Astra finishes sooner on average in Artificial Analysis’s estimate. Time spent running tools is extra.</p>
+  </div>
+  <div>
+    <table id="bench"></table>
+    <div class="caption">13 Dec 2026 · Epoch ECI has its own scale. Scores are rounded. Artificial Analysis measures output including reasoning on a different set of tasks. Fable used Max with Default Fallback and Astra used Max. Token sizes vary by model.</div>
+    <details><summary>Check the time estimate</summary><p id="seconds"></p></details>
+  </div>
+</section>
+<section id="tasks" class="coda">
+  <div>
+    <h2>What can it <em>do?</em></h2>
+    <p>Three versions of Sonnet have the same loss to three decimals. Their scores on Anthropic’s capability index, AECI, span more than ten points.</p>
+    <p>Further training can change performance. These figures alone can’t tell us why it changed. To find out whether a model fixes your bug, run the tests.</p>
+  </div>
+  <div><table>
+    <thead><tr><th>Claude</th><th>Loss</th><th>AECI</th></tr></thead><tbody></tbody>
+  </table>
+  <div class="caption">Anthropic · Figures 1 and 2. The 3.7 loss comes from a near-final checkpoint. The AECI values come from the chart labels.</div></div>
+</section>
+<section id="word">
+  <div class="lead">
+    <h2>How do you count <em>sunlight?</em></h2>
+    <p>“The room filled with sunlight.” Two imaginary models give the last word the same probability. Can one have lower perplexity?</p>
+  </div>
+  <div class="experiment">
+    <div id="controls">
+      <div id="seams">
+        <div class="row"><span>Tap between letters to split A</span><button id="reset">Reset</button></div>
+        <div id="letters"><div id="boundaries" role="group" aria-label="Toggle a cut between letters"></div></div>
+        <div class="shortcuts">
+          <button id="none">One token</button><button id="all">Eight tokens</button><button id="twist">Give B better odds</button>
+        </div>
+      </div>
+      <label class="setting a" for="first"><span class="row"><span>A · sun</span> <output for="first"></output></span>
+        <input type="range" min="1" max="16" id="first" aria-label="Probability of sun"></label>
+      <label class="setting a" for="next"><span class="row"><span>light after sun</span> <output for="next"></output></span>
+        <input type="range" min="1" max="16" id="next" aria-label="Probability of light after sun"></label>
+      <div id="bControl" class="setting b">
+        <label class="row" for="linked"><span><input type="checkbox" checked id="linked">B · Match A’s word probability</span><output for="other"></output></label>
+        <input hidden type="range" min="1" max="256" id="other" aria-label="Probability of sunlight in B">
+        <div class="caption" id="chain"></div>
+      </div>
+    </div>
+    <div id="result">
+      <div class="a" id="a">
+        <div class="name">Model A</div>
+        <div class="dial">
+          <svg viewBox="-120 -120 240 240" aria-hidden="true">
+            <circle r="85" fill="none" stroke="#26383f"/>
+            <circle class="arc" r="85" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-90)" pathLength="8"/>
+            <g class="ticks"></g>
+          </svg>
+          <div class="reading"><span class="value"></span><span class="quiet">Perplexity</span></div>
+        </div>
+        <div class="tokens"></div>
+        <div class="stat"><span class="count"></span><b class="avg"></b><span class="byte"></span></div>
+      </div>
+      <div class="b" id="b">
+        <div class="name">Model B</div>
+        <div class="dial">
+          <svg viewBox="-120 -120 240 240" aria-hidden="true">
+            <circle r="85" fill="none" stroke="#26383f"/>
+            <circle class="arc" r="85" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-90)" pathLength="8"/>
+            <g class="ticks"></g>
+          </svg>
+          <div class="reading"><span class="value"></span><span class="quiet">Perplexity</span></div>
+        </div>
+        <div class="tokens"></div>
+        <div class="stat"><span class="count"></span><b class="avg"></b><span class="byte"></span></div>
+      </div>
+      <p id="finding" aria-live="polite"></p>
+    </div>
+  </div>
+  <details id="math">
+    <summary>See the calculation</summary>
+    <p>We score eight UTF-8 bytes after the space. We leave the period out. Each model has one token sequence for this word. For this experiment, we spread the surprise of “sun” evenly over its letters and do the same for “light”. Tap between letters to group them into tokens. Only the grouping changes.</p>
+    <p id="steps"></p>
+    <p id="formula"></p>
+    <p>Each halving of the probability costs a bit. The arc around each dial shows the mean cost per token, up to eight bits. Divide total bits by the number of bytes for a common unit. Your result depends on the tokenizer and the model together. We round after calculating.</p>
+  </details>
+</section>
+</main>
+<footer id="sources">
+  <div class="row"><span>Sources and methods</span><a href="#race">Back to the race ↑</a></div>
+  <div id="links"></div>
+  <details><summary>Type credits and licenses</summary></details>
+</footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+@@SCORE@@
+@@PATHS@@
+@@OBSERVATIONS@@
+const $ = id => document.getElementById(id);
+const { pieces, odds, charts, expanded, sonnets, references, licenses, openAI, anthropic,
+  gptIndex, claudeIndex, otherReleases, outsideLine, privateIndex, comparison, pairs, proposedLimit, captures } = JSON.parse($("data").textContent);
+const word = pieces.join("");
+const format = n => Number(n.toFixed(3)).toString();
+const bits = n => format(n) + (format(n) === "1" ? " bit" : " bits");
+function add(node, tag, text) {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  node.append(child);
+  return child;
+}
+function draw(svg, tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
+  svg.append(el);
+  return el;
+}
+// Compare two month-end records on the same index. Follow the source
+// dates, even for a late public release. Include each starting month.
+const month0 = monthNumber("2023-07");
+const endMonth = monthNumber("2026-11") - month0;
+const dateString = i => new Date(Date.UTC(2023,6+i,1)).toISOString().slice(0,7);
+const monthLabel = i => new Date(Date.UTC(2023,6+i,1)).toLocaleDateString("en-US",
+  {month:"short",year:"numeric",timeZone:"UTC"});
+const dec = n => n.toFixed(1);
+const stepLabel = row => row[1]+" · "+dec(row[2]);
+const first = $("fromMonth"), last = $("toMonth");
+first.max = endMonth-1;
+last.max = endMonth;
+function plotWindow(lo, hi, other) {
+  const svg = $("indexPlot");
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 540 297");
+  draw(svg,"title",{id:"indexLabel"}).textContent="Highest observed scores through each month";
+  draw(svg,"desc",{id:"indexText"}).textContent=$("scoreMoves").innerText;
+  const rows = [other ? [...claudeIndex,...outsideLine] : claudeIndex, gptIndex];
+  const months = Array.from({length:hi-lo+1},(_,i)=>dateString(i+lo));
+  const points = rows.map(set=>months.map(m=>leader(set,m,"higher")));
+  const values = points.flat().map(row=>row[2]);
+  const extra = outsideLine.find(p=>p[1]==="Mythos Preview");
+  const dot = months.indexOf(extra[0]);
+  if (dot>=0) values.push(extra[2]);
+  const low = Math.floor(Math.min(...values)), high = Math.ceil(Math.max(...values));
+  const gap = Math.max(2,Math.ceil((high-low+2)/4));
+  const floor = Math.floor((high+low)/2) - 2*gap;
+  const x = i => 56+451*i/(hi-lo), y = n => 246-220*(n-floor)/(4*gap);
+  function label(text,x,y,align) {
+    draw(svg,"text",{x,y,"text-anchor":align,fill:"#adc1c2","font-size":18}).textContent=text;
+  }
+  for (let i=0;i<=4;i++) {
+    const v=floor+gap*i;
+    label(v,42,y(v)+6,"end");
+    draw(svg,"path",{d:"M56 "+y(v)+"H507",stroke:"#435658","stroke-dasharray":"4 6"});
+  }
+  const visits=hi-lo<=5 ? hi-lo : hi-lo<10 ? 3 : 4;
+  for (let step=0;step<=visits;step++) {
+    const i=Math.round(step*(hi-lo)/visits);
+    const name=monthLabel(lo+i);
+    label(hi-lo<12 && step>0 && step<visits ? name.slice(0,3) : name.replace(/ 20/," ’"),x(i),283,"middle");
+  }
+  for (const [k,path] of points.entries()) {
+    const ink=k?"#85e5e5":"#ffba78";
+    draw(svg,"path",{d:path.map((p,i)=>(i?"H"+x(i)+"V":"M"+x(0)+" ")+y(p[2])).join(""),
+      fill:"none",stroke:ink,"stroke-width":3.4,"stroke-linejoin":"round"});
+    path.forEach((p,i)=>{
+      if(i>0 && i!==path.length-1 && p===path[i-1]) return;
+      const mark=draw(svg,"circle",{cx:x(i),cy:y(p[2]),r:6.9,fill:ink,stroke:"#071015","stroke-width":1.8});
+      draw(mark,"title",{}).textContent=monthLabel(lo+i)+" · "+stepLabel(p);
+    });
+  }
+  if (dot>=0) {
+    const defs=draw(svg,"defs",{});
+    const hatch=draw(defs,"pattern",{id:"stripe",width:5,height:5,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"});
+    draw(hatch,"rect",{width:5,height:5,fill:"#071015"});
+    draw(hatch,"rect",{width:2.5,height:5,fill:"#ffba78"});
+    const focus=draw(svg,"circle",{cx:x(dot),cy:y(extra[2]),r:9,fill:"url(#stripe)",stroke:"#ffba78","stroke-width":1.7});
+    draw(focus,"title",{}).textContent=stepLabel(extra)+(other?" · counted":" · excluded");
+  }
+}
+function renderWindow() {
+  const lo=Number(first.value),hi=Number(last.value),other=$("preview").checked;
+  const {anthropic:a,openAI:o}=windowReading(dateString(lo),dateString(hi),other);
+  const duration=hi-lo;
+  $("startText").textContent=monthLabel(lo);
+  $("endText").textContent=monthLabel(hi);
+  first.setAttribute("aria-valuetext",monthLabel(lo));
+  last.setAttribute("aria-valuetext",monthLabel(hi));
+  $("elapsed").textContent=duration===1?"1 month":duration+" months";
+  $("interval").textContent=(other?"Including":"Excluding")+" Mythos Preview";
+  function showMove(id,name,{index:{start,end,change,perMonth}}) {
+    const box=$(id);
+    box.replaceChildren();
+    const line=add(box,"div","");
+    line.className="row";
+    add(line,"span",name);
+    add(line,"span",dec(perMonth)+" pts/month");
+    add(box,"b","+"+dec(change));
+    const marks=add(box,"div","");
+    add(marks,"span",stepLabel(start));
+    add(marks,"span","→ "+stepLabel(end));
+  }
+  showMove("claudeMove","Anthropic",a);
+  showMove("gptMove","OpenAI",o);
+  const speed=a.index.change-o.index.change;
+  const lead=a.index.end[2]-o.index.end[2];
+  const ahead=Math.abs(lead)<.001?"They finish level.":
+    (lead>0?"Anthropic":"OpenAI")+" finishes "+dec(Math.abs(lead))+(Math.abs(Math.abs(lead)-1)<.001?" point":" points")+" ahead.";
+  const delta=Math.abs(speed)<.001?"They gained the same number of points.":
+    (speed>0?"Anthropic":"OpenAI")+" gained "+dec(Math.abs(speed))+" more "+(Math.abs(Math.abs(speed)-1)<.001?"point.":"points.");
+  $("lead").textContent=Math.abs(speed)>=.001 && Math.abs(lead)>=.001 && speed*lead>0 ?
+    delta.slice(0,-1)+" and finishes "+ahead.split(" finishes ")[1] : delta+" "+ahead;
+  plotWindow(lo,hi,other);
+  const previous=$("previous"), changes=$("changes");
+  const start=lo-duration;
+  if (start<0) {
+    previous.textContent="The previous "+duration+" months would start before both series have a score. Try a later start.";
+    changes.textContent="";
+  } else {
+    const old=windowReading(dateString(start),dateString(lo),other);
+    previous.textContent=monthLabel(start)+" to "+monthLabel(lo)+" · Anthropic gained "+dec(old.anthropic.index.change)+
+      " points and OpenAI gained "+dec(old.openAI.index.change)+".";
+    const growth=(label,m,n)=>label+(n<.001?" had no gain in the earlier interval.":
+      Math.abs(m-n)<.001?" gained the same number of points.":
+      " gained "+Math.abs(100*(m/n-1)).toFixed(1)+"% "+(m>n?"more":"fewer")+" points.");
+    changes.textContent=growth("Anthropic",a.index.change,old.anthropic.index.change)+" "+growth("OpenAI",o.index.change,old.openAI.index.change);
+  }
+  function loss(box,{loss:{start,end,change}}){
+    document.querySelector(box+" .drop").textContent=monthLabel(lo)+" to "+monthLabel(hi)+" · "+start[2].toFixed(3)+" → "+
+      end[2].toFixed(3)+" · drop "+change.toFixed(3);
+  }
+  loss(".charts .b",a);
+  loss(".charts .a",o);
+}
+function preset(from,to,other){
+  first.value=monthNumber(from)-month0;
+  last.value=monthNumber(to)-month0;
+  $("preview").checked=other;
+  renderWindow();
+}
+first.oninput=()=>{if(+first.value>=+last.value)last.value=+first.value+1;renderWindow();};
+last.oninput=()=>{if(+last.value<=+first.value)first.value=+last.value-1;renderWindow();};
+$("preview").oninput=renderWindow;
+$("spring").onclick=()=>preset("2026-04","2026-09",false);
+$("annual").onclick=()=>{preset("2025-11","2026-11",true);$("prior").open=true;};
+$("allTime").onclick=()=>preset("2023-07","2026-11",true);
+const observations=add($("raw"),"table","");
+const columns=add(add(observations,"thead",""),"tr","");
+for (const label of ["Month","Model","Series","AECI"]) add(columns,"th",label);
+const body=add(observations,"tbody","");
+const full=[[claudeIndex,"Claude"],[outsideLine,"Other"],[privateIndex,"Internal"],[gptIndex,"OpenAI"]]
+  .flatMap(([set,status])=>set.map(([date,name,value])=>[date,name,status,dec(value)]))
+  .sort(([a],[b])=>a.localeCompare(b));
+for(const row of full){
+  const tr=add(body,"tr","");
+  tr.className=row[2]==="OpenAI"?"a":"b";
+  for(const value of row)add(tr,"td",value);
+}
+preset("2026-04","2026-09",false);
+function renderLimit(){
+  const threshold=+$("limit").value/1000;
+  $("limitText").textContent=threshold.toFixed(3);
+  $("limit").setAttribute("aria-valuetext",threshold.toFixed(3));
+  $("limits").replaceChildren();
+  const blocked=[],passes=[];
+  for (const {loss,label,score} of pairs) {
+    const stop=loss<=threshold;
+    const tr=add($("limits"),"tr","");
+    if(stop)tr.setAttribute("data-blocked","");
+    for(const field of [label,loss.toFixed(3),dec(score),stop?"Stop":"Pass"])add(tr,"td",field);
+    (stop?blocked:passes).push({label,score});
+  }
+  const high=passes.sort((a,b)=>b.score-a.score)[0];
+  const low=blocked.sort((a,b)=>a.score-b.score)[0];
+  $("verdict").textContent=!low?"Every model passes, including the highest scorer.":!high?
+    "Every model stops, including the lowest scorer.":
+    high.label+" passes with "+dec(high.score)+" points. "+low.label+" stops with "+dec(low.score)+
+      ". GPT-4o and o1 always go together, despite a "+dec(pairs[1].score-pairs[0].score)+" point gap.";
+}
+$("example").onclick=()=>{$("limit").value=Math.round(proposedLimit*1000);renderLimit();};
+$("limit").oninput=renderLimit;
+$("example").click();
+const headings=add(add($("bench"),"thead",""),"tr","");
+for (const text of ["Measure",...comparison.map(p=>p.name)])add(headings,"th",text);
+const scores=add($("bench"),"tbody","");
+for (const [label,key,suffix] of [["Epoch ECI","epoch",""],["MirrorCode","rebuild","%"],["SpireClimb","strategy","%"],
+    ["Tokens/s","output",""],["Tokens/task","tokens",""],["Minutes/task","minutes",""]]){
+  const tr=add(scores,"tr","");
+  add(tr,"td",label);
+  for (const row of comparison)add(tr,"td",row[key].toLocaleString("en-US")+suffix);
+}
+$("seconds").textContent=comparison.map(m=>m.name+" · "+m.tokens.toLocaleString("en-US")+" ÷ "+m.output+
+  " ÷ 60 ≈ "+dec(m.tokens/m.output/60)+" minutes.").join(" ")+
+  " The inputs are rounded. The table shows the provider’s published estimates.";
+if(captures) for(const [parent,entries] of [
+  ["raceSource",[["index","Anthropic · Figure 2, task scores"],["epoch","Epoch AI · comparison table"]]],
+  ["lossSource",[["openai","OpenAI · via METR, green interval added"],["loss","Anthropic · Figure 1, both loss series"]]],
+  ["splitSource",[["scatter","Anthropic · Figure 3, task scores against loss"]]],
+]) {
+  const block=$(parent);
+  block.hidden=false;
+  for (const [key,label] of entries) {
+    const figure=add(block.querySelector(".captures"),"figure","");
+    const caption=add(figure,"figcaption",label);
+    const button=add(figure,"button","");
+    const image=add(button,"img","");
+    image.alt=label;
+    image.src=captures[key];
+    image.loading="lazy";
+    function size(large){
+      button.setAttribute("aria-expanded",String(large));
+      button.setAttribute("aria-label",(large?"Shrink ":"Enlarge ")+label);
+      caption.textContent=label+" · "+(large?"Shrink":"Enlarge");
+      figure.classList.toggle("enlarged",large);
+    }
+    size(false);
+    button.onclick=()=>size(!figure.classList.contains("enlarged"));
+  }
+}
+
+const boundaries = [];
+for (let i = 0; i < word.length; i++) {
+  add($("letters"), "span", word[i]).setAttribute("aria-hidden","true");
+  if (!i) continue;
+  const button = add($("boundaries"), "button", "");
+  button.setAttribute("aria-label", "Split " + word.slice(0,i) + " from " + word.slice(i));
+  button.onclick = () => {
+    button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
+    update();
+  };
+  boundaries.push(button);
+}
+function splitAt(positions) {
+  boundaries.forEach((b,i) => b.setAttribute("aria-pressed", positions.includes(i+1)));
+  update();
+}
+function dial(id, path, tokens) {
+  const get = key => $(id).querySelector("." + key);
+  const value = format(path.perplexity);
+  $(id).classList.toggle("long", value.length > 4);
+  get("value").textContent = value;
+  get("tokens").textContent = tokens.join(" ");
+  get("count").textContent = bits(path.total) + " ÷ " + path.tokens + (path.tokens === 1 ? " token" : " tokens");
+  get("avg").textContent = bits(path.loss) + "/token";
+  get("byte").textContent = bits(path.perByte) + "/byte";
+  get("arc").setAttribute("stroke-dasharray", path.loss + " 8");
+  const ticks = get("ticks");
+  if (!ticks.childElementCount) {
+    for (let i=0;i<128;i++) {
+      const r = 90 + (i%16===0 ? 17 : i%4===0 ? 9 : 4);
+      draw(ticks,"line",{x1:0,x2:0,y1:-89,y2:-r,transform:"rotate(" + i*360/128 + ")",stroke:"currentColor","stroke-width":i%16===0?1.6:.9});
+    }
+  }
+  Array.from(ticks.children).forEach((tick,i)=>tick.setAttribute("opacity", i < path.loss*16 ? 1 : .25));
+}
+function chance(slider) {
+  const label = "1 in " + slider.value;
+  slider.setAttribute("aria-valuetext",label);
+  document.querySelector('output[for="'+slider.id+'"]').textContent = label;
+}
+function update() {
+  const costs = [+$("first").value,+$("next").value];
+  const positions = boundaries.flatMap((b,i)=>b.getAttribute("aria-pressed")==="true"?[i+1]:[]);
+  const fixed = $("linked").checked;
+  const { tokens, joint, a, b } = wordPaths(pieces,costs,positions,fixed?undefined:+$("other").value);
+  $("other").hidden = fixed;
+  if (fixed) $("other").value = joint;
+  ["first","next","other"].forEach(id=>chance($(id)));
+  dial("a",a,tokens);
+  dial("b",b,[word]);
+  $("chain").textContent = "A · 1/" + costs[0] + " × 1/" + costs[1] + " = 1/" + joint + " for sunlight";
+  const match = joint === +$("other").value;
+  const result = match
+    ? a.tokens === 1 ? "Both models use one token with the same probability. Both scores match."
+      : joint === 1 ? "Both models are certain. Zero surprise gives a perplexity of one for any split."
+      : "Same word, same probability. A spreads " + bits(a.total) + " over " + a.tokens + " tokens, so its perplexity is lower."
+    : Math.abs(a.loss-b.loss)<1e-9 ? "Equal perplexity hides a difference. B gives the whole word a higher probability and spends fewer bits per byte."
+      : a.loss<b.loss && a.total>b.total ? "A has lower perplexity. B gives the word a higher probability and spends fewer bits per byte. The ranking flips."
+      : (a.total<b.total?"A":"B") + " has lower perplexity and spends fewer bits per byte. Try changing the number of tokens.";
+  $("finding").textContent = result;
+  $("steps").textContent = "A · " + tokens.map((token,i)=>token+" ("+format(a.bits[i])+")").join(" + ") + " = " + bits(a.total) + " of surprise.";
+  $("formula").textContent = "Perplexity = 2 raised to the mean surprise in bits. For A, 2 ^ ("+format(a.total)+" ÷ "+a.tokens+") ≈ "+format(a.perplexity)+". For B, 2 ^ ("+format(b.total)+" ÷ 1) ≈ "+format(b.perplexity)+".";
+}
+function reset(twist) {
+  $("first").value = odds[0];
+  $("next").value = odds[1];
+  $("linked").checked = !twist;
+  if (twist) $("other").value = 8;
+  splitAt([pieces[0].length]);
+}
+$("none").onclick = () => splitAt([]);
+$("all").onclick = () => splitAt(boundaries.map((_,i)=>i+1));
+$("twist").onclick = () => reset(true);
+$("reset").onclick = () => reset(false);
+for (const id of ["first","next","other","linked"]) $(id).oninput = update;
+reset(false);
+
+function inspect(article, points) {
+  const svg=article.querySelector("svg"), slider=article.querySelector("input");
+  const dates=article.querySelector(".dates"), label=article.querySelector("output");
+  const x=p=>61+p.x*411, y=p=>9+p*176;
+  const prior=points.findIndex(p=>p.model===slider.dataset.model);
+  svg.replaceChildren();
+  dates.replaceChildren();
+  slider.max = points.length-1;
+  slider.value = prior<0 ? slider.max : prior;
+  add(dates,"span",points[0].date);
+  add(dates,"span",points.at(-1).date);
+  for(let i=0;i<5;i++) draw(svg,"line",{x1:x(points[0]),x2:472,y1:y(i/4),y2:y(i/4),stroke:"#30454a","stroke-dasharray":"3 5"});
+  for (const p of [points[0],points.at(-1)]) {
+    draw(svg,"text",{x:0,y:y(p.y)+5,fill:"#adc1c2","font-size":16}).textContent=p.loss.toFixed(3);
+  }
+  const path=points.filter(p=>!p.internal).map((p,i)=>(i?"H"+x(p)+"V":"M"+x(p)+" ")+y(p.recordY)).join("");
+  draw(svg,"path",{d:path,stroke:"currentColor","stroke-width":2.2,fill:"none"});
+  const mark=draw(svg,"circle",{fill:"none",stroke:"currentColor",r:9});
+  points.forEach((p,i)=>{
+    const dot=p.internal
+      ? draw(svg,"rect",{x:-4,y:-4,width:8,height:8,fill:"#f5f0df",stroke:"#071015",transform:"translate("+x(p)+","+y(p.y)+") rotate(45)"})
+      : draw(svg,"circle",{cx:x(p),cy:y(p.y),r:4.5,fill:p.loss===p.best?"currentColor":"#f5f0df",stroke:"#071015"});
+    dot.style.cursor="pointer";
+    dot.onclick=()=>{slider.value=i; show();};
+    draw(dot,"title",{}).textContent=p.model+" · "+p.loss.toFixed(3);
+  });
+  function show(){
+    const i=+slider.value, p=points[i];
+    slider.dataset.model=p.model;
+    mark.setAttribute("cx",x(p));
+    mark.setAttribute("cy",y(p.y));
+    article.querySelector(".selection span").textContent=(i+1)+" / "+points.length;
+    label.replaceChildren();
+    add(label,"b",p.model+" · "+p.loss.toFixed(3));
+    const record=p.internal?"Unreleased":!i?"First point":p.loss>p.best?
+      "Above low of "+p.best.toFixed(3):p.loss===points[i-1].best?"Ties the low":"New low";
+    add(label,"span",p.date+" · "+record);
+    slider.setAttribute("aria-valuetext",p.model+" · "+p.loss.toFixed(3)+" · "+p.date+" · "+record);
+  }
+  slider.oninput=show;
+  show();
+}
+function drawCharts() {
+  const more=$("extra").checked;
+  $("key").hidden=!more;
+  document.querySelectorAll(".charts article").forEach((node,i)=>inspect(node,(more?expanded:charts)[i]));
+}
+$("extra").oninput=drawCharts;
+drawCharts();
+for(const [,model,loss,score] of sonnets) {
+  const tr=add(document.querySelector("#tasks tbody"),"tr","");
+  for (const value of [model,loss.toFixed(3),score.toFixed(1)]) add(tr,"td",value);
+}
+for(const [id,[name,url]] of Object.entries(references)){
+  if ($(id)) $(id).href=url;
+  const link=add(add($("links"),"div",""),"a",name+" ↗");
+  link.href=url;
+  link.target="_blank";
+  link.rel="noopener";
+}
+for(const text of licenses) add(document.querySelector("footer details"),"pre",text);
+</script>
+</body>
+</html>

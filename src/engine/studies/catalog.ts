@@ -79,6 +79,14 @@ export const studies = [
     references: ["fungi_marine/06_translucent_moon_jellyfish_bell", "showcases/examples/example-comb-jelly", "shader-art-coding/subject-routing"],
   },
   {
+    id: "corona", title: "A ring of fire", format: "figure", seconds: 6, poster: 2.6,
+    purpose: "Hold a short number in the dark centre of a moving halo.",
+    direction: "Keep the number fixed while the strands move. Use the halo as a frame. Its size and brightness carry no data.",
+    tags: "sun light eclipse gold copper plasma filaments particles crown solar prominence glow number",
+    file: "src/engine/studies/Corona.tsx",
+    references: ["astronomy/02_solar_prominence_at_the_limb", "showcases/noise/fn-055-curlNoise"],
+  },
+  {
     id: "signature", title: "The three wisps", format: "closing", seconds: 3.5, poster: .86,
     purpose: "Resolve the final movement into the Vapor mark.",
     direction: "Start after the last sentence. Let the particles meet, hold the vector artwork for a second, then fade the entire frame.",

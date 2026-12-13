@@ -11,7 +11,10 @@ import { parseArgs } from "node:util";
 import { withRenderBrowser } from "./render-browser.mjs";
 import { verifyGraphic } from "./check-graphic.mjs";
 import { readFilm } from "./film.mjs";
-import { renderFilm } from "./film-capture.mjs";
+import { verifyFigures } from "./figures.mjs";
+import { captureStills, renderFilm } from "./film-capture.mjs";
+import { checkRasterMovie } from "./film-picture.mjs";
+import { studyPrint } from "./film-print.mjs";
 import { stillsFor } from "./film-previews.mjs";
 import { finishFilm } from "./film-delivery.mjs";
 import { compositions, coverId, coverText, films } from "../src/episodes/catalog.ts";
@@ -72,6 +75,8 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
   const scored = Object.hasOwn(films, episode) ||
     ["soundtrack.json", "score.generated.json", "sources.json"].some(file => existsSync(resolve(dir, file)));
   const film = scored ? readFilm(episode, { audio: video, edition: stem }) : null;
+  verifyFigures(episode);
+  const print = episode === "studies" ? studyPrint() : film?.print;
   for (const warning of film?.warnings ?? []) console.warn("[render]", warning);
   const narration = film?.cut ?? (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null);
   const script = film?.script ?? (narration && JSON.parse(readFileSync(resolve(dir, "script.json"), "utf8")));
@@ -106,27 +111,26 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
           if (coverText[episode].join(" ") !== script.title) throw new Error("Update the cover title for " + episode);
           const cover = await renderer.selectComposition({ ...options, id: coverId(episode) });
           const output = resolve(STILLS_DIR, stem + "-cover.png");
-          await renderer.renderStill({ ...options, composition: cover, frame: 0, imageFormat: "png", output });
+          await captureStills([0], async (_, receive) => {
+            const { buffer } = await renderer.renderStill({ ...options, composition: cover, frame: 0, imageFormat: "png" });
+            receive(buffer, 0);
+          }, buffer => writeFileSync(output, buffer));
           console.log("[render] Cover → out/stills/" + stem + "-cover.png");
         }
         const outputs = previews ?? stillsFor(narration, frames, durationInFrames, script);
-        await renderer.renderFrames({
-          ...options,
-          composition,
-          // Each worker keeps a copy of the volume and the scene textures.
-          concurrency: Math.min(3, availableParallelism()),
-          frames: [...outputs.keys()].sort((a, b) => a - b),
-          imageFormat: "png",
-          outputDir: null,
-          muted: true,
-          onFrameBuffer(buffer, frame) {
+        await captureStills([...outputs.keys()].sort((a, b) => a - b),
+          (frames, onFrameBuffer, retry) => renderer.renderFrames({
+            ...options, composition, frames, onFrameBuffer,
+            // Each worker keeps a copy of the volume and the scene textures.
+            concurrency: retry ? 1 : Math.min(3, availableParallelism()),
+            imageFormat: "png", outputDir: null, muted: true,
+          }), (buffer, frame) => {
             for (const name of outputs.get(frame)) {
               const file = `${stem}-${name}.png`;
               writeFileSync(resolve(STILLS_DIR, file), buffer);
               console.log(`[render] Frame ${frame} → out/stills/${file}`);
             }
-          },
-        });
+          }, { print });
       }
       const name = artwork ? id + "-" + artwork.name : stem;
       const destination = resolve(OUT_DIR, name + (artwork?.alpha ? ".mov" : ".mp4"));
@@ -156,6 +160,9 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
               next = percent + 5;
             },
           });
+          if (artwork || episode === "studies" || episode === "atmosphere") {
+            await checkRasterMovie(staged, range[1] - range[0] + 1, print, range[0]);
+          }
           if (artwork) {
             const png = resolve(STILLS_DIR, name + ".png");
             verifyGraphic(staged, png, artwork.shot, { alpha: artwork.alpha });

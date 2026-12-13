@@ -1,6 +1,83 @@
 {
   "version": 1,
   "cases": {
+    "perplexity.source": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "\"GPT-3.5\", .986",
+      "after": "\"GPT-3.5\", .987",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "perplexity.capability": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": ".279, 140.5",
+      "after": ".279, 141.5",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "perplexity.preview": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "\"Mythos Preview\", 168.0",
+      "after": "\"Mythos Preview\", 161.0",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "perplexity.minutes": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "minutes: 17.1",
+      "after": "minutes: 71.1",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "perplexity.example": {
+      "path": "src/episodes/perplexity/measurements.ts",
+      "before": "export const odds = [2, 8];",
+      "after": "export const odds = [4, 4];",
+      "expect": [],
+      "expectBroken": []
+    },
+    "perplexity.chapter": {
+      "path": "src/episodes/perplexity/script.json",
+      "before": "\"id\": \"dates\"",
+      "after": "\"id\": \"ranks\"",
+      "expect": ["perplexity.loss"],
+      "expectBroken": ["perplexity.loss"]
+    },
+    "perplexity.captions": {
+      "kind": "document",
+      "path": "src/episodes/perplexity/narration.generated.json",
+      "before": "Fable lands in September.",
+      "after": "Correction. Fable lands in September.",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.spoken": {
+      "kind": "document",
+      "path": "src/episodes/perplexity/script.json",
+      "before": "Open A I shaved off twenty-eight thousandths.",
+      "after": "Open A I shaved off twenty-eight thousandths. They tied.",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.chart": {
+      "kind": "document",
+      "path": "src/episodes/perplexity/Charts.tsx",
+      "before": "Figure 1 · two different loss scales",
+      "after": "Same data, or Figure 1 · two different loss scales",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.companion": {
+      "kind": "document",
+      "path": "scripts/perplexity-lab.html",
+      "before": "Steps follow released lows",
+      "after": "Steps follow released lows on the left",
+      "expect": ["perplexity.loss"]
+    },
+    "perplexity.companion-style": {
+      "kind": "document",
+      "path": "scripts/perplexity-lab.html",
+      "before": "margin:-5px -9px 0 -14px",
+      "after": "margin:0",
+      "expect": []
+    },
     "archive.files": {
       "path": "src/episodes/absolute-shtuka/archive.json",
       "before": "\"ZilberPinkHeights.lean\"",

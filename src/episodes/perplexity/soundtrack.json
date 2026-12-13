@@ -1,0 +1,54 @@
+{
+  "episode": "perplexity",
+  "title": "Eight-Days",
+  "settings": "key=Dm/auto=off/seed=168/shuffle=53/human=11/space=studio.decay33/echo=8d.fb15/master=tape17.glue22",
+  "parts": [
+    "ticks:brushes.hp78.lp5200.rev15.pan9.vol-5",
+    "wood:marimba.hp173.lp2800.pan-18.rev23.dly9.vol-2",
+    "bell:vibes.hp185.lp2600.pan25.rev37.dly12.vol-3",
+    "keys:epiano.lp1600.rev27.vol-4",
+    "bow:viola.lp1440.pan-9.rev43.vol-9",
+    "base:fingerbass.lp495.rev14.vol-5"
+  ],
+  "speechLufs": -16.55,
+  "bedLufs": -31.5,
+  "liftDb": 6,
+  "stations": {
+    "dates": {
+      "tempo": 106,
+      "music": "chords:Dm9,Bbmaj7,Gm9,A7sus4,Dm9,C6,Bbmaj7,A7;wood:D4--.A3--E4-,F4--.A3--.,D4--.G3---,E4--.....,D4--.A3--E4-,G4--.C4---,F4---D4--.,.;bell:.,.,.A4--..G4-.,.,.,E4----...,.,A3--.....;keys:o,.,o,o,o,.,o,.;base:D2---..A2-,Bb1--.F2---,G1---D2--.,A1---....,D2---..A2-,C2--.G2---,Bb1---F2--.,A1---....;ticks.r:..3...5.,..3...4.,..3...5.,.;ticks.sh:...2.4.2,...3.2.3"
+    },
+    "loss": {
+      "tempo": 98,
+      "music": "chords:Gm9,C6,Fmaj9,Bbmaj7,Em7b5,A7,Dm9,Dm7;keys:o,o,x,o,o,.,o,.;base:G1,D2,F2,Bb1,E2,A1,D2,.;wood:G3---D4--,C4---E4--,A3--.....,Bb3---....,G3---D4--,A3---E4--,D3---A3--,.;bell:.,.G4---...,.,F4----..D4-,.,.E4---...,.,.;ticks.r:....4...,..2..3..,....4...,.",
+      "levelDb": -1
+    },
+    "pace": {
+      "tempo": 112,
+      "music": "chords:Dm7,Dm9,Bbmaj7,Gm7;wood:D4-.A3..E4-,D4-.A3..E4-,F4-.A3..D4-,G3--D4--..;keys:.x....x.,.x......;base:D2--.A1--.,D2--.A1--.,Bb1--.F2--.,G1--.D2--.;ticks.r:..3...4.,..2...5.;ticks.sh:.2.4.2.5;ticks.k:5....2..,4..2....;bell:.,.,..D4--F4---,."
+    },
+    "ceiling": {
+      "tempo": 97,
+      "music": "chords:Gm7,Dm9,Bbmaj7,A7sus4,Gm9,Dm9,Em7b5,A7;bow:Bb3,A3,F3,E3,G3,A3,Bb3,A3;keys:x,.,o,.,x,.,o,.;bell:D4---..A3-,E4---D4---,.,.,D4---..A3-,F4---D4---,.,.;base:G1,D2,Bb1,A1,G1,D2,E2,.;ticks.r:.3...2..,..4...2.,.3...2..,.",
+      "levelDb": -1
+    },
+    "race": {
+      "tempo": 118,
+      "music": "chords:Dm9,Fmaj7,Gm9,C6,Dm9,Fmaj7,Bbmaj7,A7;wood:D4-.A3..E4-,C4-.A3..E4-,D4-.G3..A3-,G3--C4--..,D4-.A3..E4-,C4-.A3..E4-,D4-.A3..F4-,E4--A3---.;keys:.x....x.,.x..x...,..x...x.,.x......;base:D2--.A2--.,F2--.C2--.,G1--.D2--.,C2--.G2--.,D2--.A2--.,F2--.C2--.,Bb1--.F2--.,A1---....;bell:.,.,..D4--A4---,.,.,..C4--G4---,F4------.,.;ticks.r:..3...5.,..3...4.,..3...5.,..3..2..;ticks.sh:.2.4.2.4,.2.5.2.3;ticks.k:6....3..,5..2...."
+    },
+    "gap": {
+      "tempo": 92,
+      "music": "chords:Bbmaj7,Am7,Gm9,Dm7,Bbmaj7,Am7,Gm7,A7;keys:o,x,o,.,x,o,o,.;base:Bb1,A1,G1,.,Bb1,A1,G1,.;bow:D4,C4,Bb3,A3,F3,G3,A3,.;bell:..F4---D4-.,.,..D4---Bb3-.,.,..F4---D4-.,.,A3-----..,.",
+      "levelDb": -1.65
+    },
+    "tasks": {
+      "tempo": 108,
+      "music": "chords:Dm9,C6,Bbmaj7,Gm9,Dm9,C6,Bbmaj7,A7;wood:D4--.A3--E4-,G4--.C4---,F4---D4--.,G3---D4--.,D4--.A3--E4-,G4--.C4---,F4---D4--.,.;keys:o,..x.....,o,..x.....;base:D2---..A2-,C2---G2---,Bb1---F2--.,G1--.D2--.,D2---..A2-,C2--.G2---,Bb1---F2--.,A1---....;ticks.r:..3...5.,..3...4.;ticks.sh:...2.4.2,...3.2.3;ticks.k:4....2..,4..2...."
+    },
+    "clock": {
+      "tempo": 106,
+      "music": "chords:Dm9,Dm7,Bbmaj7,Gm9,Dm9,C6,Bbmaj7,A7sus4,Gm9,C6,Fmaj9,Bbmaj7,Gm9,A7sus4,Dadd9,D;wood:D4--.A3--E4-,F4--.A3--.,D4--.G3---,.,D4--.A3--E4-,G4--.C4---,F4---D4--.,.,G3---D4--,G3--.C4--.,A3--.C4--.,.,G3----...,A3---E4--.,D4+A3-----..,.;bell:.,.,.,.,.,.,.,.,D4---..A3-,E4---D4---,.,.,.G4--..F4-.,E4----...,Fs4-------,.;keys:o,.,o,.,o,.,o,.,x,o,x,o,x,o,o,.;base:D2,.,Bb1,G1,D2,C2,Bb1,.,G1,C2,F2,Bb1,G1,A1,D2,.;bow:.,.,.,.,.,.,.,.,D4,C4,A3,F3,G3,A3,Fs3,."
+    }
+  },
+  "examples": []
+}

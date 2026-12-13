@@ -3,7 +3,25 @@ import { mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "no
 import { availableParallelism } from "node:os";
 import { dirname, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
-import { frameRanges, grayFrames, inspectFrame } from "./film-picture.mjs";
+import { frameRanges, grayFrames, inspectFrame, invalidPng } from "./film-picture.mjs";
+
+// Keep the last approved still until its replacement passes. A retry uses
+// the same absolute frame on a fresh tab, including for a one-frame cover.
+export async function captureStills(frames, capture, save, { inspect = invalidPng, print } = {}) {
+  let retry = [];
+  const receive = (buffer, frame) => {
+    if (inspect(buffer, print?.[frame])) retry.push(frame);
+    else save(buffer, frame);
+  };
+  await capture(frames, receive);
+  if (retry.length) {
+    const failed = retry.sort((a,b) => a-b);
+    console.warn("[render] Recapturing incomplete stills", frameRanges(failed));
+    retry = [];
+    await capture(failed, receive, true);
+    if (retry.length) throw new Error("Repeated raster or missing print after recapture at " + frameRanges(retry));
+  }
+}
 
 // Keep only one batch of lossless frames. Include both neighbours, even
 // across a batch boundary, without capturing or encoding any frame twice.
@@ -20,22 +38,27 @@ export function* batches(total, count = 360) {
 export async function reviewBatch(film, { start, end }, decode, recapture) {
   function inspect() {
     const frame = decode();
-    const missing = [], flashes = [];
+    const missing = [], flashes = [], repeats = [], dropped = new Map();
     for (let i = start; i < end; i++) {
-      const { gap, flash, wash } = inspectFrame(film, i, frame(i - 1), frame(i), frame(i + 1));
+      const { gap, flash, wash, tiled, missing: label } = inspectFrame(film, i, frame(i - 1), frame(i), frame(i + 1));
+      if (label) dropped.set(i, label);
+      if (tiled) repeats.push(i);
       if (gap >= 0 || wash) missing.push(i);
       if (flash) flashes.push(i);
     }
-    return { missing, flashes };
+    return { missing, flashes, repeats, dropped };
   }
-  let { missing, flashes } = inspect();
-  const retry = [...new Set([...missing, ...flashes])].sort((a, b) => a - b);
+  let { missing, flashes, repeats, dropped } = inspect();
+  const retry = [...new Set([...missing, ...flashes, ...repeats, ...dropped.keys()])].sort((a, b) => a - b);
   if (retry.length) {
     // Ask for the exact same frame on a fresh tab. A neighbour or a
     // blended substitute would be incorrect at a word or a cut.
     await recapture(retry);
-    ({ missing, flashes } = inspect());
+    ({ missing, flashes, repeats, dropped } = inspect());
   }
+  if (repeats.length) throw new Error("Repeated raster after recapture at " + frameRanges(repeats));
+  if (dropped.size) throw new Error("Missing print after recapture at " +
+    [...dropped].map(([frame, name]) => frame + " (" + name + ")").join(", "));
   if (missing.length) throw new Error("Missing caption after recapture at " + missing.join(", "));
   return flashes;
 }

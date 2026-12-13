@@ -12,7 +12,7 @@ import { doubled, original, polynomial, power, products } from "../src/episodes/
 import { incident, radians, reflected, tiltDensity } from "../src/episodes/sun-path/optics.ts";
 import { checkStreams, correlation } from "./check-film.mjs";
 import { checkCut, readFilm, storyDigest } from "./film.mjs";
-import { reviewPage } from "./film-review.mjs";
+import { recordingTime, reviewPage } from "./film-review.mjs";
 import { chapterMetadata, notes, subtitles } from "./film-delivery.mjs";
 import { brokenWash, comparePicture, flashPixels, frameRanges, missingInk } from "./film-picture.mjs";
 import { batches, reviewBatch } from "./film-capture.mjs";
@@ -103,6 +103,20 @@ test("captions do not blink off between two nearby phrases", () => {
   const [a, b, c] = captionLines(phrases);
   assert.equal(a.endSec, b.startSec);
   assert.ok(c.startSec - b.endSec > 1);
+});
+
+test("a fast caption can borrow a few milliseconds of preceding silence without moving a word", () => {
+  const timed = (text,startSec,endSec) => ({text,startSec,endSec});
+  const words = [timed("abcdefghijklmnopqrstuvwx",1,1.92),timed("next",1.94,3)];
+  const input = { text: words.map(w=>w.text).join("\n"), words };
+  const [first,second] = captionLines([input]);
+  assert.equal(first.endSec,second.startSec);
+  assert(first.endSec-first.startSec >= 1);
+  assert.equal(first.words[0].startSec,1);
+  assert(first.startSec >= .8);
+  const blocked = captionLines([{text:"preceding",words:[timed("preceding",0,.9)]},input]);
+  assert.equal(blocked[1].startSec,1-.075);
+  assert.equal(blocked[0].endSec,blocked[1].startSec);
 });
 
 test("two labels never occupy the same baseline at once", () => {
@@ -260,6 +274,19 @@ test("a solo hands the light to the next wave without a dark frame at the attack
   }
 });
 
+test("a one-microsecond media clock error keeps the recorded line selected", () => {
+  assert.equal(recordingTime(32.659999), 32.66);
+  assert.equal(recordingTime(32.660001), 32.66);
+  assert.equal(recordingTime(32.65995), 32.65995);
+  assert.equal(recordingTime(32.6605), 32.6605);
+  for (const id of Object.keys(films)) {
+    const { cut } = readFilm(id, { audio: false });
+    for (const { clipStartSec } of cut.phrases) {
+      assert.equal(recordingTime(clipStartSec - 1e-6), clipStartSec);
+    }
+  }
+});
+
 test("review pages seek by recording, link each line to its evidence, and keep relative tracks", () => {
   for (const [episode, id] of Object.entries(films)) {
     const movie = readFilm(episode, { audio: false });
@@ -295,6 +322,7 @@ test("review pages seek by recording, link each line to its evidence, and keep r
     }
     const js = html.split("<script>")[1].split("</script>")[0];
     new Script(js);
+    assert(js.includes(recordingTime.toString()));
     for (const [,key] of js.matchAll(/\$\("([-\w]+)"\)/g)) assert(html.includes('id="' + key + '"'), key);
   }
 });
