@@ -2,8 +2,8 @@
   "caption.review": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The signed Cumulus 0.9.0 binary matched action 82e37f0. Version 0.8.0 rejected references --in vapor. The registry listed six claims. The full lookup matched 33 locations in chunks, five for tla101.pool.init. The checks read the model and license at Vapor 68f2496 through ../vapor. A wrong checkout failed. Recording to a separate file preserved the input.",
-    "fingerprint": "417578f268c7223ea0338a82210130236bb64b36c604c80ffc0fe5172e4af1b1"
+    "evidence": "Cumulus 0.8 refused the repository lookup, and 0.9 refused the probe. On 0.10.0 and 0.10.1 reversing the caption reopened tla101.pool.acquire both in memory and on disk. Speech and station ID stayed intact. Compared six claims and 33 cue locations with the registry and chunks, including five for init. The CI sibling worked and the wrong checkout failed. A separate decision left the original intact. Compared all 134 simulated edits with fresh disk scans using the 0.10.1 release.",
+    "fingerprint": "29ad0450b1dc75602f7aaace25466ac5e2c0d72b544e7babe94850f3d589b454"
   },
   "og.vapor.license": {
     "assessment": "supported",

@@ -34,7 +34,7 @@ jobs:
           sparse-checkout: |
             /specs/PoolLease.tla
             /LICENSE
-      - uses: vaportown/cumulus@82e37f0fac4b3bce1fa1c36a1c11e6b2d81fcfb5 # v0.9.0
+      - uses: vaportown/cumulus@40122fe3e96c9fa50ef808e1566023b2bf5873df # v0.10.1
       - name: Compare claims with the selected source revision
         working-directory: content
         run: |
