@@ -5,11 +5,13 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { poolLeaseFocus } from "../src/episodes/tla101/poolLeaseFocus.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const script = "src/episodes/tla101/script.json";
 const generated = "src/episodes/tla101/narration.generated.json";
 const example = "src/episodes/tla101/Tla101Spatial.tsx";
+const focus = "src/episodes/tla101/poolLeaseFocus.ts";
 const scene = "vapor_spec";
 const model = "../vapor/specs/PoolLease.tla";
 const cueClaims = ["model", "init", "acquire", "steps", "unique"].map(id => "tla101.pool." + id);
@@ -48,7 +50,7 @@ function fixture(t) {
     ...["measurements.ts", "sources.json", "script.json", "narration.generated.json",
       "Dates.tsx", "Charts.tsx", "Annual.tsx", "Ceiling.tsx", "Race.tsx", "Gap.tsx", "Tasks.tsx", "Stopwatches.tsx"].map(file => lesson + "/" + file),
     "scripts/perplexity-lab.html",
-    example, "src/og/OgSeascapeBanner.tsx",
+    example, focus, "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
     const dest = join(cwd, path);
@@ -215,6 +217,53 @@ test("a misplaced code panel reopens the five cues even when the script stays th
   assert.deepEqual(rows.filter(row => row.status === "review").map(row => row.id).sort(), [...cueClaims].sort());
   writeFileSync(join(cwd, example), original.replace("left: BY_ID.history!.x", "left: BY_ID.behaviors!.x"));
   run(cwd, ["check"]);
+});
+
+test("the PoolLease highlight follows whole identifiers in the recorded captions", () => {
+  const narration = JSON.parse(read(generated));
+  const words = narration.phrases.filter(p => p.stationId === scene).flatMap(p => p.words);
+  const at = word => words.find(w => w.text === word).startSec;
+  const lines = read(example).split("const VAPOR_POOL_LEASE_LINES = [\n")[1]
+    .split("\n] as const;")[0].split("\n");
+  // A substring lookup finds "specification" before Init and masks two definitions.
+  assert.equal(poolLeaseFocus(narration, at("specification")), null);
+  let previous = null;
+  for (const name of ["Init", "AcquireLease", "Spec", "NoDoubleLease"]) {
+    const start = lines.findIndex(line => line.includes('"' + name));
+    assert.ok(start >= 0, name);
+    let end = start + 1;
+    while (end < lines.length && lines[end].trim() !== '"",') end++;
+    const range = [start + 1, end];
+    const change = at(name) - 0.2;
+    assert.deepEqual(poolLeaseFocus(narration, change - 1 / narration.fps)?.range ?? null, previous);
+    assert.deepEqual(poolLeaseFocus(narration, change)?.range, range, name);
+    assert.deepEqual(poolLeaseFocus(narration, at(name))?.range, range, name);
+    previous = range;
+  }
+});
+
+test("retiming moves the highlight, and a word in another station cannot trigger it", () => {
+  const narration = JSON.parse(read(generated));
+  const phrases = narration.phrases.filter(p => p.stationId === scene);
+  const trigger = phrases.flatMap(p => p.words).find(w => w.text === "Spec");
+  const original = trigger.startSec;
+  narration.phrases.unshift({ stationId: "hook", words: [{ text: "Spec", startSec: 1 }] });
+  assert.equal(poolLeaseFocus(narration, 2), null);
+  trigger.startSec += 0.25;
+  assert.equal(poolLeaseFocus(narration, original)?.word, "AcquireLease");
+  assert.equal(poolLeaseFocus(narration, trigger.startSec)?.word, "Spec");
+});
+
+test("moving a highlight blocks reviewed exports even when the transcript stays intact", t => {
+  const cwd = fixture(t);
+  const args = ["chunks", "tla101.pool.init", "--require-reviews", "--jsonl"];
+  const before = run(cwd, args);
+  assert.ok(before.includes("tla101.pool.init"));
+  writeFileSync(join(cwd, focus), read(focus).replace("range: [7, 11]", "range: [4, 5]"));
+  assert.deepEqual(pending(cwd).map(row => [row.id, row.status]), [["tla101.pool.acquire", "failed"]]);
+  assert.equal(run(cwd, args, 1), "");
+  writeFileSync(join(cwd, focus), read(focus).replace('tone: "accent"', 'tone: "warn"'));
+  assert.equal(run(cwd, args), before);
 });
 
 test("each PoolLease claim links its caption, speech input, generated phrase, and on-screen example", () => {

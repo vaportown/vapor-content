@@ -2,8 +2,8 @@
   "caption.review": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Action 321bd72 installs 0.11.1. Replayed the example commands and compared the location plan with six claims and 33 passages, five for init. The wrong checkout failed. Reversing the caption changed only the document. Editing the eighth word of phrase 13 changed only the source. Timing stayed quiet. All 2,640 word and time edits matched the 123 ordered cues. A separate set of 66 probes agreed with edits on disk. Neither probe changed a file. The 0.10 releases rejected each. Prepared these decisions separately and compared the original bytes.",
-    "fingerprint": "d362b2d086a3c9f6d1243bfc3b01324fd4d0d00ded2544344f0b8363cffb96e0"
+    "evidence": "Ran the workflow commands with Cumulus 0.13.0 from action 5433546 and Vapor 6f1b63e. The registry plan and full lookup agreed on six claims. Caption and word edits reached the passage and the source separately. Moving the AcquireLease highlight broke only its claim. A timestamp edit reached none. The proposed review file left the original intact.",
+    "fingerprint": "f6281e599b314d99e293038e57dec42d98d27864c54f99eda05a0b903cc48b84"
   },
   "og.vapor.license": {
     "assessment": "supported",
@@ -32,37 +32,37 @@
   "tla101.pool.acquire": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 98f1ef4 checks account readiness and session uniqueness in PoolLease.tla lines 76 to 94. The action increments next_token and adds a lease. The caption, speech input, and phrase 13 agree with those operations. The on-screen excerpt omits tier and bookkeeping. Its ordered list of 14 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
-    "fingerprint": "f4588669bca3de90e37dd33957ad1b3ba90946c994dcf68c86df0de42f844cb0"
+    "evidence": "Vapor 6f1b63e checks readiness and the session, increments next_token, and inserts the new lease. The shortened example omits tier and shows token and session. Phrase 13 selects lines 7 through 11. Moving it to Init broke only this claim.",
+    "fingerprint": "89489e043072eb00a879c90626fb50b50f61f9ff65e714483c440bd6ff6c6540"
   },
   "tla101.pool.init": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 98f1ef4 initializes time to zero, the token to one, leases to the empty set, and all accounts to ready in PoolLease.tla lines 61 to 69. The spatial example includes all four. Both cue inputs and phrase 12 match the token and lease count. Its ordered list of 13 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
-    "fingerprint": "9cae822af0e2b30ec3334d0ea18358bc7c031830a936abba37bab02efaa87a17"
+    "evidence": "Vapor 6f1b63e Init sets now to zero, next_token to one, leases empty, and readiness to ready. Compared the caption, speech input, generated phrase 12, and highlighted lines 4 and 5 at Init.",
+    "fingerprint": "b5e5234261dffe7a2fd93c6d46caaf735d450c22443ebf22a530a40b1315688a"
   },
   "tla101.pool.model": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 98f1ef4 names PoolLease in specs/PoolLease.tla line 1. Both cue inputs and phrase 11 name that file. The panel at vapor_spec uses the same title and module. The README labels the excerpt as abbreviated. Its ordered list of 10 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
-    "fingerprint": "1d17e993ffe54ae658f666f28bcd50d537de680a7acf8b861686d9cfffa02c78"
+    "evidence": "Vapor 6f1b63e names the module PoolLease. Checked the title, excerpt, caption, spoken form, and phrase 11. The README identifies the abbreviation. The opening phrase leaves the code unmarked.",
+    "fingerprint": "3a0ba81afa585f6a633cb0e0373bc73885322cdd3b0da885710069a0375d23ae"
   },
   "tla101.pool.scene": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "In vapor-content 8392415, the fourth station in both JSON files and the spatial layout is vapor_spec. Tla101Spatial.tsx uses that station for both panel coordinates and passes VAPOR_POOL_LEASE_LINES to CodeBlock. Reassigning a coordinate breaks the scene selector and reopens all five cues. A neighbor and a width edit leave it intact.",
-    "fingerprint": "689a6cc04f7ead0d2f289eae96cf38d7448b68b5368d6f6157e4df84f85cd128"
+    "date": "2026-12-14",
+    "evidence": "The fourth station is vapor_spec in the script, caption manifest, and spatial layout. At 5b34f8b, specification triggered line 13 early. The whole-word regression passed. In 24 stills from Chrome for Testing 158.0.8127.2, frame 2160 stayed unmarked. Highlights began at frames 2264, 2449, 2660, and 2914 for Init, AcquireLease, Spec, and NoDoubleLease. The preceding frames each showed the previous state.",
+    "fingerprint": "55db2bbc9a720c4e78532596082de944a1b3dec4f601b6a99d631fb6cd7c3885"
   },
   "tla101.pool.steps": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 98f1ef4 defines Spec in PoolLease.tla line 171. Each step follows Next or preserves all eight variables in vars. The abbreviated panel lists four variables. Its Spec formula and the two cue inputs and phrase 14 agree on stuttering. Its ordered list of 19 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
-    "fingerprint": "7af63da2b250884d215e837bc44b2389d226a9d7e7c2c0ed771558b882007f5b"
+    "evidence": "Vapor 6f1b63e defines Spec as Init followed by Next or an unchanged vars tuple. The caption, speech input, phrase 14, and line 13 all allow stuttering. The recorded Spec word at 88.862 seconds selects line 13. The earlier word specification leaves it unmarked.",
+    "fingerprint": "b86428176b8acaa42a25f5557ba965ac45bd78447206b83a9af492264c141e4e"
   },
   "tla101.pool.unique": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 98f1ef4 compares the token and session of every pair of distinct active leases in PoolLease.tla lines 187 to 189. The panel shows the quantifier and both comparisons. Phrase 15, the caption, and the speech input agree. Its ordered list of 18 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
-    "fingerprint": "6043ca9777059b5f1dcbfb7ab9b01d8854a114b9686a0a5d73fb4f4792b9bfb4"
+    "evidence": "At Vapor 6f1b63e NoDoubleLease requires both distinct tokens and distinct sessions across distinct leases. The caption, spoken form, generated phrase 15, and excerpt agree. The recorded NoDoubleLease word selects lines 15 through 17.",
+    "fingerprint": "f4914c26dbc212fdb59b0a05ae4dbdee7260c878618a277e6b53d478c75108fb"
   }
 }

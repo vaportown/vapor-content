@@ -35,8 +35,8 @@
   ],
   "claims": {
     "caption.review": {
-      "statement": "The episode registry needs Cumulus 0.11 or later. Its word lists track text in order and ignore timing. The plan reads only the registry. The full lookup finds quotes in the episode files. The review checks read Vapor from ../vapor.",
-      "review": "Run the guide with Cumulus 0.11. Check that 0.10 rejects the word selector. Compare the probes with edits on disk. Match each word list to the displayed cue and try changing only the timing. Compare the registry alone with the full report after restoring the generated phrases. Match the cue locations to chunks and verify the workflow uses the same sibling checkout. Check the sibling path on every command. Save a decision separately and verify the original file stays intact.",
+      "statement": "CI installs Cumulus 0.13.0. Its word lists track text in order and ignore timing. The plan reads only the registry. The full lookup finds quotes in the episode files. The review checks read Vapor from ../vapor.",
+      "review": "Run the guide with the pinned Cumulus release. Move a highlight to another definition and check which claim breaks. Compare the probes with edits on disk. Match each word list to the displayed cue and try changing only the timing. Compare the registry alone with the full report after restoring the generated phrases. Match the cue locations to chunks and verify the workflow uses the same sibling checkout. Check the sibling path on every command. Save a decision separately and verify the original file stays intact.",
       "maxAgeDays": 180,
       "sources": [
         {
@@ -57,7 +57,7 @@
         },
         {
           "path": ".github/workflows/content.yml",
-          "line": "- uses: vaportown/cumulus@321bd722b8fc57e8731ea2388dd5a4f6902a23d8 # v0.11.1"
+          "line": "- uses: vaportown/cumulus@54335460ec7aa3dd6eb0f13f19bc8f874fbb2f8b # v0.13.0"
         },
         {
           "path": ".github/workflows/content.yml",
@@ -105,8 +105,8 @@
       ]
     },
     "tla101.pool.scene": {
-      "statement": "The fourth station in tla101 is vapor_spec. The code panel uses that station’s coordinates and the PoolLease excerpt.",
-      "review": "Compare the fourth station ID in the script and narration with the spatial layout. Trace both coordinates and the excerpt array into the visible code block. Check for comments that preserve a match.",
+      "statement": "The fourth station in tla101 is vapor_spec. The code panel uses that station’s coordinates and the PoolLease excerpt. Whole identifiers in the captions trigger the highlights.",
+      "review": "Compare the fourth station ID in the script and narration with the spatial layout. Trace both coordinates and the excerpt array into the visible code block. Compare the four highlights with the recorded words and the code at each range. The opening word specification must leave the code unmarked. Check for comments that preserve a match.",
       "sources": [
         {
           "path": "src/episodes/tla101/script.json",
@@ -138,6 +138,25 @@
         {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "line": "lines={VAPOR_POOL_LEASE_LINES}"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "const focus = poolLeaseFocus(NARRATION, timeSec);"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "const codeFocus = focus?.range;"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "focusRange={codeFocus}"
+        },
+        {
+          "path": "src/episodes/tla101/poolLeaseFocus.ts",
+          "range": {
+            "start": "export function poolLeaseFocus(manifest: NarrationManifest, timeSec: number) {",
+            "end": "return focus;"
+          }
         }
       ],
       "maxAgeDays": 180
@@ -248,6 +267,10 @@
           "path": "src/episodes/tla101/narration.generated.json",
           "pointer": "/phrases/12/words",
           "each": "/text"
+        },
+        {
+          "path": "src/episodes/tla101/poolLeaseFocus.ts",
+          "contains": "word: \"Init\", range: [4, 5]"
         }
       ],
       "targets": [
@@ -316,6 +339,10 @@
           "path": "src/episodes/tla101/narration.generated.json",
           "pointer": "/phrases/13/words",
           "each": "/text"
+        },
+        {
+          "path": "src/episodes/tla101/poolLeaseFocus.ts",
+          "contains": "word: \"AcquireLease\", range: [7, 11]"
         }
       ],
       "targets": [
@@ -394,6 +421,10 @@
           "path": "src/episodes/tla101/narration.generated.json",
           "pointer": "/phrases/14/words",
           "each": "/text"
+        },
+        {
+          "path": "src/episodes/tla101/poolLeaseFocus.ts",
+          "contains": "word: \"Spec\", range: [13, 13]"
         }
       ],
       "targets": [
@@ -452,6 +483,10 @@
           "path": "src/episodes/tla101/narration.generated.json",
           "pointer": "/phrases/15/words",
           "each": "/text"
+        },
+        {
+          "path": "src/episodes/tla101/poolLeaseFocus.ts",
+          "contains": "word: \"NoDoubleLease\", range: [15, 17]"
         }
       ],
       "targets": [

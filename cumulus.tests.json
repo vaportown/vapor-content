@@ -1,6 +1,83 @@
 {
   "version": 1,
   "cases": {
+    "focus.init": {
+      "path": "src/episodes/tla101/poolLeaseFocus.ts",
+      "before": "range: [4, 5]",
+      "after": "range: [7, 11]",
+      "expect": ["tla101.pool.init"],
+      "expectBroken": ["tla101.pool.init"]
+    },
+    "focus.acquire": {
+      "path": "src/episodes/tla101/poolLeaseFocus.ts",
+      "before": "range: [7, 11]",
+      "after": "range: [4, 5]",
+      "expect": ["tla101.pool.acquire"],
+      "expectBroken": ["tla101.pool.acquire"]
+    },
+    "focus.steps": {
+      "path": "src/episodes/tla101/poolLeaseFocus.ts",
+      "before": "range: [13, 13]",
+      "after": "range: [4, 5]",
+      "expect": ["tla101.pool.steps"],
+      "expectBroken": ["tla101.pool.steps"]
+    },
+    "focus.unique": {
+      "path": "src/episodes/tla101/poolLeaseFocus.ts",
+      "before": "range: [15, 17]",
+      "after": "range: [4, 5]",
+      "expect": ["tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.unique"]
+    },
+    "focus.mapping": {
+      "path": "src/episodes/tla101/poolLeaseFocus.ts",
+      "before": "row.word === word.text",
+      "after": "word.text.toLowerCase().includes(row.word.toLowerCase())",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": []
+    },
+    "focus.station": {
+      "path": "src/episodes/tla101/poolLeaseFocus.ts",
+      "before": "phrase.stationId !== \"vapor_spec\"",
+      "after": "phrase.stationId !== \"history\"",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": []
+    },
+    "focus.wiring": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "focusRange={codeFocus}",
+      "after": "focusRange={undefined}",
+      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expectBroken": ["tla101.pool.scene"]
+    },
+    "focus.color": {
+      "path": "src/episodes/tla101/poolLeaseFocus.ts",
+      "before": "range: [7, 11], tone: \"accent\"",
+      "after": "range: [7, 11], tone: \"ok\"",
+      "expect": [],
+      "expectBroken": []
+    },
+    "guide.focus": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--before 'range: [7, 11]'",
+      "after": "--before 'range: [4, 5]'",
+      "expect": ["caption.review"]
+    },
+    "guide.focus-result": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "in `broken`. The caption",
+      "after": "in `document`. The caption",
+      "expect": ["caption.review"]
+    },
+    "guide.focus-skill": {
+      "kind": "document",
+      "path": "skills/vapor-video-explainer/SKILL.md",
+      "before": "check the preceding phrase too",
+      "after": "skip the preceding phrase",
+      "expect": ["caption.review"]
+    },
     "perplexity.source": {
       "path": "src/episodes/perplexity/measurements.ts",
       "before": "\"GPT-3.5\", .986",
@@ -319,8 +396,8 @@
     "guide.minimum": {
       "kind": "document",
       "path": "README.md",
-      "before": "0.11 or later",
-      "after": "0.10 or later",
+      "before": "0.13 or later",
+      "after": "0.12 or later",
       "expect": ["caption.review"]
     },
     "guide.binding": {
@@ -407,11 +484,11 @@
       "after": "--summary",
       "expect": ["caption.review"]
     },
-    "guide.probe-minimum": {
+    "guide.probe-words": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "Cumulus 0.11 reads",
-      "after": "Cumulus 0.10 reads",
+      "before": "Cumulus reads",
+      "after": "Cumulus ignores",
       "expect": ["caption.review"]
     },
     "guide.word-role": {
@@ -494,8 +571,8 @@
     "guide.agent": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.11 or later",
-      "after": "0.10 or later",
+      "before": "0.13 or later",
+      "after": "0.12 or later",
       "expect": ["caption.review"]
     },
     "guide.plan": {
@@ -542,7 +619,7 @@
     },
     "guide.pin": {
       "path": ".github/workflows/content.yml",
-      "before": "vaportown/cumulus@321bd722",
+      "before": "vaportown/cumulus@54335460",
       "after": "vaportown/cumulus@00000000",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
