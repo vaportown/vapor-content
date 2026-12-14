@@ -22,6 +22,55 @@
       "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
       "expectBroken": ["tla101.captions"]
     },
+    "ribbon.skip-station": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "const words = activePhrase.words;",
+      "after": "const words = activePhrase.words;\n  if (activePhrase.stationId === \"vapor_spec\") return null;",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.fade": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "const phraseOpacity = Math.min(phraseEnter, phraseExit);",
+      "after": "const phraseOpacity = phraseEnter * (1 - phraseExit);",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.word-clock": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "if (timeSec >= w.startSec) {",
+      "after": "if (timeSec >= w.endSec) {",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.viewport": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "overflow: \"hidden\",",
+      "after": "overflow: \"hidden\",\n            visibility: \"hidden\",",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.highlight": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "opacity = 1;",
+      "after": "opacity = 0;",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.word-opacity": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "opacity,\n                      color,",
+      "after": "opacity: 0,\n                      color,",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.underline": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "height: 3.5,",
+      "after": "height: 4,",
+      "expect": [],
+      "expectBroken": []
+    },
     "ribbon.frames": {
       "path": "src/episodes/tla101/Tla101Spatial.tsx",
       "before": "TLA101_FRAMES = NARRATION.totalFrames",

@@ -139,8 +139,8 @@
       ]
     },
     "tla101.captions": {
-      "statement": "The tla101 composition passes every generated phrase to TemporalCaptions. The ribbon selects the active phrase on the narration clock and displays its words in order.",
-      "review": "Compare the composition and narration frame rates. Seek to a frame within each reviewed word and check which phrase the ribbon selects. Filter out the code panel’s station and verify that the export stops. Compare the rendered captions with the script. Check for comments that preserve a match.",
+      "statement": "The tla101 composition passes every generated phrase to TemporalCaptions. The ribbon displays the active phrase in word order and highlights the spoken word on the narration clock.",
+      "review": "Compare the composition and narration frame rates. At the midpoint of each reviewed word, check the phrase, the viewport, and the opacity of the highlighted word. Compare the visible text with the script. Filter out the code panel’s station and verify that the export stops. Check for comments that preserve a match.",
       "maxAgeDays": 180,
       "sources": [
         {
@@ -198,6 +198,20 @@
           }
         },
         {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "range": {
+            "start": "const words = activePhrase.words;",
+            "end": "prevMetric.lenCh + (curMetric.lenCh - prevMetric.lenCh) * glide;"
+          }
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "range": {
+            "start": "const maxVisibleCh = portrait ? 28 : 62;",
+            "end": "</React.Fragment>"
+          }
+        },
+        {
           "path": "src/engine/timing.ts",
           "range": {
             "start": "export const CAPTION_LEAD_SEC = 0.14;",
@@ -211,6 +225,10 @@
         {
           "path": "src/engine/TemporalCaptions.tsx",
           "line": "{words.map((w, idx) => {"
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "line": "opacity,"
         },
         {
           "path": "src/engine/TemporalCaptions.tsx",
