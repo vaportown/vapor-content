@@ -1,13 +1,14 @@
-import React from "react";
+import React, { useCallback, useRef } from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { AsciiFluidBackdrop, type BackdropProps, type FluidPulseEvent } from "./AsciiFluidBackdrop";
 import { editClock, type Cut } from "./edit";
 import { fadeToBlack } from "./closing";
 import { useFilmFonts } from "./fonts";
+import { inspectLettering, layoutPrefix } from "./lettering";
 import { TerminalCaptions } from "./TerminalCaptions";
 import { timeAtFrame } from "./timing";
 
-type FilmProps = { plate?: string };
+type FilmProps = { plate?: string; reviewType?: boolean };
 export type Shot = FilmProps & { time: number; energy: number };
 type Background = "paper" | Partial<BackdropProps>;
 type Direction = {
@@ -34,9 +35,14 @@ export function editorialFilm({ cut, music, scenes, pulses = [], redraw = false 
   if (music.totalFrames !== cut.totalFrames || music.frameEnergy.length !== cut.totalFrames || music.fps !== cut.fps) {
     throw new Error("Run npm run score for the updated performance.");
   }
-  return function EditorialFilm({ plate }) {
-    useFilmFonts();
+  return function EditorialFilm({ plate, reviewType }) {
     const frame = useCurrentFrame();
+    const stage = useRef<HTMLDivElement>(null);
+    const inspect = useCallback(() => {
+      const issues = stage.current && inspectLettering(stage.current);
+      if (issues?.length) console.debug(layoutPrefix + JSON.stringify({ frame, issues }));
+    }, [frame]);
+    useFilmFonts(reviewType ? inspect : undefined);
     const time = timeAtFrame(frame, cut);
     const energy = music.frameEnergy[frame]!;
     const { picture: Picture, background, keepCanvas } = scenes[station(time).id]!;
@@ -45,7 +51,7 @@ export function editorialFilm({ cut, music, scenes, pulses = [], redraw = false 
     const events = pulses.map(ev => ({ ...ev, triggerSec: ev.triggerSec + skyTime - time }));
     const fade = fadeToBlack(time, cut.totalDurationSec);
     return (
-      <AbsoluteFill style={{ background: "#04090d", overflow: "hidden" }}>
+      <AbsoluteFill ref={stage} style={{ background: "#04090d", overflow: "hidden" }}>
         <Audio src={staticFile(music.audioFile)} />
         {grade !== "paper" && <AsciiFluidBackdrop timeSec={skyTime} waveMix={.64} intensity={.21}
           audioEnergy={energy} hold={.94} print={.83} pulses={events} {...grade}/>}

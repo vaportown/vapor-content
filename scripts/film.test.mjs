@@ -327,6 +327,14 @@ test("review pages seek by recording, link each line to its evidence, and keep r
       assert(chapter.poster.startsWith("stills/" + id + "-") && chapter.poster.endsWith("-" + p.stationId + ".png"));
       assert.deepEqual([cue.start, cue.end, cue.id, cue.text], [p.clipStartSec, p.clipEndSec, p.id, p.text]);
       assert(sources.notes[cue.note].cues.includes(cue.id));
+      const limit = Math.min(cut.stations[cue.chapter].endSec, cut.phrases[i+1]?.clipStartSec ?? Infinity);
+      assert(cue.end <= cue.voiceEnd && cue.voiceEnd <= cue.loopEnd && cue.loopEnd <= limit);
+      for (const tone of score.tones.filter(t => t.after === cue.id)) assert(tone.endSec <= cue.loopEnd);
+    }
+    if (sources.story) {
+      for (const role of ["evidence","finding","test","limit","payoff"]) {
+        assert(data.cues.some(cue => cue.id === data.sources.story[role].id));
+      }
     }
     const js = html.split("<script>")[1].split("</script>")[0];
     new Script(js);
