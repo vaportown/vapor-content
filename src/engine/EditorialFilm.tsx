@@ -12,6 +12,7 @@ export type Shot = FilmProps & { time: number; energy: number };
 type Background = "paper" | Partial<BackdropProps>;
 type Direction = {
   picture: React.FC<Shot>;
+  keepCanvas?: boolean;
   background: Background | ((shot: Shot) => Background);
 };
 type Performance = {
@@ -38,7 +39,7 @@ export function editorialFilm({ cut, music, scenes, pulses = [], redraw = false 
     const frame = useCurrentFrame();
     const time = timeAtFrame(frame, cut);
     const energy = music.frameEnergy[frame]!;
-    const { picture: Picture, background } = scenes[station(time).id]!;
+    const { picture: Picture, background, keepCanvas } = scenes[station(time).id]!;
     const grade = typeof background === "function" ? background({ time, energy }) : background;
     const skyTime = grade === "paper" ? time : grade.timeSec ?? time;
     const events = pulses.map(ev => ({ ...ev, triggerSec: ev.triggerSec + skyTime - time }));
@@ -50,7 +51,7 @@ export function editorialFilm({ cut, music, scenes, pulses = [], redraw = false 
           audioEnergy={energy} hold={.94} print={.83} pulses={events} {...grade}/>}
         {/* Repaint vector tiles on every seek. A retained DOM layer above
             a WebGL canvas can lose a whole tile when the caption changes. */}
-        <Picture key={redraw ? frame : undefined} time={time} energy={energy} plate={plate} />
+        <Picture key={redraw && !keepCanvas ? frame : undefined} time={time} energy={energy} plate={plate} />
         <TerminalCaptions phrases={cut.phrases} timeSec={time} paper={grade === "paper"} />
         {fade > 0 && <AbsoluteFill style={{ background: "#04090d", opacity: fade }}/>}
       </AbsoluteFill>

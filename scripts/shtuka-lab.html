@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Vapor · What makes a sum rare?</title>
+<style>
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,@@MONO@@)}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ROMAN@@);font-weight:200 800}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ITALIC@@);font-weight:200 800;font-style:italic}
+:root{--ink:#f5f0df;--ice:#85e5e5;--copper:#ffba78;--quiet:#adc1c2;--rule:#30454a;--page:#071015;
+--mono:Mono,monospace;--serif:News,Georgia,serif;--gap:clamp(20px,3vw,46px);--small:clamp(12px,1vw,15px)}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1390px;padding:0 clamp(16px,4vw,76px) 38px;background:var(--page);color:var(--ink);font:var(--small)/1.55 var(--mono)}
+[hidden]{display:none!important}
+select,button,input{color:inherit;font:inherit;cursor:pointer}
+button{padding:0;border:0;background:transparent}
+a,button{text-underline-offset:5px;color:var(--ice)}
+a:hover,button:hover{color:white}
+button:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+input{accent-color:var(--accent,var(--ice))}
+input[type=range]{display:block;min-width:0;width:100%;margin:0;height:38px}
+p,h1,h2,h3{margin:0}
+p,.prose{font:400 clamp(20px,1.75vw,26px)/1.3 var(--serif);letter-spacing:-.012em;text-wrap:pretty}
+h1,h2,h3{font:450 clamp(48px,5.7vw,88px)/1 var(--serif);letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(40px,4.3vw,65px)}
+h3{font-size:clamp(33px,3vw,46px);letter-spacing:-.033em}
+em{font-weight:400;color:var(--copper)}
+header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer{padding:14px 0;border-bottom:1px solid var(--rule)}
+nav{gap:var(--gap)}
+nav a{color:var(--quiet);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:12px;font:500 32px/1 var(--serif);letter-spacing:-.04em}
+.brand svg{width:53px;height:53px;margin:-5px -9px 0 -14px}
+.brand span{font:var(--small)/1.5 var(--mono);color:var(--quiet);letter-spacing:0;border-left:1px solid var(--rule);padding-left:20px;margin-left:7px}
+section{scroll-margin-top:12px;padding:clamp(35px,4vw,64px) 0;border-bottom:1px solid var(--rule)}
+.lead,.pair,.stack{display:grid;gap:var(--gap);grid-template-columns:1.05fr 1fr;align-items:center}
+.lead{margin-bottom:var(--gap)}
+.lead p{max-width:41ch;color:#d8e1de}
+.pair{grid-template-columns:minmax(0,1.82fr) minmax(280px,1fr);align-items:start}
+.stack{align-items:start}
+.grid{position:relative}
+select{max-width:100%;background-color:var(--page);color:var(--ice);padding:.5em .2em;border:0;border-bottom:1px solid var(--rule)}
+.row{flex-wrap:wrap;row-gap:6px}
+#totals{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+#count{font:italic 420 clamp(44px,5vw,72px)/1 var(--serif);letter-spacing:-.03em;color:var(--copper)}
+#universe,.equation{font:460 clamp(32px,3.3vw,50px)/1.1 var(--serif);letter-spacing:-.03em}
+#dots{display:block;width:100%;height:clamp(252px,21vw,310px);cursor:crosshair;touch-action:pan-y}
+.foot,.line{color:var(--quiet)}
+.foot{margin-top:12px}
+.line{border-top:1px solid var(--rule);padding:14px 0}
+.label{color:var(--ice)}
+.gold,#powerOut{color:var(--copper)}
+#powerOut{font-size:24px}
+.choices{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.choices button{padding:6px 0;font-size:max(14px,var(--small))}
+button[aria-pressed=true]{color:var(--copper);text-decoration:underline}
+button:disabled{cursor:default;opacity:.45;text-decoration:none;color:var(--quiet)}
+.setting{display:grid;gap:16px;align-content:start}
+#power{accent-color:var(--copper)}
+#hint{color:var(--quiet)}
+.inspect{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:start;margin-top:var(--gap);gap:var(--gap)}
+.inspect>div{min-width:0}
+.inspect #pick{display:block;width:100%;font:450 clamp(28px,3vw,44px)/1.18 var(--serif);letter-spacing:-.025em;color:var(--ink);padding:0 0 4px}
+.inspect small{font-size:inherit}
+#factors{font-size:clamp(29px,2.8vw,42px)}
+.equation,.inspect #pick{margin-top:10px;overflow-wrap:anywhere}
+#verdict{font-size:clamp(27px,2.9vw,44px)}
+sup{font-size:.57em;line-height:0;letter-spacing:0;margin-left:.04em}
+.strip{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 0 0}
+.strip button{padding:.35em 0}
+.strip button[aria-pressed=true]{color:var(--copper)}
+.switch{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.text{display:grid;gap:14px}
+.text p{max-width:52ch}
+#dials{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:22px 0 30px}
+.clock{text-align:center}
+.clock svg{display:block;width:100%;max-width:275px;margin:auto}
+.clock .value{font:450 clamp(25px,2.45vw,39px)/1.25 var(--serif);letter-spacing:-.02em}
+.clock .foot{margin:2px auto}
+#marks{display:flex;gap:18px;flex-wrap:wrap}
+#marks b{font-weight:450;display:flex;gap:9px;align-items:center}
+#marks i{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-radius:50%}
+#marks b:nth-child(1){color:var(--ice)}
+#marks b:nth-child(3){color:var(--copper)}
+#marks b:nth-child(2) i{background-color:var(--ink)}
+#marks b:nth-child(1) i{background-color:var(--ice)}
+.tower{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:18px 35px;margin:10px 0 25px}
+.tower .equation{margin:0;font-size:clamp(34px,4.1vw,60px)}
+#digits{overflow-wrap:anywhere;color:var(--quiet);margin-top:14px}
+#digits strong{color:var(--ice);font-weight:400}
+strong{font-weight:560}
+h3{margin-top:4px}
+summary{color:var(--quiet);cursor:pointer}
+details{margin-top:14px}
+details p{margin-top:13px;max-width:70ch}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 var(--mono)}
+footer{color:var(--quiet);border-bottom:0}
+#links{columns:2;column-gap:var(--gap);margin:18px 0}
+#links div{break-inside:avoid;padding:6px 0}
+#links a{text-decoration:none}
+#links a:hover{text-decoration:underline}
+@media(max-width:880px){
+.lead,.pair{grid-template-columns:1fr}
+.lead{gap:14px}.lead p{max-width:64ch}
+.setting{grid-template-columns:1fr 1.1fr;gap:12px 24px}
+.slider{grid-row:1/3}
+#hint{grid-column:1/-1}
+#dots{height:clamp(180px,39vw,266px)}
+.inspect{grid-template-columns:1fr 1fr}
+.inspect>div:last-child{grid-column:1/-1}
+#dials{grid-template-columns:repeat(3,1fr);gap:22px 7px}
+header{flex-wrap:wrap}
+}
+@media(max-width:600px){
+.stack,.setting,.inspect{grid-template-columns:1fr}
+.slider{grid-row:auto}
+#links{columns:1}
+#dials{grid-template-columns:repeat(2,1fr)}
+nav{gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(40px,11vw,55px)}
+h2{font-size:37px}
+.brand{font-size:29px;gap:9px}
+.brand span{padding-left:12px}
+.choices{gap:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <defs><mask id="middle" maskUnits="userSpaceOnUse"><rect width="100" height="100" fill="white"/>
+      <path d="@@CENTRE@@" fill="black" stroke="black" stroke-width="@@KNOCKOUT@@" stroke-linejoin="round" stroke-linecap="round"/></mask></defs>
+      <path d="@@CENTRE@@"/><path d="@@LEFT@@" mask="url(#middle)"/><path d="@@RIGHT@@" mask="url(#middle)"/>
+    </svg>Vapor <span>Absolute shtuka</span>
+  </div>
+  <nav><a href="#sums">Sums</a><a href="#clocks">Clocks</a><a href="#bound">Cutoff</a><a href="#teams">Teams</a><a href="#sources">Sources</a></nav>
+</header>
+<main>
+<section id="sums">
+  <div class="lead">
+    <h1>Which sum<br> <em>survives?</em></h1>
+    <p>Test the abc conjecture on small numbers. A dot glows orange if a sum beats a target made from its primes. Raise the power to 1.30. Can you find a second hit by looking farther?</p>
+  </div>
+  <div class="pair">
+    <div class="grid">
+      <div id="totals" aria-live="polite"><span id="universe"></span><span id="count"></span></div>
+      <canvas id="dots" aria-label="Sums in order of increasing total. Select a hit with the buttons or browse all sums below."></canvas>
+      <div class="row foot"><span>Smallest total first</span><span>One dot per pair</span></div>
+    </div>
+    <div class="setting">
+      <div class="slider line">
+        <label class="row" for="power"><span>Power</span><output id="powerOut" for="power"></output></label>
+        <input id="power" type="range" min="101" max="150" value="101" step="1">
+        <div id="presets" class="choices">
+          <button>1.01</button><button>1.30</button><button>1.42</button><button>1.43</button><button>1.50</button>
+        </div>
+      </div>
+      <div class="line">
+        <div>Search up to a total of</div>
+        <div id="limits" class="choices">
+          <button>128</button><button>255</button><button>1,000</button>
+        </div>
+      </div>
+      <p id="hint"></p>
+    </div>
+  </div>
+  <div class="inspect line">
+    <div>
+      <div class="row"><label for="pick">Inspect a sum</label><label for="total">Total <select id="total"></select></label></div>
+      <select id="pick"></select>
+      <small id="ordinal"></small>
+      <div class="choices"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+    </div>
+    <div>
+      <div>Use each prime once</div>
+      <div id="factors" class="equation label"></div>
+      <div class="foot" id="multiplicity"></div>
+    </div>
+    <div>
+      <div id="testName"></div>
+      <div id="verdict" class="equation"></div>
+      <div id="result" class="foot" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="line">
+    <span id="choose">Jump to a hit</span>
+    <div id="hits" class="strip"></div>
+    <button id="reset">Reset to the film example ↺</button>
+  </div>
+  <details>
+    <summary>How the count works</summary>
+    <p>Take positive whole numbers <i>a</i> ≤ <i>b</i> with no common prime, and put <i>c</i> = <i>a</i> + <i>b</i>. Each pair counts once. Factor all three numbers. Multiply their distinct primes to get the radical, <i>r</i>. A hit means <i>c</i> &gt; <i>r</i><sup>power</sup>.</p>
+    <p>At 1.01 the calculator compares <i>c</i><sup>100</sup> and <i>r</i><sup>101</sup> as whole numbers. A tie is a miss. The decimal approximation on screen never decides a hit. Orange marks glow beyond the size of a dot, so two nearby hits can overlap. The buttons list every hit.</p>
+  </details>
+</section>
+<section id="clocks">
+  <div class="lead">
+    <h2>Where do the<br><em>marks meet?</em></h2>
+    <p>Start at zero. Walk the first number of steps, then the second. Each clock wraps the walk around a different prime. Two marks coincide exactly when that prime divides the gap between them.</p>
+  </div>
+  <div class="line row">
+    <div id="marks"></div>
+    <label for="prime">Fifth clock <select id="prime"></select></label>
+  </div>
+  <div id="dials"></div>
+  <div class="foot">Read the remainders below each clock in the order of the three marks. On large clocks, different remainders can look close together.</div>
+  <div class="stack line">
+    <div>
+      <div>All the primes that produce a match</div>
+      <div class="strip" id="primeList"></div>
+    </div>
+    <div class="text">
+      <p id="story"></p>
+      <a href="#sums">Try a different sum ↑</a>
+    </div>
+  </div>
+  <details>
+    <summary>How does a clock lead to geometry?</summary>
+    <p>A point on a clock records a remainder. On the line with marks 0, <i>a</i>, and <i>c</i>, a prime is special if two marks merge when you take remainders. That turns a list of prime divisors into a question about points.</p>
+    <p>On a curve in the theory of <a data-ref="curves">shtukas</a>, a bundle of vector spaces matches a copy transformed by Frobenius away from a few points called legs. The clock only illustrates how primes can enter geometry. It does not construct such a bundle.</p>
+    <p>The prize would be a new kind of calculus. For polynomials over a field of characteristic zero, a <a data-ref="derivative">derivative</a> detects repeated roots. For example, differentiating (x − 3)⁵ leaves four copies of (x − 3). That trick helps prove polynomial abc. Can we get a comparable tool for whole numbers?</p>
+  </details>
+</section>
+<section id="bound">
+  <div class="lead">
+    <h2>How far to<br><em>the last hit?</em></h2>
+    <p>The abc conjecture says that for any fixed power above one, there are finitely many hits. A search can tell you where the last one in <em>your sample</em> fell. How can you know when to stop looking?</p>
+  </div>
+  <div class="stack line">
+    <div class="text">
+      <div id="sample"></div>
+      <h3 id="latest"></h3>
+      <p id="scope"></p>
+      <div class="choices"><button id="more">Look farther</button><a href="#sums">Show the dots ↑</a></div>
+    </div>
+    <div class="text">
+      <div>EffectiveABC · power 1.01</div>
+      <h3>One sufficient cutoff</h3>
+      <p>OpenAI’s <a data-ref="effective">Lean proof</a> gives an upper bound. Start with the first power of two below and substitute from left to right. The last hit could come far earlier.</p>
+    </div>
+  </div>
+  <div class="tower line">
+    <span class="equation"><i class="label">W</i> = 2<sup id="exponent"></sup></span>
+    <span class="equation"><i class="label">D</i> = 2<sup>W⁵⁰</sup></span>
+    <span class="equation"><i class="label">H</i> = 2<sup>D³</sup></span>
+    <span class="equation"><em>Cutoff</em> = 3<sup>H</sup></span>
+  </div>
+  <div id="digits"></div>
+  <details>
+    <summary>Why would finitely many hits matter?</summary>
+    <p>Five cubed plus three is a power of two. Can a cube land three short of a power of two infinitely often? In any solution s³ + 3 = 2ⁿ with a positive whole side, <i>s</i> must be odd and indivisible by three. Its prime factors already include every prime of its cube.</p>
+    <p>So the radical of this sum is at most 6<i>s</i>. As the side grows, its cube outgrows (6<i>s</i>)<sup>1.01</sup>. Any sufficiently large solution would be a hit. Finitely many hits would mean finitely many solutions.</p>
+    <p>The <a data-ref="paper">manuscript’s Theorem A</a> gives a different bound. The formula above uses δ = 1/100 and η = 1/102 in the formal statement. Divide the total by the target. A hit needs a ratio above one. At or beyond the cutoff, the <a data-ref="effective">strict bound</a> puts the ratio below the one for 1 + 1 = 2. Its <a data-ref="definitions">ratio</a> is 2<sup>−0.01</sup>, already below one.</p>
+  </details>
+</section>
+<section id="teams">
+  <div class="lead">
+    <h2>Did both teams<br> <em>use a shtuka?</em></h2>
+    <p>Only one announcement mentions one. Even there, the role it played in the claimed proof remains open. The other team traced a tool back to the study of algorithms.</p>
+  </div>
+  <div class="stack line">
+    <div class="text">
+      <div class="gold">December 7, 2026</div>
+      <h3>Alpöge and colleague</h3>
+      <p>Item six of the <a data-ref="list">announcement</a> describes a candidate definition. The accompanying download contains 41 Lean files with theorem statements. Each uses the proof placeholder <code>sorry</code>. Item six has no file.</p>
+      <p><a data-ref="answer">Peter Scholze</a> connects the idea with his search for geometry over all primes. Which definition did the team use in the argument? The public statements leave that unanswered.</p>
+    </div>
+    <div class="text">
+      <div class="label">December 12, 2026</div>
+      <h3>OpenAI</h3>
+      <p>Scholze saw no mention of shtukas in these papers. OpenAI’s <a data-ref="history">release history</a> traces its tensor method to work on algorithms. A <a data-ref="tensor">joint estimate</a> limits how many far-apart ranges contain hits. Locating a cutoff takes a further argument.</p>
+      <p>Andrew Sutherland reports that <a data-ref="mit">the checks passed</a> for ClassicalABC and EffectiveABC. These checks cover the submitted Lean solutions to those formal statements. Two checks on a separate four-term challenge failed.</p>
+    </div>
+  </div>
+  <div class="line text">
+    <h3>Both have <em>sorry</em>. What changes?</h3>
+    <div class="stack">
+      <p>Open <a data-ref="cutoff">OpenAI’s challenge file</a>. The theorem called <code>strict_cutoff</code> also ends in <code>sorry</code>. This file specifies the problem for a checker. The placeholder tells you what is missing from this file alone.</p>
+      <p>Follow the same theorem to <a data-ref="effective">the solution</a>. Its proof points to a result called <code>effective_abc.strict</code>. You can also inspect <a data-ref="classical">the classical solution</a>. This is what makes comparing the statements with the proofs possible.</p>
+    </div>
+  </div>
+  <p>What would count as an acceleration in discovery? Watch for a second team using one of these ideas to solve a problem outside the original list.</p>
+</section>
+</main>
+<footer id="sources">
+  <div class="row"><span id="asOf"></span><a href="#sums">Back to the sums ↑</a></div>
+  <div id="links"></div>
+  <details><summary>Type credits and licenses</summary></details>
+</footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+@@SUMS@@
+const $ = id => document.getElementById(id);
+const { references, licenses, reviewed } = JSON.parse($("data").textContent);
+function add(node, tag, text) {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  node.append(child);
+  return child;
+}
+const fmt = (x, digits=0) => x.toLocaleString("en-US", {maximumFractionDigits:digits});
+const label = row => row.a + " + " + row.b + " = " + row.c;
+const limitValues = [128, 255, 1000];
+let rows, hits, power, limit, index;
+const dots = $("dots");
+const base = document.createElement("canvas");
+let columns, cellX, cellY, radius, inset;
+function centre(i) {
+  return [inset + (i % columns + .5) * cellX, inset + (Math.floor(i / columns) + .5) * cellY];
+}
+function baseDots() {
+  const w = dots.clientWidth, h = dots.clientHeight;
+  const scale = Math.min(3, Math.max(2, window.devicePixelRatio));
+  dots.width = base.width = Math.round(w * scale);
+  dots.height = base.height = Math.round(h * scale);
+  inset = Math.round(13 * scale);
+  const width = base.width - 2*inset;
+  const height = base.height - 2*inset;
+  columns = Math.ceil(Math.sqrt(rows.length * width / height));
+  cellX = width / columns;
+  cellY = height / Math.ceil(rows.length / columns);
+  radius = Math.max(.56, Math.min(cellX,cellY)*.16);
+  const b = base.getContext("2d");
+  b.fillStyle = limit === 1000 ? "#234148" : "#33666c";
+  for(let i=0; i<rows.length; i++){
+    const [x,y] = centre(i);
+    if(radius > 1){
+      b.beginPath();
+      b.arc(x,y,radius,0,2*Math.PI);
+      b.fill();
+    } else b.fillRect(x-radius,y-radius,2*radius,2*radius);
+  }
+}
+function paint() {
+  const g = dots.getContext("2d");
+  g.clearRect(0,0,dots.width,dots.height);
+  g.drawImage(base,0,0);
+  const r = dots.width / dots.clientWidth;
+  for(const n of hits) {
+    const [x,y] = centre(n);
+    const glow = g.createRadialGradient(x,y,0,x,y,r*22);
+    glow.addColorStop(0,"#ffa144ef");
+    glow.addColorStop(.25,"#ff922c69");
+    glow.addColorStop(1,"#ff922c00");
+    g.fillStyle=glow;
+    g.fillRect(x-22*r,y-22*r,44*r,44*r);
+    g.beginPath();
+    g.arc(x,y,3.5*r,0,Math.PI*2);
+    g.fillStyle="#ffca79";
+    g.fill();
+    g.lineWidth=r;
+    g.strokeStyle="#fff9d9";
+    g.stroke();
+  }
+  const [x,y] = centre(index);
+  g.beginPath();
+  g.arc(x,y,10*r,0,Math.PI*2);
+  g.lineWidth = r*1.6;
+  g.strokeStyle = "#85e5e5";
+  g.stroke();
+  g.fillStyle="#85e5e5";
+  if (!hits.includes(index)) g.fillRect(x-r*2,y-r*2,r*4,r*4);
+}
+dots.onclick = e => {
+  const scale = dots.width / dots.clientWidth;
+  const x=e.offsetX * scale, y=e.offsetY * scale;
+  let distance = 11*scale, closest;
+  for (const i of hits) {
+    const [cx,cy]=centre(i);
+    const d=Math.hypot(cx-x,cy-y);
+    if (d<distance) { distance=d; closest=i; }
+  }
+  if (closest===undefined && (Math.min(x,y,dots.width-x,dots.height-y)<inset)) return;
+  const cell=Math.floor((y-inset)/cellY)*columns + Math.floor((x-inset)/cellX);
+  inspect(closest ?? Math.min(cell,rows.length-1));
+};
+function listSums(c) {
+  const start = rows.findIndex(row => row.c===c);
+  $("pick").replaceChildren();
+  for (let n=start; n<rows.length && rows[n].c===c; n++) {
+    $("pick").add(new Option(label(rows[n]), String(n)));
+  }
+  return start;
+}
+function inspect(n) {
+  index = Math.max(0,Math.min(n,rows.length-1));
+  const row = rows[index];
+  if (+$("total").value !== row.c || $("pick").options.length===0) {
+    $("total").value = String(row.c);
+    listSums(row.c);
+  }
+  $("pick").value = String(index);
+  $("prev").disabled=index===0;
+  $("next").disabled=index===rows.length-1;
+  $("ordinal").textContent = "Pair " + fmt(index+1) + " of " + fmt(rows.length);
+  const primeProduct = row.primes.join(" × ");
+  $("factors").textContent = primeProduct + (row.primes.length>1 ? " = "+fmt(row.rad) : "");
+  const copies = row.primes.map(p => {
+    let n = row.a*row.b*row.c, k = 0;
+    while(n%p===0) { k++; n/=p; }
+    return k===1 ? "" : p+" occurs "+k+" times";
+  }).filter(Boolean);
+  $("multiplicity").textContent = copies.join(" · ") || "No repeated factors";
+  $("testName").textContent = "Is the total bigger?";
+  const hit=row.maxHundredths >= power;
+  const v = $("verdict");
+  v.className="equation" + (hit ? " gold" : "");
+  v.textContent = row.c + (hit?" > ":" ≤ ") + fmt(row.rad);
+  add(v, "sup", (power/100).toFixed(2));
+  $("result").textContent = (hit?"Hit":"Miss") + " · Target ≈ " + fmt(row.rad ** (power/100), 2);
+  for (const button of $("hits").children) {
+    button.setAttribute("aria-pressed", String(+button.value===index));
+  }
+  paint();
+  showClocks();
+}
+function setPower(n) {
+  power=n;
+  $("power").value=String(n);
+  $("powerOut").textContent=(n/100).toFixed(2);
+  for (const button of $("presets").children) {
+    button.setAttribute("aria-pressed",String(button.textContent===$("powerOut").textContent));
+  }
+  hits=[];
+  for(let i=0; i<rows.length; i++) if(rows[i].maxHundredths >= n) hits.push(i);
+  $("count").textContent = hits.length + (hits.length===1?" hit":" hits");
+  $("choose").textContent=hits.length ? "Jump to a hit" : "No hits here. Try a smaller power.";
+  $("hits").replaceChildren();
+  for(const i of hits) {
+    const b=add($("hits"),"button",label(rows[i]));
+    b.value=String(i);
+    b.onclick=()=>inspect(i);
+  }
+  const last = hits.length ? rows[hits[hits.length-1]] : null;
+  $("hint").textContent = !last ? "An empty sample leaves every larger sum open." :
+    n===130 && limit===128 ? "One survives. Extend the search through 1,000 with the power fixed." :
+    n===130 && limit===1000 ? "Two more appeared. Try 1.32 to see what they have in common." :
+    n>=132 ? "The cube survives up to 1.42. At 1.43 even this one falls away." :
+    "Each step raises every target. Watch which orange dots disappear.";
+  $("sample").textContent="Power " + (n/100).toFixed(2) + " · Totals through " + fmt(limit);
+  $("latest").textContent=last ? label(last) : "No hits in this sample";
+  $("scope").textContent = last ?
+    "This is the last hit in the search. We have checked every eligible pair through " + fmt(limit) + ". That leaves infinitely many sums untested." :
+    "None of the " + fmt(rows.length) + " sums passed. A larger sum could change that.";
+  $("more").textContent=limit===1000 ? "Return to 128" : "Look through " + fmt(limitValues[limitValues.indexOf(limit)+1]);
+  inspect(index);
+}
+function setLimit(next,reset=false) {
+  limit=next;
+  rows=sumSweep(limit).rows;
+  const start=rows.findIndex(r=>r.c===128 && r.a===3);
+  if(reset || index===undefined || index>=rows.length) index=start;
+  $("universe").textContent=fmt(rows.length)+" sums";
+  $("total").replaceChildren();
+  $("pick").replaceChildren();
+  for(let i=2;i<=limit;i++) $("total").add(new Option(fmt(i),String(i)));
+  for(const [i,button] of Array.from($("limits").children).entries()) {
+    button.setAttribute("aria-pressed",String(limitValues[i]===limit));
+  }
+  baseDots();
+  setPower(reset ? 101 : power);
+}
+$("power").oninput=()=>setPower(+$("power").value);
+for(const b of $("presets").children) b.onclick=()=>setPower(Math.round(+b.textContent*100));
+for(const [i,b] of Array.from($("limits").children).entries()) b.onclick=()=>setLimit(limitValues[i]);
+$("prev").onclick=()=>inspect(index-1);
+$("next").onclick=()=>inspect(index+1);
+$("pick").onchange=()=>inspect(+$("pick").value);
+$("total").onchange=()=>inspect(listSums(+$("total").value));
+$("more").onclick=()=>setLimit(limitValues[(limitValues.indexOf(limit)+1)%3]);
+$("reset").onclick=()=>{ $("prime").value="11"; setLimit(128,true); $("sums").scrollIntoView(); };
+window.addEventListener("resize",()=>{baseDots();paint();});
+function svg(parent,tag,attrs) {
+  const child=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,val] of Object.entries(attrs)) child.setAttribute(key,String(val));
+  parent.append(child);
+  return child;
+}
+function clock(row,p) {
+  const d=add($("dials"),"div","");
+  d.className="clock";
+  const {residues,pair}=primeClock(row.a,row.c,p);
+  const marks=[0,row.a,row.c];
+  const plot=svg(d,"svg",{viewBox:"0 0 220 220","aria-hidden":true});
+  const point=(pos,r=83)=>[110+r*Math.sin(Math.PI*2*pos/p),110-r*Math.cos(Math.PI*2*pos/p)];
+  const ring=(cx,cy,r,fill,stroke="none",width=1)=>svg(plot,"circle",{cx,cy,r,fill,stroke,"stroke-width":width});
+  const text=(x,y,s,n,color)=>{svg(plot,"text",{x,y,"text-anchor":"middle","font-size":s,fill:color}).textContent=String(n);};
+  ring(110,110,83,"#09151a",pair?"#94bcbd":"#617277",1.25);
+  ring(110,110,75,"none","#38545a").setAttribute("stroke-dasharray","2 5");
+  if(p<100) {
+    for(let j=0;j<p;j++) {
+      const [x1,y1]=point(j,78), [x2,y2]=point(j,89);
+      svg(plot,"line",{x1,x2,y1,y2,stroke:"#94aeb3","stroke-width":1.3});
+      if(p<24) {
+        const [x,y]=point(j,103);
+        text(x,y+4,11,j,"#adc1c2");
+      }
+    }
+  }
+  if(pair) ring(...point(residues[pair[0]]),13,"none","#ffba78",1.6);
+  for(const [i,t] of residues.entries()) {
+    const colour=["#85e5e5","#f5f0df","#ffba78"][i];
+    const hollow=i===2 || (i===1 && t===0);
+    ring(...point(t),hollow?8:4.5,hollow?"none":colour,colour,hollow?3:1.5);
+  }
+  const num=svg(plot,"text",{x:110,y:132,fill:pair?"#f5f0df":"#adc1c2","text-anchor":"middle",style:"font:450 60px News"});
+  num.textContent=String(p);
+  const gap=pair?marks[pair[1]]-marks[pair[0]]:0;
+  const who=pair?marks[pair[0]]+" and "+marks[pair[1]]:"No pair";
+  add(d,"div",who).className=pair?"value gold":"value";
+  add(d,"div",pair?"Gap "+gap:"All distinct").className="foot";
+  add(d,"div",residues.join(" · ")).className="foot";
+  return pair ? who+" meet at tick "+residues[pair[0]]+". Their gap is "+gap+", or "+(gap/p)+" × "+p+"." :
+    "On the "+p+"-tick clock all three remainders differ. None of the gaps is a multiple of "+p+".";
+}
+function showClocks() {
+  const row=rows[index];
+  $("marks").replaceChildren();
+  for(const v of [0,row.a,row.c]) {
+    const b=add($("marks"),"b",v);
+    b.prepend(document.createElement("i"));
+  }
+  $("dials").replaceChildren();
+  const p=+$("prime").value;
+  for(const v of [2,3,5,7]) clock(row,v);
+  $("story").textContent=clock(row,p);
+  $("primeList").replaceChildren();
+  for(const v of row.primes) {
+    const b=add($("primeList"),"button",v);
+    b.setAttribute("aria-label","Show prime "+v+" on the fifth clock");
+    b.setAttribute("aria-pressed",String(v===p));
+    b.onclick=()=>{ $("prime").value=String(v);showClocks();$("prime").focus({preventScroll:true}); };
+  }
+}
+for(let p=2;p<=1000;p++) {
+  let prime=true;
+  for(let d=2;d*d<=p;d++) if(p%d===0) { prime=false;break; }
+  if(prime) $("prime").add(new Option(String(p),String(p)));
+}
+$("prime").onchange=showClocks;
+$("prime").value="11";
+const {exponent,digits}=cutoffSeed();
+const {first,last}=seedPreview();
+$("exponent").textContent=fmt(exponent);
+add($("digits"),"strong","W has "+fmt(digits)+" digits.");
+$("digits").append("  "+first+" … "+last);
+$("asOf").textContent="Sources · "+reviewed;
+for(const a of document.querySelectorAll("[data-ref]")) {
+  a.href=references[a.dataset.ref][1];
+  a.target="_blank";
+  a.rel="noopener";
+}
+for(const [name,url] of Object.values(references)) {
+  const a=add(add($("links"),"div",""),"a",name+" ↗");
+  a.href=url;
+  a.target="_blank";
+  a.rel="noopener";
+}
+for(const text of licenses) add(document.querySelector("footer details"),"pre",text);
+setLimit(128,true);
+</script>
+</body>
+</html>

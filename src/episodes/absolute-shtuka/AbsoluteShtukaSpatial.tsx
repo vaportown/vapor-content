@@ -1,60 +1,56 @@
 import type { BackdropProps, FluidPulseEvent } from "../../engine/AsciiFluidBackdrop";
-import { editorialFilm } from "../../engine/EditorialFilm";
 import { ease } from "../../engine/edit";
+import { editorialFilm, type Shot } from "../../engine/EditorialFilm";
+import { Archive } from "./Archive";
+import { Growth, Sum, Sweep } from "./Arithmetic";
 import { beat, cue, cut, music } from "./clock";
-import { Archive, Six } from "./Archive";
-import { Sum } from "./Arithmetic";
-import { Curve } from "./Curve";
-import { Threads } from "./ShtukaDiagrams";
+import { Clocks } from "./Clocks";
+import { Coda, sea, sign } from "./Coda";
 import { Primes } from "./Primes";
+import { Proof } from "./Proof";
+import { Race } from "./Race";
 import { Routes } from "./Routes";
-import { Listening } from "./Listening";
-import { Coda } from "./Coda";
+import { Threads } from "./ShtukaDiagrams";
 
 export const ABSOLUTE_SHTUKA_FPS = cut.fps;
 export const ABSOLUTE_SHTUKA_FRAMES = cut.totalFrames;
 
-const firstTone = music.tones[0]!.startSec;
-const hero = beat("borrow") - .23;
-const pulses: FluidPulseEvent[] = [
-  { x: .81, y: .825, triggerSec: beat("sorry"), color: [1, .55, .23] },
-  { x: .68, y: .83, triggerSec: beat("title", "shtuka"), color: [.45, .78, .83] },
-  { x: .53, y: .855, triggerSec: beat("once", "thirty"), color: [.97, .45, .2] },
-  { x: .33, y: .88, triggerSec: beat("legs", "move"), color: [.26, .81, .88] },
-  ...music.shore.crests.map(({time, x}, i): FluidPulseEvent => ({
-    x, y: .855, strength: i ? 1.17 : 1.06, triggerSec: time,
-    color: i ? [.62, .95, 1] : [1, .62, .25],
+const pulses:FluidPulseEvent[]=[
+  {triggerSec:beat("title","shtuka"),x:.81,y:.83,color:[.44,.95,1]},
+  {triggerSec:beat("once","thirty"),x:.58,y:.84,color:[1,.64,.39]},
+  {triggerSec:beat("ours"),x:.74,y:.82,color:[1,.54,.2]},
+  {triggerSec:beat("meet","collide"),x:.66,y:.82,color:[.37,.89,1]},
+  {triggerSec:beat("sorry","sorry"),x:.69,y:.82,color:[1,.65,.33]},
+  ...music.shore.crests.map(({time,x},i): FluidPulseEvent=>({
+    triggerSec:time,x,y:.82,strength:1.16,color:i?[.55,.94,1]:[1,.62,.26],
   })),
-  ...music.tones.map(t => ({
-    triggerSec: t.startSec, x: .5 + (t.hz - 275) / 201, y: .825,
-    color: [1, .71, .44] as const, strength: .68,
-  })),
-  { x: .52, y: .835, triggerSec: beat("next", "six"), color: [.97, .55, .27] },
+  {triggerSec:beat("next","six"),x:.67,y:.79,color:[1,.73,.42]},
 ];
-
-function lighting(time: number): Partial<BackdropProps> {
-  const dusk = ease(time, hero + 3.37, 6.22);
-  const dip = ease(time, firstTone - .57, .86);
-  const end = ease(time, cue("next").clipEndSec - .16, 1.58);
-  return {
-    timeSec: time - hero, centre: [.439 + .047 * dusk, .357], horizon: .645,
-    zoom: .336 + .019 * dusk, dusk, waveMix: .5, print: .01 + .67 * dusk,
-    intensity: 1 - .773 * dip + .33 * end, hold: dip - .19 * end,
-  };
+const night:Partial<BackdropProps>={
+  seed:7,dusk:.92,intensity:.18,hold:.88,print:.83,
+  centre:[.74,.22],zoom:.41,horizon:.739,waveMix:.64,
+};
+function sunrise({time}:Shot):Partial<BackdropProps>{
+  const light=ease(time,sea-.66,1.41)*(1-ease(time,sign-.53,1.12));
+  return {...night,seed:23,timeSec:time-cue("borrow").clipStartSec,
+    centre:[.404,.241],zoom:.214,sun:[.815,.415],sunPower:4.2,
+    waveMix:.96,hold:.89-.25*light,print:.69-.66*light,dusk:.94-.88*light,
+    intensity:.238+.88*light,horizon:.552};
 }
 
 export const AbsoluteShtukaSpatial = editorialFilm({
-  cut, music, pulses,
-  scenes: {
-    archive: { picture: Archive, background: { dusk: .93, focus: .44, centre: [.79, .29], zoom: .56 } },
-    six: { picture: Six, background: { dusk: .86, focus: .52, centre: [.13, .15], zoom: .52, intensity: .158 } },
-    sum: { picture: Sum, background: { dusk: .96, horizon: .74, centre: [.81, .2], intensity: .16 } },
-    curve: { picture: Curve, background: "paper" },
-    threads: { picture: Threads, background: { dusk: .74, horizon: .765, zoom: .64, centre: [.12, .15], intensity: .158 } },
-    primes: { picture: Primes, background: { dusk: .92, horizon: .72, zoom: .43, centre: [.66, .2], intensity: .176 } },
-    routes: { picture: Routes, background: ({ time }) => time < hero ? "paper" : lighting(time) },
-    sound: { picture: Listening, background: ({ time }) => lighting(time) },
-    coda: { picture: Coda, background: ({ time }) => time >= cue("next").clipEndSec - .16
-      ? lighting(time) : { dusk: .93, centre: [.82, .18], zoom: .53, intensity: .215 } },
+  cut, music, pulses, redraw:true,
+  scenes:{
+    race:{picture:Race, keepCanvas:true, background:({time})=>time>=beat("trail")-.23?"paper":night},
+    sum:{picture:Sum,background:night},
+    sweep:{picture:Sweep,background:{...night,centre:[.25,.19],intensity:.147}},
+    growth:{picture:Growth,background:night},
+    clocks:{picture:Clocks,background:{...night,zoom:.29,horizon:.69}},
+    threads:{picture:Threads,background:{...night,seed:79,centre:[.19,.28],zoom:.67}},
+    primes:{picture:Primes,keepCanvas:true,background:{...night,centre:[.68,.2]}},
+    archive:{picture:Archive,background:night},
+    tools:{picture:Routes,background:"paper"},
+    proof:{picture:Proof,background:{...night,centre:[.41,.23]}},
+    coda:{picture:Coda,keepCanvas:true,background:sunrise},
   },
 });

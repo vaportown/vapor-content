@@ -29,9 +29,9 @@ Search words match together. Use `--list` to see every hit. Each Vapor result ha
 
 Start with the silhouette at phone size. Add a second scale of motion only when it helps explain the first. In the armillary, changing reflections reveal the engraved divisions. In the jellyfish, the bell contracts before the threads respond. On the sea, a small patch of slopes glitters while the path of light holds its direction.
 
-In [the chart opening](../../src/episodes/perplexity/Charts.tsx), keep the corona at the same scale and position as the two labs exchange places. The reported number sits in the dark centre. The halo carries no magnitude. Use a different mark for measurement, such as the divided arc in [the word experiment](../../scripts/perplexity-lab.html). Label its unit and show what fills the arc.
+A corona can frame a number in its dark centre. Its halo carries no magnitude. Use a divided arc or a measured plot to show a quantity. In [the chart opening](../../src/episodes/perplexity/Dates.tsx), the camera moves over the original figure. Keep annotations on the source coordinates as the scales and labels move.
 
-Use a large figure for a question, analogy, or moment of recognition. Measure with axes, captions, and a computed drawing. In [Primes](../../src/episodes/absolute-shtuka/Primes.tsx) the viewer follows four plus one on clocks of five and seven positions. Only then do the rings turn together. Each ring carries a prime count of major marks. The object illustrates a goal. Keep the question mark when the claim is open.
+Use a large figure for a question, analogy, or moment of recognition. Measure with axes, captions, and a computed drawing. In [Clocks](../../src/episodes/absolute-shtuka/Clocks.tsx), marks at 0, 3, and 128 meet on clocks with two, three, and five positions. On the clock with seven positions, all three stay apart. Then [Primes](../../src/episodes/absolute-shtuka/Primes.tsx) brings the rings together. Each ring carries a prime count of major marks. The object illustrates a goal. Keep the question mark when the claim is open.
 
 ## Put the picture on the clock
 
@@ -122,10 +122,10 @@ Open `out/VaporGraphics.html#armillary`. Scrub the instrument, pause, and switch
 
 ### Put a C++ object in the film
 
-Prepare the voice and score for `absolute-shtuka`. Render the alternate edit with its own file stem. The sample frame numbers belong to the checked-in performance. After a retake, pick new samples around the cue named `all`.
+Prepare the [two source excerpts](../../README.md#find-a-rare-sum), voice, and score for `absolute-shtuka`. Render the alternate edit with its own file stem. The sample frame numbers belong to the checked-in performance. After a retake, pick new samples around the cue named `all`.
 
 ```sh
-npm run render -- --episode=absolute-shtuka --plate=armillary --stills-only --frames=6123,6136,6343,6609,6610
+npm run render -- --episode=absolute-shtuka --plate=armillary --stills-only --frames=4015,4016,4024,4160,4326,4388,4389
 # Inspect each chapter and both ends of the shot.
 npm run render -- --episode=absolute-shtuka --plate=armillary --videos-only
 npm run check-film -- --episode=absolute-shtuka --composition=AbsoluteShtuka-16x9-armillary-cpp --video --review

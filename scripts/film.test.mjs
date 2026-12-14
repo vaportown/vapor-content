@@ -52,10 +52,10 @@ test("a named edit disallows duplicate, missing, approximate, or ambiguous ancho
   assert.throws(() => editClock({ phrases: [cut.phrases[0], cut.phrases[0]] }), /duplicate/);
   assert.throws(() => beat("typo"), /No cue/);
   assert.throws(() => beat("sorry", "sorr"), /got 0/);
-  assert.throws(() => beat("legs", "legs"), /got 2/);
-  assert.throws(() => beat("legs", "legs", 3), /got 2/);
-  assert.equal(beat("sorry", "SORRY"), cue("sorry").startSec);
-  assert.ok(beat("legs", "legs", 2) > beat("legs", "legs", 1));
+  assert.throws(() => beat("marks", "three"), /got 2/);
+  assert.throws(() => beat("marks", "three", 3), /got 2/);
+  assert.equal(beat("sorry", "SORRY"), cue("sorry").words.at(-1).startSec);
+  assert.ok(beat("marks", "three", 2) > beat("marks", "three", 1));
   for (const { id, startSec } of cut.stations) assert.equal(station(startSec).id, id);
   assert.throws(() => station(cut.totalDurationSec));
   assert.equal(station((cut.totalFrames - 1) / cut.fps).id, "coda");
@@ -70,7 +70,7 @@ test("preview frames track named cues and preserve station order after a retake"
     assert.equal(station(frame / cut.fps).id, scene.id);
   }
   const revised = structuredClone(cut);
-  revised.phrases.find(p => p.id === "sorry").startSec += 1;
+  revised.phrases.find(p => p.id === script.stations[0].preview.cue).startSec += 1;
   const first = previews.keys().next().value;
   assert.ok(stillsFor(revised, [], cut.totalFrames, script).has(first + cut.fps));
   const bad = structuredClone(script);
@@ -89,10 +89,10 @@ test("the Forum snapshot and the burned caption show the same clause", () => {
     assert.notEqual(lineAt(lines, line.endSec), line);
   }
   assert.deepEqual(film.warnings, []);
-  const frame = Math.ceil(beat("cross", "remember") * cut.fps);
+  const frame = Math.ceil(beat("once", "keep") * cut.fps);
   const panel = JSON.parse(forumAtFrame(frame, episode).split("\n")[1]);
-  assert.equal(Object.fromEntries(panel.rows)["Caption cue"], "Remember how we counted");
-  const modified = { ...cue("cross"), text: "Wrong\nwords" };
+  assert.equal(Object.fromEntries(panel.rows)["Caption cue"], "Keep one of each.");
+  const modified = { ...cue("once"), text: "Wrong\nwords" };
   assert.throws(() => captionLines([modified]), /Caption/);
 });
 
@@ -157,7 +157,8 @@ test("a stale generated caption, word timestamp, station, score, or tone fails p
     [f => f.cut.stations[1].startSec += .01, /boundary/],
     [f => f.score.frameEnergy.pop(), /clocks/],
     [f => f.score.frameEnergy[0] = NaN, /clocks/],
-    [f => f.score.tones[0].hz += 5, /listening/],
+    [f => f.score.tones.push({ hz: 220 }), /listening/],
+    [f => f.score.strikes[0].note += 1, /strike/],
   ]) {
     const candidate = structuredClone(film);
     change(candidate);
@@ -236,28 +237,35 @@ test("RMS follows stereo power even when the channels cancel in mono", () => {
   assert.equal(power(24).at(-1), power(60).at(-1));
 });
 
+// A listening lesson can interleave chords and solo tones with speech.
+const lesson = { totalDurationSec:13, phrases:["listen","air","together","done"].map((id,i)=>({
+  id, clipStartSec:i*3.5, clipEndSec:i*3.5+1,
+})) };
+const exampleTones = planTones(lesson, ["listen","air","together"].map((after,i)=>({
+  after, pattern:i===1 ? "separate":"chord", hz:[220,275,330],
+})));
 test("the exact tones heard in each gap govern the display", () => {
-  const chord = score.tones.filter(t => t.after === "listen");
-  const tones = score.tones.filter(t => t.after === "air");
+  const chord = exampleTones.filter(t => t.after === "listen");
+  const tones = exampleTones.filter(t => t.after === "air");
   assert.deepEqual(tones.map(t => t.hz), [220, 275, 330]);
   assert.deepEqual(chord.map(t => t.hz), tones.map(t => t.hz));
   assert.equal(new Set(chord.map(t => t.startSec)).size, 1);
-  assert.ok(tones[0].startSec > cue("air").clipEndSec && tones.at(-1).endSec < cue("together").clipStartSec);
-  for (const tone of score.tones) {
+  assert.ok(tones[0].startSec > lesson.phrases[1].clipEndSec && tones.at(-1).endSec < lesson.phrases[2].clipStartSec);
+  for (const tone of exampleTones) {
     assert.equal(toneLevel(tone, tone.startSec), 0);
     assert.equal(toneLevel(tone, tone.endSec), 0);
     assert.equal(toneLevel(tone, tone.startSec + .19), tone.gain);
     assert.equal(component(tone.hz, .25 / tone.hz), 1);
-    assert.ok(score.arrangements.every(a => a.end <= tone.startSec || a.start >= tone.endSec));
+    assert.ok(lesson.phrases.every(p => p.clipEndSec <= tone.startSec || p.clipStartSec >= tone.endSec));
   }
   const entry = { after: "listen", pattern: "separate", hz: [220] };
-  assert.throws(() => planTones(cut, [entry, entry]), /one listening/);
-  assert.throws(() => planTones(cut, [{ ...entry, hz: [17000] }]), /Invalid/);
+  assert.throws(() => planTones(lesson, [entry, entry]), /one listening/);
+  assert.throws(() => planTones(lesson, [{ ...entry, hz: [17000] }]), /Invalid/);
   assert.throws(() => planTones(cut, [{ ...entry, after: "files" }]), /longer pause/);
 });
 
 test("a solo hands the light to the next wave without a dark frame at the attack", () => {
-  const tones = score.tones.filter(t => t.after === "air");
+  const tones = exampleTones.filter(t => t.after === "air");
   const { startSec, endSec } = tones[0];
   assert.deepEqual(toneFocus(tones, startSec - .2), [1, 1, 1]);
   assert.deepEqual(toneFocus(tones, startSec + .2), [1, 0, 0]);
@@ -328,18 +336,19 @@ test("review pages seek by recording, link each line to its evidence, and keep r
 });
 
 test("the release includes synchronized tone subtitles, chapter marks, and evidence", () => {
-  const vtt = subtitles(film);
+  const vtt = subtitles({ cut:lesson, score:{ tones:exampleTones }, lines:[] });
   assert.match(vtt, /^WEBVTT\n\n/);
   assert.equal(vtt.match(/\[Chord, 220, 275, 330 Hz\]/g).length, 2);
   assert.equal(vtt.match(/\[Tone, \d+ Hz\]/g).length, 3);
-  const times = vtt.matchAll(/^([\d:.]+) --> ([\d:.]+)$/gm);
+  const times = subtitles(film).matchAll(/^([\d:.]+) --> ([\d:.]+)$/gm);
   let prior = "", count = 0;
   for (const [, start, end] of times) {
     assert.ok(start >= prior && start < end);
     prior = end;
     count++;
   }
-  assert.equal(count, lines.length + 5);
+  assert.equal([...vtt.matchAll(/ --> /g)].length,5);
+  assert.equal(count, lines.length);
   assert.equal(chapterMetadata(film).match(/\[CHAPTER\]/g).length, cut.stations.length);
   assert.equal(notes(film).match(/^## \d\d:/gm).length, cut.stations.length);
   assert.match(notes(film), /CC BY-SA 4\.0/);
@@ -466,20 +475,20 @@ test("a dropped gradient beside an intact caption is visible on the last scan li
   }
 });
 
-test("a stereo wash follows its named words and ends before the chord", () => {
+test("a stereo wash follows its named words and stays out of listening gaps", () => {
   const config = film.soundtrack.shore;
   const plan = planShore(cut, config);
-  assert.deepEqual(plan.crests.map(c => c.time), [beat("borrow", "travel"), beat("borrow", "hear")]);
-  assert.ok(plan.end < score.tones[0].startSec);
+  assert.deepEqual(plan.crests.map(c => c.time), [beat("borrow", "crossed"), beat("bet", "explosion")]);
+  assert.ok(plan.end === cue("next").clipStartSec);
   const { left, right } = renderShore(plan, 12000);
   assert.notDeepEqual(left, right);
   assert.deepEqual(renderShore(plan, 12000).left, left);
   assert.ok(left.every(Number.isFinite));
   assert.ok(left.slice(-2400).every(s => s === 0));
-  assert.throws(() => planShore(cut, { ...config, until: "air", lufs: -12 }));
+  assert.throws(() => planShore(cut, { ...config, lufs: -12 }));
   assert.throws(() => planShore(cut, { ...config, crests: [{...config.crests[0], x: -1}] }));
   const clash = structuredClone(film);
-  clash.soundtrack.shore.until = "air";
-  clash.score.shore = planShore(cut, clash.soundtrack.shore);
+  clash.soundtrack.examples = [{ after:"bet", pattern:"chord", hz:[220,330] }];
+  clash.score.tones = planTones(cut, clash.soundtrack.examples);
   assert.throws(() => checkCut(clash), /shore/);
 });

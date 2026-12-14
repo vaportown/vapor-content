@@ -115,8 +115,8 @@
     },
     "archive.next": {
       "path": "src/episodes/absolute-shtuka/script.json",
-      "before": "\"id\": \"six\"",
-      "after": "\"id\": \"question-six\"",
+      "before": "\"cue\": \"missing\"",
+      "after": "\"cue\": \"files\"",
       "expect": [],
       "expectBroken": []
     },
@@ -136,44 +136,44 @@
     },
     "archive.neighbor": {
       "path": "src/episodes/absolute-shtuka/narration.generated.json",
-      "before": "\"id\": \"six\"",
-      "after": "\"id\": \"question-six\"",
+      "before": "\"clipStartSec\": 152.297",
+      "after": "\"clipStartSec\": 152.298",
       "expect": [],
       "expectBroken": []
     },
     "archive.caption": {
       "kind": "document",
       "path": "src/episodes/absolute-shtuka/script.json",
-      "before": "\"display\": \"All 41 files do it.",
-      "after": "\"display\": \"Only some of the 41 files do it.",
+      "before": "Alpöge shared 41 files",
+      "after": "Alpöge shared 42 files",
       "expect": ["shtuka.archive"]
     },
     "archive.voice": {
       "kind": "document",
       "path": "src/episodes/absolute-shtuka/script.json",
-      "before": "\"speak\": \"All forty-one files do it.",
-      "after": "\"speak\": \"Only some of the forty-one files do it.",
+      "before": "Alpergeh shared forty-one files",
+      "after": "Alpergeh shared forty-two files",
       "expect": ["shtuka.archive"]
     },
     "archive.pause": {
       "kind": "document",
       "path": "src/episodes/absolute-shtuka/script.json",
-      "before": "\"pause_before\": 0.42",
-      "after": "\"pause_before\": 0.8",
+      "before": "\"id\": \"archive\",\n      \"pause_before\": 0.19",
+      "after": "\"id\": \"archive\",\n      \"pause_before\": 0.3",
       "expect": []
     },
     "archive.transcript": {
       "kind": "document",
       "path": "src/episodes/absolute-shtuka/narration.generated.json",
-      "before": "\"text\": \"All 41 files do it.",
-      "after": "\"text\": \"Only some of the 41 files do it.",
+      "before": "shared 41 files",
+      "after": "shared 42 files",
       "expect": ["shtuka.archive"]
     },
     "archive.word": {
       "kind": "document",
       "path": "src/episodes/absolute-shtuka/narration.generated.json",
-      "before": "\n          \"text\": \"Sorry.\"",
-      "after": "\n          \"text\": \"Almost Sorry.\"",
+      "before": "\"text\": \"\\u201csorry.\\u201d\"",
+      "after": "\"text\": \"No \\u201csorry.\\u201d\"",
       "expect": ["shtuka.archive"]
     },
     "archive.text-identity": {
@@ -202,6 +202,118 @@
       "path": "src/episodes/absolute-shtuka/Archive.tsx",
       "before": "const scroll = 5 + 30",
       "after": "const scroll = 6 + 30",
+      "expect": []
+    },
+    "archive.item": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/Archive.tsx",
+      "before": "const sixth=i===5",
+      "after": "const sixth=i===4",
+      "expect": ["shtuka.archive"]
+    },
+    "archive.companion": {
+      "kind": "document",
+      "path": "scripts/shtuka-lab.html",
+      "before": "Item six has no file.",
+      "after": "Item six has a file.",
+      "expect": ["shtuka.archive"]
+    },
+    "methods.precision": {
+      "path": "src/episodes/absolute-shtuka/sums.ts",
+      "before": "BigInt(c) ** 100n >",
+      "after": "BigInt(c) ** 100n >=",
+      "expect": ["shtuka.methods"],
+      "expectBroken": []
+    },
+    "methods.comment": {
+      "path": "src/episodes/absolute-shtuka/sums.ts",
+      "before": "a tie never rounds",
+      "after": "an exact tie never rounds",
+      "expect": [],
+      "expectBroken": []
+    },
+    "methods.cutoff": {
+      "path": "src/episodes/absolute-shtuka/sums.ts",
+      "before": "64000 * (100 + 2)",
+      "after": "64000 * (100 + 1)",
+      "expect": ["shtuka.methods"],
+      "expectBroken": []
+    },
+    "methods.capture": {
+      "path": "src/episodes/absolute-shtuka/figures.ts",
+      "before": "7,177,486",
+      "after": "6,177,486",
+      "expect": ["shtuka.methods"],
+      "expectBroken": ["shtuka.methods"]
+    },
+    "methods.heading": {
+      "path": "src/episodes/absolute-shtuka/figures.ts",
+      "before": "1,210,70",
+      "after": "2,210,70",
+      "expect": ["shtuka.methods"],
+      "expectBroken": []
+    },
+    "methods.who": {
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "\"id\": \"hope\"",
+      "after": "\"id\": \"transfer\"",
+      "expect": ["shtuka.methods"],
+      "expectBroken": ["shtuka.methods"]
+    },
+    "methods.result": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/script.json",
+      "before": "At one point three, only one survives.",
+      "after": "At one point three, two survive.",
+      "expect": ["shtuka.methods"]
+    },
+    "methods.transcript": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "before": "Every prime in the cube",
+      "after": "Only one prime in the cube",
+      "expect": ["shtuka.methods"]
+    },
+    "methods.late": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/Proof.tsx",
+      "before": "The last hit could come far earlier.",
+      "after": "The last hit must come far earlier.",
+      "expect": ["shtuka.methods"]
+    },
+    "methods.teams": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/Race.tsx",
+      "before": "His reading of the OpenAI papers",
+      "after": "The title of the OpenAI papers",
+      "expect": ["shtuka.methods"]
+    },
+    "methods.formula": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/Arithmetic.tsx",
+      "before": "Product ≤ 6 × side",
+      "after": "Product ≥ 6 × side",
+      "expect": ["shtuka.methods"]
+    },
+    "methods.drawing": {
+      "kind": "document",
+      "path": "src/episodes/absolute-shtuka/ShtukaDiagrams.tsx",
+      "before": "Frobenius pullback",
+      "after": "Identical bundle",
+      "expect": ["shtuka.methods"]
+    },
+    "methods.companion": {
+      "kind": "document",
+      "path": "scripts/shtuka-lab.html",
+      "before": "Each pair counts once.",
+      "after": "Each pair counts twice.",
+      "expect": ["shtuka.methods"]
+    },
+    "methods.font": {
+      "kind": "document",
+      "path": "scripts/shtuka-lab.html",
+      "before": "letter-spacing:-.033em",
+      "after": "letter-spacing:-.03em",
       "expect": []
     },
     "guide.minimum": {

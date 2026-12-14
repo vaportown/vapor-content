@@ -1,14 +1,19 @@
 // Public figures used for commentary. Keep captures in the ignored media
 // directory. A fresh source must agree with the planned crop and annotations.
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { withRenderBrowser } from "./render-browser.mjs";
+import { excerpts } from "../src/episodes/absolute-shtuka/figures.ts";
 import { figures } from "../src/episodes/perplexity/figures.ts";
 import sources from "../src/episodes/perplexity/sources.json" with { type: "json" };
 
-const plans = new Map([["perplexity", { figures, references: sources.references }]]);
+const plans = new Map([
+  ["perplexity", { figures, references: sources.references }],
+  ["absolute-shtuka", { figures: excerpts, pdf: true }],
+]);
 const root = resolve(import.meta.dirname, "..");
 const hash = data => createHash("sha256").update(data).digest("hex");
 const site = (spec, references) => spec.url ?? references[spec.source][1];
@@ -56,16 +61,40 @@ async function screenshot(page, spec) {
   return Buffer.from(value.data, "base64");
 }
 
-async function capture(dir, { figures, references }) {
-  const renderer = await import("@remotion/renderer");
+// Keep source files and crops out of Git. Pin the input PDF instead of
+// requiring different Poppler versions to emit byte-identical PNGs.
+export function pdfExcerpt(document, spec, run = execFileSync) {
+  const { pdfSha256, x, y, width, height, scale, page } = spec;
+  if (hash(document) !== pdfSha256 || document.toString("ascii",0,5) !== "%PDF-") {
+    throw new Error("Manuscript bytes differ from the pinned edition.");
+  }
+  if (![x,y,width,height,scale,page].every(Number.isSafeInteger) ||
+    x < 0 || y < 0 || scale < 1 || scale > 12 || page < 1 ||
+    width < 1 || height < 1 || width*height*scale*scale > 16000000) {
+    throw new Error("Invalid manuscript crop.");
+  }
+  return run("pdftoppm", ["-png", "-singlefile", "-r", String(72*scale),
+    "-f", String(page), "-l", String(page), "-x", String(x*scale), "-y", String(y*scale),
+    "-W", String(width*scale), "-H", String(height*scale), "-"],
+    {input:document, timeout:30000, maxBuffer:64000000});
+}
+
+async function download(url) {
+  const r = await fetch(url, {redirect:"error", signal:AbortSignal.timeout(45000)});
+  if (!r.ok) throw new Error("Could not download " + url);
+  return Buffer.from(await r.arrayBuffer());
+}
+
+async function capture(dir, { figures, references, pdf }) {
   const manifest = {};
   const groups = Map.groupBy(Object.entries(figures), ([, spec]) => site(spec, references));
-  await withRenderBrowser(renderer, root, async ({puppeteerInstance: browser}) => {
+  async function read(browser) {
     for (const [url, entries] of groups) {
       if (new URL(url).protocol !== "https:") throw new Error("Use a public HTTPS source.");
+      const document = pdf ? await download(url) : undefined;
       let page;
       try {
-        if (!entries[0][1].url) {
+        if (!pdf && !entries[0][1].url) {
           page = await browser.newPage({context:()=>null, logLevel:"error", indent:false,
             pageIndex:0, onBrowserLog:()=>{}, onLog:()=>{}});
           await page.setViewport({width:1550, height:2370, deviceScaleFactor:2});
@@ -75,13 +104,8 @@ async function capture(dir, { figures, references }) {
           }
         }
         for (const [name, spec] of entries) {
-          let data;
-          if (page) data = await screenshot(page, spec);
-          else {
-            const r = await fetch(url, {redirect:"error", signal:AbortSignal.timeout(45000)});
-            if (!r.ok) throw new Error("Could not download " + url);
-            data = Buffer.from(await r.arrayBuffer());
-          }
+          const data = pdf ? pdfExcerpt(document,spec) :
+            page ? await screenshot(page, spec) : await download(url);
           const sha256 = hash(data);
           checkFigure(data, spec, sha256);
           writeFileSync(resolve(dir, name + ".png"),data);
@@ -90,7 +114,10 @@ async function capture(dir, { figures, references }) {
         }
       } finally { if (page) await page.close(); }
     }
-  });
+  }
+  if (pdf) await read();
+  else await withRenderBrowser(await import("@remotion/renderer"), root,
+    ({puppeteerInstance}) => read(puppeteerInstance));
   writeFileSync(resolve(dir, "captures.json"), JSON.stringify(manifest,null,2)+"\n");
 }
 
