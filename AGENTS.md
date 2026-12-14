@@ -31,7 +31,7 @@ uv run --python 3.12 --with numpy --with pillow python -B scripts/build-depth-as
 ## Review the PoolLease explanation and social cards
 
 <!-- claim[caption.review] -->
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.13 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.14 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
 
 <!-- watch[caption.review] -->
 ```sh
@@ -87,6 +87,20 @@ Test the code highlight separately. Move `AcquireLease` to the lines for `Init` 
 cumulus probe src/episodes/tla101/poolLeaseFocus.ts --repo vapor=../vapor \
   --before 'range: [7, 11]' --after 'range: [4, 5]' --json
 ```
+
+<!-- watch[caption.review] -->
+After moving a cue, compare this checkout with the pull request base. Use the base commit in place of `origin/main` if they differ. CI runs this comparison only on pull requests.
+
+<!-- watch[caption.review] -->
+```sh
+cumulus coverage --since origin/main --fail-on-loss --json
+```
+
+<!-- watch[caption.review] -->
+Read each gap’s old and new pointers. In the `Spec` cue, `display` and `speak` have identical text. Moving the caption can leave speech covered and the caption untracked. Move the selector with the caption and rerun the comparison.
+
+<!-- watch[caption.review] -->
+Check `unregistered` even when the command succeeds. A rename or exclusion alone does not fail this check. Register the new path or explain the removal in the pull request. Inspect rewrites separately because the comparison looks for surviving words.
 
 When a [registered claim](cumulus.json) changes, review its sources before recording support.
 

@@ -28,7 +28,7 @@ function read(path) {
 }
 
 function run(cwd, args, code = 0, message) {
-  const argv = args[0] === "references" ? args : [...args, "--repo", "vapor=../vapor"];
+  const argv = ["references", "coverage"].includes(args[0]) ? args : [...args, "--repo", "vapor=../vapor"];
   const result = spawnSync("cumulus", argv, { cwd, encoding: "utf8" });
   if (result.error) throw result.error;
   assert.equal(result.status, code, result.stderr || result.stdout);
@@ -314,6 +314,41 @@ test("each PoolLease claim links its caption, speech input, generated phrase, an
       assert.equal(row.fingerprint, caption.fingerprint);
     }
   }
+});
+
+test("coverage follows a moved caption even when the same words stay in speech", t => {
+  const cwd = fixture(t);
+  const registry = JSON.parse(read("cumulus.json"));
+  const id = "tla101.pool.steps";
+  const claim = registry.claims[id];
+  const target = claim.targets.find(row => row.path === script && row.pointer.endsWith("/display"));
+  const original = target.pointer;
+  const data = JSON.parse(read(script));
+  const station = data.stations.findIndex(row => row.id === scene);
+  const cues = data.stations[station].cues;
+  const cue = cues.find(row => row.display.includes(target.quote));
+  assert.equal(cue.display, cue.speak);
+
+  // Put both fields on one line. A line match would hide the missing caption.
+  function compare(status) {
+    writeFileSync(join(cwd, script), JSON.stringify(data));
+    writeFileSync(join(cwd, "cumulus.json"), JSON.stringify(registry));
+    const report = JSON.parse(run(cwd, ["coverage", "--against", root, "--fail-on-loss", "--json"], status));
+    assert.deepEqual(report.unregistered, []);
+    return report.gaps.map(({ previous, current, claims }) =>
+      [previous.path, previous.pointer, current.path, current.pointer, claims]);
+  }
+
+  cue.pause_after += 0.2;
+  assert.deepEqual(compare(0), []);
+  claim.targets = claim.targets.filter(row => row !== target);
+  assert.deepEqual(compare(1), [[script, original, script, original, [id]]]);
+  const moved = `/stations/${station}/cues/${cues.length}/display`;
+  cues.push({ display: cue.display });
+  cue.display = "Pause here.";
+  assert.deepEqual(compare(1), [[script, original, script, moved, [id]]]);
+  claim.targets.push({ ...target, pointer: moved });
+  assert.deepEqual(compare(0), []);
 });
 
 test("editing one field invalidates its own review while retiming preserves every key", t => {

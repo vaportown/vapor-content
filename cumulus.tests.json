@@ -480,8 +480,8 @@
     "guide.minimum": {
       "kind": "document",
       "path": "README.md",
-      "before": "0.13 or later",
-      "after": "0.12 or later",
+      "before": "0.14 or later",
+      "after": "0.13 or later",
       "expect": ["caption.review"]
     },
     "guide.binding": {
@@ -655,8 +655,8 @@
     "guide.agent": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.13 or later",
-      "after": "0.12 or later",
+      "before": "0.14 or later",
+      "after": "0.13 or later",
       "expect": ["caption.review"]
     },
     "guide.plan": {
@@ -703,10 +703,87 @@
     },
     "guide.pin": {
       "path": ".github/workflows/content.yml",
-      "before": "vaportown/cumulus@54335460",
+      "before": "vaportown/cumulus@e8c89aa4",
       "after": "vaportown/cumulus@00000000",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
+    },
+    "guide.pull-request": {
+      "path": ".github/workflows/content.yml",
+      "before": "  pull_request:",
+      "after": "  pull_request_target:",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.content-depth": {
+      "path": ".github/workflows/content.yml",
+      "before": "fetch-depth: 2",
+      "after": "fetch-depth: 1",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-event": {
+      "path": ".github/workflows/content.yml",
+      "before": "if: github.event_name == 'pull_request'",
+      "after": "if: github.event_name == 'push'",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-base": {
+      "path": ".github/workflows/content.yml",
+      "before": "github.event.pull_request.base.sha",
+      "after": "github.event.pull_request.head.sha",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-directory": {
+      "path": ".github/workflows/content.yml",
+      "before": "working-directory: content\n        env:",
+      "after": "working-directory: vapor\n        env:",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-exit": {
+      "path": ".github/workflows/content.yml",
+      "before": "cumulus coverage --since \"$BASE\" --fail-on-loss",
+      "after": "cumulus coverage --since \"$BASE\"",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-label": {
+      "path": ".github/workflows/content.yml",
+      "before": "Find passages that lost their claims",
+      "after": "Compare passage coverage",
+      "expect": [],
+      "expectBroken": []
+    },
+    "guide.coverage-command": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "coverage --since origin/main --fail-on-loss",
+      "after": "coverage --since HEAD",
+      "expect": ["caption.review"]
+    },
+    "guide.coverage-move": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Move the selector with the caption",
+      "after": "Keep the selector at its old pointer",
+      "expect": ["caption.review"]
+    },
+    "guide.coverage-exclusion": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "A rename or exclusion alone does not fail this check.",
+      "after": "A rename or exclusion always fails the comparison.",
+      "expect": ["caption.review"]
+    },
+    "guide.coverage-skill": {
+      "kind": "document",
+      "path": "skills/vapor-video-explainer/SKILL.md",
+      "before": "0.14 or later",
+      "after": "0.13 or later",
+      "expect": ["caption.review"]
     },
     "guide.skill-lookup": {
       "kind": "document",
