@@ -35,14 +35,14 @@ jobs:
           sparse-checkout: |
             /specs/PoolLease.tla
             /LICENSE
-      - uses: vaportown/cumulus@e8c89aa43fce460f4b4edba1c39fe33a9004172b # v0.14.0
+      - uses: vaportown/cumulus@7ac3b29ce89b67d741627c3af8a85c8f06f8f4d0 # v0.16.0
       - name: Find passages that lost their claims
         continue-on-error: false
         if: github.event_name == 'pull_request'
         working-directory: content
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
-        run: cumulus coverage --since "$BASE" --fail-on-loss
+        run: cumulus coverage --since "$BASE" --fail-on-loss --fail-on-exclusion --candidates
       - name: Compare claims with the selected source revision
         working-directory: content
         run: |

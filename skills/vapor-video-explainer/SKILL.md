@@ -78,7 +78,10 @@ Use `--capture` once. Keep the ignored PNGs and their receipt together. To repea
 For an episode that cites a release or model, add the claim to [the content registry](../../cumulus.json). Match a short quote inside each relevant `display` or `speak` field by JSON pointer. Check the station ID with `equals` so a reordered scene calls for review. Include the on-screen example and the generated phrase when they repeat the claim. Pair a breaking example with a nearby control. See `shtuka.archive` for a small source extract.
 
 <!-- watch[caption.review] -->
-Use Cumulus 0.14 or later. For each generated phrase you quote, watch its ordered words as a source. For example, `"pointer":"/phrases/13/words","each":"/text"` follows the words in phrase 13 across timing edits. Pair a word change with a `startSec` edit. Run `node --test scripts/review-content.mjs` to compare each list with its displayed cue and test a caption move. When a word triggers a code highlight, check the preceding phrase too. In `tla101`, “specification” comes before the identifier `Spec`.
+Use Cumulus 0.16 or later. For each generated phrase you quote, watch its ordered words as a source. For example, `"pointer":"/phrases/13/words","each":"/text"` follows the words in phrase 13 across timing edits. Pair a word change with a `startSec` edit. Run `node --test scripts/review-content.mjs` to compare each list with its displayed cue and test a caption move. When a word triggers a code highlight, check the preceding phrase too. In `tla101`, “specification” comes before the identifier `Spec`.
+
+<!-- watch[caption.review] -->
+Trace the phrase list into the caption renderer. Filter out a station in a fixture and check that the affected cues lose approval. Seek to a frame within each reviewed word. Inspect the resulting captions and diagram labels on screen.
 
 <!-- watch[caption.review] -->
 For a Vapor release, start [the review procedure](../../AGENTS.md#review-the-poollease-explanation-and-social-cards) with the registry alone before generating narration. After generation, find the matching passages and compare the captions with their sources before rendering. Listen to the audio separately.

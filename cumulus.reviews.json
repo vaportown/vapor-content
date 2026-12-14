@@ -2,8 +2,8 @@
   "caption.review": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Cumulus 0.14.0 from e8c89aa compared 31 documents with a5db9b1 at depth two. Removing the Spec caption selector reported one gap. Moving the 19 words from cue 3 to 5 flagged an ambiguous match. Speech stayed covered. Retiming and repair passed. A rename listed the old path. Cases caught a removed trigger, both placements of continue-on-error, a shell fallback, and a skipped move test. Renaming the step stayed quiet. With Vapor 5f1b0b2 both lookups found six claims. Caption, word, and highlight edits reached AcquireLease. Retiming reached none.",
-    "fingerprint": "2fa46fc8f58ea9f7c51f6d27c48d5036691bd3319e332d1237dd00118693ed07"
+    "evidence": "Cumulus 0.16.0 from 695a761 and Vapor 56ec6ec. Verified the release digests in setup action 7ac3b29. Both lookups found seven claims. The full report located 38 passages. The depth-two comparison with 2acc1a4 flagged a tracked exclusion and an exact staged move. An edited move appeared in unregistered. The Spec replay caught the missing caption and followed its new pointer. Added and removed speech and display matches left the status at zero. The guide probes distinguished a caption edit, word edit, retiming, highlight move, and empty renderer input.",
+    "fingerprint": "5a1ec5d12af9a6433304c1abe4efcecb7a589ebcc99c654e875f99dece275154"
   },
   "og.vapor.license": {
     "assessment": "supported",
@@ -29,40 +29,52 @@
     "evidence": "2026-12-14 local replay of unchanged inputs from 3435fdf. Checked the order and text of 586 words across 58 cues against their scripts. Editing each word reopened this claim. Timing controls stayed quiet. Evidence from 2026-12-13 follows. Compared OpenAI math 0a7d702ba75db81ba09de7600adeefcd637588c1, history, manuscript pp. 1 and 7, challenge, and both solution modules with Scholze’s December 12 edit and Sutherland’s status on 2026-12-13. ClassicalABC and EffectiveABC passed the reported checks. Confirmed the curve case in Scholze and Weinstein and the polynomial example in Benedetto. Verified PDF SHA-256 6397398788d164cf8f11348445afe31452e764741f75aa04069867f339f36dbf and both crops. Independently counted 2,511 pairs, eight hits at 1.01 and one at 1.30, checked every pair through 1,000 and all clock factors through 128. Verified the 1,965,124 decimal digits and endpoints of W from the integer. Inspected spoken cues, diagrams, and calculator and tested all controls at 320 to 1,440 pixels.",
     "fingerprint": "7519288cc79a0baf477ceb7d90af0f28e1e07c6263a94ad5ac56ccab4a20cb5a"
   },
+  "tla101.captions": {
+    "assessment": "supported",
+    "date": "2026-12-14",
+    "evidence": "Rendered tla101 from 2acc1a4 in Chrome for Testing 158.0.8127.2. Compared the ribbon with six cues in 27 stills. Static React rendering at each of 91 word midpoints matched the sentence and active word. Filtering vapor_spec removed 74 words across five captions. A hidden ribbon lost all 91. Resizing the text preserved them. Cumulus 0.16.0 detected both omissions and ignored the font edit.",
+    "fingerprint": "28fad64bcff7ea8e260af489b7b7acb57bb978969bc86113e717248f22016fe5"
+  },
   "tla101.pool.acquire": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 6f1b63e checks readiness and the session, increments next_token, and inserts the new lease. The shortened example omits tier and shows token and session. Phrase 13 selects lines 7 through 11. Moving it to Init broke only this claim.",
-    "fingerprint": "b850aeaf9a3ff7d0d6d047999584c49ada6c47ab81570858f3a936d8c3cbe096"
+    "evidence": "Vapor 56ec6ec checks readiness and absence of the session, issues next_token, increments the counter, and inserts the lease. Compared the caption, speech input, generated phrase 13, and lines 7 through 11 in frame 2551 at 2acc1a4. The example omits tier and shortens the record to token and session.",
+    "fingerprint": "1e19947ccad0f21cefcc1a362a3a0bb649087c00fd60ab4ce63767bbc5c7fc7e"
   },
   "tla101.pool.init": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 6f1b63e Init sets now to zero, next_token to one, leases empty, and readiness to ready. Compared the caption, speech input, generated phrase 12, and highlighted lines 4 and 5 at Init.",
-    "fingerprint": "5509cfb896181b4503b9b48ce7255f95cb77ff6ea9482096238f216ae62fcd95"
+    "evidence": "Vapor 56ec6ec sets now to zero, next_token to one, leases to the empty set, and readiness to ready. At 2acc1a4 the caption, speech input, and phrase 12 agree on the token and leases. Frame 2353 highlights lines 4 and 5.",
+    "fingerprint": "73b4aac778a64d76d982e75c41df4bb6d59b19d7fa5fd48a0d6944340ae43cb8"
   },
   "tla101.pool.model": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 6f1b63e names the module PoolLease. Checked the title, excerpt, caption, spoken form, and phrase 11. The README identifies the abbreviation. The opening phrase leaves the code unmarked.",
-    "fingerprint": "16ce3602718a4fd8fdaa1ad2ee79a313ae29b31f30c7f629099056cccf375082"
+    "evidence": "Vapor 56ec6ec declares MODULE PoolLease. At 2acc1a4 the README identifies the abbreviation. Compared the title and excerpt in frame 2178 with both script fields and phrase 11. The caption uses PoolLease.tla and the spoken input spells out the extension.",
+    "fingerprint": "32df1fee27c2854f3f383b71149c2a89b90c41e0e2a623f66cc2a814fccb343b"
   },
   "tla101.pool.scene": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "At 925cb8f the fourth station is vapor_spec in the script, narration, and layout. The composition uses the narration rate of 30 fps. In 24 stills from Chrome for Testing 158.0.8127.2, frame 2160 stayed unmarked. Init, AcquireLease, Spec, and NoDoubleLease began at frames 2264, 2449, 2660, and 2914. Static React markup matched both sides of each transition. At frame 2660, CodeBlock highlighted only line 13. Making either endpoint exclusive or dividing the frame by 60 removed the highlight. Changing the line number font size preserved it.",
-    "fingerprint": "01ca8b7539cb0fa887c9039af486d3ec1bb98373c78852ef7672225d648f2974"
+    "evidence": "At 2acc1a4 the fourth station is vapor_spec in the script, narration, and composition. Compared each highlight at 30 fps with its preceding frame. Lines 4 and 5 lit at frame 2264, lines 7 through 11 at 2449, line 13 alone at 2660, and lines 15 through 17 at 2914. The word specification triggered none.",
+    "fingerprint": "185eefec1fba5d61bc0018217510ed736d2a02571a2c75c2b8c2b552b59b9748"
+  },
+  "tla101.pool.stale": {
+    "assessment": "supported",
+    "date": "2026-12-14",
+    "evidence": "Vapor 56ec6ec requires a token from 1 through MaxToken below next_token with no matching lease. Next allows this step with all eight variables unchanged. Compared cue 2 at station index 4, spoken input, phrase 18, its 17 words, and both labels in frames 3590 and 3627 at 2acc1a4. The diagram shows the lower-token comparison alone. An active lower token does not meet the full guard.",
+    "fingerprint": "0c0758d94bd324c3f491fb269d12729ae06a4688882359235a28f72a5875a021"
   },
   "tla101.pool.steps": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Vapor 6f1b63e defines Spec as Init followed by Next or an unchanged vars tuple. The caption, speech input, phrase 14, and line 13 all allow stuttering. The recorded Spec word at 88.862 seconds selects line 13. The earlier word specification leaves it unmarked.",
-    "fingerprint": "9ee1c67579aa690af1c2c2f22a581a5b1237436e8810eed35f43a522ff81120c"
+    "evidence": "Vapor 56ec6ec permits Next or a stutter over the eight variables in vars after Init. Compared both script fields and phrase 14 at 2acc1a4 with line 13 in frame 2768. Changing either inclusive endpoint invalidated the highlight.",
+    "fingerprint": "4e0cc7d7c46703be119131dce983eb7adcc240e4b96a7e48ac13d66e053f67eb"
   },
   "tla101.pool.unique": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "At Vapor 6f1b63e NoDoubleLease requires both distinct tokens and distinct sessions across distinct leases. The caption, spoken form, generated phrase 15, and excerpt agree. The recorded NoDoubleLease word selects lines 15 through 17.",
-    "fingerprint": "8bda819ff9781bc02061b5c4daa44a44fe36127458eeaf7342f3db951d96d396"
+    "evidence": "Vapor 56ec6ec requires distinct tokens and distinct sessions for each pair of distinct leases. At 2acc1a4 both script fields, phrase 15, and lines 15 through 17 in frame 2994 describe both conditions.",
+    "fingerprint": "352d8bfc662f0840db666ebb537d94926000b7573253faa602875dfbf886830e"
   }
 }

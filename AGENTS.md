@@ -31,7 +31,7 @@ uv run --python 3.12 --with numpy --with pillow python -B scripts/build-depth-as
 ## Review the PoolLease explanation and social cards
 
 <!-- claim[caption.review] -->
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.14 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.16 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
 
 <!-- watch[caption.review] -->
 ```sh
@@ -89,18 +89,33 @@ cumulus probe src/episodes/tla101/poolLeaseFocus.ts --repo vapor=../vapor \
 ```
 
 <!-- watch[caption.review] -->
-After moving a cue, compare this checkout with the pull request base. Use the base commit in place of `origin/main` if they differ. CI runs this comparison only on pull requests.
+Test the renderer with an intact transcript. Give the caption ribbon an empty list in memory.
 
 <!-- watch[caption.review] -->
 ```sh
-cumulus coverage --since origin/main --fail-on-loss --json
+cumulus probe src/episodes/tla101/Tla101Spatial.tsx --repo vapor=../vapor \
+  --before 'phrases={NARRATION.phrases}' --after 'phrases={[]}' --json
+```
+
+<!-- watch[caption.review] -->
+Expect `tla101.captions` in `broken`. The five cues beside the code panel and the `RejectStaleToken` cue depend on that caption input. Compare the ribbon with the script at each cue before approving a renderer change.
+
+<!-- watch[caption.review] -->
+After adding or moving a cue, compare this checkout with the pull request base. Use the base commit in place of `origin/main` if they differ. CI runs this comparison only on pull requests.
+
+<!-- watch[caption.review] -->
+```sh
+cumulus coverage --since origin/main --fail-on-loss --fail-on-exclusion --candidates --json
 ```
 
 <!-- watch[caption.review] -->
 Read each gap’s old and new pointers. If `ambiguous` is true, compare the reported locations with the diff to identify which copy lost coverage. In the `Spec` cue, `display` and `speak` have identical text. Moving the caption can leave speech covered and the caption untracked. Move the selector with the caption and rerun the comparison.
 
 <!-- watch[caption.review] -->
-Check `unregistered` even when the command succeeds. A rename or exclusion alone does not fail this check. Register the new path or explain the removal in the pull request. Inspect rewrites separately because the comparison looks for surviving words.
+Stage moved files before comparing. The check fails if a document leaves the registry but stays tracked at the same path or moves unambiguously with identical contents. Check `unregistered` for edited moves and deletions too.
+
+<!-- watch[caption.review] -->
+Read `candidates` for unmarked text added or removed on either side of the edit. A match alone leaves the exit code unchanged. For example, inspect both `RejectStaleToken` in a caption and `Reject Stale Token` in speech. Add selectors for any new claim the script repeats.
 
 When a [registered claim](cumulus.json) changes, review its sources before recording support.
 
