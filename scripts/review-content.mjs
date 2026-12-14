@@ -5,12 +5,15 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { captionAtTime, timeAtFrame } from "../src/engine/timing.ts";
 import { poolLeaseFocus } from "../src/episodes/tla101/poolLeaseFocus.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const script = "src/episodes/tla101/script.json";
 const generated = "src/episodes/tla101/narration.generated.json";
 const example = "src/episodes/tla101/Tla101Spatial.tsx";
+const diagram = "src/episodes/tla101/TlaFormalDiagrams.tsx";
+const ribbon = "src/engine/TemporalCaptions.tsx";
 const focus = "src/episodes/tla101/poolLeaseFocus.ts";
 const codeBlock = "src/engine/CodeBlock.tsx";
 const scene = "vapor_spec";
@@ -51,7 +54,7 @@ function fixture(t) {
     ...["measurements.ts", "sources.json", "script.json", "narration.generated.json",
       "Dates.tsx", "Charts.tsx", "Annual.tsx", "Ceiling.tsx", "Race.tsx", "Gap.tsx", "Tasks.tsx", "Stopwatches.tsx"].map(file => lesson + "/" + file),
     "scripts/perplexity-lab.html",
-    example, focus, codeBlock, "src/Root.tsx", "src/og/OgSeascapeBanner.tsx",
+    example, diagram, focus, codeBlock, ribbon, "src/engine/timing.ts", "src/Root.tsx", "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
     const dest = join(cwd, path);
@@ -177,7 +180,7 @@ test("a release plan reaches the same cue locations before and after narration",
     }
     return report;
   }
-  const direct = lookup("vapor", [...cueClaims, "og.vapor.license"]);
+  const direct = lookup("vapor", [...cueClaims, "tla101.pool.stale", "og.vapor.license"]);
   for (const row of direct) {
     const sources = registry.claims[row.id].sources;
     assert.deepEqual(row.direct, sources.flatMap(({ repository, path, url }, index) =>
@@ -205,6 +208,72 @@ test("a release plan reaches the same cue locations before and after narration",
     assert.deepEqual(row.via, [parent]);
     assert.deepEqual(row.direct, []);
   }
+});
+
+test("filtering the five PoolLease captions blocks reviewed exports", t => {
+  const cwd = fixture(t);
+  const args = ["chunks", "tla101.pool.init", "--require-reviews", "--jsonl"];
+  const before = run(cwd, args);
+  assert.ok(before.includes("tla101.pool.init"));
+  const narration = JSON.parse(read(generated));
+  const cues = narration.phrases.filter(p => p.stationId === scene);
+  const filtered = narration.phrases.filter(p => p.stationId !== scene);
+  assert.equal(cues.length, cueClaims.length);
+  for (const cue of cues) {
+    const frame = Math.round((cue.startSec + cue.endSec) / 2 * narration.fps);
+    const time = timeAtFrame(frame, narration);
+    assert.equal(captionAtTime(narration.phrases, time), cue);
+    assert.equal(captionAtTime(filtered, time), null);
+  }
+  const original = read(example);
+  const dropped = original.replace("phrases={NARRATION.phrases}",
+    'phrases={NARRATION.phrases.filter(p => p.stationId !== "vapor_spec")}');
+  assert.notEqual(dropped, original);
+  writeFileSync(join(cwd, example), dropped);
+  assert.deepEqual(pending(cwd).filter(row => row.status === "failed").map(row => row.id), ["tla101.captions"]);
+  assert.equal(run(cwd, args, 1), "");
+  writeFileSync(join(cwd, example), original);
+  const resized = read(ribbon).replace("portrait ? 32 : 38", "portrait ? 32 : 39");
+  assert.notEqual(resized, read(ribbon));
+  writeFileSync(join(cwd, ribbon), resized);
+  assert.equal(run(cwd, args), before, "resizing the ribbon preserves the export");
+});
+
+test("the stale token guard reaches the caption, voice input, generated words, and diagram", t => {
+  const cwd = fixture(t);
+  const id = "tla101.pool.stale";
+  const rows = chunks(cwd).filter(row => row.claim === id);
+  const cue = JSON.parse(read(script)).stations[4].cues[2];
+  assert.deepEqual(rows.filter(r => r.path === script).map(r => r.text), [cue.display, cue.speak]);
+  assert.equal(rows.find(r => r.path === generated)?.text, cue.display);
+  assert.equal(rows.filter(r => r.path === diagram).length, 2);
+  assert.ok(rows.every(r => r.scene === "state_machine" && r.status === "ok"));
+  writeFileSync(join(cwd, model), read(model).replace("tok < next_token", "tok <= next_token"));
+  assert.deepEqual(pending(cwd).map(row => row.id), [id]);
+  assert.equal(run(cwd, ["chunks", id, "--require-reviews", "--jsonl"], 1), "");
+});
+
+test("unmarked caption and speech edits point to the stale token claim without failing coverage", t => {
+  const cwd = fixture(t);
+  const data = JSON.parse(read(script));
+  const cues = data.stations.find(s => s.id === "state_machine").cues;
+  const pointer = "/stations/4/cues/" + cues.length;
+  const compare = (current, prior) => {
+    const args = ["coverage", "--against", prior, "--fail-on-loss", "--candidates", "--json"];
+    const { candidates, gaps } = JSON.parse(run(current, args));
+    assert.deepEqual(gaps, []);
+    return candidates.map(r => [r.path, r.pointer, r.matches, r.change]);
+  };
+  cues.push({ display: "Replay RejectStaleToken.", speak: "Replay Reject Stale Token." });
+  writeFileSync(join(cwd, script), JSON.stringify(data));
+  const expected = change => ["/display", "/speak"].map(field =>
+    [script, pointer + field, ["tla101.pool.stale"], change]);
+  assert.deepEqual(compare(cwd, root), expected("added"));
+  assert.deepEqual(compare(root, cwd), expected("removed"));
+  cues.pop();
+  cues[0].pause_after += 0.2;
+  writeFileSync(join(cwd, script), JSON.stringify(data));
+  assert.deepEqual(compare(cwd, root), []);
 });
 
 test("a misplaced code panel reopens the five cues even when the script stays the same", t => {
@@ -408,16 +477,22 @@ test("every registered phrase watches the ordered words of its cue", () => {
       if (!episodes.has(path)) {
         const { stations } = JSON.parse(read(join(dirname(path), "script.json")));
         const cues = stations.flatMap(s => s.cues.map(c => ({ ...c, station: s.id })));
-        const { phrases } = JSON.parse(read(path));
-        episodes.set(path, { phrases, cues });
+        episodes.set(path, { narration: JSON.parse(read(path)), cues });
       }
       const index = Number(pointer.split("/")[2]);
-      const { cues, phrases } = episodes.get(path);
-      const phrase = phrases[index], cue = cues[index];
+      const { cues, narration } = episodes.get(path);
+      const phrase = narration.phrases[index], cue = cues[index];
       assert.equal(phrase.stationId, cue.station, list);
       assert.equal(phrase.id, cue.id, list);
       assert.equal(phrase.text, cue.display, list);
       assert.deepEqual(phrase.words.map(w => w.text), cue.display.split(/\s+/), list);
+      if (path === generated) {
+        for (const word of phrase.words) {
+          const frame = Math.round((word.startSec + word.endSec) / 2 * narration.fps);
+          const time = timeAtFrame(frame, narration);
+          assert.equal(captionAtTime(narration.phrases, time), phrase, list + " frame " + frame);
+        }
+      }
     }
   }
 });

@@ -1,6 +1,396 @@
 {
   "version": 1,
   "cases": {
+    "ribbon.filtered": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "phrases={NARRATION.phrases}",
+      "after": "phrases={NARRATION.phrases.filter(p => p.stationId !== \"vapor_spec\")}",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.hidden": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "<TemporalCaptions phrases={NARRATION.phrases} />",
+      "after": "{false && (\n      <TemporalCaptions phrases={NARRATION.phrases} />\n      )}",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.opacity": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "opacity: phraseOpacity,",
+      "after": "opacity: 0,",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.skip-station": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "const words = activePhrase.words;",
+      "after": "const words = activePhrase.words;\n  if (activePhrase.stationId === \"vapor_spec\") return null;",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.fade": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "const phraseOpacity = Math.min(phraseEnter, phraseExit);",
+      "after": "const phraseOpacity = phraseEnter * (1 - phraseExit);",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.word-clock": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "if (timeSec >= w.startSec) {",
+      "after": "if (timeSec >= w.endSec) {",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.wrapper": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "alignItems: \"center\",",
+      "after": "alignItems: \"center\",\n          visibility: \"hidden\",",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.idle-dot": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "opacity: isSpeakingNow ? 0.95 : 0.3,",
+      "after": "opacity: isSpeakingNow ? 0.95 : 0.4,",
+      "expect": [],
+      "expectBroken": []
+    },
+    "ribbon.viewport": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "overflow: \"hidden\",",
+      "after": "overflow: \"hidden\",\n            visibility: \"hidden\",",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.highlight": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "opacity = 1;",
+      "after": "opacity = 0;",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.word-opacity": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "opacity,\n                      color,",
+      "after": "opacity: 0,\n                      color,",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.underline": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "height: 3.5,",
+      "after": "height: 4,",
+      "expect": [],
+      "expectBroken": []
+    },
+    "ribbon.frames": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "TLA101_FRAMES = NARRATION.totalFrames",
+      "after": "TLA101_FRAMES = 2100",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.component": {
+      "path": "src/Root.tsx",
+      "before": "component={Tla101SpatialComposition}",
+      "after": "component={OceanSim}",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.lookup": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "captionAtTime(phrases, timeSec)",
+      "after": "captionAtTime([], timeSec)",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.seconds": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "const timeSec = frame / fps;",
+      "after": "const timeSec = frame / 60;",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.empty": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "const words = activePhrase.words;",
+      "after": "const words = activePhrase.words.slice(1);",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.order": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "{words.map((w, idx) => {",
+      "after": "{words.toReversed().map((w, idx) => {",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.text": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "{w.text}\n",
+      "after": "{idx}\n",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
+    },
+    "ribbon.window": {
+      "path": "src/engine/timing.ts",
+      "before": "timeSec <= end",
+      "after": "timeSec > end",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.return": {
+      "path": "src/engine/timing.ts",
+      "before": "return phrase.words.length ? phrase : null;",
+      "after": "return null as TimedPhrase | null;",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.font": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "portrait ? 32 : 38",
+      "after": "portrait ? 32 : 39",
+      "expect": [],
+      "expectBroken": []
+    },
+    "ribbon.neighbor": {
+      "path": "src/engine/timing.ts",
+      "before": "return getStationStart(manifest, stationId) + fallbackOffset;",
+      "after": "return getStationStart(manifest, stationId);",
+      "expect": [],
+      "expectBroken": []
+    },
+    "stale.guard": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "tok < next_token",
+      "after": "tok <= next_token",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "stale.active": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "~\\E l \\in leases : l.token = tok",
+      "after": "\\E l \\in leases : l.token = tok",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "stale.unchanged": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "/\\ UNCHANGED vars",
+      "after": "/\\ UNCHANGED leases",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.next": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "MaxToken : RejectStaleToken(tok)",
+      "after": "MaxToken : RenewLease(tok)",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.neighbor": {
+      "repository": "vapor",
+      "path": "specs/PoolLease.tla",
+      "before": "expired == {l \\in leases : l.expires_at <= next_now}",
+      "after": "expired == {l \\in leases : l.expires_at < next_now}",
+      "expect": [],
+      "expectBroken": []
+    },
+    "stale.station": {
+      "path": "src/episodes/tla101/script.json",
+      "before": "\"id\": \"state_machine\"",
+      "after": "\"id\": \"diagram\"",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.generated": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/stations/4/id",
+      "value": "diagram",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.cue": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/18/stationId",
+      "value": "vapor_spec",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.word": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/18/words/11/text",
+      "value": "accepts",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "stale.timing": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/18/words/11/startSec",
+      "value": 120.72,
+      "expect": [],
+      "expectBroken": []
+    },
+    "stale.word-neighbor": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/17/words/11/text",
+      "value": "trial",
+      "expect": [],
+      "expectBroken": []
+    },
+    "stale.caption": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "RejectStaleToken blocks",
+      "after": "RejectStaleToken accepts",
+      "expect": ["tla101.pool.stale"]
+    },
+    "stale.speech": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "before": "Reject Stale Token blocks",
+      "after": "Reject Stale Token accepts",
+      "expect": ["tla101.pool.stale"]
+    },
+    "stale.phrase": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "before": "RejectStaleToken blocks",
+      "after": "RejectStaleToken accepts",
+      "expect": ["tla101.pool.stale"]
+    },
+    "stale.diagram": {
+      "kind": "document",
+      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+      "before": "tok &lt; next_token",
+      "after": "tok &lt;= next_token",
+      "expect": ["tla101.pool.stale"]
+    },
+    "stale.diagram-state": {
+      "kind": "document",
+      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+      "before": "zero mutation",
+      "after": "one mutation",
+      "expect": ["tla101.pool.stale"]
+    },
+    "stale.diagram-neighbor": {
+      "kind": "document",
+      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+      "before": "ReleaseLease(tok)",
+      "after": "ReleaseLease(other)",
+      "expect": []
+    },
+    "stale.trigger-time": {
+      "path": "src/engine/timing.ts",
+      "before": "return w.startSec;",
+      "after": "return 0;",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.trigger": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "tStale={getWordTime(NARRATION, \"state_machine\", \"rejectstaletoken\", 12.0)}",
+      "after": "tStale={0}",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.position": {
+      "path": "src/episodes/tla101/Tla101Spatial.tsx",
+      "before": "left: BY_ID.state_machine!.x",
+      "after": "left: BY_ID.history!.x",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.hidden": {
+      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+      "before": "<g opacity={s3} transform=",
+      "after": "<g opacity={0} transform=",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.reveal": {
+      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+      "before": "timeSec - (tStale - 0.1)",
+      "after": "timeSec - (tStale + 8)",
+      "expect": ["tla101.pool.stale"],
+      "expectBroken": ["tla101.pool.stale"]
+    },
+    "stale.style": {
+      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+      "before": "translate(450, 445)",
+      "after": "translate(455, 445)",
+      "expect": [],
+      "expectBroken": []
+    },
+    "guide.compare-exclusion": {
+      "path": ".github/workflows/content.yml",
+      "before": " --fail-on-exclusion",
+      "after": "",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.compare-terms": {
+      "path": ".github/workflows/content.yml",
+      "before": " --candidates",
+      "after": "",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.skip-ribbon": {
+      "path": "scripts/review-content.mjs",
+      "before": "test(\"filtering the five PoolLease",
+      "after": "test.skip(\"filtering the five PoolLease",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.skip-terms": {
+      "path": "scripts/review-content.mjs",
+      "before": "test(\"unmarked caption and speech",
+      "after": "test.skip(\"unmarked caption and speech",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.remove-lookup": {
+      "path": "scripts/review-content.mjs",
+      "before": "captionAtTime(narration.phrases, time), phrase, list",
+      "after": "phrase, phrase, list",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.candidate-status": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "A match alone leaves the exit code unchanged.",
+      "after": "A match alone fails the comparison.",
+      "expect": ["caption.review"]
+    },
+    "guide.probe-ribbon": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--after 'phrases={[]}'",
+      "after": "--after 'phrases={captions}'",
+      "expect": ["caption.review"]
+    },
+    "guide.ribbon-result": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Expect `tla101.captions`",
+      "after": "Expect only the stale token claim",
+      "expect": ["caption.review"]
+    },
+    "guide.ribbon-skill": {
+      "kind": "document",
+      "path": "skills/vapor-video-explainer/SKILL.md",
+      "before": "Filter out a station in a fixture",
+      "after": "Filter out a station in the episode",
+      "expect": ["caption.review"]
+    },
     "focus.init": {
       "path": "src/episodes/tla101/poolLeaseFocus.ts",
       "before": "range: [4, 5]",
@@ -82,36 +472,36 @@
       "path": "src/episodes/tla101/Tla101Spatial.tsx",
       "before": "const frame = useCurrentFrame();",
       "after": "const frame = useCurrentFrame() + 1;",
-      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
-      "expectBroken": ["tla101.pool.scene"]
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
     },
     "focus.frame-rate": {
       "path": "src/episodes/tla101/Tla101Spatial.tsx",
       "before": "const { fps } = useVideoConfig();",
       "after": "const fps = 60;",
-      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
       "expectBroken": []
     },
     "focus.seconds": {
       "path": "src/episodes/tla101/Tla101Spatial.tsx",
       "before": "const timeSec = frame / fps;",
       "after": "const timeSec = frame / 60;",
-      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
-      "expectBroken": ["tla101.pool.scene"]
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
     },
     "focus.composition-fps": {
       "path": "src/episodes/tla101/Tla101Spatial.tsx",
       "before": "export const TLA101_FPS = NARRATION.fps;",
       "after": "export const TLA101_FPS = 60;",
-      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
-      "expectBroken": ["tla101.pool.scene"]
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
     },
     "focus.root-fps": {
       "path": "src/Root.tsx",
       "before": "fps={TLA101_FPS}",
       "after": "fps={60}",
-      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
-      "expectBroken": ["tla101.pool.scene"]
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
     },
     "focus.other-fps": {
       "path": "src/Root.tsx",
@@ -124,7 +514,7 @@
       "path": "src/episodes/tla101/narration.generated.json",
       "pointer": "/fps",
       "value": 60,
-      "expect": ["tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique"],
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
       "expectBroken": []
     },
     "focus.fallback-color": {
@@ -480,8 +870,8 @@
     "guide.minimum": {
       "kind": "document",
       "path": "README.md",
-      "before": "0.14 or later",
-      "after": "0.13 or later",
+      "before": "0.16 or later",
+      "after": "0.15 or later",
       "expect": ["caption.review"]
     },
     "guide.binding": {
@@ -655,8 +1045,8 @@
     "guide.agent": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.14 or later",
-      "after": "0.13 or later",
+      "before": "0.16 or later",
+      "after": "0.15 or later",
       "expect": ["caption.review"]
     },
     "guide.plan": {
@@ -703,7 +1093,7 @@
     },
     "guide.pin": {
       "path": ".github/workflows/content.yml",
-      "before": "vaportown/cumulus@e8c89aa4",
+      "before": "vaportown/cumulus@7ac3b29c",
       "after": "vaportown/cumulus@00000000",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
@@ -766,15 +1156,15 @@
     },
     "guide.coverage-continue-after": {
       "path": ".github/workflows/content.yml",
-      "before": "continue-on-error: false\n        if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss",
-      "after": "if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss\n        continue-on-error: true",
+      "before": "continue-on-error: false\n        if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion --candidates",
+      "after": "if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion --candidates\n        continue-on-error: true",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
     },
     "guide.coverage-ignore": {
       "path": ".github/workflows/content.yml",
-      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
-      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss || true",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion --candidates",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion --candidates || true",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
     },
@@ -830,15 +1220,15 @@
     "guide.coverage-exclusion": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "A rename or exclusion alone does not fail this check.",
-      "after": "A rename or exclusion always fails the comparison.",
+      "before": "moves unambiguously with identical contents",
+      "after": "moves even when its contents change",
       "expect": ["caption.review"]
     },
     "guide.coverage-skill": {
       "kind": "document",
       "path": "skills/vapor-video-explainer/SKILL.md",
-      "before": "0.14 or later",
-      "after": "0.13 or later",
+      "before": "0.16 or later",
+      "after": "0.15 or later",
       "expect": ["caption.review"]
     },
     "guide.skill-lookup": {
@@ -979,7 +1369,7 @@
       "path": "specs/PoolLease.tla",
       "before": "vars == <<\n    now,",
       "after": "vars == <<",
-      "expect": ["tla101.pool.steps"]
+      "expect": ["tla101.pool.steps", "tla101.pool.stale"]
     },
     "spec.neighbor": {
       "repository": "vapor",
@@ -1081,7 +1471,7 @@
     },
     "scene.neighbor": {
       "path": "src/episodes/tla101/script.json",
-      "before": "\"id\": \"state_machine\"",
+      "before": "\"id\": \"explorer3d\"",
       "after": "\"id\": \"diagram\"",
       "expect": [],
       "expectBroken": []
@@ -1104,15 +1494,8 @@
       "path": "src/episodes/tla101/script.json",
       "before": "\"episode\": \"tla101\"",
       "after": "\"episode\": \"ocean-sim\"",
-      "expect": [
-        "tla101.pool.scene",
-        "tla101.pool.model",
-        "tla101.pool.init",
-        "tla101.pool.acquire",
-        "tla101.pool.steps",
-        "tla101.pool.unique"
-      ],
-      "expectBroken": ["tla101.pool.scene"]
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": ["tla101.captions"]
     },
     "narration.identity": {
       "path": "src/episodes/tla101/narration.generated.json",
@@ -1130,7 +1513,7 @@
     },
     "narration.neighbor": {
       "path": "src/episodes/tla101/narration.generated.json",
-      "before": "\"id\": \"state_machine\"",
+      "before": "\"id\": \"explorer3d\"",
       "after": "\"id\": \"diagram\"",
       "expect": [],
       "expectBroken": []

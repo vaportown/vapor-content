@@ -4,6 +4,7 @@
     "src/episodes/tla101/script.json",
     "src/episodes/tla101/narration.generated.json",
     "src/episodes/tla101/Tla101Spatial.tsx",
+    "src/episodes/tla101/TlaFormalDiagrams.tsx",
     "src/episodes/absolute-shtuka/script.json",
     "src/episodes/absolute-shtuka/narration.generated.json",
     "src/episodes/absolute-shtuka/Archive.tsx",
@@ -35,8 +36,8 @@
   ],
   "claims": {
     "caption.review": {
-      "statement": "CI installs Cumulus 0.14.0. Pull requests compare registered passages with the base commit. The release plan reads only the registry. The full lookup finds quotes in the episode files. Word lists track text in order and ignore timing. The source checks read Vapor from ../vapor.",
-      "review": "Run the guide with the pinned Cumulus release. Check the content checkout depth and pull request base. Try ignoring a coverage failure and skipping the move test. Drop the Spec caption selector while keeping its spoken copy. Move the caption, restore the selector at its new pointer, and compare a timing edit. Confirm that a rename alone appears in unregistered. Move a highlight to another definition and check which claim breaks. Compare the registry plan with the full report after restoring the generated phrases. Match the cue locations to chunks. Confirm that source checks bind the sibling Vapor checkout. Save a decision separately and verify the original file stays intact.",
+      "statement": "CI installs Cumulus 0.16.0. Pull requests check for lost coverage and tracked documents that leave the registry. Unmarked term matches prompt review without failing the comparison. The release plan reads only the registry. The full lookup finds quotes in the episode files. Word lists track text in order and ignore timing. The source checks read Vapor from ../vapor.",
+      "review": "Run the guide with the pinned release. Check the content checkout depth, pull request base, failure handling, and Vapor checkout. Drop the Spec caption selector while keeping its spoken copy. Move the caption, restore its selector, and compare a timing edit. Stage an exact move outside the registry. Try an unmarked cue, then remove it. Empty the caption input and move a highlight separately. Compare the release plan with the cue locations after restoring the generated phrases. Save a decision separately and verify the original file stays intact.",
       "maxAgeDays": 180,
       "sources": [
         {
@@ -61,11 +62,11 @@
         },
         {
           "path": ".github/workflows/content.yml",
-          "line": "- uses: vaportown/cumulus@e8c89aa43fce460f4b4edba1c39fe33a9004172b # v0.14.0"
+          "line": "- uses: vaportown/cumulus@7ac3b29ce89b67d741627c3af8a85c8f06f8f4d0 # v0.16.0"
         },
         {
           "path": ".github/workflows/content.yml",
-          "contains": "continue-on-error: false\n        if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss\n      - name:"
+          "contains": "continue-on-error: false\n        if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss --fail-on-exclusion --candidates\n      - name:"
         },
         {
           "path": ".github/workflows/content.yml",
@@ -78,6 +79,24 @@
         {
           "path": ".github/workflows/content.yml",
           "line": "run: node --test scripts/review-content.mjs"
+        },
+        {
+          "path": "scripts/review-content.mjs",
+          "range": {
+            "start": "test(\"filtering the five PoolLease captions blocks reviewed exports\", t => {",
+            "end": "assert.equal(run(cwd, args), before, \"resizing the ribbon preserves the export\");"
+          }
+        },
+        {
+          "path": "scripts/review-content.mjs",
+          "range": {
+            "start": "test(\"unmarked caption and speech edits point to the stale token claim without failing coverage\", t => {",
+            "end": "assert.deepEqual(compare(cwd, root), []);"
+          }
+        },
+        {
+          "path": "scripts/review-content.mjs",
+          "line": "assert.equal(captionAtTime(narration.phrases, time), phrase, list + \" frame \" + frame);"
         },
         {
           "path": "scripts/review-content.mjs",
@@ -119,15 +138,119 @@
         }
       ]
     },
-    "tla101.pool.scene": {
-      "statement": "The fourth station in tla101 is vapor_spec. The code panel uses that station’s coordinates and the PoolLease excerpt. The scene divides the frame by the frame rate to follow whole identifiers in the captions. Each highlight includes both endpoints of its one-based line range.",
-      "review": "Compare the fourth station ID in the script and narration with the spatial layout. Trace both coordinates and the excerpt array into the visible code block. Use the narration frame rate to check the frames before and after each highlight starts. The opening word specification must leave the code unmarked. Spec must highlight line 13 alone. Check for comments that preserve a match.",
+    "tla101.captions": {
+      "statement": "The tla101 composition passes every generated phrase to TemporalCaptions. The ribbon displays the active phrase in word order and highlights the spoken word on the narration clock.",
+      "review": "Compare the composition and narration frame rates. At the midpoint of each reviewed word, check the phrase, the viewport, and the opacity of the highlighted word. Compare the visible text with the script. Filter out the code panel’s station and verify that the export stops. Check for comments that preserve a match.",
+      "maxAgeDays": 180,
       "sources": [
         {
           "path": "src/episodes/tla101/script.json",
           "pointer": "/episode",
           "equals": "tla101"
         },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/fps"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "import rawNarration from \"./narration.generated.json\";"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "const NARRATION = rawNarration as unknown as NarrationManifest;"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "export const TLA101_FPS = NARRATION.fps;"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "export const TLA101_FRAMES = NARRATION.totalFrames;"
+        },
+        {
+          "path": "src/Root.tsx",
+          "range": {
+            "start": "id={narrated.tla101}",
+            "end": "fps={TLA101_FPS}"
+          }
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "range": {
+            "start": "const frame = useCurrentFrame();",
+            "end": "const timeSec = frame / fps;"
+          }
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "import { TemporalCaptions } from \"../../engine/TemporalCaptions\";"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "contains": "<TemporalCaptions phrases={NARRATION.phrases} />\n    </AbsoluteFill>"
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "range": {
+            "start": "}> = ({ phrases, portrait = false }) => {",
+            "end": "const words = activePhrase.words;"
+          }
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "range": {
+            "start": "const words = activePhrase.words;",
+            "end": "prevMetric.lenCh + (curMetric.lenCh - prevMetric.lenCh) * glide;"
+          }
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "range": {
+            "start": "const maxVisibleCh = portrait ? 28 : 62;",
+            "end": "{/* Minimal acoustic presence dot */}"
+          }
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "range": {
+            "start": "{/* Clipping viewport with soft edge feathering when long phrases glide */}",
+            "end": "</React.Fragment>"
+          }
+        },
+        {
+          "path": "src/engine/timing.ts",
+          "range": {
+            "start": "export const CAPTION_LEAD_SEC = 0.14;",
+            "end": "return null;"
+          }
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "line": "opacity: phraseOpacity,"
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "line": "{words.map((w, idx) => {"
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "line": "opacity,"
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "line": "{w.text}"
+        }
+      ]
+    },
+    "tla101.pool.scene": {
+      "statement": "The fourth station in tla101 is vapor_spec. The code panel uses that station’s coordinates and the PoolLease excerpt. The scene divides the frame by the frame rate to follow whole identifiers in the captions. Each highlight includes both endpoints of its one-based line range.",
+      "review": "Compare the fourth station ID in the script and narration with the spatial layout. Trace both coordinates and the excerpt array into the visible code block. Use the narration frame rate to check the frames before and after each highlight starts. The opening word specification must leave the code unmarked. Spec must highlight line 13 alone. Check for comments that preserve a match.",
+      "maxAgeDays": 180,
+      "dependsOn": [
+        "tla101.captions"
+      ],
+      "sources": [
         {
           "path": "src/episodes/tla101/script.json",
           "pointer": "/stations/3/id",
@@ -155,25 +278,6 @@
           "line": "lines={VAPOR_POOL_LEASE_LINES}"
         },
         {
-          "path": "src/episodes/tla101/narration.generated.json",
-          "pointer": "/fps"
-        },
-        {
-          "path": "src/episodes/tla101/Tla101Spatial.tsx",
-          "line": "export const TLA101_FPS = NARRATION.fps;"
-        },
-        {
-          "path": "src/Root.tsx",
-          "line": "fps={TLA101_FPS}"
-        },
-        {
-          "path": "src/episodes/tla101/Tla101Spatial.tsx",
-          "range": {
-            "start": "const frame = useCurrentFrame();",
-            "end": "const timeSec = frame / fps;"
-          }
-        },
-        {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "line": "const focus = poolLeaseFocus(NARRATION, timeSec);"
         },
@@ -199,8 +303,7 @@
             "end": "return focus;"
           }
         }
-      ],
-      "maxAgeDays": 180
+      ]
     },
     "tla101.pool.model": {
       "statement": "The episode uses Vapor’s PoolLease model.",
@@ -563,6 +666,121 @@
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "scene": "vapor_spec",
           "quote": "l1.token # l2.token"
+        }
+      ]
+    },
+    "tla101.pool.stale": {
+      "statement": "RejectStaleToken leaves every variable unchanged for a previously issued token with no active lease.",
+      "review": "Read the guards and vars tuple in RejectStaleToken, then verify the call in Next. Compare the last cue of state_machine with its generated words and both diagram labels. Check when the label appears. The diagram abbreviates the guard. A lower token can belong to an active lease.",
+      "maxAgeDays": 180,
+      "dependsOn": [
+        "tla101.captions"
+      ],
+      "terms": [
+        "RejectStaleToken",
+        "Reject Stale Token"
+      ],
+      "sources": [
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "range": {
+            "start": "RejectStaleToken(tok) ==",
+            "end": "/\\ UNCHANGED vars"
+          }
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "range": {
+            "start": "vars == <<",
+            "end": "readiness"
+          }
+        },
+        {
+          "repository": "vapor",
+          "path": "specs/PoolLease.tla",
+          "line": "\\/ \\E tok \\in 1..MaxToken : RejectStaleToken(tok)"
+        },
+        {
+          "path": "src/episodes/tla101/script.json",
+          "pointer": "/stations/4/id",
+          "equals": "state_machine"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/stations/4/id",
+          "equals": "state_machine"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/phrases/18/stationId",
+          "equals": "state_machine"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/phrases/18/words",
+          "each": "/text"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "contains": "{ id: \"state_machine\","
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "contains": "left: BY_ID.state_machine!.x, top: BY_ID.state_machine!.y"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "range": {
+            "start": "<TlaStateMachineDiagram",
+            "end": "tStale={getWordTime(NARRATION, \"state_machine\", \"rejectstaletoken\", 12.0)}"
+          }
+        },
+        {
+          "path": "src/engine/timing.ts",
+          "range": {
+            "start": "const lower = needle.toLowerCase();",
+            "end": "return w.startSec;"
+          }
+        },
+        {
+          "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+          "line": "frame: Math.max(0, (timeSec - (tStale - 0.1)) * fps),"
+        },
+        {
+          "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+          "contains": "<g opacity={s3} transform="
+        }
+      ],
+      "targets": [
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "state_machine",
+          "pointer": "/stations/4/cues/2/display",
+          "quote": "RejectStaleToken"
+        },
+        {
+          "path": "src/episodes/tla101/script.json",
+          "scene": "state_machine",
+          "pointer": "/stations/4/cues/2/speak",
+          "quote": "Reject Stale Token"
+        },
+        {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "scene": "state_machine",
+          "pointer": "/phrases/18/text",
+          "quote": "RejectStaleToken"
+        },
+        {
+          "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+          "scene": "state_machine",
+          "quote": "RejectStaleToken("
+        },
+        {
+          "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+          "scene": "state_machine",
+          "quote": "UNCHANGED vars"
         }
       ]
     },
