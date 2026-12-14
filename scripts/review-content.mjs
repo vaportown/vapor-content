@@ -42,7 +42,7 @@ function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const cwd = join(dir, "content");
   for (const path of [
-    "cumulus.json", "cumulus.reviews.json", ".github/workflows/content.yml",
+    "cumulus.json", "cumulus.reviews.json", ".github/workflows/content.yml", "scripts/review-content.mjs",
     "README.md", "AGENTS.md", "skills/vapor-video-explainer/SKILL.md", script, generated,
     archiveScript, archiveNarration, archiveScreen, archiveSource,
     ...["sums.ts", "figures.ts", "sources.json", "Race.tsx", "Arithmetic.tsx", "Clocks.tsx", "ShtukaDiagrams.tsx",
@@ -335,20 +335,20 @@ test("coverage follows a moved caption even when the same words stay in speech",
     writeFileSync(join(cwd, "cumulus.json"), JSON.stringify(registry));
     const report = JSON.parse(run(cwd, ["coverage", "--against", root, "--fail-on-loss", "--json"], status));
     assert.deepEqual(report.unregistered, []);
-    return report.gaps.map(({ previous, current, claims }) =>
-      [previous.path, previous.pointer, current.path, current.pointer, claims]);
+    return report.gaps.map(({ previous, current, claims, ambiguous }) =>
+      [previous.path, previous.pointer, current.path, current.pointer, claims, ambiguous]);
   }
 
   cue.pause_after += 0.2;
   assert.deepEqual(compare(0), []);
   claim.targets = claim.targets.filter(row => row !== target);
-  assert.deepEqual(compare(1), [[script, original, script, original, [id]]]);
+  assert.deepEqual(compare(1), [[script, original, script, original, [id], false]]);
   const moved = `/stations/${station}/cues/${cues.length}/display`;
   cues.push({ display: cue.display });
   cue.display = "Pause here.";
-  assert.deepEqual(compare(1), [[script, original, script, moved, [id]]]);
+  assert.deepEqual(compare(1), [[script, original, script, moved, [id], true]]);
   claim.targets.push({ ...target, pointer: moved });
-  assert.deepEqual(compare(0), []);
+  assert.deepEqual(compare(0), [], "the new pointer covers the moved caption");
 });
 
 test("editing one field invalidates its own review while retiming preserves every key", t => {

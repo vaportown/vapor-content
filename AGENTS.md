@@ -97,7 +97,7 @@ cumulus coverage --since origin/main --fail-on-loss --json
 ```
 
 <!-- watch[caption.review] -->
-Read each gap’s old and new pointers. In the `Spec` cue, `display` and `speak` have identical text. Moving the caption can leave speech covered and the caption untracked. Move the selector with the caption and rerun the comparison.
+Read each gap’s old and new pointers. If `ambiguous` is true, compare the reported locations with the diff to identify which copy lost coverage. In the `Spec` cue, `display` and `speak` have identical text. Moving the caption can leave speech covered and the caption untracked. Move the selector with the caption and rerun the comparison.
 
 <!-- watch[caption.review] -->
 Check `unregistered` even when the command succeeds. A rename or exclusion alone does not fail this check. Register the new path or explain the removal in the pull request. Inspect rewrites separately because the comparison looks for surviving words.

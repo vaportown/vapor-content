@@ -750,6 +750,55 @@
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
     },
+    "guide.coverage-trigger": {
+      "path": ".github/workflows/content.yml",
+      "before": "  pull_request:\n",
+      "after": "",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-continue-before": {
+      "path": ".github/workflows/content.yml",
+      "before": "continue-on-error: false",
+      "after": "continue-on-error: true",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-continue-after": {
+      "path": ".github/workflows/content.yml",
+      "before": "continue-on-error: false\n        if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss",
+      "after": "if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss\n        continue-on-error: true",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-ignore": {
+      "path": ".github/workflows/content.yml",
+      "before": "run: cumulus coverage --since \"$BASE\" --fail-on-loss",
+      "after": "run: cumulus coverage --since \"$BASE\" --fail-on-loss || true",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-skip": {
+      "path": "scripts/review-content.mjs",
+      "before": "test(\"coverage follows a moved caption even when the same words stay in speech\", t => {",
+      "after": "test.skip(\"coverage follows a moved caption even when the same words stay in speech\", t => {",
+      "expect": ["caption.review"],
+      "expectBroken": ["caption.review"]
+    },
+    "guide.coverage-result": {
+      "path": "scripts/review-content.mjs",
+      "before": "assert.deepEqual(compare(1), [[script, original, script, moved, [id], true]]);",
+      "after": "assert.deepEqual(compare(0), []);",
+      "expect": ["caption.review"],
+      "expectBroken": []
+    },
+    "guide.coverage-neighbor": {
+      "path": "scripts/review-content.mjs",
+      "before": "editing one field invalidates its own review",
+      "after": "editing a field invalidates the matching review",
+      "expect": [],
+      "expectBroken": []
+    },
     "guide.coverage-label": {
       "path": ".github/workflows/content.yml",
       "before": "Find passages that lost their claims",
@@ -769,6 +818,13 @@
       "path": "AGENTS.md",
       "before": "Move the selector with the caption",
       "after": "Keep the selector at its old pointer",
+      "expect": ["caption.review"]
+    },
+    "guide.coverage-ambiguity": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "compare the reported locations with the diff",
+      "after": "use the first location alone",
       "expect": ["caption.review"]
     },
     "guide.coverage-exclusion": {

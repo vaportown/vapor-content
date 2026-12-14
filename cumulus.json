@@ -36,7 +36,7 @@
   "claims": {
     "caption.review": {
       "statement": "CI installs Cumulus 0.14.0. Pull requests compare registered passages with the base commit. The release plan reads only the registry. The full lookup finds quotes in the episode files. Word lists track text in order and ignore timing. The source checks read Vapor from ../vapor.",
-      "review": "Run the guide with the pinned Cumulus release. Check the content checkout depth and pull request base. Drop the Spec caption selector while keeping its spoken copy. Move the caption, restore the selector at its new pointer, and compare a timing edit. Confirm that a rename alone appears in unregistered. Move a highlight to another definition and check which claim breaks. Compare the registry plan with the full report after restoring the generated phrases. Match the cue locations to chunks. Confirm that source checks bind the sibling Vapor checkout. Save a decision separately and verify the original file stays intact.",
+      "review": "Run the guide with the pinned Cumulus release. Check the content checkout depth and pull request base. Try ignoring a coverage failure and skipping the move test. Drop the Spec caption selector while keeping its spoken copy. Move the caption, restore the selector at its new pointer, and compare a timing edit. Confirm that a rename alone appears in unregistered. Move a highlight to another definition and check which claim breaks. Compare the registry plan with the full report after restoring the generated phrases. Match the cue locations to chunks. Confirm that source checks bind the sibling Vapor checkout. Save a decision separately and verify the original file stays intact.",
       "maxAgeDays": 180,
       "sources": [
         {
@@ -65,7 +65,7 @@
         },
         {
           "path": ".github/workflows/content.yml",
-          "contains": "if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss"
+          "contains": "continue-on-error: false\n        if: github.event_name == 'pull_request'\n        working-directory: content\n        env:\n          BASE: ${{ github.event.pull_request.base.sha }}\n        run: cumulus coverage --since \"$BASE\" --fail-on-loss\n      - name:"
         },
         {
           "path": ".github/workflows/content.yml",
@@ -78,6 +78,13 @@
         {
           "path": ".github/workflows/content.yml",
           "line": "run: node --test scripts/review-content.mjs"
+        },
+        {
+          "path": "scripts/review-content.mjs",
+          "range": {
+            "start": "test(\"coverage follows a moved caption even when the same words stay in speech\", t => {",
+            "end": "assert.deepEqual(compare(0), [], \"the new pointer covers the moved caption\");"
+          }
         }
       ],
       "targets": [

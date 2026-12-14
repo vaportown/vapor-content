@@ -37,6 +37,7 @@ jobs:
             /LICENSE
       - uses: vaportown/cumulus@e8c89aa43fce460f4b4edba1c39fe33a9004172b # v0.14.0
       - name: Find passages that lost their claims
+        continue-on-error: false
         if: github.event_name == 'pull_request'
         working-directory: content
         env:
