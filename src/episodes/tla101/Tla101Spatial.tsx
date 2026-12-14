@@ -24,6 +24,7 @@ import {
   type SpatialStationSpec,
 } from "../../engine/SpatialCamera";
 import { explorerClock, explorerLabels } from "./explorerClock";
+import { poolLeaseFocus } from "./poolLeaseFocus";
 import { StateSpace3D } from "../../engine/StateSpace3D";
 import { TemporalCaptions } from "../../engine/TemporalCaptions";
 import { VaporMark } from "../../engine/brand";
@@ -262,27 +263,11 @@ export const Tla101SpatialComposition: React.FC = () => {
   const tPractice = getStationStart(NARRATION, "practice");
   const tOutro = getStationStart(NARRATION, "outro");
 
-  const tInitWord = getWordTime(NARRATION, "vapor_spec", "init", 4.5);
-  const tAcqWord = getWordTime(NARRATION, "vapor_spec", "acquirelease", 10.0);
-  const tSpecWord = getWordTime(NARRATION, "vapor_spec", "spec", 16.5);
+  const focus = poolLeaseFocus(NARRATION, timeSec);
+  const codeFocus = focus?.range;
+  const codeFocusColor = VAPOR_COLORS[focus?.tone ?? "accent"];
+
   const tInvWord = getWordTime(NARRATION, "vapor_spec", "nodoublelease", 22.0);
-
-  let codeFocus: readonly [number, number] | null = null;
-  let codeFocusColor: string = VAPOR_COLORS.accent;
-  if (timeSec >= tInvWord - 0.2) {
-    codeFocus = [15, 17];
-    codeFocusColor = VAPOR_COLORS.ok;
-  } else if (timeSec >= tSpecWord - 0.2) {
-    codeFocus = [13, 13];
-    codeFocusColor = VAPOR_COLORS.warn;
-  } else if (timeSec >= tAcqWord - 0.2) {
-    codeFocus = [7, 11];
-    codeFocusColor = VAPOR_COLORS.accent;
-  } else if (timeSec >= tInitWord - 0.2) {
-    codeFocus = [4, 5];
-    codeFocusColor = VAPOR_COLORS.ok;
-  }
-
   const t3dCollision = explorer.collisionWordSec;
 
   const historyMilestones: readonly TimelineMilestone[] = useMemo(

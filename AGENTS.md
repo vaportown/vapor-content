@@ -31,7 +31,7 @@ uv run --python 3.12 --with numpy --with pillow python -B scripts/build-depth-as
 ## Review the PoolLease explanation and social cards
 
 <!-- claim[caption.review] -->
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.11 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.13 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
 
 <!-- watch[caption.review] -->
 ```sh
@@ -68,7 +68,7 @@ cumulus probe src/episodes/tla101/script.json --repo vapor=../vapor \
 Expect exit 0 and `tla101.pool.acquire` in `document`. The edit changes `display` and leaves `speak` and the station ID intact.
 
 <!-- watch[caption.review] -->
-Cumulus 0.11 reads `each` on a word list. Try changing the eighth word of the generated caption while leaving the full sentence alone.
+Cumulus reads `each` on a word list. Try changing the eighth word of the generated caption while leaving the full sentence alone.
 
 <!-- watch[caption.review] -->
 ```sh
@@ -78,6 +78,15 @@ cumulus probe src/episodes/tla101/narration.generated.json --repo vapor=../vapor
 
 <!-- watch[caption.review] -->
 Expect `tla101.pool.acquire` in `source` and an empty `document` list. Change the path to `/phrases/13/words/7/startSec` and the value to `85.72`. Only timing changes, so the command exits 1. Both probes leave the file untouched.
+
+<!-- watch[caption.review] -->
+Test the code highlight separately. Move `AcquireLease` to the lines for `Init` in memory. Expect only `tla101.pool.acquire` in `broken`. The caption and speech stay the same.
+
+<!-- watch[caption.review] -->
+```sh
+cumulus probe src/episodes/tla101/poolLeaseFocus.ts --repo vapor=../vapor \
+  --before 'range: [7, 11]' --after 'range: [4, 5]' --json
+```
 
 When a [registered claim](cumulus.json) changes, review its sources before recording support.
 
