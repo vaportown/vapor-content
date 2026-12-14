@@ -2,8 +2,8 @@
   "caption.review": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Ran the workflow commands with Cumulus 0.13.0 from action 5433546 and Vapor 6f1b63e. The registry plan and full lookup agreed on six claims. Caption and word edits reached the passage and the source separately. Moving the AcquireLease highlight broke only its claim. A timestamp edit reached none. The proposed review file left the original intact.",
-    "fingerprint": "f6281e599b314d99e293038e57dec42d98d27864c54f99eda05a0b903cc48b84"
+    "evidence": "Cumulus 0.14.0 from e8c89aa compared 31 documents with a5db9b1 at depth two. Removing the Spec caption selector reported one gap. Moving the 19 words from cue 3 to 5 flagged an ambiguous match. Speech stayed covered. Retiming and repair passed. A rename listed the old path. Cases caught a removed trigger, both placements of continue-on-error, a shell fallback, and a skipped move test. Renaming the step stayed quiet. With Vapor 5f1b0b2 both lookups found six claims. Caption, word, and highlight edits reached AcquireLease. Retiming reached none.",
+    "fingerprint": "2fa46fc8f58ea9f7c51f6d27c48d5036691bd3319e332d1237dd00118693ed07"
   },
   "og.vapor.license": {
     "assessment": "supported",
