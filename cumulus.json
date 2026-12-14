@@ -105,8 +105,8 @@
       ]
     },
     "tla101.pool.scene": {
-      "statement": "The fourth station in tla101 is vapor_spec. The code panel uses that station’s coordinates and the PoolLease excerpt. Whole identifiers in the captions trigger the highlights.",
-      "review": "Compare the fourth station ID in the script and narration with the spatial layout. Trace both coordinates and the excerpt array into the visible code block. Compare the four highlights with the recorded words and the code at each range. The opening word specification must leave the code unmarked. Check for comments that preserve a match.",
+      "statement": "The fourth station in tla101 is vapor_spec. The code panel uses that station’s coordinates and the PoolLease excerpt. The scene divides the frame by the frame rate to follow whole identifiers in the captions. Each highlight includes both endpoints of its one-based line range.",
+      "review": "Compare the fourth station ID in the script and narration with the spatial layout. Trace both coordinates and the excerpt array into the visible code block. Use the narration frame rate to check the frames before and after each highlight starts. The opening word specification must leave the code unmarked. Spec must highlight line 13 alone. Check for comments that preserve a match.",
       "sources": [
         {
           "path": "src/episodes/tla101/script.json",
@@ -140,6 +140,25 @@
           "line": "lines={VAPOR_POOL_LEASE_LINES}"
         },
         {
+          "path": "src/episodes/tla101/narration.generated.json",
+          "pointer": "/fps"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "line": "export const TLA101_FPS = NARRATION.fps;"
+        },
+        {
+          "path": "src/Root.tsx",
+          "line": "fps={TLA101_FPS}"
+        },
+        {
+          "path": "src/episodes/tla101/Tla101Spatial.tsx",
+          "range": {
+            "start": "const frame = useCurrentFrame();",
+            "end": "const timeSec = frame / fps;"
+          }
+        },
+        {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "line": "const focus = poolLeaseFocus(NARRATION, timeSec);"
         },
@@ -150,6 +169,13 @@
         {
           "path": "src/episodes/tla101/Tla101Spatial.tsx",
           "line": "focusRange={codeFocus}"
+        },
+        {
+          "path": "src/engine/CodeBlock.tsx",
+          "range": {
+            "start": "const lineNo = idx + 1;",
+            "end": "!focusRange || (lineNo >= focusRange[0] && lineNo <= focusRange[1]);"
+          }
         },
         {
           "path": "src/episodes/tla101/poolLeaseFocus.ts",

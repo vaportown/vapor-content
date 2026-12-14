@@ -33,36 +33,36 @@
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 6f1b63e checks readiness and the session, increments next_token, and inserts the new lease. The shortened example omits tier and shows token and session. Phrase 13 selects lines 7 through 11. Moving it to Init broke only this claim.",
-    "fingerprint": "89489e043072eb00a879c90626fb50b50f61f9ff65e714483c440bd6ff6c6540"
+    "fingerprint": "b850aeaf9a3ff7d0d6d047999584c49ada6c47ab81570858f3a936d8c3cbe096"
   },
   "tla101.pool.init": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 6f1b63e Init sets now to zero, next_token to one, leases empty, and readiness to ready. Compared the caption, speech input, generated phrase 12, and highlighted lines 4 and 5 at Init.",
-    "fingerprint": "b5e5234261dffe7a2fd93c6d46caaf735d450c22443ebf22a530a40b1315688a"
+    "fingerprint": "5509cfb896181b4503b9b48ce7255f95cb77ff6ea9482096238f216ae62fcd95"
   },
   "tla101.pool.model": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 6f1b63e names the module PoolLease. Checked the title, excerpt, caption, spoken form, and phrase 11. The README identifies the abbreviation. The opening phrase leaves the code unmarked.",
-    "fingerprint": "3a0ba81afa585f6a633cb0e0373bc73885322cdd3b0da885710069a0375d23ae"
+    "fingerprint": "16ce3602718a4fd8fdaa1ad2ee79a313ae29b31f30c7f629099056cccf375082"
   },
   "tla101.pool.scene": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The fourth station is vapor_spec in the script, caption manifest, and spatial layout. At 5b34f8b, specification triggered line 13 early. The whole-word regression passed. In 24 stills from Chrome for Testing 158.0.8127.2, frame 2160 stayed unmarked. Highlights began at frames 2264, 2449, 2660, and 2914 for Init, AcquireLease, Spec, and NoDoubleLease. The preceding frames each showed the previous state.",
-    "fingerprint": "55db2bbc9a720c4e78532596082de944a1b3dec4f601b6a99d631fb6cd7c3885"
+    "evidence": "At 925cb8f the fourth station is vapor_spec in the script, narration, and layout. The composition uses the narration rate of 30 fps. In 24 stills from Chrome for Testing 158.0.8127.2, frame 2160 stayed unmarked. Init, AcquireLease, Spec, and NoDoubleLease began at frames 2264, 2449, 2660, and 2914. Static React markup matched both sides of each transition. At frame 2660, CodeBlock highlighted only line 13. Making either endpoint exclusive or dividing the frame by 60 removed the highlight. Changing the line number font size preserved it.",
+    "fingerprint": "01ca8b7539cb0fa887c9039af486d3ec1bb98373c78852ef7672225d648f2974"
   },
   "tla101.pool.steps": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 6f1b63e defines Spec as Init followed by Next or an unchanged vars tuple. The caption, speech input, phrase 14, and line 13 all allow stuttering. The recorded Spec word at 88.862 seconds selects line 13. The earlier word specification leaves it unmarked.",
-    "fingerprint": "b86428176b8acaa42a25f5557ba965ac45bd78447206b83a9af492264c141e4e"
+    "fingerprint": "9ee1c67579aa690af1c2c2f22a581a5b1237436e8810eed35f43a522ff81120c"
   },
   "tla101.pool.unique": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "At Vapor 6f1b63e NoDoubleLease requires both distinct tokens and distinct sessions across distinct leases. The caption, spoken form, generated phrase 15, and excerpt agree. The recorded NoDoubleLease word selects lines 15 through 17.",
-    "fingerprint": "f4914c26dbc212fdb59b0a05ae4dbdee7260c878618a277e6b53d478c75108fb"
+    "fingerprint": "8bda819ff9781bc02061b5c4daa44a44fe36127458eeaf7342f3db951d96d396"
   }
 }

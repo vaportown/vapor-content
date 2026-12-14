@@ -12,6 +12,7 @@ const script = "src/episodes/tla101/script.json";
 const generated = "src/episodes/tla101/narration.generated.json";
 const example = "src/episodes/tla101/Tla101Spatial.tsx";
 const focus = "src/episodes/tla101/poolLeaseFocus.ts";
+const codeBlock = "src/engine/CodeBlock.tsx";
 const scene = "vapor_spec";
 const model = "../vapor/specs/PoolLease.tla";
 const cueClaims = ["model", "init", "acquire", "steps", "unique"].map(id => "tla101.pool." + id);
@@ -50,7 +51,7 @@ function fixture(t) {
     ...["measurements.ts", "sources.json", "script.json", "narration.generated.json",
       "Dates.tsx", "Charts.tsx", "Annual.tsx", "Ceiling.tsx", "Race.tsx", "Gap.tsx", "Tasks.tsx", "Stopwatches.tsx"].map(file => lesson + "/" + file),
     "scripts/perplexity-lab.html",
-    example, focus, "src/og/OgSeascapeBanner.tsx",
+    example, focus, codeBlock, "src/Root.tsx", "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
     const dest = join(cwd, path);
@@ -217,6 +218,24 @@ test("a misplaced code panel reopens the five cues even when the script stays th
   assert.deepEqual(rows.filter(row => row.status === "review").map(row => row.id).sort(), [...cueClaims].sort());
   writeFileSync(join(cwd, example), original.replace("left: BY_ID.history!.x", "left: BY_ID.behaviors!.x"));
   run(cwd, ["check"]);
+});
+
+test("exporting the one-line Spec highlight requires both inclusive endpoints", t => {
+  const cwd = fixture(t);
+  const args = ["chunks", "tla101.pool.steps", "--require-reviews", "--jsonl"];
+  const before = run(cwd, args);
+  assert.ok(before.includes("tla101.pool.steps"));
+  const original = read(codeBlock);
+  for (const bound of ["lineNo >= focusRange[0]", "lineNo <= focusRange[1]"]) {
+    const exclusive = original.replace(bound, bound.replace("=", ""));
+    assert.notEqual(exclusive, original);
+    writeFileSync(join(cwd, codeBlock), exclusive);
+    assert.equal(run(cwd, args, 1), "");
+  }
+  const resized = original.replace("fontSize * 0.72", "fontSize * 0.75");
+  assert.notEqual(resized, original);
+  writeFileSync(join(cwd, codeBlock), resized);
+  assert.equal(run(cwd, args), before);
 });
 
 test("the PoolLease highlight follows whole identifiers in the recorded captions", () => {
