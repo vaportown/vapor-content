@@ -319,8 +319,8 @@
     "guide.minimum": {
       "kind": "document",
       "path": "README.md",
-      "before": "0.9 or later",
-      "after": "0.8 or later",
+      "before": "0.11 or later",
+      "after": "0.10 or later",
       "expect": ["caption.review"]
     },
     "guide.binding": {
@@ -410,8 +410,43 @@
     "guide.probe-minimum": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "Cumulus 0.10 or later",
-      "after": "Cumulus 0.9 or later",
+      "before": "Cumulus 0.11 reads",
+      "after": "Cumulus 0.10 reads",
+      "expect": ["caption.review"]
+    },
+    "guide.word-role": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "in `source` and an empty `document`",
+      "after": "in `document` and an empty `source`",
+      "expect": ["caption.review"]
+    },
+    "guide.word-pointer": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--pointer /phrases/13/words/7/text",
+      "after": "--pointer /phrases/13/words/7/startSec",
+      "expect": ["caption.review"]
+    },
+    "guide.word-control": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Only timing changes, so the command exits 1",
+      "after": "Only timing changes, so the command exits 0",
+      "expect": ["caption.review"]
+    },
+    "guide.skill-word": {
+      "kind": "document",
+      "path": "skills/vapor-video-explainer/SKILL.md",
+      "before": "\"each\":\"/text\"",
+      "after": "\"each\":\"/startSec\"",
+      "expect": ["caption.review"]
+    },
+    "guide.skill-audit": {
+      "kind": "document",
+      "path": "skills/vapor-video-explainer/SKILL.md",
+      "before": "node --test scripts/review-content.mjs",
+      "after": "node --check scripts/review-content.mjs",
       "expect": ["caption.review"]
     },
     "guide.probe-script": {
@@ -459,8 +494,8 @@
     "guide.agent": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "0.9 or later",
-      "after": "0.8 or later",
+      "before": "0.11 or later",
+      "after": "0.10 or later",
       "expect": ["caption.review"]
     },
     "guide.plan": {
@@ -507,7 +542,7 @@
     },
     "guide.pin": {
       "path": ".github/workflows/content.yml",
-      "before": "vaportown/cumulus@40122fe3",
+      "before": "vaportown/cumulus@321bd722",
       "after": "vaportown/cumulus@00000000",
       "expect": ["caption.review"],
       "expectBroken": ["caption.review"]
@@ -808,36 +843,36 @@
     },
     "station.model": {
       "path": "src/episodes/tla101/narration.generated.json",
-      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Let's look",
-      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Let's look",
+      "pointer": "/phrases/11/stationId",
+      "value": "state_machine",
       "expect": ["tla101.pool.model"],
       "expectBroken": ["tla101.pool.model"]
     },
     "station.init": {
       "path": "src/episodes/tla101/narration.generated.json",
-      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Init sets",
-      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Init sets",
+      "pointer": "/phrases/12/stationId",
+      "value": "state_machine",
       "expect": ["tla101.pool.init"],
       "expectBroken": ["tla101.pool.init"]
     },
     "station.acquire": {
       "path": "src/episodes/tla101/narration.generated.json",
-      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"AcquireLease guards",
-      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"AcquireLease guards",
+      "pointer": "/phrases/13/stationId",
+      "value": "state_machine",
       "expect": ["tla101.pool.acquire"],
       "expectBroken": ["tla101.pool.acquire"]
     },
     "station.steps": {
       "path": "src/episodes/tla101/narration.generated.json",
-      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Spec ties",
-      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Spec ties",
+      "pointer": "/phrases/14/stationId",
+      "value": "state_machine",
       "expect": ["tla101.pool.steps"],
       "expectBroken": ["tla101.pool.steps"]
     },
     "station.unique": {
       "path": "src/episodes/tla101/narration.generated.json",
-      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Finally, NoDoubleLease",
-      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Finally, NoDoubleLease",
+      "pointer": "/phrases/15/stationId",
+      "value": "state_machine",
       "expect": ["tla101.pool.unique"],
       "expectBroken": ["tla101.pool.unique"]
     },
@@ -848,11 +883,116 @@
       "after": "\"id\": \"other_scene\"",
       "expect": []
     },
+    "word.acquire": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/13/words/7/text",
+      "value": "decrements",
+      "expect": ["tla101.pool.acquire"],
+      "expectBroken": []
+    },
+    "timing.acquire": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/13/words/7/startSec",
+      "value": 0.011,
+      "expect": [],
+      "expectBroken": []
+    },
+    "word.perplexity": {
+      "path": "src/episodes/perplexity/narration.generated.json",
+      "pointer": "/phrases/2/words/0/text",
+      "value": "Never",
+      "expect": ["perplexity.loss"],
+      "expectBroken": []
+    },
+    "timing.perplexity": {
+      "path": "src/episodes/perplexity/narration.generated.json",
+      "pointer": "/phrases/2/words/0/startSec",
+      "value": 0.011,
+      "expect": [],
+      "expectBroken": []
+    },
+    "word.archive": {
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "pointer": "/phrases/44/words/0/text",
+      "value": "Only",
+      "expect": ["shtuka.archive"],
+      "expectBroken": []
+    },
+    "timing.archive": {
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "pointer": "/phrases/44/words/0/startSec",
+      "value": 0.011,
+      "expect": [],
+      "expectBroken": []
+    },
+    "word.methods": {
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "pointer": "/phrases/50/words/0/text",
+      "value": "Exclude",
+      "expect": ["shtuka.methods"],
+      "expectBroken": []
+    },
+    "timing.methods": {
+      "path": "src/episodes/absolute-shtuka/narration.generated.json",
+      "pointer": "/phrases/50/words/0/startSec",
+      "value": 0.011,
+      "expect": [],
+      "expectBroken": []
+    },
+    "word.missing": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/13/words/7",
+      "value": {"startSec": 85.717},
+      "expect": ["tla101.pool.acquire"],
+      "expectBroken": ["tla101.pool.acquire"]
+    },
+    "word.deleted": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/13/words",
+      "value": [],
+      "expect": ["tla101.pool.acquire"],
+      "expectBroken": []
+    },
+    "word.unrelated": {
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/10/words/0/text",
+      "value": "Another",
+      "expect": [],
+      "expectBroken": []
+    },
+    "word.passage": {
+      "kind": "document",
+      "path": "src/episodes/tla101/narration.generated.json",
+      "pointer": "/phrases/13/words/7/text",
+      "value": "decrements",
+      "expect": []
+    },
+    "same.display": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "pointer": "/stations/3/cues/3/display",
+      "value": "Spec ties it together with box Next sub vars, allowing either a valid action or a quiet stuttering step. Only on Mondays.",
+      "expect": ["tla101.pool.steps"]
+    },
+    "same.speak": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "pointer": "/stations/3/cues/3/speak",
+      "value": "Spec ties it together with box Next sub vars, allowing either a valid action or a quiet stuttering step. Only on Mondays.",
+      "expect": ["tla101.pool.steps"]
+    },
+    "same.pause": {
+      "kind": "document",
+      "path": "src/episodes/tla101/script.json",
+      "pointer": "/stations/3/cues/3/pause_after",
+      "value": 0.5,
+      "expect": []
+    },
     "phrase.identity": {
       "kind": "document",
       "path": "src/episodes/tla101/narration.generated.json",
-      "before": "\"stationId\": \"vapor_spec\",\n      \"text\": \"Init sets",
-      "after": "\"stationId\": \"state_machine\",\n      \"text\": \"Init sets",
+      "pointer": "/phrases/12/stationId",
+      "value": "state_machine",
       "expect": []
     },
     "caption.model": {

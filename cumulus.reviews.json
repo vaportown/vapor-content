@@ -1,9 +1,9 @@
 {
   "caption.review": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Cumulus 0.8 refused the repository lookup, and 0.9 refused the probe. On 0.10.0 and 0.10.1 reversing the caption reopened tla101.pool.acquire both in memory and on disk. Speech and station ID stayed intact. Compared six claims and 33 cue locations with the registry and chunks, including five for init. The CI sibling worked and the wrong checkout failed. A separate decision left the original intact. Compared all 134 simulated edits with fresh disk scans using the 0.10.1 release.",
-    "fingerprint": "29ad0450b1dc75602f7aaace25466ac5e2c0d72b544e7babe94850f3d589b454"
+    "date": "2026-12-14",
+    "evidence": "Action 321bd72 installs 0.11.1. Replayed the example commands and compared the location plan with six claims and 33 passages, five for init. The wrong checkout failed. Reversing the caption changed only the document. Editing the eighth word of phrase 13 changed only the source. Timing stayed quiet. All 2,640 word and time edits matched the 123 ordered cues. A separate set of 66 probes agreed with edits on disk. Neither probe changed a file. The 0.10 releases rejected each. Prepared these decisions separately and compared the original bytes.",
+    "fingerprint": "d362b2d086a3c9f6d1243bfc3b01324fd4d0d00ded2544344f0b8363cffb96e0"
   },
   "og.vapor.license": {
     "assessment": "supported",
@@ -13,39 +13,39 @@
   },
   "perplexity.loss": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Pachocki 2026-11-22 SHA-256 2f9752069dce8d663e9729872b958f9227251f1692dac36db265a630c50da28c and Kaplan 2026-12-04 SHA-256 12656559b2a4034715f44c2a4e2455ade56acd792c6ea8c5ccae9fb0f0f31617, retrieved 2026-12-13. npm run perplexity -- --verify matched 14 OpenAI and 22 Anthropic loss labels, 34 Kaplan Figure 2 observations and 4 Figure 3 pairs. Verified November drops (.028 and .115 vs .015 and .027), index gains (24.8 and 27.6), and April to September replay (11.0 vs 18.3 or 11.4). Checked timed words, private score exclusion, METR shading, screenshot geometry and companion controls. Compared release dates, ECI 172 and 171, task reversals and settings against Epoch AI, MirrorCode, SpireClimb and Artificial Analysis on 2026-12-13. Rounded 109 versus 40 tokens/s and 274k versus 41k tokens/task agree with estimates 41.9 versus 17.1 minutes to rounding.",
-    "fingerprint": "e11116b6154e2e8ab65ff7c0e0e1f04597d1c779100739dfcb320b3658f5b7c8"
+    "date": "2026-12-14",
+    "evidence": "2026-12-14 local replay of unchanged inputs from 3435fdf. Checked the order and text of 607 words across 55 cues against their scripts. Editing each word reopened this claim. Timing controls stayed quiet. Evidence from 2026-12-13 follows. Pachocki 2026-11-22 SHA-256 2f9752069dce8d663e9729872b958f9227251f1692dac36db265a630c50da28c and Kaplan 2026-12-04 SHA-256 12656559b2a4034715f44c2a4e2455ade56acd792c6ea8c5ccae9fb0f0f31617, retrieved 2026-12-13. npm run perplexity -- --verify matched 14 OpenAI and 22 Anthropic loss labels, 34 Kaplan Figure 2 observations and 4 Figure 3 pairs. Verified November drops (.028 and .115 vs .015 and .027), index gains (24.8 and 27.6), and April to September replay (11.0 vs 18.3 or 11.4). Checked timed words, private score exclusion, METR shading, screenshot geometry and companion controls. Compared release dates, ECI 172 and 171, task reversals and settings against Epoch AI, MirrorCode, SpireClimb and Artificial Analysis on 2026-12-13. Rounded 109 versus 40 tokens/s and 274k versus 41k tokens/task agree with estimates 41.9 versus 17.1 minutes to rounding.",
+    "fingerprint": "c8b5e395a491ba344033bf80f43633bea398326422d497465b28a325cc354760"
   },
   "shtuka.archive": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "On 2026-12-13 the statement archive SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796 matched archive.json. Recounted all 41 Lean files, all 41 exact theorem endings, and matched the filenames. Compared the December 7 list on Rubinstein’s page and Scholze’s December 12 MathOverflow edit. No file corresponds to item six. Inspected the archive shot, the final spoken word and disclaimer, and the companion. They limit the observation to the public download and leave use of the proposed definition open.",
-    "fingerprint": "dff36ac71e27d9173fd7a252df58d722bc20d20cac7ef6d2044a3b3e316b0c46"
+    "date": "2026-12-14",
+    "evidence": "2026-12-14 local replay of unchanged inputs from 3435fdf. Checked the order and text of 53 words across 5 cues against their scripts. Editing each word reopened this claim. Timing controls stayed quiet. Evidence from 2026-12-13 follows. On 2026-12-13 the statement archive SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796 matched archive.json. Recounted all 41 Lean files, all 41 exact theorem endings, and matched the filenames. Compared the December 7 list on Rubinstein’s page and Scholze’s December 12 MathOverflow edit. No file corresponds to item six. Inspected the archive shot, the final spoken word and disclaimer, and the companion. They limit the observation to the public download and leave use of the proposed definition open.",
+    "fingerprint": "7655ffbe029c8f8d18d96a9648fb70c2d72a5534e303454b28269672ed70b20c"
   },
   "shtuka.methods": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Compared OpenAI math 0a7d702ba75db81ba09de7600adeefcd637588c1, history, manuscript pp. 1 and 7, challenge, and both solution modules with Scholze’s December 12 edit and Sutherland’s status on 2026-12-13. ClassicalABC and EffectiveABC passed the reported checks. Confirmed the curve case in Scholze and Weinstein and the polynomial example in Benedetto. Verified PDF SHA-256 6397398788d164cf8f11348445afe31452e764741f75aa04069867f339f36dbf and both crops. Independently counted 2,511 pairs, eight hits at 1.01 and one at 1.30, checked every pair through 1,000 and all clock factors through 128. Verified the 1,965,124 decimal digits and endpoints of W from the integer. Inspected spoken cues, diagrams, and calculator and tested all controls at 320 to 1,440 pixels.",
-    "fingerprint": "4faa526d362d4d6d7a197042ef2c9a88aec9f648b646e7e2e1b287a5d852f7cc"
+    "date": "2026-12-14",
+    "evidence": "2026-12-14 local replay of unchanged inputs from 3435fdf. Checked the order and text of 586 words across 58 cues against their scripts. Editing each word reopened this claim. Timing controls stayed quiet. Evidence from 2026-12-13 follows. Compared OpenAI math 0a7d702ba75db81ba09de7600adeefcd637588c1, history, manuscript pp. 1 and 7, challenge, and both solution modules with Scholze’s December 12 edit and Sutherland’s status on 2026-12-13. ClassicalABC and EffectiveABC passed the reported checks. Confirmed the curve case in Scholze and Weinstein and the polynomial example in Benedetto. Verified PDF SHA-256 6397398788d164cf8f11348445afe31452e764741f75aa04069867f339f36dbf and both crops. Independently counted 2,511 pairs, eight hits at 1.01 and one at 1.30, checked every pair through 1,000 and all clock factors through 128. Verified the 1,965,124 decimal digits and endpoints of W from the integer. Inspected spoken cues, diagrams, and calculator and tested all controls at 320 to 1,440 pixels.",
+    "fingerprint": "7519288cc79a0baf477ceb7d90af0f28e1e07c6263a94ad5ac56ccab4a20cb5a"
   },
   "tla101.pool.acquire": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 9cbb130 checks account readiness and session uniqueness in PoolLease.tla lines 76 to 94. The action increments next_token and adds a lease. The caption, speech input, and phrase 13 agree with those operations. The on-screen excerpt omits tier and bookkeeping.",
-    "fingerprint": "fb0246104aa4170dce78493d32d3951da5c2ff2641299d3d56a274451c5d0860"
+    "date": "2026-12-14",
+    "evidence": "Vapor 98f1ef4 checks account readiness and session uniqueness in PoolLease.tla lines 76 to 94. The action increments next_token and adds a lease. The caption, speech input, and phrase 13 agree with those operations. The on-screen excerpt omits tier and bookkeeping. Its ordered list of 14 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
+    "fingerprint": "f4588669bca3de90e37dd33957ad1b3ba90946c994dcf68c86df0de42f844cb0"
   },
   "tla101.pool.init": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 9cbb130 initializes time to zero, the token to one, leases to the empty set, and all accounts to ready in PoolLease.tla lines 61 to 69. The spatial example includes all four. Both cue inputs and phrase 12 match the token and lease count.",
-    "fingerprint": "c5c042ad3c33691a4813878ddd4ca782f522c4cadf06f956a6b8504798b713f6"
+    "date": "2026-12-14",
+    "evidence": "Vapor 98f1ef4 initializes time to zero, the token to one, leases to the empty set, and all accounts to ready in PoolLease.tla lines 61 to 69. The spatial example includes all four. Both cue inputs and phrase 12 match the token and lease count. Its ordered list of 13 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
+    "fingerprint": "9cae822af0e2b30ec3334d0ea18358bc7c031830a936abba37bab02efaa87a17"
   },
   "tla101.pool.model": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 9cbb130 names PoolLease in specs/PoolLease.tla line 1. Both cue inputs and phrase 11 name that file. The panel at vapor_spec uses the same title and module. The README labels the excerpt as abbreviated.",
-    "fingerprint": "51514831126a4f848bd6e32fc75d9dd05e5d596cf5c907f945fbc9f7f5338977"
+    "date": "2026-12-14",
+    "evidence": "Vapor 98f1ef4 names PoolLease in specs/PoolLease.tla line 1. Both cue inputs and phrase 11 name that file. The panel at vapor_spec uses the same title and module. The README labels the excerpt as abbreviated. Its ordered list of 10 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
+    "fingerprint": "1d17e993ffe54ae658f666f28bcd50d537de680a7acf8b861686d9cfffa02c78"
   },
   "tla101.pool.scene": {
     "assessment": "supported",
@@ -55,14 +55,14 @@
   },
   "tla101.pool.steps": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 9cbb130 defines Spec in PoolLease.tla line 171. Each step follows Next or preserves all eight variables in vars. The abbreviated panel lists four variables. Its Spec formula and the two cue inputs and phrase 14 agree on stuttering.",
-    "fingerprint": "11013a11e58831706b2a6c67cc98a74e01bf0fbb813d59adde6fec80bcee5fbd"
+    "date": "2026-12-14",
+    "evidence": "Vapor 98f1ef4 defines Spec in PoolLease.tla line 171. Each step follows Next or preserves all eight variables in vars. The abbreviated panel lists four variables. Its Spec formula and the two cue inputs and phrase 14 agree on stuttering. Its ordered list of 19 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
+    "fingerprint": "7af63da2b250884d215e837bc44b2389d226a9d7e7c2c0ed771558b882007f5b"
   },
   "tla101.pool.unique": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 9cbb130 compares the token and session of every pair of distinct active leases in PoolLease.tla lines 187 to 189. The panel shows the quantifier and both comparisons. Phrase 15, the caption, and the speech input agree.",
-    "fingerprint": "059673e65db9c83cc525844ba9987ccb40e84952c5d009724ae7e1112a32098e"
+    "date": "2026-12-14",
+    "evidence": "Vapor 98f1ef4 compares the token and session of every pair of distinct active leases in PoolLease.tla lines 187 to 189. The panel shows the quantifier and both comparisons. Phrase 15, the caption, and the speech input agree. Its ordered list of 18 words matches the cue. Word edits reopened this claim and timing edits left it alone.",
+    "fingerprint": "6043ca9777059b5f1dcbfb7ab9b01d8854a114b9686a0a5d73fb4f4792b9bfb4"
   }
 }

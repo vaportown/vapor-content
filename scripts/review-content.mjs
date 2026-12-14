@@ -289,6 +289,48 @@ test("editing one field invalidates its own review while retiming preserves ever
   run(cwd, ["check"], 2);
 });
 
+// Read the script independently. A matching review fingerprint cannot tell
+// us whether a generated word agrees with the caption it should display.
+test("every registered phrase watches the ordered words of its cue", () => {
+  const { claims } = JSON.parse(read("cumulus.json"));
+  const episodes = new Map();
+  for (const [id, { sources, targets = [] }] of Object.entries(claims)) {
+    const passages = targets.filter(t => /^\/phrases\/\d+\/text$/.test(t.pointer));
+    const lists = sources.filter(s => /^\/phrases\/\d+\/words$/.test(s.pointer));
+    assert.equal(lists.length, passages.length, id);
+    for (const { path, pointer } of passages) {
+      const list = pointer.replace(/\/text$/, "/words");
+      assert.deepEqual(lists.filter(s => s.path === path && s.pointer === list),
+        [{ path, pointer: list, each: "/text" }], id + " " + list);
+      if (!episodes.has(path)) {
+        const { stations } = JSON.parse(read(join(dirname(path), "script.json")));
+        const cues = stations.flatMap(s => s.cues.map(c => ({ ...c, station: s.id })));
+        const { phrases } = JSON.parse(read(path));
+        episodes.set(path, { phrases, cues });
+      }
+      const index = Number(pointer.split("/")[2]);
+      const { cues, phrases } = episodes.get(path);
+      const phrase = phrases[index], cue = cues[index];
+      assert.equal(phrase.stationId, cue.station, list);
+      assert.equal(phrase.id, cue.id, list);
+      assert.equal(phrase.text, cue.display, list);
+      assert.deepEqual(phrase.words.map(w => w.text), cue.display.split(/\s+/), list);
+    }
+  }
+});
+
+test("an inserted word or reordered pair reopens a cue even if the full caption stayed intact", t => {
+  const cwd = fixture(t);
+  const data = JSON.parse(read(generated));
+  const phrase = data.phrases.find(p => p.stationId === scene && p.text.startsWith("AcquireLease"));
+  const [first, second, ...rest] = phrase.words;
+  for (const words of [[...phrase.words, first], [second, first, ...rest]]) {
+    phrase.words = words;
+    writeFileSync(join(cwd, generated), JSON.stringify(data));
+    assert.deepEqual(pending(cwd).map(row => [row.id, row.status]), [["tla101.pool.acquire", "review"]]);
+  }
+});
+
 test("retiming and adjacent captions preserve the index, but reassigning a phrase flags its cue", t => {
   const cwd = fixture(t);
   const data = JSON.parse(read(generated));
