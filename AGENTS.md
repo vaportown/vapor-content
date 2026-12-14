@@ -55,6 +55,18 @@ cumulus chunks tla101.pool.init --repo vapor=../vapor --jsonl
 node scripts/render-og.mjs --list --only=vapor-default,vapor-cli,vapor-vlint
 ```
 
+<!-- watch[caption.review] -->
+With Cumulus 0.10 or later, try reversing the caption for `AcquireLease` in memory. The script uses `next_token` on screen and `next token` in speech.
+
+<!-- watch[caption.review] -->
+```sh
+cumulus probe src/episodes/tla101/script.json --repo vapor=../vapor \
+  --before 'increments next_token' --after 'decrements next_token' --json
+```
+
+<!-- watch[caption.review] -->
+Expect exit 0 and `tla101.pool.acquire` in `document`. The edit changes `display` and leaves `speak` and the station ID intact.
+
 When a [registered claim](cumulus.json) changes, review its sources before recording support.
 
 1. Read the named definition in `specs/PoolLease.tla` or the abbreviation in `LICENSE`. A complete line ignores indentation. A range includes indentation and every line between its boundaries. A comment can preserve a match.

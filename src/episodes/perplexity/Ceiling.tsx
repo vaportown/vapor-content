@@ -1,5 +1,5 @@
 import React from "react";
-import { ease } from "../../engine/edit";
+import { ease, handoff } from "../../engine/edit";
 import { reframe } from "../../engine/crop";
 import type { Shot } from "../../engine/EditorialFilm";
 import { Paper, PEN, OXIDE, TEAL } from "../../engine/Plot";
@@ -23,7 +23,7 @@ function Gate({time}:Shot) {
   const limit = x(proposedLimit);
   const x0 = x(gpt.loss);
   const score = gpt.score + (one.score-gpt.score)*split;
-  const show = ease(time,beat("train")-.11,.4);
+  const show = handoff(ease(time,beat("train")-.11,.4));
   return <>
     <RunningHead left={together ? "Same pretraining loss" : "What if we set a limit on loss?"}
       right="OpenAI models · Kaplan, Figure 3 · detail" color={PEN}/>
@@ -60,8 +60,8 @@ function Gate({time}:Shot) {
       <At x={1394} y={447} opacity={ease(split,.58,.42)}>
         <Display color={TEAL} size={154}>+{(one.score-gpt.score).toFixed(1)}</Display>
       </At>
-      <At x={1394} y={569} opacity={1-show}><Label color={PEN} size={35}>AECI points</Label></At>
-      <At x={1394} y={585} opacity={show}><Label color={PEN} size={34}>Training can continue<br/>after this measurement.</Label></At>
+      <At x={1394} y={569} opacity={show.outgoing}><Label color={PEN} size={35}>AECI points</Label></At>
+      <At x={1394} y={585} opacity={show.incoming}><Label color={PEN} size={34}>Training can continue<br/>after this measurement.</Label></At>
     </> : <>
       <At x={limit} y={152} opacity={gate}><Label color={OXIDE} size={34}>Hypothetical limit</Label></At>
       <At x={limit} y={837} opacity={gate}><Label color={OXIDE} size={42}>{proposedLimit.toFixed(3)}</Label></At>

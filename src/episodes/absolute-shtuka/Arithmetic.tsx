@@ -1,6 +1,6 @@
 import React, {useLayoutEffect, useRef} from "react";
 import { CountingCube } from "../../engine/CountingCube";
-import { ease } from "../../engine/edit";
+import { ease, handoff } from "../../engine/edit";
 import { At } from "../../engine/Scene";
 import { COPPER, Display, ICE, INK, Label, QUIET } from "../../engine/SplitEditorialScene";
 import { beat, type Shot } from "./clock";
@@ -152,7 +152,7 @@ export function Growth(shot:Shot){
   const chase=ease(time,beat("chase")-.12,2.18);
   const side=5+Math.floor(19*chase);
   const bound=6*side;
-  const end=ease(time,beat("never")-.2,.5);
+  const end=handoff(ease(time,beat("never")-.2,.5));
   if(time<large)return <>
     <At x={113} y={172} align="left"><Label size={34}>Compare sizes</Label></At>
     <At x={110} y={410} align="left"><Display size={132}>Twice<br/>the <i>side</i></Display></At>
@@ -167,8 +167,8 @@ export function Growth(shot:Shot){
     <At x={1800} y={135} align="right"><Label color={QUIET} size={31}>{compare?"Relative to the cube":"Odd side · no factor of three"}</Label></At>
     <At x={114} y={418} align="left"><Display size={133}>{compare?<>The cube<br/><i>pulls away.</i></>:<>All its primes<br/>are in the <i>side.</i></>}</Display></At>
     {compare ? <>
-      <At x={122} y={719} align="left" opacity={1-end}><Label size={41} color={INK}>Side = {side}</Label></At>
-      <At x={120} y={733} align="left" opacity={end}><Display italic color={COPPER} size={79}>Only finitely many.</Display></At>
+      <At x={122} y={719} align="left" opacity={end.outgoing}><Label size={41} color={INK}>Side = {side}</Label></At>
+      <At x={120} y={733} align="left" opacity={end.incoming}><Display italic color={COPPER} size={79}>Only finitely many.</Display></At>
       {[{x:1195,n:side**3,title:"Cube",ink:ICE},{x:1587,n:boosted,title:"6 × side",ink:COPPER}].map(({x,n,title,ink},i)=>{
         const h=Math.max(3,450*n/(side**3));
         return <React.Fragment key={title}>
