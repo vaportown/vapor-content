@@ -31,7 +31,7 @@ uv run --python 3.12 --with numpy --with pillow python -B scripts/build-depth-as
 ## Review the PoolLease explanation and social cards
 
 <!-- claim[caption.review] -->
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.9 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.11 or later to trace a [Vapor](https://github.com/vaportown/vapor) release to the episode and social cards. Before generating narration, list the claims that cite Vapor or depend on another claim that does.
 
 <!-- watch[caption.review] -->
 ```sh
@@ -56,7 +56,7 @@ node scripts/render-og.mjs --list --only=vapor-default,vapor-cli,vapor-vlint
 ```
 
 <!-- watch[caption.review] -->
-With Cumulus 0.10 or later, try reversing the caption for `AcquireLease` in memory. The script uses `next_token` on screen and `next token` in speech.
+Try reversing the caption for `AcquireLease` in memory. The script uses `next_token` on screen and `next token` in speech.
 
 <!-- watch[caption.review] -->
 ```sh
@@ -67,10 +67,22 @@ cumulus probe src/episodes/tla101/script.json --repo vapor=../vapor \
 <!-- watch[caption.review] -->
 Expect exit 0 and `tla101.pool.acquire` in `document`. The edit changes `display` and leaves `speak` and the station ID intact.
 
+<!-- watch[caption.review] -->
+Cumulus 0.11 reads `each` on a word list. Try changing the eighth word of the generated caption while leaving the full sentence alone.
+
+<!-- watch[caption.review] -->
+```sh
+cumulus probe src/episodes/tla101/narration.generated.json --repo vapor=../vapor \
+  --pointer /phrases/13/words/7/text --value '"decrements"' --json
+```
+
+<!-- watch[caption.review] -->
+Expect `tla101.pool.acquire` in `source` and an empty `document` list. Change the path to `/phrases/13/words/7/startSec` and the value to `85.72`. Only timing changes, so the command exits 1. Both probes leave the file untouched.
+
 When a [registered claim](cumulus.json) changes, review its sources before recording support.
 
 1. Read the named definition in `specs/PoolLease.tla` or the abbreviation in `LICENSE`. A complete line ignores indentation. A range includes indentation and every line between its boundaries. A comment can preserve a match.
-2. For `tla101`, compare the `display` and `speak` fields with the generated phrase, word list, and shortened code example. A quote must occur once within its JSON pointer. If a scene moves, check the code panel’s coordinates and update the station and each phrase’s `stationId` and `text` pointers together.
+2. For `tla101`, compare the `display` and `speak` fields with the generated phrase, word list, and shortened code example. A quote must occur once within its JSON pointer. If a scene moves, check the code panel’s coordinates and update the station and each phrase’s `stationId`, `text`, and `words` pointers together.
 3. After changing a script, regenerate the narration and listen to the affected cues. The checks cover speech inputs and caption text. Audio and rendered images need separate review.
 4. Use `cumulus record` with the claim ID, assessment, `--repo vapor=../vapor`, and `--evidence` naming the source revision and result. Inspect the output in a separate file before replacing `cumulus.reviews.json`. Episode reviews expire after 180 days.
 5. Run the same checks as CI with Node 24 or later.
@@ -82,7 +94,7 @@ node --test scripts/review-content.mjs
 node --test scripts/*.test.mjs
 ```
 
-Pair each risky edit with a nearby control in [cumulus.tests.json](cumulus.tests.json). Source cases test station IDs. Use `"kind":"document"` to test captions, speech, generated phrases, and on-screen code separately. Keep the quote intact and change a qualifier beside it. A station ID change should affect the source case and leave the passage alone.
+Pair each risky edit with a nearby control in [cumulus.tests.json](cumulus.tests.json). Source cases test station IDs and ordered words. Use `"kind":"document"` to test captions, speech, generated phrases, and on-screen code separately. Keep the quote intact and change a qualifier beside it. A station ID change should affect the source case and leave the passage alone.
 
 Predict every affected claim, including dependents. For a changed station ID, `expectBroken` names the claim whose identity check fails. A dependent can need review while its own selection passes. If a case stops matching, inspect the change before replacing its example. The Node tests also compare passage keys and generated words.
 
