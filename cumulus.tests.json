@@ -43,6 +43,20 @@
       "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
       "expectBroken": []
     },
+    "ribbon.wrapper": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "alignItems: \"center\",",
+      "after": "alignItems: \"center\",\n          visibility: \"hidden\",",
+      "expect": ["tla101.captions", "tla101.pool.scene", "tla101.pool.model", "tla101.pool.init", "tla101.pool.acquire", "tla101.pool.steps", "tla101.pool.unique", "tla101.pool.stale"],
+      "expectBroken": []
+    },
+    "ribbon.idle-dot": {
+      "path": "src/engine/TemporalCaptions.tsx",
+      "before": "opacity: isSpeakingNow ? 0.95 : 0.3,",
+      "after": "opacity: isSpeakingNow ? 0.95 : 0.4,",
+      "expect": [],
+      "expectBroken": []
+    },
     "ribbon.viewport": {
       "path": "src/engine/TemporalCaptions.tsx",
       "before": "overflow: \"hidden\",",

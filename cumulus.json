@@ -208,6 +208,13 @@
           "path": "src/engine/TemporalCaptions.tsx",
           "range": {
             "start": "const maxVisibleCh = portrait ? 28 : 62;",
+            "end": "{/* Minimal acoustic presence dot */}"
+          }
+        },
+        {
+          "path": "src/engine/TemporalCaptions.tsx",
+          "range": {
+            "start": "{/* Clipping viewport with soft edge feathering when long phrases glide */}",
             "end": "</React.Fragment>"
           }
         },

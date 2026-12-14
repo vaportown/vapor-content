@@ -32,49 +32,49 @@
   "tla101.captions": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "At b33a610 the React ribbon matched all 30 generated phrases and highlighted the expected word at each of 431 word midpoints. Across six reviewed cues, skipping vapor_spec hid 74 words, reversing the fade hid all 91, and using word end times misplaced 85 highlights. Cumulus 0.16.0 flagged those edits, a hidden viewport, and zero opacity on the words or the active word. Font size and underline thickness preserved the index. Compared the same renderer at 2acc1a4 with 27 stills in Chrome for Testing 158.0.8127.2.",
-    "fingerprint": "b23f44b9204e3a20c79d7b3adebe6bf3a3214f3fae9d1bbfc21225093326e044"
+    "evidence": "At b33a610 the React ribbon matched all 30 phrases and highlighted the expected word at all 431 word midpoints. Across six cues, skipping vapor_spec hid 74 words, while reversing the fade, hiding the wrapper or viewport, or zeroing word opacity hid all 91. Switching to word end times misplaced 85 highlights. Cumulus 0.16.0 caught each edit. Changes to the font size, underline thickness, and idle dot preserved the index. Raising idle opacity from 0.3 to 0.4 changed only the dot in 42 transition frames. Compared the same renderer at 2acc1a4 with 27 stills in Chrome for Testing 158.0.8127.2.",
+    "fingerprint": "da57543d3126cdb40af5ff7e30f50e351b3aaac36b55ef6d38e75e50513ac221"
   },
   "tla101.pool.acquire": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 56ec6ec checks readiness and absence of the session, issues next_token, increments the counter, and inserts the lease. Compared the caption, speech input, generated phrase 13, and lines 7 through 11 in frame 2551 at 2acc1a4. The example omits tier and shortens the record to token and session.",
-    "fingerprint": "1f08003608b6d34b1f9cfa2ade5e5c1498a737c35dc1c2196e4ff6fc02d47bf1"
+    "fingerprint": "3da01a8a6e0caa9533843f202148fe77067f4c5d1809a00d8fb2f572e28a739d"
   },
   "tla101.pool.init": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 56ec6ec sets now to zero, next_token to one, leases to the empty set, and readiness to ready. At 2acc1a4 the caption, speech input, and phrase 12 agree on the token and leases. Frame 2353 highlights lines 4 and 5.",
-    "fingerprint": "eaa0d769eff68c72fcdfb2778888362145ecf2a2f60af920ccaf3f80f31fa0b5"
+    "fingerprint": "b017738ada3ca0e407d64e084ab0ecec3d8ba94838fb9d07d3f8d800504be16c"
   },
   "tla101.pool.model": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 56ec6ec declares MODULE PoolLease. At 2acc1a4 the README identifies the abbreviation. Compared the title and excerpt in frame 2178 with both script fields and phrase 11. The caption uses PoolLease.tla and the spoken input spells out the extension.",
-    "fingerprint": "fd4d7c382338898efab396ee8960c979c0257a603ea8b2c06a040599cfa56022"
+    "fingerprint": "5325554ce4ad0458a6de0c036df4a3240093d46ba8958eda8d54e1579c22afd8"
   },
   "tla101.pool.scene": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "At 2acc1a4 the fourth station is vapor_spec in the script, narration, and composition. Compared each highlight at 30 fps with its preceding frame. Lines 4 and 5 lit at frame 2264, lines 7 through 11 at 2449, line 13 alone at 2660, and lines 15 through 17 at 2914. The word specification triggered none.",
-    "fingerprint": "a5a034e4aedcfccafc68f71fe488a631903ffb0dcbfc679e3c020e5442d3b5a5"
+    "fingerprint": "6762c6567dd990b1236f07a51e66031aeec693171ddb3e53885b0049d73afc09"
   },
   "tla101.pool.stale": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 56ec6ec requires a token from 1 through MaxToken below next_token with no matching lease. Next allows this step with all eight variables unchanged. Compared cue 2 at station index 4, spoken input, phrase 18, its 17 words, and both labels in frames 3590 and 3627 at 2acc1a4. The diagram shows the lower-token comparison alone. An active lower token does not meet the full guard.",
-    "fingerprint": "29ce1a727557e471269cd37ce545de9df95145c9fecfe60ee297d993b628a352"
+    "fingerprint": "e8111afd81383160ca47e66940daed1c2acd8c652102530638bbcf128d9f5597"
   },
   "tla101.pool.steps": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 56ec6ec permits Next or a stutter over the eight variables in vars after Init. Compared both script fields and phrase 14 at 2acc1a4 with line 13 in frame 2768. Changing either inclusive endpoint invalidated the highlight.",
-    "fingerprint": "fc34e5c15a1f691c2e82669233b38b97316821520cc65fb29bddf2a3978da5e8"
+    "fingerprint": "062c6567ba2d59a696fd3f5745880362bbc8138f944b76d6fffd6d67c1f1bef7"
   },
   "tla101.pool.unique": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "Vapor 56ec6ec requires distinct tokens and distinct sessions for each pair of distinct leases. At 2acc1a4 both script fields, phrase 15, and lines 15 through 17 in frame 2994 describe both conditions.",
-    "fingerprint": "dbda300eda7df4078bc50cd7cad466500b470cdd35bad7610357cf20be6e8b57"
+    "fingerprint": "63460085de0bf3a3982ab52f03647d5f16ba5becf0d196c220821c99a84fc20f"
   }
 }
