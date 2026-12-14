@@ -116,6 +116,22 @@ npm run check-film -- --episode=absolute-shtuka --video --review
 
 Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 with the previews in `out/stills/` and the WAVs in `public/audio/`. The page reads those files locally. Generate a fresh page after each export.
 
+Use **Loop line** to hear the selected phrase again. For a film with a recorded question, jump between **Opening**, **Answer**, **Test**, **Limits**, and **Payoff**. Each stop shows the intended picture and the evidence for the spoken line.
+
+## Assemble a review set
+
+Open `out/VaporFilms.html` to play a film, review a line, or jump to the highlight. Each highlight follows a named cue through retakes. The index links to the activities and motion studies it finds beside your films.
+
+```sh
+npm run check-film -- --episode=sun-path --video --review
+npm run films -- --episode=sun-path
+npm run films -- --episode=sun-path --zip
+```
+
+Repeat `--episode` for more films. Omit it for the full set. Render the cover, chapter stills, and MP4 for each film. Generate its review page after the last export. If a page refers to an older cut, run the matching check again before packing. The ZIP command uses `zip` and `unzip`. It includes the listening tracks, notes, captions, and selected media. The portable set leaves the second full-length C++ cut on the editing machine. It includes the [shot comparison](skills/vapor-video-explainer/GRAPHICS.md#compare-the-same-shot) when available. Source links open online.
+
+Extract `out/VaporFilmReview.zip` and open `VaporFilms.html` at the top of the extracted folder. Keep `out/` and `public/` next to it. To check the extracted files, run `shasum -a 256 -c SHA256SUMS` in that folder.
+
 ## Engine modules
 
 | Module | Role |

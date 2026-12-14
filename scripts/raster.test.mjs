@@ -5,7 +5,28 @@ import { inspectFrame, invalidPng, missingPrint, repeatedRaster } from "./film-p
 import { readFilm } from "./film.mjs";
 import { studyPrint } from "./film-print.mjs";
 import { studyFps, studyShots } from "../src/engine/studies/catalog.ts";
-import { reviewBatch, captureStills } from "./film-capture.mjs";
+import { reviewBatch, captureStills, letteringReport } from "./film-capture.mjs";
+import { layoutPrefix, typeWarnings } from "../src/engine/lettering.ts";
+
+test("check individual text runs, allowing small bearings and stacked lines", () => {
+  const stage = { left: 0, top: 0, right: 1920, bottom: 1080 };
+  const label = { label: "Side = 24", left: 120, top: 695, right: 345, bottom: 748, group: {} };
+  const newLine = { label: "Only finitely many.", left: 120, top: 693, right: 753, bottom: 772, group: {} };
+  assert.deepEqual(typeWarnings(stage,[label,newLine]), ["Overlap · Side = 24 / Only finitely many."]);
+  assert.deepEqual(typeWarnings(stage,[label,{ ...newLine, group: label.group }]), []);
+  assert.deepEqual(typeWarnings(stage,[label,{ ...newLine, left: 341 }]), []);
+  assert.deepEqual(typeWarnings(stage,[label,{ ...newLine, top: 741 }]), []);
+  assert.deepEqual(typeWarnings(stage,[{ ...label, left: -10 }]), ["Off frame · Side = 24"]);
+});
+
+test("a warning from several capture tabs reports each frame once, in order", () => {
+  const log = letteringReport();
+  log.receive({ text: "Loading fonts" });
+  for (const frame of [2591, 2589, 2590, 2591, 2593]) {
+    log.receive({ text: layoutPrefix + JSON.stringify({ frame, issues: ["Side"] }) });
+  }
+  assert.deepEqual(log.lines(), ["2589-2591, 2593 · Side"]);
+});
 
 // A compositor repeated the first 756 by 356 pixels of an ocean shot.
 // Synthetic waves avoid a binary fixture. Use different periods too.

@@ -67,10 +67,9 @@ export function useVaporFonts(): void {
 
 let displayReady: Promise<void> | undefined;
 
-export function useFilmFonts() {
-  useVaporFonts();
+export function useFilmFonts(afterLoad?: () => void) {
   useEffect(() => {
-    const handle = delayRender("Loading Newsreader");
+    const handle = delayRender("Loading film typefaces");
     displayReady ??= Promise.all(["normal", "italic"].map(async style => {
       const src = staticFile("fonts/newsreader/Newsreader-" + style + "-latin.woff2");
       const face = new FontFace("Newsreader", "url(" + src + ") format('woff2')", {
@@ -78,6 +77,11 @@ export function useFilmFonts() {
       });
       document.fonts.add(await face.load());
     })).then(() => document.fonts.ready).then(() => undefined);
-    displayReady.then(() => continueRender(handle)).catch(cancelRender);
-  }, []);
+    let active = true;
+    Promise.all([displayReady, ensureOpenMonoNerdLoaded()]).then(() => {
+      if (active) afterLoad?.();
+      continueRender(handle);
+    }).catch(cancelRender);
+    return () => { active = false; };
+  }, [afterLoad]);
 }

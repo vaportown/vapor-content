@@ -4,6 +4,26 @@ import { availableParallelism } from "node:os";
 import { dirname, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { frameRanges, grayFrames, inspectFrame, invalidPng } from "./film-picture.mjs";
+import { layoutPrefix } from "../src/engine/lettering.ts";
+
+// Capture tabs can visit the same frame twice or send findings out of order.
+export function letteringReport() {
+  const byIssue = new Map();
+  return {
+    receive({ text }) {
+      if (!text.startsWith(layoutPrefix)) return;
+      const { frame, issues } = JSON.parse(text.slice(layoutPrefix.length));
+      for (const issue of issues) {
+        if (!byIssue.has(issue)) byIssue.set(issue, new Set());
+        byIssue.get(issue).add(frame);
+      }
+    },
+    lines() {
+      return [...byIssue].map(([issue, frames]) =>
+        frameRanges([...frames].sort((a,b) => a-b)) + " · " + issue);
+    },
+  };
+}
 
 // Keep the last approved still until its replacement passes. A retry uses
 // the same absolute frame on a fresh tab, including for a one-frame cover.

@@ -45,6 +45,19 @@ video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
 #frame{min-width:8ch;text-align:center;color:var(--ink)}
 #timeline{height:52px;width:100%;display:block;cursor:pointer;touch-action:pan-y;background:#0c171d}
 .tracks{font-size:.92em;padding-top:8px}
+#loop{color:var(--ice);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+#loop[aria-pressed=true]{color:var(--copper);text-decoration-thickness:2px}
+#story{border-top:1px solid var(--rule);margin-top:15px;padding:18px 0 0}
+#story p{font:410 clamp(21px,1.65vw,29px)/1.2 var(--serif);letter-spacing:-.025em;margin:0 0 9px}
+#moments{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#moments button{color:var(--quiet);padding:8px 0 8px;border-bottom:2px solid var(--rule);text-align:left}
+#moments span{color:var(--ice);margin-right:8px}
+#moments time{white-space:nowrap}
+#moments button[aria-current],#moments button:hover{border-color:var(--copper)}
+#moments button[aria-current] span{color:var(--copper)}
+#direction{color:var(--quiet);margin-top:13px;min-height:3em}
+@media(max-width:1150px){#moments span{display:block}}
+@media(max-width:500px){#moments{font-size:11px;gap:4px}#moments span{margin-right:0}}
 #chapter{margin:1px 0 16px}
 h2{font:420 clamp(22px,2.15vw,36px)/1.08 var(--serif);letter-spacing:-.032em;margin:0}
 #lines{max-height:clamp(226px,21vw,344px);overflow-y:auto;scrollbar-color:#334851 transparent;scrollbar-width:thin;margin:16px 0 0;overscroll-behavior:contain;border-bottom:1px solid var(--rule)}
@@ -126,8 +139,14 @@ p,pre{max-width:900px}
     <canvas id="timeline" width="1800" height="104" role="slider" tabindex="0" aria-label="Seek by frame" aria-valuemin="0"></canvas>
     <div class="row tracks">
       <span><span style="color:var(--ice)">Speech</span> · <span style="color:var(--copper)">Score energy</span></span>
+      <button id="loop" aria-label="Loop line" aria-pressed="false">↻ Loop line</button>
       <label id="motion">Motion <select id="flags" aria-label="Inspect transient frames"><option>Jump to frames</option></select></label>
     </div>
+    <section id="story" aria-label="Review the question" hidden>
+      <p id="question"></p>
+      <div id="moments" role="group" aria-label="Jump to a turning point"></div>
+      <div id="direction"></div>
+    </section>
   </section>
   <aside>
     <div class="row" id="chapter"><span id="counter"></span><span id="clock"></span></div>
@@ -140,6 +159,7 @@ p,pre{max-width:900px}
 <details><summary>Playback, sources, and credits</summary>
 <p id="help"></p>
 <p>The timeline shows the length of each spoken line and how the score’s energy changes. Listen to the isolated WAVs for timing and texture. Judge the balance in Film. The tracks can have different levels.</p>
+<p>Loop line plays the selected line again, including any listening example. Switch to Voice or Score during a loop. Pick another line to move the loop. Turn it off for continuous playback. Seeking by frame or chapter leaves the loop.</p>
 <p>Click a line to seek. The arrows pause and step one frame. The motion menu jumps to changes flagged for inspection, including fast movement. Open the cited sources to check the evidence for each line.</p>
 <div id="credits"></div>
 </details>
@@ -155,21 +175,30 @@ const mark = (button, active) => active ? button.setAttribute("aria-current", "t
 const make = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
 const player = $("video"), solo = $("solo"), rail = $("timeline");
 const context = rail.getContext("2d");
-let current, chapter, cue, medium = player, position = 0, frame = 0;
+let current, chapter, cue, moment, loop, medium = player, position = 0, frame = 0;
 document.title = title + " · Vapor";
 $("title").textContent = title;
-$("stats").textContent = [format(duration), fps + " fps", lufs + " LUFS", peak + " dBTP"].join("  ·  ");
+$("stats").textContent = [format(Math.round(duration)), fps + " fps", lufs + " LUFS", peak + " dBTP"].join("  ·  ");
 $("date").textContent = "Sources reviewed " + sources.reviewed;
 $("movie").href = tracks[0];
 $("help").textContent = "Keep this page beside " + tracks[0] + " in out/. Regenerate it after an edit. Source links open online.";
-for (const text of sources.credits) $("credits").append(make("p", text));
-for (const text of licenses) $("credits").append(make("pre", text));
+@@CREDITS@@
+showCredits($("credits"), sources.credits, licenses);
 rail.setAttribute("aria-valuemax", totalFrames - 1);
 
-function buttonAt(parent, time, label) {
+function setLoop(line) {
+  loop = line;
+  $("loop").setAttribute("aria-pressed",String(Boolean(line)));
+  $("loop").textContent = line ? "↻ Looping" : "↻ Loop line";
+}
+const limit = () => current === 1 ? loop.voiceEnd : loop.loopEnd;
+function buttonAt(parent, time, label, line) {
   const button = make("button", "");
   button.append(make("time", format(time)), make("span", label));
-  button.onclick = () => seek(time);
+  button.onclick = () => {
+    if (loop) setLoop(line);
+    seek(time);
+  };
   $(parent).append(button);
   return button;
 }
@@ -178,6 +207,26 @@ const inside = index => index === 0 ? 0 : (index + .25) / fps;
 for (const {title, first, poster} of chapters) {
   const button = buttonAt("chapters", inside(first), title);
   button.prepend(Object.assign(new Image(), {src:poster, alt:""}));
+}
+const steps = [];
+if (sources.story) {
+  $("story").hidden = false;
+  $("question").textContent = sources.story.question;
+  const roles = {evidence:"Opening", finding:"Answer", test:"Test", limit:"Limits", payoff:"Payoff"};
+  for (const [role, label] of Object.entries(roles)) {
+    const { id, shot } = sources.story[role];
+    const line = cues.find(c => c.id === id);
+    const button = make("button", "");
+    button.append(make("span", label), make("time",format(line.start)));
+    button.title = shot;
+    button.onclick = () => {
+      setLoop();
+      seek(line.start);
+    };
+    steps.push({ button, shot, line });
+  }
+  steps.sort((a,b) => a.line.start - b.line.start);
+  $("moments").append(...steps.map(s => s.button));
 }
 for (const range of flags) $("flags").add(new Option(range, range.split("-")[0]));
 $("motion").hidden = flags.length === 0;
@@ -213,12 +262,16 @@ function show(time) {
   position = t;
   frame = Math.max(0, Math.min(totalFrames - 1, Math.floor(t * fps + 1e-6)));
   $("frame").textContent = "f" + String(frame).padStart(5,"0");
-  $("clock").textContent = format(t) + " / " + format(duration);
+  $("clock").textContent = format(t) + " / " + format(Math.round(duration));
   $("previous").disabled = !frame;
   $("next").disabled = frame === totalFrames - 1;
   rail.setAttribute("aria-valuenow", frame);
   context.clearRect(0,0,width,height);
   context.drawImage(background,0,0);
+  if (loop) {
+    context.fillStyle = "#ffb87955";
+    context.fillRect(x(loop.start),0,Math.max(5,x(limit()) - x(loop.start)),height);
+  }
   context.fillStyle = "#fffceb";
   context.fillRect(Math.min(width - 4, x(t)),0,4,height);
   const book = chapters.findLastIndex(s => s.first <= frame);
@@ -229,10 +282,16 @@ function show(time) {
     [...$("chapters").children].forEach((el, i) => mark(el, book === i));
     $("lines").replaceChildren();
     for (const item of cues.filter(c => c.chapter === book)) {
-      buttonAt("lines", item.start, item.text).dataset.cue = item.id;
+      buttonAt("lines", item.start, item.text, item).dataset.cue = item.id;
     }
   }
   const next = cues.findLast(c => c.chapter === book && c.start <= t) || cues.find(c => c.chapter === book);
+  const active = steps.findLast(s => s.line.start <= t) ?? steps[0];
+  if (active && active !== moment) {
+    moment = active;
+    for (const step of steps) mark(step.button, active === step);
+    $("direction").textContent = active.shot;
+  }
   if (cue === next) return;
   cue = next;
   $("listening").textContent = cue.text;
@@ -258,6 +317,7 @@ function seek(t) {
   medium.currentTime = position;
 }
 function inspect(index) {
+  setLoop();
   medium.pause();
   seek(inside(Math.max(0, Math.min(totalFrames - 1, index))));
 }
@@ -276,7 +336,9 @@ rail.onkeydown = event => {
   inspect(targets[event.key]);
 };
 function update() {
-  if (medium.readyState && !medium.seeking) show(medium.currentTime);
+  if (!medium.readyState || medium.seeking) return;
+  if (loop && medium.currentTime >= limit()) seek(loop.start);
+  else show(medium.currentTime);
 }
 function tick() {
   if (medium.paused) return;
@@ -289,6 +351,16 @@ function controls() {
   $("mute").textContent = medium.muted ? "Unmute" : "Mute";
   $("speed").value = [...$("speed").options].find(o => Number(o.value) === medium.playbackRate)?.value ?? "1";
 }
+$("loop").onclick = () => {
+  if (loop) {
+    setLoop();
+    show(position);
+  } else {
+    setLoop(cue);
+    seek(cue.start);
+    medium.play().catch(controls);
+  }
+};
 $("play").onclick = player.onclick = () => {
   if (player.controls) return;
   if (medium.paused) medium.play().catch(controls);
@@ -297,6 +369,8 @@ $("play").onclick = player.onclick = () => {
 $("mute").onclick = () => { medium.muted = !medium.muted };
 $("speed").onchange = () => { medium.playbackRate = Number($("speed").value) };
 $("expand").onclick = async () => {
+  setLoop();
+  show(position);
   try {
     if (document.fullscreenEnabled) {
       player.controls = true;
@@ -306,6 +380,7 @@ $("expand").onclick = async () => {
 };
 document.addEventListener("fullscreenchange", () => { player.controls = document.fullscreenElement === player });
 for (const track of [player, solo]) {
+  track.ontimeupdate = () => { if (loop && track === medium) update() };
   track.onvolumechange = track.onratechange = track.onplay = controls;
   track.onplaying = () => {
     if (track !== medium) return;
@@ -341,7 +416,7 @@ function listen(index) {
   if (medium.error || medium.getAttribute("src") !== tracks[index]) medium.src = tracks[index];
   medium.playbackRate = playbackRate;
   medium.muted = muted;
-  seek(position);
+  seek(loop && position >= limit() ? loop.start : position);
   controls();
   if (playing) medium.play().catch(controls);
 }

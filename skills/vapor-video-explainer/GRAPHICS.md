@@ -133,6 +133,18 @@ npm run check-film -- --episode=absolute-shtuka --composition=AbsoluteShtuka-16x
 
 The [shot plan](../../src/episodes/absolute-shtuka/plate.ts) subtracts the start in seconds from each absolute frame time. Keep the fractional offset when a word lands between frames. The [driver](../../scripts/native-plate.mjs) compiles only the in-tree source and stages 910 × 910 straight-alpha PNGs by absolute frame in a temporary bundle. Stills request only the poses they use. The film requests every visible pose. Remotion reads the images directly, so a seek cannot sample an adjacent frame of a compressed clip. The editor adds the ocean, type, and soundtrack. Omitting `--plate` keeps the live shader and its own output files.
 
+### Compare the same shot
+
+Render both full cuts. Run `check-film --video --review` for each. Use the same recording, score, and script. Pack the shot into one offline page with the original frame numbers.
+
+```sh
+npm run compare -- --episode=absolute-shtuka --plate=armillary
+```
+
+Open `out/AbsoluteShtuka-16x9-armillary-compare.html`. Drag the dividing line across a bevel, then choose **Side by side**. Pause on a reflection and step in both directions. In WebGL, inspect the glyphs and parallax. In C++, follow the neighbouring ring in the brass. Judge the shot at playback speed as well as on a paused frame. Check the frames where the shot enters and leaves the edit in both full films.
+
+The compositor puts both 1920 × 1080 pictures in one 3840 × 1080 H.264 frame. Both views seek together and play a single copy of the audio. The command checks each review against the exported movie, checks the chapters and notes, and compares the encoded audio before trimming. It takes the crop from the same artwork slot as the film. A re-encode can change fine grain. Check the source MP4s when comparing individual pixels.
+
 ### Read the C++ references
 
 Search `npm run graphics -- --kind=cpp watch` or `npm run graphics -- --kind=film night`. The [film list](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f/films) is useful for camera continuity. The [wet enamel example](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/README.md) and watch photography study 613 informed the material and lens tests. Look up source by the variant in the index. Recipe 613 points to 154a. The recipe number alone cannot locate the source directory. The commands run Vapor code. Inspect a reference, its license, and the film credits before reusing material.

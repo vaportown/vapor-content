@@ -21,6 +21,8 @@
     "depth": "uv run --python 3.12 --with transformers --with torch --with pillow --with numpy python scripts/build-depth-assets.py",
     "score": "node scripts/score-episode.mjs",
     "check-film": "node scripts/check-film.mjs",
+    "films": "node scripts/films.mjs",
+    "compare": "node scripts/compare.mjs",
     "fetch-media": "node scripts/fetch-media.mjs",
     "typecheck": "tsc --noEmit"
   },

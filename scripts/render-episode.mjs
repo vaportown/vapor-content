@@ -12,7 +12,7 @@ import { withRenderBrowser } from "./render-browser.mjs";
 import { verifyGraphic } from "./check-graphic.mjs";
 import { readFilm } from "./film.mjs";
 import { verifyFigures } from "./figures.mjs";
-import { captureStills, renderFilm } from "./film-capture.mjs";
+import { captureStills, letteringReport, renderFilm } from "./film-capture.mjs";
 import { checkRasterMovie } from "./film-picture.mjs";
 import { studyPrint } from "./film-print.mjs";
 import { stillsFor } from "./film-previews.mjs";
@@ -99,7 +99,9 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
       await preparePlate({ id: plate, frames: poses, directory: resolve(outDir, "public/plates") });
     }
     await withRenderBrowser(renderer, REPO_ROOT, async browser => {
-      const options = { ...browser, serveUrl, inputProps: artwork ? { transparent: artwork.alpha } : plate ? { plate } : {} };
+      const lettering = letteringReport();
+      const inputProps = artwork ? { transparent: artwork.alpha } : film ? { reviewType: true, ...(plate && { plate }) } : {};
+      const options = { ...browser, serveUrl, inputProps, onBrowserLog: lettering.receive };
       const composition = await renderer.selectComposition({ ...options, id });
       const { durationInFrames, fps } = composition;
       if (narration && (narration.fps !== fps || narration.totalFrames !== durationInFrames)) {
@@ -172,6 +174,7 @@ export async function renderEpisode({ episode, id, frames, stills, video, previe
           rmSync(dir, { recursive: true, force: true });
         }
       }
+      for (const line of lettering.lines()) console.warn("[render] Inspect type at", line);
       if (video) console.log(`[render] Wrote ${destination}`);
     });
   } finally {

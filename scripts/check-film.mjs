@@ -93,7 +93,7 @@ async function main() {
     assert(id && /^[\w-]+$/.test(id), "Supply --composition=<id>.");
     const stem = resolve(root, "out", id);
     const report = await checkVideo(film, stem);
-    if (options.review) writeReview(film, stem, report);
+    if (options.review) await writeReview(film, stem, report);
   }
 }
 

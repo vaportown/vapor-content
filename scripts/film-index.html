@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Vapor · Films and studies</title>
+<style>
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,@@MONO@@)}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ROMAN@@);font-weight:200 800}
+@font-face{font-family:News;src:url(data:font/woff2;base64,@@ITALIC@@);font-style:italic;font-weight:200 800}
+:root{--ink:#f5f0df;--ice:#86e0df;--copper:#ffb879;--quiet:#afc3c4;--rule:#2a3c41;--page:#071015;--serif:News,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 clamp(18px,4.2vw,80px) 30px;max-width:1550px;color:var(--ink);background:var(--page);font:clamp(12px,1vw,15px)/1.5 Mono,monospace}
+a{color:var(--ice);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--copper)}
+a:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+header,nav,.logo,.info,.more,footer{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap}
+header{padding:10px 0;border-bottom:1px solid var(--rule)}
+.logo{margin:0;gap:12px;font:500 34px/1 var(--serif);letter-spacing:-.045em}
+.logo svg{width:56px;height:56px;margin:0 -9px 6px -14px}
+.logo span{font:14px/1.5 Mono,monospace;letter-spacing:0;color:var(--quiet);border-left:1px solid var(--rule);padding-left:20px;margin-left:8px}
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(292px,29%)),1fr));gap:clamp(22px,2.2vw,36px);padding:clamp(26px,2.5vw,40px) 0}
+article{min-width:0;display:flex;flex-direction:column;max-width:780px}
+.cover,img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cover{outline:1px solid #30444c;outline-offset:-1px}
+.cover:hover,.strip:hover{outline:1px solid var(--ice);outline-offset:2px}
+.info{margin:17px 0 0;color:var(--quiet)}
+.info span:first-child{color:var(--copper)}
+p{font:400 clamp(22px,1.82vw,28px)/1.14 var(--serif);letter-spacing:-.026em;margin:.65em 0;max-width:36ch;text-wrap:pretty}
+p i{color:var(--copper)}
+article nav{margin-top:auto}
+nav{justify-content:flex-start;gap:8px clamp(13px,1.35vw,22px)}
+nav a{display:inline-flex;align-items:center;min-height:39px}
+.play{border:1px solid var(--ice);padding:8px 12px;text-decoration:none;gap:9px}
+.play:before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.play:hover{background:var(--ice);color:var(--page)}
+.highlight{display:inline-block;align-self:flex-start;margin-top:13px;padding:4px 0;color:var(--quiet);text-decoration:none}
+.highlight span{margin-right:4px;color:var(--copper)}
+.highlight:hover{text-decoration:underline}
+.more{border-top:1px solid var(--rule);padding:24px 0 16px}
+h2{font:400 clamp(32px,3vw,45px)/1.08 var(--serif);letter-spacing:-.04em;margin:0}
+h2 i{font-weight:380;color:var(--copper)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);color:var(--quiet);font-size:12px}
+@media(max-width:1120px){.info{font-size:11px}nav{column-gap:13px}.play{padding:8px 9px}}
+@media(min-width:716px) and (max-width:1006px){
+.films{display:flex;flex-direction:column;gap:32px}
+article{display:grid;max-width:none;grid-template-columns:1.2fr 1fr;column-gap:25px;align-content:start}
+.cover{grid-row:1/span 4}
+.info{margin:0}
+p{margin:.45em 0;max-width:35ch}
+.highlight{margin:6px 0 0}
+}
+@media(max-width:715px){.films{grid-template-columns:1fr}.info{font-size:12px}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip img:nth-child(2),.strip img:nth-child(4){display:none}p{max-width:39ch}.more{gap:8px}h2{font-size:33px}}
+@media(max-width:615px){header>a{display:none}.logo{font-size:29px}.logo span{font-size:12px;margin-left:2px;padding-left:12px}.logo svg{width:49px;height:49px}header{padding:5px 0}nav{column-gap:16px}.play{padding:9px 11px}nav a{min-height:40px}.films{gap:36px}.info{margin-top:12px}.strip{gap:2px}.highlight{margin-top:6px}}
+@media(max-width:360px){.info{font-size:11px}nav{column-gap:12px}.play{padding:8px;gap:6px}.logo{gap:9px}}
+</style></head>
+<body><header>
+<h1 class="logo"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+<defs><mask id="middle" maskUnits="userSpaceOnUse"><rect width="100" height="100" fill="white"/><path d="@@CENTRE@@" fill="black" stroke="black" stroke-width="@@KNOCKOUT@@" stroke-linejoin="round" stroke-linecap="round"/></mask></defs>
+<path d="@@CENTRE@@"/><path d="@@LEFT@@" mask="url(#middle)"/><path d="@@RIGHT@@" mask="url(#middle)"/>
+</svg>Vapor <span>Films and studies</span></h1>@@GALLERY@@</header>
+<main><section class="films" aria-label="Films">@@FILMS@@</section>
+@@LIBRARY@@</main>
+<footer><span>Open Review to hear the voice or score on its own and check the source of each line.</span><a href="https://github.com/vaportown/vapor-content/blob/main/skills/vapor-video-explainer/SKILL.md">Production guide ↗</a></footer>
+<script type="application/json" id="credits">@@DATA@@</script>
+</body></html>

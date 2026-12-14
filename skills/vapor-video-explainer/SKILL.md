@@ -153,6 +153,8 @@ Open **every station PNG** in `out/stills/`. Choose previews where the idea is l
 
 Use FFmpeg with libx264 and ffprobe. The scored renderer inspects batches of lossless frames before encoding. It recaptures suspect frames at their original times, stops if a caption loses contrast, and reports transient changes for inspection. A scrolling file list can trigger the same test as a dropped tile. Inspect the range in motion and compare frames on both sides. Do not substitute a neighbouring frame for a missing word.
 
+Read the `Inspect type` lines in the render log. After the fonts load, the renderer checks the visible part of each text run for collisions and text outside the frame. It reports frame numbers in order, including a one-frame clash between moving labels. Look at the named frames and their neighbours. A deliberate mask can hide part of a label. The browser cannot measure words painted into a canvas, photo, or source excerpt this way. Check those on screen.
+
 Check the entire frame for repeated sky, clipped type, and seams. The renderer retries posters and scored frames that repeat a patch in two dimensions. The movie check also decodes the finished picture. If a check flags repetition, inspect that frame and both neighbours before publishing a replacement. Intentional periodic artwork can trigger this check. Watch the closing mark through the fade. The reel, standalone signature, and three scored edits check the symbol and the address separately.
 
 For vector shots that lose tiles on seeks, set `redraw: true` on `editorialFilm`. On a shot with live WebGL, set `keepCanvas: true` on the scene and keep the live graphic in its own `Layer` with `keepCanvas`. Put type on a separate full-size `Layer` that repaints on each seek. A disappearing number can last several frames and escape the flash check. For a critical reading over a dark field, register a planner in `printChecks` in `scripts/film-print.mjs`. Follow [the opening charts](../../src/episodes/perplexity/opening.ts). Anchor each sampling rectangle to the edit in 1920 × 1080 coordinates and keep it inside the type, away from moving highlights. Measure the fraction of the area above the luma threshold on both PNG and H.264. Leave room for the shortest label and skip the black midpoint of a dissolve. Test a missing layer, two consecutive failures, and out-of-order frames. Coverage cannot verify spelling or arithmetic.
@@ -165,7 +167,17 @@ node scripts/scene-frame.mjs 555 --forum --episode=sun-path
 
 Open `out/SunPath-16x9.review.html` beside the master. Select a chapter and click a line to compare the claim with its evidence. Switch to Voice to judge the read, then Score to hear the space left for the words. Return to Film at the same point to check their balance. The two timeline rows show recording intervals and score energy. Use Motion to find flagged changes and the arrows to inspect individual frames. Regenerate the page with the MP4. It uses the local WAVs and station PNGs.
 
+Use **Loop line** to compare a read with the score under it. Listen for the start of the first consonant, the last word, and any sound that answers the line. Switch between Film, Voice, and Score inside the loop. A chapter jump or frame step clears it.
+
+If the episode has `sources.story`, play the five stops against the question above them. At Opening, point to the evidence. At Answer, say what you learned in one sentence. At Test, predict the change before the reveal. At Limits, name a conclusion the evidence cannot support. At Payoff, ask what you would do or look for next. Try this with the sound off. If the picture depends on a definition or an axis that arrives later, move the missing information forward.
+
 Watch the finished MP4 with sound. Inspect any transient frame and both neighbours. Verify the first and last syllables, transitions, stereo image, true peak, caption readability, chapter starts, WebVTT, and source notes. Listen once with the picture hidden. Watch the explanation muted. Use the [repository checks](../../AGENTS.md) before committing. Keep `out/`, `public/audio/`, `public/media/`, credentials, and private inputs out of Git.
+
+### Assemble a review set
+
+Run `npm run films -- --episode=perplexity` to link a checked film, its activity, and the available studies. Repeat `--episode` to choose more films. For a highlight, put the cue ID and link text in [films.mjs](../../scripts/films.mjs). The player follows the take’s recorded start. Rebuild a changed activity with its episode command. For two renders of one shot, [compare the editions](GRAPHICS.md#compare-the-same-shot) before packaging.
+
+Use `npm run films -- --zip` for all scored films. Follow the [extraction instructions](../../README.md#assemble-a-review-set). In a fresh folder, try each highlight, check a source note, and switch audio during a line. The package includes the voice and score stems. Share only with people who should have those recordings.
 
 ## Maintain a spatial tour
 
