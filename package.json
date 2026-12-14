@@ -14,6 +14,7 @@
     "graphics": "node scripts/graphics.mjs",
     "figures": "node scripts/figures.mjs",
     "perplexity": "node scripts/perplexity.mjs",
+    "shtuka": "node scripts/shtuka.mjs",
     "render": "npm run sfx && node scripts/render-episode.mjs",
     "render:og": "node scripts/render-og.mjs",
     "narrate": "uv run --python 3.12 --with mlx-audio==0.6.10 --with mlx-whisper==0.4.3 --with soundfile --with scipy python scripts/narrate.py",

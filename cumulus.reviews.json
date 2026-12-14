@@ -20,8 +20,14 @@
   "shtuka.archive": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Alpöge’s December 7 archive has SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796. Its 41 Lean filenames match archive.json, and each file contains the recorded theorem line exactly once. The six opening cues, generated words, and audio agree. Frames 57, 260, 537, and 651 show the count, theorem with sorry, open proofs, and archive name.",
-    "fingerprint": "e012bd3c105afc975ba6c86ada16942d9bc7eb918dd9789adfa797201a0fd833"
+    "evidence": "On 2026-12-13 the statement archive SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796 matched archive.json. Recounted all 41 Lean files, all 41 exact theorem endings, and matched the filenames. Compared the December 7 list on Rubinstein’s page and Scholze’s December 12 MathOverflow edit. No file corresponds to item six. Inspected the archive shot, the final spoken word and disclaimer, and the companion. They limit the observation to the public download and leave use of the proposed definition open.",
+    "fingerprint": "dff36ac71e27d9173fd7a252df58d722bc20d20cac7ef6d2044a3b3e316b0c46"
+  },
+  "shtuka.methods": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Compared OpenAI math 0a7d702ba75db81ba09de7600adeefcd637588c1, history, manuscript pp. 1 and 7, challenge, and both solution modules with Scholze’s December 12 edit and Sutherland’s status on 2026-12-13. ClassicalABC and EffectiveABC passed the reported checks. Confirmed the curve case in Scholze and Weinstein and the polynomial example in Benedetto. Verified PDF SHA-256 6397398788d164cf8f11348445afe31452e764741f75aa04069867f339f36dbf and both crops. Independently counted 2,511 pairs, eight hits at 1.01 and one at 1.30, checked every pair through 1,000 and all clock factors through 128. Verified the 1,965,124 decimal digits and endpoints of W from the integer. Inspected spoken cues, diagrams, and calculator and tested all controls at 320 to 1,440 pixels.",
+    "fingerprint": "4faa526d362d4d6d7a197042ef2c9a88aec9f648b646e7e2e1b287a5d852f7cc"
   },
   "tla101.pool.acquire": {
     "assessment": "supported",

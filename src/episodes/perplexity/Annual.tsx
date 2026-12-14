@@ -1,5 +1,5 @@
 import React from "react";
-import { ease } from "../../engine/edit";
+import { ease, handoff } from "../../engine/edit";
 import { monthNumber } from "../../engine/observations";
 import { At } from "../../engine/Scene";
 import { Display, COPPER, ICE, INK, Label, QUIET } from "../../engine/SplitEditorialScene";
@@ -26,7 +26,7 @@ export function Annual({ time, index = false }: Shot & {index?:boolean}) {
   const show = ease(time,beat(index ? "factor" : "double")-.41,.55);
   const a = ease(time,first,index?1:1.69), b = ease(time,last,index?1.33:1.55);
   const span = 312*(a+b);
-  const cliff = index ? 0 : ease(time,cue("stair").startSec-.02,.66);
+  const cliff = handoff(index ? 0 : ease(time,cue("stair").startSec-.02,.66));
   return <>
     <RunningHead left={index ? "Best released AECI · include previews" : "Lowest released loss · separate scales"}
       right={index ? "Kaplan · Figure 2" : "Pachocki and Kaplan · Figure 1"}/>
@@ -79,7 +79,7 @@ export function Annual({ time, index = false }: Shot & {index?:boolean}) {
         {[one,two].map(({change},k)=><At key={k} x={ox+258+316*k} y={706} opacity={k ? b:a}>
           <Label size={54} color={color}>{(index?"+":"−")+fmt(change,index)}</Label>
         </At>)}
-        <At x={ox+417} y={850} opacity={show*(1-cliff)}>
+        <At x={ox+417} y={850} opacity={show*cliff.outgoing}>
           <Display color={INK} size={84} italic>
             {index ? ((two.change/one.change-1)*100).toFixed(0)+"% more points" :
               (two.change/one.change).toFixed(1)+"× the drop"}
@@ -87,6 +87,6 @@ export function Annual({ time, index = false }: Shot & {index?:boolean}) {
         </At>
       </React.Fragment>;
     })}
-    <At x={960} y={857} opacity={cliff}><Display size={84}>Can one dot hide <i>two models?</i></Display></At>
+    <At x={960} y={857} opacity={cliff.incoming}><Display size={84}>Can one dot hide <i>two models?</i></Display></At>
   </>;
 }

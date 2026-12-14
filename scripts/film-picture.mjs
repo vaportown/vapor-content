@@ -1,4 +1,6 @@
 import { execFileSync, spawn } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, resolve } from "node:path";
 import { CAPTION, lineAt } from "../src/engine/edit.ts";
 import { stillsFor } from "./film-previews.mjs";
@@ -38,10 +40,21 @@ export function repeatedRaster(frame) {
   return repeats(true) && repeats(false);
 }
 
-export function invalidPng(buffer, checks) {
-  const frame = execFileSync("ffmpeg", [...flags, "-i", "pipe:0", "-frames:v", "1", ...scale], { input: buffer });
-  if (frame.length !== size) throw new Error("Incomplete poster.");
-  return repeatedRaster(frame) || Boolean(missingPrint(frame, checks));
+const readStill = path => execFileSync("ffmpeg", [...flags, "-i", path, "-frames:v", "1", ...scale]);
+
+export function invalidPng(buffer, checks, decode = readStill) {
+  // A large PNG on synchronous stdin can stall the capture callback even
+  // after the decoder has produced the whole frame. Give it a seekable file.
+  const dir = mkdtempSync(resolve(tmpdir(), "vapor-still-"));
+  try {
+    const path = resolve(dir, "still.png");
+    writeFileSync(path, buffer);
+    const frame = decode(path);
+    if (frame.length !== size) throw new Error("Incomplete poster.");
+    return repeatedRaster(frame) || Boolean(missingPrint(frame, checks));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 export function grayFrames(pattern, first, end) {

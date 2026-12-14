@@ -1,16 +1,41 @@
 {
   "reviewed": "2026-12-13",
-  "storySha256": "94d3b8573bcd7e15036e377f1dfb26197be6c0e03c47c083a9f49c5b6a696a62",
+  "storySha256": "eba458e1313a72c369a07ce2982aa6d3ccdb14331c3b83f7ad2d9f5fbeab167a",
+  "story": {
+    "question": "Did both teams find an absolute shtuka, and why would it matter?",
+    "evidence": {
+      "id": "week",
+      "shot": "Put both announcements on the same December calendar."
+    },
+    "finding": {
+      "id": "no",
+      "shot": "Hold on the manuscript beside Scholze’s assessment."
+    },
+    "test": {
+      "id": "one",
+      "shot": "Raise the power to 1.3. Keep each of the 2,511 dots in place."
+    },
+    "limit": {
+      "id": "caution",
+      "shot": "Return to both teams and separate what is unknown from what was published."
+    },
+    "payoff": {
+      "id": "next",
+      "shot": "Look for the next problem a team outside the original project solves with the idea."
+    }
+  },
   "chapters": {
-    "archive": "Where the proof should go",
-    "six": "The missing sixth item",
-    "sum": "Why three plus 125 is unusual",
-    "curve": "Seeing a factor",
-    "threads": "A shtuka with two legs",
-    "primes": "One clock for each prime",
-    "routes": "Two routes to abc?",
-    "sound": "What’s inside a chord?",
-    "coda": "Who borrows the idea next?"
+    "race": "Two teams, one tool?",
+    "sum": "A cube three short",
+    "sweep": "One survivor in 2,511 sums",
+    "growth": "Why the near misses must stop",
+    "clocks": "Where two marks meet",
+    "threads": "Could primes be points on a curve?",
+    "primes": "A calculus for the integers?",
+    "archive": "What is missing from item six?",
+    "tools": "The trick in three positions",
+    "proof": "How far away could the last hit be?",
+    "coda": "Who uses the idea next?"
   },
   "references": {
     "archive": [
@@ -33,9 +58,9 @@
       "OpenAI’s December 12 release history",
       "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026"
     ],
-    "paper": [
-      "The abc manuscript, introduction",
-      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3200"
+    "answer": [
+      "Peter Scholze’s MathOverflow answer and December 12 edit",
+      "https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe#519575"
     ],
     "abc": [
       "Robert Benedetto’s introduction to abc, especially pages 11 and 12",
@@ -45,234 +70,358 @@
       "Peter Scholze and Jared Weinstein, Berkeley Lectures on p-adic Geometry, lecture 1",
       "https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=11"
     ],
-    "local": [
-      "Scholze and Weinstein on mixed characteristic, lectures 11 and 12",
-      "https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=100"
+    "origins": [
+      "Masser, Oesterlé, and the three gaps",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L274-L290"
     ],
-    "answer": [
-      "Peter Scholze’s MathOverflow answer and December 12 edit",
-      "https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe#519575"
+    "paper": [
+      "OpenAI’s abc manuscript, Theorem A and the two arguments",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L119-L154"
     ],
-    "fourier": [
-      "MIT on the discrete Fourier transform",
-      "https://news.mit.edu/2009/explained-fourier"
+    "compare": [
+      "What a bound on the number of ranges tells us",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L260-L272"
+    ],
+    "derivative": [
+      "Robert Benedetto on polynomial abc",
+      "https://rlbenedetto.people.amherst.edu/talks/abc_intro18.pdf#page=16"
+    ],
+    "tensor": [
+      "The three blocks and the estimate for all positions",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L591-L673"
+    ],
+    "excerpt": [
+      "OpenAI, The abc conjecture, pp. 1 and 7",
+      "https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    ],
+    "mit": [
+      "Andrew Sutherland’s verification of the Lean solutions",
+      "https://math.mit.edu/~drew/abc/"
+    ],
+    "cutoff": [
+      "OpenAI’s challenge file with the definitions and strict bound",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveABC.lean#L19-L77"
+    ],
+    "classical": [
+      "OpenAI’s solution for classical abc",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L57-L75"
+    ],
+    "effective": [
+      "OpenAI’s solution for effective abc and the strict cutoff",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L50-L58"
+    ],
+    "definitions": [
+      "The cutoff and ratio in the solution",
+      "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean#L26-L60"
     ]
   },
   "notes": [
     {
-      "kind": "record",
-      "cues": [
-        "files",
-        "word",
-        "sorry",
-        "lean",
-        "same",
-        "name"
-      ],
-      "references": [
-        "archive",
-        "lean",
-        "list"
-      ],
-      "text": "Each of the 41 Lean files contains the same proof placeholder. The count describes this download. A blank in a file tells us nothing about what its authors may have proved elsewhere."
-    },
-    {
       "kind": "report",
       "cues": [
-        "date",
-        "findings",
-        "gap",
-        "title"
+        "week",
+        "forty"
       ],
       "references": [
         "list",
-        "report",
-        "archive"
+        "history",
+        "origins",
+        "report"
       ],
-      "text": "Alpöge credited a colleague and Claude. The eight entries are subjects in his announcement. Entry six, a proposed definition, has no accompanying file. The looping strands introduce that question."
+      "text": "Levent Alpöge’s announcement was on December 7, 2026. OpenAI published its approach on December 12. Its manuscript is dated December 11. Oesterlé dates the original discussion with Masser to 1985."
     },
     {
       "kind": "question",
       "cues": [
-        "lead",
-        "question"
+        "same"
       ],
-      "references": [
-        "history",
-        "list"
-      ],
-      "text": "Two public releases discuss some of the same problems. Did both mention a shtuka?"
+      "references": [],
+      "text": "Would two announcements about the same conjecture imply a common method?"
     },
     {
-      "kind": "example",
+      "kind": "report",
       "cues": [
-        "example",
-        "add",
-        "primes",
-        "fives",
-        "twos",
-        "once",
-        "beat",
-        "abc",
-        "repeat"
+        "title",
+        "vision"
       ],
       "references": [
-        "abc"
+        "list",
+        "answer"
       ],
-      "text": "Three, five cubed, and two to the seventh give three distinct primes. Their product is 30. Doubling the equation keeps the product at 30 and gives every term a common factor of two."
+      "text": "Alpöge described work with a colleague and Claude. Item six proposes a candidate definition of an absolute shtuka. Scholze connects that phrase to his hope for geometry over all primes."
     },
     {
       "kind": "record",
       "cues": [
-        "rule",
-        "power",
-        "finite"
+        "no"
+      ],
+      "references": [
+        "answer",
+        "excerpt"
+      ],
+      "text": "In his December 12 edit, Peter Scholze says he sees no mention of shtukas in OpenAI’s papers and sees their method as unrelated to his project. That is his assessment."
+    },
+    {
+      "kind": "question",
+      "cues": [
+        "trail"
+      ],
+      "references": [
+        "history"
+      ],
+      "text": "How did a method from algorithm design enter an argument about addition?"
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "cube",
+        "near",
+        "ask"
+      ],
+      "references": [],
+      "text": "5³ + 3 = 128 = 2⁷. Ask whether infinitely many positive integer sides s could give s³ + 3 = 2ⁿ. This is our illustration of what abc can imply."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "split",
+        "once",
+        "bar",
+        "hit"
       ],
       "references": [
         "abc",
         "paper"
       ],
-      "text": "For each fixed exponent greater than one, abc predicts finitely many coprime positive triples with a + b = c and c greater than the product of the distinct prime factors of abc raised to that exponent. The example at 1.01 is one such exception."
+      "text": "The radical is the product of the distinct primes dividing abc. Here it is 2 × 3 × 5 = 30. Call a sum a hit if its total exceeds that product raised to our chosen power. At 1.01 the threshold is about 31.04."
     },
     {
       "kind": "example",
       "cues": [
-        "visible",
-        "algebra",
-        "split",
-        "zero",
-        "cross",
-        "address"
+        "search",
+        "filter",
+        "eight",
+        "one",
+        "ours"
       ],
-      "references": [
-        "abc"
-      ],
-      "text": "The polynomial analogue is the Mason–Stothers theorem over the complex numbers. The graph of x² − 1 illustrates its two distinct roots. Repeated roots and nonreal roots need more care. Giving each prime an address is an analogy."
-    },
-    {
-      "kind": "model",
-      "cues": [
-        "drinfeld",
-        "bundle",
-        "copy",
-        "match",
-        "legs",
-        "family"
-      ],
-      "references": [
-        "curves"
-      ],
-      "text": "The threads represent a vector bundle. In the picture of a shtuka over a curve, a Frobenius pullback agrees with it by an isomorphism away from marked legs. Frobenius acts on the parameter space here. Moving the legs varies the data in a family."
-    },
-    {
-      "kind": "model",
-      "cues": [
-        "why",
-        "translation"
-      ],
-      "references": [
-        "curves"
-      ],
-      "text": "The permutations sketch Galois actions. The waves suggest automorphic forms. In the function field case Drinfeld proved the correspondence for GL₂ and Laurent Lafforgue for general GLₙ. The animation illustrates the two sides."
-    },
-    {
-      "kind": "example",
-      "cues": [
-        "return",
-        "clock",
-        "seven",
-        "different"
-      ],
-      "references": [
-        "curves",
-        "local"
-      ],
-      "text": "Four plus one is zero modulo five and five modulo seven. These clocks illustrate changing residue characteristics. A local mixed-characteristic shtuka at a fixed prime involves much more data."
-    },
-    {
-      "kind": "caution",
-      "cues": [
-        "all",
-        "scholze",
-        "caution"
-      ],
-      "references": [
-        "answer"
-      ],
-      "text": "Scholze relates the name to a hypothetical shtuka over Spec ℤ. He distinguishes that interpretation from the unknown role of the announced key definition. The armillary sphere illustrates the goal of one construction across the primes. Each of its eight rings has a prime number of major divisions, from five to twenty-nine."
-    },
-    {
-      "kind": "report",
-      "cues": [
-        "second",
-        "back",
-        "grids",
-        "travel"
-      ],
-      "references": [
-        "paper",
-        "history"
-      ],
-      "text": "OpenAI traces its number theory work to tensor geometry used in studying algorithms, including matrix multiplication. The two-by-two product shows the operation whose cost is at issue."
-    },
-    {
-      "kind": "caution",
-      "cues": [
-        "read",
-        "answer",
-        "borrow"
-      ],
-      "references": [
-        "answer",
-        "list",
-        "history"
-      ],
-      "text": "Scholze reported seeing no mention of shtukas in the OpenAI papers. The comparison concerns the public material available on the review date. It leaves private methods and the validity of the claims open."
-    },
-    {
-      "kind": "example",
-      "cues": [
-        "listen",
-        "air",
-        "together"
-      ],
-      "references": [
-        "fourier"
-      ],
-      "text": "The chord adds sine waves at 220, 275, and 330 Hz. The graph shows a 36.36 millisecond window with the phase slowed for viewing. Each highlighted tone follows its interval in the recording."
+      "references": [],
+      "text": "Enumerate positive a ≤ b with a + b ≤ 128 and gcd(a,b) = 1. There are 2,511. Compare c¹⁰⁰ with rad(abc)¹⁰¹ or rad(abc)¹³⁰ using integers. Eight pairs pass the first test. Only (3,125) passes the second."
     },
     {
       "kind": "record",
       "cues": [
-        "fourier",
-        "hear",
-        "outside"
+        "law",
+        "ends"
       ],
       "references": [
-        "fourier"
+        "abc",
+        "paper",
+        "mit"
       ],
-      "text": "Fourier’s work on heat used sums of waves. A discrete Fourier transform can identify frequency components in sampled audio."
+      "text": "For every fixed power above one there are only finitely many coprime positive triples exceeding that threshold. The numerical sweep illustrates this claim. It cannot prove it."
+    },
+    {
+      "kind": "example",
+      "cues": [
+        "side",
+        "lip",
+        "bound",
+        "chase",
+        "never"
+      ],
+      "references": [
+        "paper"
+      ],
+      "text": "Doubling the side illustrates volume alone. For a solution s³ + 3 = 2ⁿ the side must be odd and prime to 3. Every prime in the cube divides s, so rad(3s³2ⁿ) ≤ 6s. As s grows, (6s)^1.01 grows more slowly than s³. Any sufficiently large solution is a hit. Finiteness of hits implies finiteness of these solutions."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "dots",
+        "marks",
+        "wrap",
+        "meet",
+        "others",
+        "seven",
+        "back"
+      ],
+      "references": [
+        "origins"
+      ],
+      "text": "Mark 0, a, and c. The three gaps are a, c − a = b, and c. On a p-tick clock, two marks coincide exactly when p divides their gap. This elementary picture connects primes to the marked line. The equation with roots 0, a, and −b in the introduction gives our marks by reflecting the axis via x ↦ a − x."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "reason"
+      ],
+      "references": [
+        "derivative"
+      ],
+      "text": "For polynomials over a field of characteristic zero, differentiation exposes repeated factors. A root of multiplicity k has multiplicity k − 1 in the derivative. This observation helps prove polynomial abc."
+    },
+    {
+      "kind": "question",
+      "cues": [
+        "picture"
+      ],
+      "references": [
+        "answer"
+      ],
+      "text": "Could we treat each prime as a point on a curve and bring similar methods across?"
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "threads",
+        "twist",
+        "legs",
+        "thing"
+      ],
+      "references": [
+        "curves"
+      ],
+      "text": "In the curve case the threads represent a vector bundle. A shtuka includes an isomorphism between the bundle and its Frobenius pullback off a set of marked points called legs. Frobenius acts on the parameter space in this picture. The guides compare fibres over the same point. This example illustrates the known theory."
+    },
+    {
+      "kind": "report",
+      "cues": [
+        "all",
+        "hope",
+        "space",
+        "change"
+      ],
+      "references": [
+        "answer"
+      ],
+      "text": "After talking with Alpöge, Scholze understood the term to refer to a hypothetical shtuka over Spec ℤ. He has worked on this project since about 2014. He sees special promise in a space admitting a notion of differentials. The calculus analogy describes that hope."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "files",
+        "sorry",
+        "lean"
+      ],
+      "references": [
+        "archive",
+        "list",
+        "lean"
+      ],
+      "text": "The download contains 41 Lean files with theorem statements. Each uses Lean’s proof placeholder. An omitted proof in a statement archive gives no evidence about any private proof."
+    },
+    {
+      "kind": "caution",
+      "cues": [
+        "missing",
+        "caution"
+      ],
+      "references": [
+        "list",
+        "archive",
+        "answer"
+      ],
+      "text": "Item six has no corresponding file in the archive. Scholze also cautions that a key definition mentioned in the announcement could be something else. We cannot infer what role the candidate played in Alpöge’s claimed abc argument."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "source"
+      ],
+      "references": [
+        "history",
+        "tensor"
+      ],
+      "text": "OpenAI traces arithmetic tensor geometry back to the Euclidean geometry of tensors used to study algorithms in its November 24 release. The matrix product is a small example of the computational problem."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "suppose",
+        "block",
+        "tensor",
+        "bands"
+      ],
+      "references": [
+        "excerpt",
+        "tensor"
+      ],
+      "text": "The argument considers triples at widely separated heights. U carries earlier material and C is the selected probe with transports. In X₃, C occupies each possible slot once. Bounding positions separately would allow a log m error large enough to consume the gain. The joint estimate bounds the excess over m times the value for U independently of m, under the construction’s hypotheses."
+    },
+    {
+      "kind": "model",
+      "cues": [
+        "final"
+      ],
+      "references": [
+        "paper",
+        "compare"
+      ],
+      "text": "Group totals c into ranges by doubling the endpoints for log₂ c. The film counts strict hits through 255 at power 1.01. The paper’s count also covers equality. Count how many ranges contain hits and you have learned nothing about the index of the last one."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "open",
+        "checks"
+      ],
+      "references": [
+        "mit",
+        "history",
+        "classical",
+        "cutoff",
+        "effective"
+      ],
+      "text": "Andrew Sutherland reports every check passing for ClassicalABC and EffectiveABC at OpenAI commit 0a7d702ba75d. The checks concern the submitted Lean solutions and the formal statements. Matching the statements to the papers is a separate question. Two comparator checks on the separate four-term challenge failed. OpenAI’s challenge files also use the placeholder sorry. The proofs live in separate solution modules. Compare strict_cutoff in the challenge with the completed theorem in Effective/Main.lean."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "stop",
+        "first",
+        "tower"
+      ],
+      "references": [
+        "cutoff",
+        "paper",
+        "definitions",
+        "effective"
+      ],
+      "text": "In the Lean cutoff at δ = 1/100, η = δ/(1+2δ) = 1/102. The first integer W = 2^6,528,000 has 1,965,124 decimal digits. Then D = 2^(W^50), H = 2^(D^3), and the sufficient cutoff is 3^H. This gives an upper bound on the last hit. The manuscript’s Theorem A gives a different bound. The strict cutoff bounds the ratio of total to target by the ratio for 1 + 1 = 2, which is 2 to the power −δ. That is less than one."
+    },
+    {
+      "kind": "record",
+      "cues": [
+        "borrow"
+      ],
+      "references": [
+        "history",
+        "tensor"
+      ],
+      "text": "The transfer of a tool from algorithm design to an abc argument is visible in the published record."
     },
     {
       "kind": "hypothesis",
       "cues": [
-        "explosion",
-        "hypothesis",
-        "test",
-        "testai",
+        "bet",
+        "watch",
         "next"
       ],
-      "references": [],
-      "text": "The last sequence imagines a future publication, a search for matching hypotheses, and a second proof. The branching paths illustrate the question. They carry no forecast or count of discoveries."
+      "references": [
+        "answer",
+        "list"
+      ],
+      "text": "An acceleration in discovery is a prediction. The proposed test is whether other teams can use a published idea to build methods for additional problems. Publication and independent use of item six remain open questions."
     }
+  ],
+  "credits": [
+    "Qwen3-TTS generated the narration locally using a Southern English reference, speaker 4310, from [OpenSLR 83](https://openslr.org/83/) via [English Dialects](https://huggingface.co/datasets/ylacombe/english_dialects). Reference recording © 2018, 2019 Google, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Demirsahin, Kjartansson, Gutkin, and Rivera, Open-source Multi-speaker Corpora of the English Accents in the British Isles, LREC 2020.",
+    "Three Short, an original score rendered with [Vapor Music](https://github.com/vaportown/vapor-music). A three-note figure moves from pizzicato and harp to the marks on the clocks and the three positions of C. Filtered noise follows two wave crests.",
+    "The sky and water are procedural. [Cloud Lab](https://github.com/lovisdotio/cloud-lab) by lovisdotio inspired the cloud study. The film uses its own volume, light transport, and sea shaders.",
+    "Newsreader and OpenMono Nerd are licensed under the SIL Open Font License. The repository includes both font licenses.",
+    "The title and one line of the [OpenAI manuscript](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf) appear as excerpts for discussion. The visual models, calculations, annotations, and diagrams are Vapor’s. The file names and statement ending come from [Alpöge’s archive](https://alpo.ge/statements_only.tar.gz)."
   ],
   "editionCredits": {
     "AbsoluteShtuka-16x9-armillary-cpp": "Vapor’s C++ ray tracer draws the rings in the primes chapter. The [wet enamel example](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/README.md) and [watch study 613](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/library/recipes/613.json) from petergpt’s C++ 3D Styles informed the material and camera studies."
-  },
-  "credits": [
-    "Qwen3-TTS generated the narration locally using a Southern English reference, speaker 4310, from [OpenSLR 83](https://openslr.org/83/) via [English Dialects](https://huggingface.co/datasets/ylacombe/english_dialects). Reference recording © 2018, 2019 Google, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Demirsahin, Kjartansson, Gutkin, and Rivera, Open-source Multi-speaker Corpora of the English Accents in the British Isles, LREC 2020.",
-    "Original score rendered with [Vapor Music](https://github.com/vaportown/vapor-music). Filtered noise follows two wave crests during the ocean interlude. The isolated sine tones come from the same frequency and timing data as the diagrams.",
-    "The sky and water are procedural. [Cloud Lab](https://github.com/lovisdotio/cloud-lab) by lovisdotio inspired the cloud study. The film uses its own volume, light transport, and sea shaders.",
-    "Newsreader and OpenMono Nerd are licensed under the SIL Open Font License. The repository includes both font licenses."
-  ]
+  }
 }

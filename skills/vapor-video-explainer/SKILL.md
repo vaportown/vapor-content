@@ -5,7 +5,7 @@ description: Write, score, animate, and verify narrated engineering, maths, and 
 
 # Produce a Vapor explainer
 
-Start with a question the viewer can answer by watching something change. In [sun-path](../../src/episodes/sun-path/) the water goes flat and a column of flashes becomes a single disc. In [absolute-shtuka](../../src/episodes/absolute-shtuka/) the viewer opens a file to inspect a proof and finds one word.
+Start with a question the viewer can answer by watching something change. In [sun-path](../../src/episodes/sun-path/) the water goes flat and a column of flashes becomes a single disc. In [absolute-shtuka](../../src/episodes/absolute-shtuka/) the viewer tests a sum, follows its primes onto clocks, and checks how two teams tackled the same conjecture.
 
 Use the four-chapter `sun-path` as the smallest complete scored example. Keep the spatial camera for a tour where the viewer needs to remember where things are. The two formats share fonts, narration, and rendering. Their framing and caption placement differ.
 
@@ -35,6 +35,25 @@ Choose a renderer per shot. Draft timing in the live edit. For a change of focus
 - In `sources.json`, set `reviewed`, a `chapters` title for each station ID, `references` mapping keys to `[title, httpsURL]`, and `credits`. Write an ordered `notes` entry for each group of cues with `kind`, `cues`, `references`, and `text`. Cover each cue once. The text becomes a timestamped viewing note.
 - Use `record` for primary evidence, `report` for attributed claims, `model` for simplifications, `example` for a worked case, `caution` for a limit, `question` for a prompt, and `hypothesis` for speculation. Cite records, reports, models, and cautions. Mark reconstructions on screen. Compute diagram values from the example and test the result.
 - Run `npm run check-film -- --episode=sun-path --metadata-only` with the new ID after narration and scoring. If the words changed, compare both the displayed and spoken script against the sources before recording the printed `storySha256`. The digest tracks cue order, identity, and words. It ignores manual line wraps and performance choices.
+
+### Explain a result that could change a field
+
+1. Lead with a question about the consequence. Give the viewer a provisional answer in the opening, with a source on screen. In [Absolute shtuka](../../src/episodes/absolute-shtuka/Race.tsx), two dates and one equation raise the possibility that two teams found the same tool. A mathematician’s reading of the paper gives the first answer.
+2. Choose the smallest example that can explain both the idea and the stakes. Give the audience a prediction to make. Here, a cube plus three lands on a power of two. Doubling the side shows why a statement about sums would limit how often that can happen. Let the viewer try a larger search in [the companion](../../scripts/shtuka-lab.html).
+3. Keep one quantity visible as the picture changes. The three numbers in that sum become three gaps, then pairs of marks on clocks. Say where the picture stops working. The clocks explain divisibility. A separate drawing shows the bundles and the exceptional points in the theory for curves.
+4. Separate an announcement, a formal statement, a proposed method, a proof, and an independent check. Look for a separate solution before interpreting a placeholder. Link both files. Explain what the check actually tests. For predictions of wider impact, name a future result that would change your confidence.
+5. Put the calculation in a module that the film and companion both run. Test it against another way of getting the answer. Keep an exact comparison at a threshold even when the display rounds. Try a tie, an empty sample, and the first input beyond the example. Give the reader a way to reproduce each claim.
+
+For PDF excerpts, pin the edition and digest, then measure the source in points from the top left. See [the two crops](../../src/episodes/absolute-shtuka/figures.ts). Check the original caption and nearby qualifications. Place the page number, author, and credit beside the excerpt. Point to the original in the notes.
+
+```sh
+npm run figures -- --episode=absolute-shtuka --capture
+npm run figures -- --episode=absolute-shtuka
+npm run shtuka
+node --test scripts/abc.test.mjs scripts/sums.test.mjs
+```
+
+Use Poppler’s `pdftoppm` for the capture. Inspect both PNGs and the camera moves at final size. If the source changes, preserve the old folder, review the new source, and update the digest, crop, references, and any marks tied to its coordinates together.
 
 ### Compare two measurements
 
@@ -95,6 +114,7 @@ In `soundtrack.json`, define the episode, title, Vapor Music settings, instrumen
 - Write a short motif and give it a reason to return. Change its harmony, register, density, or instrument when the argument changes. Protect the voice with space in the arrangement. Avoid a new downbeat on every sentence.
 - Begin near −16.5 LUFS for speech and −34 LUFS for the music bed, with a 7 to 8 dB lift in long pauses. Tune `levelDb` by ear per station. The envelope uses the whole take, including breaths. Listen in stereo and in mono at low volume. Check that every word survives on a small speaker.
 - Use `startAt` and `endBefore` with cue IDs to clear space for sound as evidence. Define a listening example with `after`, `hz`, and `pattern` (`chord` or `separate`). Draw the waveform using `score.generated.json` tone events and `component` from `sound.ts`. Include the sound in the accessible subtitles.
+- Give a repeated operation a sound when its rhythm helps the eye follow. In `soundtrack.json`, a `strikes` entry such as `{"cue":"block","word":"middle","note":69,"x":0.5,"levelDb":-30}` places a pitched tap on a spoken word. Use a MIDI note from 36 to 84, a horizontal fraction from 0 to 1, and a level from −55 to −24 dB. Set `occurrence` for a repeated word. Leave 0.86 seconds for the decay. Listen for masking at the attack and avoid the listening gaps.
 - When water bridges two ideas, try a short wash in `soundtrack.json`. Give `shore` a `from` cue, an `until` cue, a `seed`, a quiet `lufs` value such as −36, and a `crests` array of `{cue, word, x}`. A repeated word needs a one-based `occurrence`. Use each generated crest’s time and horizontal fraction for the visible ripple. End the wash before a listening example. See [the score](../../src/episodes/absolute-shtuka/soundtrack.json) and [the matching pulses](../../src/episodes/absolute-shtuka/AbsoluteShtukaSpatial.tsx).
 - Run `npm run score -- --episode=sun-path` after each narration or soundtrack change. Compare the voice, stereo score, and mix WAVs in `public/audio/`. The composition plays only the mix. Use the score’s per-frame stereo energy sparingly for light or movement.
 
@@ -110,7 +130,7 @@ In `soundtrack.json`, define the episode, title, Vapor Music settings, instrumen
 - Design for a 1920 × 1080 frame and check it at phone width. Start with one focal point. Use one comparison, one graph, or one full-frame subject. Give technical labels enough separation from the action. Leave out page navigation, ribbons, decorative counters, permanent logos, and progress bars.
 - Use `Display` in Newsreader for a short thought, `Label` in OpenMono Nerd for measured values, and `SplitEditorialScene` when a short thought needs an adjacent object. Try 100 to 140 px for major type and 32 to 44 px for essential labels. Let the drawing reach the edge. Reserve the lower 192 px for captions.
 - Use warm copper for the change and ice for the reference, with dark teal and oxide on paper. Repeat the distinction with a label, shape, or direction. Keep the reference still as long as the viewer needs it.
-- Give standalone SVGs and canvases an explicit position above the backdrop. `Layer` controls entrances and exits. Set `duration={0}` for a cut, or adjust `fadeIn` and `fadeOut` separately. The incoming layer owns the exact cut frame. Keep a WebGL child mounted with `keepCanvas`. Use `handoff` when two labels share a baseline. Check the midpoint of every dissolve.
+- Give standalone SVGs and canvases an explicit position above the backdrop. `Layer` controls entrances and exits. Set `duration={0}` for a cut, or adjust `fadeIn` and `fadeOut` separately. The incoming layer owns the exact cut frame. Keep a WebGL child mounted with `keepCanvas`. Use `handoff` when two labels share a baseline. With `const change = handoff(ease(time, start, .5))`, apply `change.outgoing` to both old readings and `change.incoming` to the next question. Two complementary opacities put both messages on screen at once. Inspect the midpoint and two frames on either side, including the transition from two columns to one sentence.
 - Keep the full caption line stable while the active word changes colour. Limit a line to 42 characters. Aim for at least 0.8 seconds and at most 24 characters per second. Break at a clause and keep articles with their nouns. Read captions over the brightest and darkest frames.
 
 ### Use weather and depth deliberately
@@ -135,7 +155,7 @@ Use FFmpeg with libx264 and ffprobe. The scored renderer inspects batches of los
 
 Check the entire frame for repeated sky, clipped type, and seams. The renderer retries posters and scored frames that repeat a patch in two dimensions. The movie check also decodes the finished picture. If a check flags repetition, inspect that frame and both neighbours before publishing a replacement. Intentional periodic artwork can trigger this check. Watch the closing mark through the fade. The reel, standalone signature, and three scored edits check the symbol and the address separately.
 
-Keep live WebGL in its own `Layer` with `keepCanvas`. Put type on a separate full-size `Layer` that repaints on each seek. A disappearing number can last several frames and escape the flash check. For a critical reading over a dark field, register a planner in `printChecks` in `scripts/film-print.mjs`. Follow [the opening charts](../../src/episodes/perplexity/opening.ts). Anchor each sampling rectangle to the edit in 1920 × 1080 coordinates and keep it inside the type, away from moving highlights. Measure the fraction of the area above the luma threshold on both PNG and H.264. Leave room for the shortest label and skip the black midpoint of a dissolve. Test a missing layer, two consecutive failures, and out-of-order frames. Coverage cannot verify spelling or arithmetic.
+For vector shots that lose tiles on seeks, set `redraw: true` on `editorialFilm`. On a shot with live WebGL, set `keepCanvas: true` on the scene and keep the live graphic in its own `Layer` with `keepCanvas`. Put type on a separate full-size `Layer` that repaints on each seek. A disappearing number can last several frames and escape the flash check. For a critical reading over a dark field, register a planner in `printChecks` in `scripts/film-print.mjs`. Follow [the opening charts](../../src/episodes/perplexity/opening.ts). Anchor each sampling rectangle to the edit in 1920 × 1080 coordinates and keep it inside the type, away from moving highlights. Measure the fraction of the area above the luma threshold on both PNG and H.264. Leave room for the shortest label and skip the black midpoint of a dissolve. Test a missing layer, two consecutive failures, and out-of-order frames. Coverage cannot verify spelling or arithmetic.
 
 ```sh
 npm run render -- --episode=sun-path --videos-only

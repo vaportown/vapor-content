@@ -31,16 +31,16 @@ function Cover({ sky, art, children }: {
 }
 
 function ShtukaCover() {
-  const [question, subject, name] = coverText["absolute-shtuka"];
+  const [question, action, subject, name] = coverText["absolute-shtuka"];
   return <Cover
     sky={<AsciiFluidBackdrop timeSec={2.6} seed={7} centre={[.84,.21]} zoom={.235}
       horizon={.68} dusk={.97} print={.76} waveMix={.52} intensity={.18}/>}
     art={<div style={{ position: "absolute", left: 844, top: -45, transform: "scale(.93)" }}>
       <Study id="filaments" time={3.15} energy={.69}/>
     </div>}>
-    <div style={{ marginBottom: 53 }}><Label size={47}>{question}</Label></div>
-    <span>{subject}</span>
-    <i style={{ fontSize: 264, color: COPPER }}>{name}</i>
+    <div style={{fontSize:122,lineHeight:1}}>{question}<br/>{action}</div>
+    <i style={{ fontSize:193,color:COPPER }}>{subject}</i>
+    <span style={{fontSize:224}}>{name}</span>
   </Cover>;
 }
 

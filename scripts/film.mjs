@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { CAPTION, captionLines, editClock } from "../src/engine/edit.ts";
+import { planStrikes } from "../src/engine/strikes.ts";
 import { planShore } from "../src/engine/shore.ts";
 import { planTones } from "../src/engine/sound.ts";
 import { reviewStory } from "./editorial.mjs";
@@ -104,6 +105,10 @@ export function checkCut({ script, cut, soundtrack, score, sources }) {
     "The picture and score clocks disagree.");
   required(isDeepStrictEqual(planTones(cut, soundtrack.examples ?? []), score.tones),
     "The listening examples have moved. Score the episode again.");
+  const strikes = soundtrack.strikes ? planStrikes(cut, soundtrack.strikes) : undefined;
+  required(isDeepStrictEqual(strikes, score.strikes) &&
+    !strikes?.some(s => score.tones.some(t => t.startSec < s.end && t.endSec > s.start)),
+    "Align each strike with its word and keep listening examples silent.");
   const shore = soundtrack.shore ? planShore(cut, soundtrack.shore) : undefined;
   required(isDeepStrictEqual(shore, score.shore) &&
     (!shore || score.tones.every(t => t.startSec >= shore.end || t.endSec <= shore.start)),

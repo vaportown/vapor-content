@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { inspectFrame, missingPrint, repeatedRaster } from "./film-picture.mjs";
+import { existsSync, readFileSync } from "node:fs";
+import { inspectFrame, invalidPng, missingPrint, repeatedRaster } from "./film-picture.mjs";
 import { readFilm } from "./film.mjs";
 import { studyPrint } from "./film-print.mjs";
 import { studyFps, studyShots } from "../src/engine/studies/catalog.ts";
@@ -23,6 +24,25 @@ test("detect a repeated viewport in both dimensions and ignore a uniform matte o
   }
   assert.equal(repeatedRaster(image(320,180)), false);
   assert.equal(repeatedRaster(new Uint8Array(320*180).fill(90)), false);
+});
+
+test("decode a large still from a private file and release it on success and failure", () => {
+  const bytes = Buffer.alloc(2_400_000, 12);
+  const paths = [];
+  const check = file => {
+    assert.deepEqual(readFileSync(file), bytes);
+    paths.push(file);
+  };
+  assert.equal(invalidPng(bytes, undefined, path => {
+    check(path);
+    return image(320,180);
+  }), false);
+  assert.throws(() => invalidPng(bytes, undefined, path => {
+    check(path);
+    throw new Error("Bad PNG");
+  }), /Bad PNG/);
+  assert.equal(new Set(paths).size, 2);
+  for (const path of paths) assert(!existsSync(path));
 });
 
 test("a persistent tile in a caption-free shot is an export error", async () => {

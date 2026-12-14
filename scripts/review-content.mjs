@@ -42,6 +42,9 @@ function fixture(t) {
     "cumulus.json", "cumulus.reviews.json", ".github/workflows/content.yml",
     "README.md", "AGENTS.md", "skills/vapor-video-explainer/SKILL.md", script, generated,
     archiveScript, archiveNarration, archiveScreen, archiveSource,
+    ...["sums.ts", "figures.ts", "sources.json", "Race.tsx", "Arithmetic.tsx", "Clocks.tsx", "ShtukaDiagrams.tsx",
+      "Primes.tsx", "Routes.tsx", "Proof.tsx", "Coda.tsx"].map(file => shtuka + "/" + file),
+    "scripts/shtuka-lab.html",
     ...["measurements.ts", "sources.json", "script.json", "narration.generated.json",
       "Dates.tsx", "Charts.tsx", "Annual.tsx", "Ceiling.tsx", "Race.tsx", "Gap.tsx", "Tasks.tsx", "Stopwatches.tsx"].map(file => lesson + "/" + file),
     "scripts/perplexity-lab.html",
@@ -79,7 +82,20 @@ test("an edited chart point reopens the film, captions, and companion together",
   assert.deepEqual(pending(cwd).map(row => [row.id, row.status]), [["perplexity.loss", "review"]]);
 });
 
-test("the archive claim tracks each opening cue and its generated words", () => {
+test("the sum, geometry, and cutoff reach the film and the offline calculator", t => {
+  const cwd = fixture(t);
+  const methods = chunks(cwd).filter(r => r.claim === "shtuka.methods");
+  const { stations } = JSON.parse(read(archiveScript));
+  assert.deepEqual(new Set(methods.map(r => r.scene)), new Set(stations.map(s => s.id).filter(s => s !== "archive")));
+  assert(methods.every(row => row.status === "ok" && row.assessment === "supported"));
+  assert(methods.some(r => r.path === "scripts/shtuka-lab.html"));
+  assert.equal(new Set(methods.map(row => row.key)).size, methods.length);
+  const path = shtuka + "/sums.ts";
+  writeFileSync(join(cwd, path), read(path).replace("BigInt(c) ** 100n >", "BigInt(c) ** 100n >="));
+  assert.deepEqual(pending(cwd).map(row => [row.id, row.status]), [["shtuka.methods", "review"]]);
+});
+
+test("the archive claim tracks each cue and its generated words", () => {
   const archive = JSON.parse(read(archiveSource));
   const { sources } = JSON.parse(read("cumulus.json")).claims["shtuka.archive"];
   assert.equal(sources.find(row => row.path === archiveSource).url, archive.url);
@@ -88,23 +104,29 @@ test("the archive claim tracks each opening cue and its generated words", () => 
   assert.ok(archive.files.includes("AbcInequalityRationals.lean"));
   assert.equal(archive.theorem, "theorem statement : Statement := sorry");
 
-  const { cues } = JSON.parse(read(archiveScript)).stations[0];
+  const { stations } = JSON.parse(read(archiveScript));
+  const position = stations.findIndex(s => s.id === "archive");
+  const { cues } = stations[position];
   const { phrases } = JSON.parse(read(archiveNarration));
+  const first = phrases.findIndex(p => p.stationId === "archive");
   const rows = chunks(root).filter(row => row.claim === "shtuka.archive");
   assert.ok(rows.some(row => row.path === archiveScreen && row.text.includes(">sorry</span>")));
+  assert.ok(rows.some(row => row.path === "scripts/shtuka-lab.html"));
   assert.ok(rows.every(row => row.scene === "archive" && row.status === "ok" && row.assessment === "supported"));
   assert.equal(new Set(rows.map(row => row.key)).size, rows.length);
   const text = pointer => rows.find(row => row.pointer === pointer)?.text;
   for (const [i, cue] of cues.entries()) {
-    const phrase = phrases[i];
+    const phrase = phrases[first + i];
+    const pointer = "/stations/" + position + "/cues/" + i;
     assert.equal(phrase.id, cue.id);
     assert.equal(phrase.stationId, "archive");
-    assert.equal(text("/stations/0/cues/" + i + "/display"), cue.display);
-    assert.equal(text("/stations/0/cues/" + i + "/speak"), cue.speak);
-    assert.equal(text("/phrases/" + i + "/text"), cue.display);
+    assert.equal(text(pointer + "/display"), cue.display);
+    assert.equal(text(pointer + "/speak"), cue.speak);
+    assert.equal(text("/phrases/" + (first + i) + "/text"), cue.display);
     assert.deepEqual(phrase.words.map(word => word.text), cue.display.split(/\s+/));
   }
-  assert.equal(text("/phrases/2/words/0/text"), "Sorry.");
+  const at = phrases.findIndex(p => p.id === "sorry");
+  assert.equal(text("/phrases/" + at + "/words/" + (phrases[at].words.length - 1) + "/text"), "“sorry.”");
 });
 
 test("retiming the archive preserves its passages while appending a file reopens review", t => {
@@ -112,7 +134,7 @@ test("retiming the archive preserves its passages while appending a file reopens
   const keys = () => chunks(cwd).map(row => row.key);
   const before = keys();
   const data = JSON.parse(read(archiveNarration));
-  data.phrases[2].words[0].startSec += 0.01;
+  data.phrases.find(p => p.id === "sorry").words.at(-1).startSec += 0.01;
   writeFileSync(join(cwd, archiveNarration), JSON.stringify(data));
   run(cwd, ["check"]);
   assert.deepEqual(keys(), before);

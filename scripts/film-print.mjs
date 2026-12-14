@@ -1,10 +1,11 @@
 import { editClock, ease } from "../src/engine/edit.ts";
 import { fadeToBlack, signatureInk } from "../src/engine/closing.ts";
 import { studyFps, studyShots } from "../src/engine/studies/catalog.ts";
+import { abcChecks } from "../src/episodes/absolute-shtuka/print.ts";
 import { readingChecks } from "../src/episodes/perplexity/opening.ts";
 
 // Register shots whose meaning depends on a small printed detail.
-const printChecks = new Map([["perplexity", readingChecks]]);
+const printChecks = new Map([["perplexity", readingChecks], ["absolute-shtuka", abcChecks]]);
 const endings = new Map([
   ["absolute-shtuka", { cue: "next", offset: -.05 }],
   ["perplexity", { cue: "tests", offset: 0 }],

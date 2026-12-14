@@ -1,474 +1,512 @@
 {
   "episode": "absolute-shtuka",
-  "title": "The missing definition of an absolute shtuka",
+  "title": "Did both teams find the absolute shtuka?",
   "fps": 30,
   "stations": [
     {
-      "id": "archive",
-      "pause_before": 0.42,
+      "id": "race",
+      "pause_before": 0.18,
+      "preview": {
+        "cue": "same",
+        "offset": 0.83
+      },
       "cues": [
         {
-          "id": "files",
-          "display": "Pick any one of these 41 files. Scroll down to the theorem.",
-          "speak": "Pick any one of these forty-one files. Scroll down to the theorem.",
-          "pause_after": 0.38
+          "id": "week",
+          "display": "Two announcements, five days apart.",
+          "pause_after": 0.23,
+          "speed": 1.015
         },
         {
-          "id": "word",
-          "display": "Where the proof should go, you'll find a single word.",
-          "pause_after": 0.6,
-          "speed": 0.93
-        },
-        {
-          "id": "sorry",
-          "display": "Sorry.",
-          "pause_after": 0.9,
-          "speed": 0.9
-        },
-        {
-          "id": "lean",
-          "display": "That's how you leave a space\nfor a proof in Lean,\na language mathematicians\nuse to check their work.",
-          "pause_after": 0.32,
-          "speed": 0.91
+          "id": "forty",
+          "display": "Both claim to crack abc,\na forty-year-old puzzle about addition.",
+          "speak": "Both claim to crack A B C, a forty-year-old puzzle about addition.",
+          "pause_after": 0.24,
+          "speed": 1.035
         },
         {
           "id": "same",
-          "display": "All 41 files do it. Whoever named the download was quite precise.",
-          "speak": "All forty-one files do it. Whoever named the download was quite precise.",
-          "pause_after": 0.35
-        },
-        {
-          "id": "name",
-          "display": "Statements only.",
-          "pause_after": 1.2
-        }
-      ],
-      "preview": {
-        "cue": "sorry",
-        "offset": 0.38
-      }
-    },
-    {
-      "id": "six",
-      "pause_before": 0.18,
-      "cues": [
-        {
-          "id": "date",
-          "display": "On December 7th, Levent Alpöge, a mathematician at Anthropic, shared a list.",
-          "speak": "On December seventh, Levent Alpergeh, a mathematician at Anthropic, shared a list.",
-          "pause_after": 0.22
-        },
-        {
-          "id": "findings",
-          "display": "Eight things he said he'd found with a colleague, using Claude.",
-          "pause_after": 0.36,
-          "speed": 0.95
-        },
-        {
-          "id": "gap",
-          "display": "Seven items have files.\nThe one I'd love to open is number six.",
-          "pause_after": 0.48
+          "display": "Did both teams invent the same tool?",
+          "pause_after": 0.46,
+          "speed": 1
         },
         {
           "id": "title",
-          "display": "A candidate definition of an absolute shtuka.",
-          "speak": "A candidate definition of an absolute shtoo-kah.",
-          "pause_after": 0.95
+          "display": "Levent Alpöge and a colleague\nused Claude. They proposed\nan absolute shtuka.",
+          "pause_after": 0.25,
+          "speed": 1.03,
+          "speak": "Levent Alpergeh and a colleague used Claude. They proposed an absolute shtoo-kah."
         },
         {
-          "id": "lead",
-          "display": "Five days later, OpenAI released work on some of the very same problems.",
-          "speak": "Five days later, Open A I released work on some of the very same problems.",
-          "pause_after": 0.4
+          "id": "vision",
+          "display": "A way to do geometry\nwith the prime numbers.",
+          "pause_after": 0.28,
+          "speed": 1.01
         },
         {
-          "id": "question",
-          "display": "Did a shtuka turn up\nin both announcements?",
-          "speak": "Did a shtoo-kah turn up in both announcements?",
-          "pause_after": 1.95,
-          "speed": 0.94
+          "id": "no",
+          "display": "Peter Scholze saw no mention of shtukas\nin OpenAI’s papers.",
+          "pause_after": 0.49,
+          "speed": 1.03,
+          "speak": "Peter Sholtza saw no mention of shtoo-kahs in Open A I's papers."
+        },
+        {
+          "id": "trail",
+          "display": "So why is a trick for multiplying\ngrids of numbers in a proof\nabout addition?",
+          "pause_after": 0.58,
+          "speed": 1.02
         }
-      ],
-      "preview": {
-        "cue": "title",
-        "offset": 1.66
-      }
+      ]
     },
     {
       "id": "sum",
-      "pause_before": 0.2,
-      "cues": [
-        {
-          "id": "example",
-          "display": "Here's a problem they had in common. It starts with addition.",
-          "pause_after": 0.36,
-          "take": 2
-        },
-        {
-          "id": "add",
-          "display": "Three plus 125 gives you 128.",
-          "speak": "Three plus a hundred and twenty-five gives you a hundred and twenty-eight.",
-          "pause_after": 0.5,
-          "speed": 0.96
-        },
-        {
-          "id": "primes",
-          "display": "Pull each number apart\nuntil you're left with primes.\nA prime has only two positive divisors,\none and itself.",
-          "pause_after": 0.35
-        },
-        {
-          "id": "fives",
-          "display": "Three is already prime. 125 is three fives multiplied together.",
-          "pause_after": 0.42,
-          "speak": "Three is already prime. A hundred and twenty-five is three fives multiplied together."
-        },
-        {
-          "id": "twos",
-          "display": "And 128 takes seven twos.",
-          "pause_after": 0.6,
-          "speak": "And a hundred and twenty-eight takes seven twos.",
-          "take": 2
-        },
-        {
-          "id": "once",
-          "display": "Keep one copy of each prime. Two times three times five gives you thirty.",
-          "pause_after": 0.55,
-          "speed": 0.94
-        },
-        {
-          "id": "beat",
-          "display": "The sum is more than four times that.",
-          "pause_after": 0.4,
-          "take": 2,
-          "speed": 0.94
-        },
-        {
-          "id": "abc",
-          "display": "Double every number in the sum. Six plus 250 makes 256.",
-          "speak": "Double every number in the sum. Six plus two hundred and fifty makes two hundred and fifty-six.",
-          "pause_after": 0.42
-        },
-        {
-          "id": "repeat",
-          "display": "The primes haven't changed. We could do that forever.",
-          "pause_after": 0.55
-        },
-        {
-          "id": "rule",
-          "display": "So the abc conjecture rules out that trick. Start with positive whole numbers that share no prime factor.",
-          "speak": "So the A B C conjecture rules out that trick. Start with positive whole numbers that share no prime factor.",
-          "pause_after": 0.52
-        },
-        {
-          "id": "power",
-          "display": "Raise the product of the primes to any fixed power above one. Even 1.01.",
-          "pause_after": 0.53,
-          "speak": "Raise the product of the primes to any fixed power above one. Even one point zero one.",
-          "speed": 0.96
-        },
-        {
-          "id": "finite",
-          "display": "The conjecture says\nonly finitely many sums\nbeat that target.",
-          "pause_after": 1.7,
-          "speed": 0.95
-        }
-      ],
+      "pause_before": 0.19,
       "preview": {
-        "cue": "twos",
-        "offset": 2.03
-      }
-    },
-    {
-      "id": "curve",
-      "pause_before": 0.2,
+        "cue": "near",
+        "offset": 0.87
+      },
       "cues": [
         {
-          "id": "visible",
-          "display": "Mathematicians proved a version of abc\ndecades ago.\nIt's about polynomials.",
-          "pause_after": 0.36,
-          "speed": 0.94,
-          "speak": "Mathematicians proved a version of A B C decades ago. It's about polynomials."
+          "id": "cube",
+          "display": "Take a cube.\nFive times five times five.",
+          "pause_after": 0.23,
+          "speed": 1.035
         },
         {
-          "id": "algebra",
-          "display": "Take an expression\nyou might remember from school.\nx squared minus one.",
-          "speak": "Take an expression you might remember from school. Ex squared minus one.",
-          "pause_after": 0.42,
-          "speed": 0.958
+          "id": "near",
+          "display": "Add three, and you land\non a power of two.",
+          "pause_after": 0.38,
+          "speed": 1
+        },
+        {
+          "id": "ask",
+          "display": "Could cubes keep landing three short\nof powers of two, forever?",
+          "pause_after": 0.49,
+          "speed": 1.02
         },
         {
           "id": "split",
-          "display": "It splits into two factors. x minus one, times x plus one.",
-          "speak": "It splits into two factors. Ex minus one, times ex plus one.",
-          "pause_after": 0.44
+          "display": "Break the numbers into primes.",
+          "pause_after": 0.19,
+          "speed": 1.035
         },
         {
-          "id": "zero",
-          "display": "Where does the first factor vanish? At one. The other vanishes at minus one.",
-          "pause_after": 0.49
+          "id": "once",
+          "display": "Keep one of each.\nTwo times three times five\ngives us thirty.",
+          "pause_after": 0.3,
+          "speed": 1.015
         },
         {
-          "id": "cross",
-          "display": "Each crossing marks a different factor.\nRemember how we counted\neach prime just once?",
-          "pause_after": 0.42,
-          "take": 1,
-          "speed": 0.94
+          "id": "bar",
+          "display": "Raise it to the power one point zero one.",
+          "pause_after": 0.14,
+          "speed": 0.995
         },
         {
-          "id": "address",
-          "display": "Imagine being able to do that with primes. Each one would have an address on a curve.",
-          "pause_after": 1.65,
-          "speed": 0.93
-        }
-      ],
-      "preview": {
-        "cue": "cross",
-        "offset": 3.8
-      }
-    },
-    {
-      "id": "threads",
-      "pause_before": 0.22,
-      "cues": [
-        {
-          "id": "drinfeld",
-          "display": "Vladimir Drinfeld studied curves\nin a setting where arithmetic\nwraps around,\na bit like the hours on a clock.",
+          "id": "hit",
+          "display": "Barely thirty-one.\nOur total beats it. That’s a hit.",
           "pause_after": 0.46,
-          "speed": 0.93
-        },
-        {
-          "id": "bundle",
-          "display": "To picture his idea,\nimagine a bundle of threads\nrunning along a curve.",
-          "pause_after": 0.36
-        },
-        {
-          "id": "copy",
-          "display": "A rule called Frobenius\ngives you a second version of the bundle.",
-          "pause_after": 0.42
-        },
-        {
-          "id": "match",
-          "display": "In a shtuka, you match the two bundles everywhere except at a few marked points.",
-          "speak": "In a shtoo-kah, you match the two bundles everywhere except at a few marked points.",
-          "pause_after": 0.5,
-          "speed": 0.94
-        },
-        {
-          "id": "legs",
-          "display": "Mathematicians call those points the legs. And the legs can move.",
-          "pause_after": 0.6,
-          "take": 2
-        },
-        {
-          "id": "family",
-          "display": "As the legs move along the curve, you can study a whole family of matches.",
-          "pause_after": 0.32,
-          "speed": 0.94
-        },
-        {
-          "id": "why",
-          "display": "That gave Drinfeld, and later Laurent Lafforgue, a way to connect two kinds of mathematics.",
-          "speak": "That gave Drinfeld, and later Lorahn Laforg, a way to connect two kinds of mathematics.",
-          "pause_after": 0.34
-        },
-        {
-          "id": "translation",
-          "display": "You could translate a question\nabout how solutions change places\ninto a question about\npatterns in functions.",
-          "pause_after": 1.82,
-          "take": 2,
-          "speed": 0.9
+          "speed": 1.035
         }
-      ],
-      "preview": {
-        "cue": "legs",
-        "offset": 2.3
-      }
+      ]
     },
     {
-      "id": "primes",
-      "pause_before": 0.18,
+      "id": "sweep",
+      "pause_before": 0.19,
+      "preview": {
+        "cue": "eight",
+        "offset": 0.92
+      },
       "cues": [
         {
-          "id": "return",
-          "display": "Back with the ordinary whole numbers, we'd like the primes to play the part of points on that curve.",
-          "pause_after": 0.32,
-          "speed": 0.93
+          "id": "search",
+          "display": "I tested every sum through 128.",
+          "speak": "I tested every sum through a hundred and twenty-eight.",
+          "pause_after": 0.16,
+          "speed": 1.03
         },
         {
-          "id": "clock",
-          "display": "There's a snag. Count around a clock with five positions, and four plus one takes you back to zero.",
-          "pause_after": 0.38
+          "id": "filter",
+          "display": "Positive whole numbers.\nNo shared primes.\nCount each pair once.",
+          "pause_after": 0.21,
+          "speed": 1.035
+        },
+        {
+          "id": "eight",
+          "display": "Eight hits.",
+          "pause_after": 0.44,
+          "speed": 0.98
+        },
+        {
+          "id": "one",
+          "display": "At one point three, only one survives.",
+          "pause_after": 0.31,
+          "speed": 1
+        },
+        {
+          "id": "ours",
+          "display": "Ours.",
+          "pause_after": 0.67,
+          "speed": 0.95
+        },
+        {
+          "id": "law",
+          "display": "The abc conjecture says,\npick any power above one.\nEven a hair above.",
+          "speak": "The A B C conjecture says, pick any power above one. Even a hair above.",
+          "pause_after": 0.28,
+          "speed": 1.035
+        },
+        {
+          "id": "ends",
+          "display": "Eventually, the hits stop.",
+          "pause_after": 0.63,
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "pause_before": 0.19,
+      "preview": {
+        "cue": "side",
+        "offset": 3.24
+      },
+      "cues": [
+        {
+          "id": "side",
+          "display": "Back to our puzzle.\nDouble the side.\nThe cube grows eightfold.",
+          "pause_after": 0.22,
+          "speed": 1.035
+        },
+        {
+          "id": "lip",
+          "display": "Every prime in the cube\nalready divides the side.",
+          "pause_after": 0.24,
+          "speed": 1.035
+        },
+        {
+          "id": "bound",
+          "display": "Throw in two and three.\nOur product is at most\nsix times the side.",
+          "pause_after": 0.24,
+          "speed": 1.035
+        },
+        {
+          "id": "chase",
+          "display": "Even with that tiny boost,\nthe cube outruns it.\nEvery big enough near miss is a hit.",
+          "pause_after": 0.25,
+          "speed": 1.025
+        },
+        {
+          "id": "never",
+          "display": "So those near misses have to end.",
+          "pause_after": 0.55,
+          "speed": 1.03
+        }
+      ]
+    },
+    {
+      "id": "clocks",
+      "pause_before": 0.19,
+      "preview": {
+        "cue": "back",
+        "offset": 1.74
+      },
+      "cues": [
+        {
+          "id": "dots",
+          "display": "Where’s the geometry?",
+          "pause_after": 0.19,
+          "speed": 1.01
+        },
+        {
+          "id": "marks",
+          "display": "Start at zero.\nMark three, then 128.\nThe gaps are our three numbers.",
+          "pause_after": 0.25,
+          "speed": 1.03,
+          "speak": "Start at zero. Mark three, then one hundred and twenty-eight. The gaps are our three numbers."
+        },
+        {
+          "id": "wrap",
+          "display": "Wrap the line around a clock\nwith five ticks.",
+          "pause_after": 0.31,
+          "speed": 1.035
+        },
+        {
+          "id": "meet",
+          "display": "Three and 128 collide.\nTheir gap is a multiple of five.",
+          "speak": "Three and a hundred and twenty-eight collide. Their gap is a multiple of five.",
+          "pause_after": 0.32,
+          "speed": 1.02
+        },
+        {
+          "id": "others",
+          "display": "Try two and three.\nDifferent pairs collide.",
+          "pause_after": 0.21,
+          "speed": 1.035
         },
         {
           "id": "seven",
-          "display": "On a clock with seven positions, you land on five.",
-          "pause_after": 0.4
-        },
-        {
-          "id": "different",
-          "display": "Each prime comes with its own arithmetic. We know how to work with shtukas one prime at a time.",
-          "speak": "Each prime comes with its own arithmetic. We know how to work with shtoo-kahs one prime at a time.",
-          "pause_after": 0.32
-        },
-        {
-          "id": "all",
-          "display": "The dream is a single construction that works across all the primes.",
+          "display": "On seven, no marks meet.",
           "pause_after": 0.45,
-          "speed": 0.95
-        },
-        {
-          "id": "scholze",
-          "display": "Peter Scholze has pursued that idea for over a decade. He thinks that's what Alpöge meant by absolute.",
-          "speak": "Peter Sholtza has pursued that idea for over a decade. He thinks that's what Alpergeh meant by absolute.",
-          "pause_after": 0.44
-        },
-        {
-          "id": "caution",
-          "display": "But he cautioned that the key\nto those results might be\na different definition.",
-          "pause_after": 1.55,
-          "take": 1,
-          "speed": 0.88
-        }
-      ],
-      "preview": {
-        "cue": "different",
-        "offset": 1.15
-      }
-    },
-    {
-      "id": "routes",
-      "pause_before": 0.24,
-      "cues": [
-        {
-          "id": "second",
-          "display": "So let's follow the other team's trail. OpenAI's paper on abc uses a tool called arithmetic tensor geometry.",
-          "speak": "So let's follow the other team's trail. Open A I's paper on A B C uses a tool called arithmetic tensor geometry.",
-          "pause_after": 0.44
+          "speed": 0.98
         },
         {
           "id": "back",
-          "display": "Trace that idea back, and you end up at a surprisingly practical question.",
-          "pause_after": 0.38
-        },
-        {
-          "id": "grids",
-          "display": "How fast can a computer multiply two grids of numbers?",
-          "pause_after": 0.65
-        },
-        {
-          "id": "travel",
-          "display": "An idea they used to study multiplication\nturned up again in the paper on abc.",
-          "pause_after": 0.35,
-          "speed": 0.95,
-          "speak": "An idea they used to study multiplication turned up again in the paper on A B C."
-        },
-        {
-          "id": "read",
-          "display": "Scholze looked through OpenAI's papers. He saw no mention of shtukas.",
-          "speak": "Sholtza looked through Open A I's papers. He saw no mention of shtoo-kahs.",
-          "pause_after": 0.4
-        },
-        {
-          "id": "answer",
-          "display": "Both teams worked on abc. Only one of their announcements points to an absolute shtuka.",
-          "speak": "Both teams worked on A B C. Only one of their announcements points to an absolute shtoo-kah.",
-          "pause_after": 0.52
-        },
-        {
-          "id": "borrow",
-          "display": "What interests me is how a tool can travel that far. You can hear another example.",
-          "pause_after": 1.32,
-          "take": 2
+          "display": "A prime divides a gap exactly when\ntwo marks meet on its clock.",
+          "pause_after": 0.4,
+          "speed": 1.03
         }
-      ],
-      "preview": {
-        "cue": "grids",
-        "offset": 3.95
-      }
+      ]
     },
     {
-      "id": "sound",
-      "pause_before": 0.24,
+      "id": "threads",
+      "pause_before": 0.19,
+      "preview": {
+        "cue": "thing",
+        "offset": 0.83
+      },
       "cues": [
         {
-          "id": "listen",
-          "display": "Listen to this chord.",
-          "pause_after": 2.65
+          "id": "reason",
+          "display": "For polynomials, calculus\ncan spot repeated factors.\nThat helps prove their version of abc.",
+          "pause_after": 0.25,
+          "speed": 1.025,
+          "speak": "For polynomials, calculus can spot repeated factors. That helps prove their version of A B C."
         },
         {
-          "id": "air",
-          "display": "That chord reaches your ear\nas a single wave.\nListen to the three tones inside it.",
-          "pause_after": 3.83
+          "id": "picture",
+          "display": "Could primes be points on a curve?",
+          "pause_after": 0.37,
+          "speed": 0.971
         },
         {
-          "id": "together",
-          "display": "And together again.",
-          "pause_after": 2.35
+          "id": "threads",
+          "display": "Start where the theory works.\nTake a bundle of threads on a curve.",
+          "pause_after": 0.23,
+          "speed": 1.035
         },
         {
-          "id": "fourier",
-          "display": "Joseph Fourier studied how heat spreads.\nHe broke complicated patterns\ninto simple waves.",
-          "speak": "Joseph Fooree-ay studied how heat spreads. He broke complicated patterns into simple waves.",
-          "pause_after": 0.4
+          "id": "twist",
+          "display": "Twist a copy by a rule called Frobenius.",
+          "pause_after": 0.24,
+          "speed": 1.01
         },
         {
-          "id": "hear",
-          "display": "The same idea lets a computer pick out the frequencies you heard a moment ago.",
-          "pause_after": 0.42,
-          "take": 2
+          "id": "legs",
+          "display": "Match the bundles everywhere\nexcept at a few points,\ncalled legs.",
+          "pause_after": 0.18,
+          "speed": 1.035
         },
         {
-          "id": "outside",
-          "display": "A tool for studying heat became a way to study sound.",
-          "pause_after": 1.8
+          "id": "thing",
+          "display": "That whole arrangement is a shtuka.",
+          "speak": "That whole arrangement is a shtoo-kah.",
+          "pause_after": 0.39,
+          "speed": 1
         }
-      ],
+      ]
+    },
+    {
+      "id": "primes",
+      "pause_before": 0.19,
       "preview": {
-        "cue": "air",
-        "offset": 6.6
-      }
+        "cue": "all",
+        "offset": 2.9
+      },
+      "cues": [
+        {
+          "id": "all",
+          "display": "Scholze’s spent over a decade\nchasing a version for all the primes.",
+          "speak": "Sholtza’s spent over a decade chasing a version for all the primes.",
+          "pause_after": 0.23,
+          "speed": 1.035
+        },
+        {
+          "id": "hope",
+          "display": "He thinks that’s what Alpöge\nmeant by absolute.",
+          "speak": "He thinks that’s what Alpergeh meant by absolute.",
+          "pause_after": 0.2,
+          "speed": 1.01
+        },
+        {
+          "id": "space",
+          "display": "He’s excited about the space\nit would live on.",
+          "pause_after": 0.16,
+          "speed": 1.035
+        },
+        {
+          "id": "change",
+          "display": "It might let us use calculus\non the integers.",
+          "pause_after": 1.1,
+          "speed": 0.987
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "pause_before": 0.19,
+      "preview": {
+        "cue": "missing",
+        "offset": 3.32
+      },
+      "cues": [
+        {
+          "id": "files",
+          "display": "Did that idea crack abc?\nAlpöge shared 41 files\nof statements only.",
+          "pause_after": 0.25,
+          "speed": 1.03,
+          "speak": "Did that idea crack A B C? Alpergeh shared forty-one files of statements only."
+        },
+        {
+          "id": "sorry",
+          "display": "Each theorem ends with “sorry.”",
+          "pause_after": 0.2,
+          "speed": 1
+        },
+        {
+          "id": "lean",
+          "display": "Lean’s placeholder for a proof.",
+          "pause_after": 0.19,
+          "speed": 1.01
+        },
+        {
+          "id": "missing",
+          "display": "Item six in the announcement,\nthe proposed definition,\nhas no file at all.",
+          "pause_after": 0.2,
+          "speed": 1.035
+        },
+        {
+          "id": "caution",
+          "display": "Only one team mentions a shtuka.\nEven there, we don’t know\nif they used it to prove abc.",
+          "speak": "Only one team mentions a shtoo-kah. Even there, we don't know if they used it to prove A B C.",
+          "pause_after": 0.49,
+          "speed": 1.03
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "pause_before": 0.19,
+      "preview": {
+        "cue": "bands",
+        "offset": 2.41
+      },
+      "cues": [
+        {
+          "id": "source",
+          "display": "Here’s the surprise.\nOpenAI traced one tool back to work\non multiplying matrices faster.",
+          "pause_after": 0.25,
+          "speed": 1.03,
+          "speak": "Here's the surprise. Open A I traced one tool back to work on multiplying matrices faster."
+        },
+        {
+          "id": "suppose",
+          "display": "Suppose hits keep turning up,\nfarther and farther apart.",
+          "pause_after": 0.16,
+          "speed": 1.025
+        },
+        {
+          "id": "block",
+          "display": "Take a block built from one hit.\nPut it first, middle, or last.",
+          "pause_after": 0.23,
+          "speed": 1.02
+        },
+        {
+          "id": "tensor",
+          "display": "Estimate each position separately\nand the error swallows the signal.",
+          "pause_after": 0.25,
+          "speed": 1.03
+        },
+        {
+          "id": "bands",
+          "display": "The geometry of tensors lets you\nbound all three together.\nAdd more positions.\nThe error stays bounded.",
+          "pause_after": 0.25,
+          "speed": 1.03
+        },
+        {
+          "id": "final",
+          "display": "That helps limit how many far-apart\nranges can hold hits.\nHow far away could the last one be?",
+          "pause_after": 0.48,
+          "speed": 1.016
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "pause_before": 0.19,
+      "preview": {
+        "cue": "tower",
+        "offset": 1.82
+      },
+      "cues": [
+        {
+          "id": "open",
+          "display": "That takes another argument.\nOpenAI published both Lean proofs.",
+          "pause_after": 0.25,
+          "speed": 1.03,
+          "speak": "That takes another argument. Open A I published both Lean proofs."
+        },
+        {
+          "id": "checks",
+          "display": "At MIT, Andrew Sutherland’s checks\npassed for classical and effective abc.",
+          "pause_after": 0.25,
+          "speed": 1.03,
+          "speak": "At M I T, Andrew Sutherland's checks passed for classical and effective A B C."
+        },
+        {
+          "id": "stop",
+          "display": "Effective gives us a number\nbeyond which there are no more hits.",
+          "pause_after": 0.25,
+          "speed": 1.03
+        },
+        {
+          "id": "first",
+          "display": "For one point zero one,\nthe first power of two in the Lean\nrecipe has nearly two million digits.",
+          "pause_after": 0.25,
+          "speed": 1.03
+        },
+        {
+          "id": "tower",
+          "display": "And then you put it in an exponent.\nAnd keep going.",
+          "pause_after": 1.45,
+          "speed": 1
+        }
+      ]
     },
     {
       "id": "coda",
-      "pause_before": 0.22,
+      "pause_before": 0.26,
+      "preview": {
+        "cue": "bet",
+        "offset": 1.24
+      },
       "cues": [
         {
-          "id": "explosion",
-          "display": "Could AI set off\na Cambrian explosion\nof discoveries like that?",
-          "speak": "Could A I set off a Cambrian explosion of discoveries like that?",
-          "pause_after": 0.45,
-          "speed": 0.95
+          "id": "borrow",
+          "display": "So a tool for studying algorithms\ncrossed into number theory.",
+          "pause_after": 0.29,
+          "speed": 1.035
         },
         {
-          "id": "hypothesis",
-          "display": "Suppose the missing definition\ncomes out tomorrow,\nalong with a proof that uses it.",
-          "pause_after": 0.38
+          "id": "bet",
+          "display": "Could AI set off a Cambrian explosion\nof discoveries?",
+          "speak": "Could A I set off a Cambrian explosion of discoveries?",
+          "pause_after": 1.28,
+          "speed": 1.005
         },
         {
-          "id": "test",
-          "display": "A different team could ask an AI to look through their hardest problems for places where the same conditions hold.",
-          "pause_after": 0.38,
-          "speak": "A different team could ask an A I to look through their hardest problems for places where the same conditions hold.",
-          "take": 2,
-          "speed": 0.96
-        },
-        {
-          "id": "testai",
-          "display": "One good match could give them a new proof. And inside that proof, someone else might spot a tool they can borrow.",
-          "pause_after": 0.6,
-          "speed": 0.94
+          "id": "watch",
+          "display": "I’d bet on it if one tool helps\ntwo other teams make tools of their own.",
+          "pause_after": 0.32,
+          "speed": 1.015
         },
         {
           "id": "next",
-          "display": "I'd love to read the first paper\nthat cites item six,\nabout a problem that wasn't on the list.",
-          "pause_after": 3.9,
-          "speed": 0.93
+          "display": "If item six appears, watch who uses it\nto crack a problem nobody put on the list.",
+          "pause_after": 3.62,
+          "speed": 1.015
         }
-      ],
-      "preview": {
-        "cue": "explosion",
-        "offset": 2.97
-      }
+      ]
     }
   ]
 }

@@ -30,6 +30,26 @@ npm run perplexity -- --figures
 
 The second command verifies the local images without a browser. The film also runs this check. The final command includes enlargements in the offline page. If a source changes, follow [the figure review](skills/vapor-video-explainer/SKILL.md#compare-two-measurements).
 
+## Find a rare sum
+
+Try the search in [Absolute shtuka](src/episodes/absolute-shtuka/). The page and the film use the [same integer calculation](src/episodes/absolute-shtuka/sums.ts). Node 24 builds the page offline.
+
+```sh
+npm run shtuka
+npm run check-film -- --episode=absolute-shtuka --metadata-only
+```
+
+Open `out/AbsoluteShtuka-16x9.lab.html`. Set the power to 1.30 and extend the search from 128 to 1,000. Two more hits appear. Pick one and check which marks coincide on each prime clock. Under **Teams**, compare a theorem in the challenge file with the corresponding proof.
+
+For the film, install Poppler’s `pdftoppm` and capture two excerpts from the [abc manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf) before rendering.
+
+```sh
+npm run figures -- --episode=absolute-shtuka --capture
+npm run figures -- --episode=absolute-shtuka
+```
+
+The first command verifies the PDF digest and crops pages 1 and 7. The second checks the local images. Keep the receipt with the PNGs under `public/media/absolute-shtuka/`.
+
 ## Find a graphic
 
 Search the [Vapor studies](src/engine/studies/catalog.ts) by subject, material, or movement. The offline index also covers 653 [GLSL studies](https://github.com/gokayfem/glsl-studies), 347 showcases, 22 [Shader Skills guides](https://github.com/gokayfem/shader-skills/tree/main/skills/shader-art-coding), [Cloud Lab](https://github.com/lovisdotio/cloud-lab), and 630 styles and 15 films from [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles). Node 24 runs the search without installing dependencies.
@@ -106,7 +126,8 @@ Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 
 | `DepthAsciiStage.tsx` | Render an image pair or generate colour and depth together with parallax and an OpenMono glyph atlas |
 | `Scene.tsx`, `Plot.tsx`, and `SplitEditorialScene.tsx` | Position layers, trace curves, and pair a subject with a short line of type |
 | `TerminalCaptions.tsx` | Keep a clause in view while the spoken word changes colour |
-| `sound.ts` and `shore.ts` | Reserve speech intervals, schedule listening examples, tie surf to words, and measure stereo energy per frame |
+| `CountingCube.tsx` | Assemble a cube one unit at a time, add three units, or separate the eight octants |
+| `sound.ts`, `shore.ts`, and `strikes.ts` | Reserve speech intervals, pan notes to moving objects, tie surf to words, and measure stereo energy per frame |
 | `SourceCamera.tsx` and `crop.ts` | Move across a source image with annotations anchored to its original coordinates |
 | `observations.ts` | Find a month-end record and compare gains across two calendar dates |
 | `prediction.ts` | Calculate surprise, perplexity, and bits per UTF-8 byte for a sequence of conditional probabilities |
@@ -121,7 +142,7 @@ Open `out/AbsoluteShtuka-16x9.review.html` in a browser. Keep it beside the MP4 
 ## Episodes
 
 - [sun-path](src/episodes/sun-path/) follows a reflected ray from a tilted mirror to a moving sea. Use this four-chapter example for the next scored film.
-- [absolute-shtuka](src/episodes/absolute-shtuka/) opens a Lean archive, works through a numerical example of abc, and plays three audible components of a chord. The viewing notes distinguish public statements, diagrams, and hypotheses.
+- [absolute-shtuka](src/episodes/absolute-shtuka/) asks whether two teams used the same tool to tackle abc. Test [a small case](#find-a-rare-sum), follow the three gaps onto prime clocks, and compare the published evidence.
 - [perplexity](src/episodes/perplexity/) tracks two labs’ release dates, loss, task scores, and speed. Render with `--episode=perplexity` for `out/Perplexity-16x9.mp4`. Try [the companion](#try-the-perplexity-lesson) without rendering.
 - [atmosphere](src/engine/AtmosphereStudy.tsx) is a silent 14-second lighting study. Run `npm run render -- --episode=atmosphere --stills-only --frames=0,84,300`, inspect the images, then render with `--videos-only`. The procedural sky draws inspiration from [Cloud Lab](https://github.com/lovisdotio/cloud-lab).
 

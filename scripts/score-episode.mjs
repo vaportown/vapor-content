@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { check, encodeWav, loudness, renderAll } from "vapor-music";
 import { ease, editClock } from "../src/engine/edit.ts";
+import { planStrikes, playStrikes } from "../src/engine/strikes.ts";
 import { planShore, renderShore } from "../src/engine/shore.ts";
 import { component, frameRms, musicGain, planTones, toneLevel } from "../src/engine/sound.ts";
 
@@ -98,6 +99,8 @@ for (const station of cut.stations) {
   console.log("[score]", station.id, bars, "bars at", tempo, "bpm");
 }
 
+const strikes = config.strikes ? planStrikes(cut, config.strikes) : undefined;
+if (strikes) playStrikes(strikes, rate, left, right);
 for (const tone of tones) {
   for (let i = Math.floor(rate * tone.startSec); i < rate * tone.endSec; i++) {
     if (left[i] !== 0 || right[i] !== 0) {
@@ -141,7 +144,7 @@ const metadata = {
   narrationSha256: hash(narration),
   scoreSha256: digest(musicPath),
   audioSha256: digest(masterPath),
-  arrangements, tones, shore,
+  arrangements, tones, shore, strikes,
 };
 // Keep one second of energy in each row for reviewable diffs.
 const rows = [];
