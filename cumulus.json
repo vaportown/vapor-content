@@ -1757,6 +1757,33 @@
           "repository": "vapor",
           "path": "LICENSE",
           "contains": "## Abbreviation\n\nFSL-1.1-MIT\n"
+        },
+        {
+          "path": "src/og/OgSeascapeBanner.tsx",
+          "line": "footerRight: z.string().default(HOMEPAGE_FOOTER),"
+        },
+        {
+          "path": "src/og/OgSeascapeBanner.tsx",
+          "line": "footerRight: HOMEPAGE_FOOTER,"
+        },
+        {
+          "path": "src/og/OgSeascapeBanner.tsx",
+          "line": "const foreground = variant === \"backdrop\" ? null : ("
+        },
+        {
+          "path": "src/og/OgSeascapeBanner.tsx",
+          "line": "{footerRight}"
+        },
+        {
+          "path": "src/og/OgSeascapeBanner.tsx",
+          "line": "{foreground}"
+        },
+        {
+          "path": "src/Root.tsx",
+          "range": {
+            "start": "id=\"OgSeascape-1200x630\"",
+            "end": "defaultProps={DEFAULT_HOMEPAGE_OG_PROPS}"
+          }
         }
       ],
       "targets": [
@@ -1770,7 +1797,8 @@
           "scene": "vapor-cli",
           "quote": "macOS · Linux · FSL-1.1-MIT"
         }
-      ]
+      ],
+      "maxAgeDays": 180
     }
   }
 }

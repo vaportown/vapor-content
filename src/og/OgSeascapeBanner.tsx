@@ -105,52 +105,21 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
       : pickSeascapeSeedOffset(seed);
 
   const isHero = variant === "hero";
-  const isBackdrop = variant === "backdrop";
 
   const titleFontSize =
     title.length > 56 ? 42 : title.length > 42 ? 46 : 52;
 
-  return (
+  const foreground = variant === "backdrop" ? null : (
     <AbsoluteFill
       style={{
-        width,
-        height,
-        overflow: "hidden",
-        backgroundColor: "#0a1222",
-        fontFamily: VAPOR_FONT_FAMILY,
-        color: VAPOR_COLORS.inkLight,
+        padding: "46px 56px 42px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
       }}
     >
-      {/* 1. Full-bleed seamless-looping Pacific seascape */}
-      <SeamlessOceanShader
-        width={width}
-        height={height}
-        loopT={loopT}
-        mood={mood}
-        seedOffset={seedOffset}
-      />
-
-      {/* 2. Atmospheric cinema scrim: keeps sky, cumulus & ocean alive while ensuring crisp text readability */}
-      <AbsoluteFill
-        style={{
-          background: isHero
-            ? `radial-gradient(ellipse 74% 66% at 50% 48%, rgba(${mood.scrimRgb}, 0.44) 0%, rgba(${mood.scrimRgb}, 0.14) 62%, rgba(${mood.scrimRgb}, 0.50) 100%),
-               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.22) 0%, rgba(${mood.scrimRgb}, 0.10) 36%, rgba(${mood.scrimRgb}, 0.36) 70%, rgba(${mood.scrimRgb}, 0.72) 100%)`
-            : `linear-gradient(102deg, rgba(${mood.scrimRgb}, 0.74) 0%, rgba(${mood.scrimRgb}, 0.54) 50%, rgba(${mood.scrimRgb}, 0.18) 84%, rgba(${mood.scrimRgb}, 0.12) 100%),
-               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.26) 0%, rgba(${mood.scrimRgb}, 0.08) 36%, rgba(${mood.scrimRgb}, 0.28) 72%, rgba(${mood.scrimRgb}, 0.70) 100%)`,
-        }}
-      />
-
-      {isBackdrop ? null : isHero ? (
-        /* ── AIRY FULL-BLEED HERO LOCKUP (Homepage & Reusable Scene Loops) ── */
-        <AbsoluteFill
-          style={{
-            padding: "46px 56px 42px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
+      {isHero ? (
+        <>
           <div
             style={{
               display: "flex",
@@ -224,44 +193,9 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
               </span>
             </div>
           </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              fontSize: 17,
-            }}
-          >
-            <span
-              style={{
-                color: "rgba(242, 242, 240, 0.86)",
-                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
-              }}
-            >
-              {footerLeft}
-            </span>
-            <span
-              style={{
-                fontWeight: 700,
-                color: "#f5f5f2",
-                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
-              }}
-            >
-              {footerRight}
-            </span>
-          </div>
-        </AbsoluteFill>
+        </>
       ) : (
-        /* ── AIRY FULL-BLEED LANDING / ESSAY BANNER (Zero Border Box, Zero Orange Dot) ── */
-        <AbsoluteFill
-          style={{
-            padding: "46px 56px 42px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
+        <>
           {/* Quiet floating top bar */}
           <div
             style={{
@@ -365,36 +299,69 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
               </div>
             ) : null}
           </div>
-
-          {/* Quiet floating bottom rail */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              fontSize: 17,
-            }}
-          >
-            <span
-              style={{
-                color: "rgba(242, 242, 240, 0.86)",
-                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
-              }}
-            >
-              {footerLeft}
-            </span>
-            <span
-              style={{
-                fontWeight: 700,
-                color: "#f5f5f2",
-                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
-              }}
-            >
-              {footerRight}
-            </span>
-          </div>
-        </AbsoluteFill>
+        </>
       )}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          fontSize: 17,
+        }}
+      >
+        <span
+          style={{
+            color: "rgba(242, 242, 240, 0.86)",
+            textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
+          }}
+        >
+          {footerLeft}
+        </span>
+        <span
+          style={{
+            fontWeight: 700,
+            color: "#f5f5f2",
+            textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
+          }}
+        >
+          {footerRight}
+        </span>
+      </div>
+    </AbsoluteFill>
+  );
+
+  return (
+    <AbsoluteFill
+      style={{
+        width,
+        height,
+        overflow: "hidden",
+        backgroundColor: "#0a1222",
+        fontFamily: VAPOR_FONT_FAMILY,
+        color: VAPOR_COLORS.inkLight,
+      }}
+    >
+      {/* 1. Full-bleed seamless-looping Pacific seascape */}
+      <SeamlessOceanShader
+        width={width}
+        height={height}
+        loopT={loopT}
+        mood={mood}
+        seedOffset={seedOffset}
+      />
+
+      {/* 2. Atmospheric cinema scrim: keeps sky, cumulus & ocean alive while ensuring crisp text readability */}
+      <AbsoluteFill
+        style={{
+          background: isHero
+            ? `radial-gradient(ellipse 74% 66% at 50% 48%, rgba(${mood.scrimRgb}, 0.44) 0%, rgba(${mood.scrimRgb}, 0.14) 62%, rgba(${mood.scrimRgb}, 0.50) 100%),
+               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.22) 0%, rgba(${mood.scrimRgb}, 0.10) 36%, rgba(${mood.scrimRgb}, 0.36) 70%, rgba(${mood.scrimRgb}, 0.72) 100%)`
+            : `linear-gradient(102deg, rgba(${mood.scrimRgb}, 0.74) 0%, rgba(${mood.scrimRgb}, 0.54) 50%, rgba(${mood.scrimRgb}, 0.18) 84%, rgba(${mood.scrimRgb}, 0.12) 100%),
+               linear-gradient(180deg, rgba(${mood.scrimRgb}, 0.26) 0%, rgba(${mood.scrimRgb}, 0.08) 36%, rgba(${mood.scrimRgb}, 0.28) 72%, rgba(${mood.scrimRgb}, 0.70) 100%)`,
+        }}
+      />
+
+      {foreground}
     </AbsoluteFill>
   );
 };

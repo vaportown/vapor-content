@@ -1952,6 +1952,66 @@
       "after": "macOS · Linux · FSL-1.1-MIT or MIT",
       "expect": ["og.vapor.license"]
     },
+    "footer.schema": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "footerRight: z.string().default(HOMEPAGE_FOOTER),",
+      "after": "footerRight: z.string().default(\"\"),",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.default": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "footerRight: HOMEPAGE_FOOTER,",
+      "after": "footerRight: \"\",",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.visibility": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "const foreground = variant === \"backdrop\" ? null : (",
+      "after": "const foreground = true ? null : (",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.label": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "{footerRight}",
+      "after": "{footerLeft}",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.foreground": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "{foreground}",
+      "after": "{null}",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.component": {
+      "path": "src/Root.tsx",
+      "before": "component={OgSeascapeBanner}",
+      "after": "component={OtherBanner}",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.composition": {
+      "path": "src/Root.tsx",
+      "before": "defaultProps={DEFAULT_HOMEPAGE_OG_PROPS}",
+      "after": "defaultProps={{...DEFAULT_HOMEPAGE_OG_PROPS, footerRight: \"\"}}",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.title-control": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "title.length > 56",
+      "after": "title.length > 55",
+      "expect": []
+    },
+    "footer.duration-control": {
+      "path": "src/Root.tsx",
+      "before": "durationInFrames={OG_LOOP_FRAMES}",
+      "after": "durationInFrames={180}",
+      "expect": []
+    },
     "footer.duration": {
       "kind": "document",
       "path": "src/og/OgSeascapeBanner.tsx",
