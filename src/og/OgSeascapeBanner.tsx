@@ -105,10 +105,193 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
       : pickSeascapeSeedOffset(seed);
 
   const isHero = variant === "hero";
-  const isBackdrop = variant === "backdrop";
 
   const titleFontSize =
     title.length > 56 ? 42 : title.length > 42 ? 46 : 52;
+
+  const heading = isHero ? (
+    <>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div
+          style={{
+            padding: "7px 16px",
+            borderRadius: 999,
+            background: `rgba(${mood.scrimRgb}, 0.42)`,
+            border: "1px solid rgba(242, 242, 240, 0.14)",
+            fontSize: 16,
+            fontWeight: 700,
+            letterSpacing: "0.04em",
+            color: "rgba(245, 245, 242, 0.94)",
+          }}
+        >
+          {eyebrow}
+        </div>
+
+        <div
+          style={{
+            padding: "7px 16px",
+            borderRadius: 999,
+            background: `rgba(${mood.scrimRgb}, 0.42)`,
+            border: "1px solid rgba(242, 242, 240, 0.14)",
+            fontSize: 16,
+            fontWeight: 700,
+            letterSpacing: "0.04em",
+            color: "rgba(245, 245, 242, 0.90)",
+          }}
+        >
+          {pathLabel}
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 28,
+            filter: "drop-shadow(0 12px 32px rgba(4, 8, 18, 0.68))",
+          }}
+        >
+          <VaporMark
+            size={122}
+            color="#f7f7f4"
+            maskIdPrefix="og-hero-mark"
+          />
+          <span
+            style={{
+              fontSize: 104,
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              lineHeight: 1,
+              color: "#f7f7f4",
+              textShadow: "0 6px 32px rgba(4, 8, 18, 0.65)",
+            }}
+          >
+            VAPOR
+          </span>
+        </div>
+      </div>
+    </>
+  ) : (
+    <>
+      {/* Quiet floating top bar */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 14,
+            filter: "drop-shadow(0 4px 14px rgba(4, 8, 18, 0.62))",
+          }}
+        >
+          <VaporMark
+            size={46}
+            color="#f7f7f4"
+            maskIdPrefix="og-page-mark"
+          />
+          <span
+            style={{
+              fontSize: 24,
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              color: "#f7f7f4",
+            }}
+          >
+            VAPOR
+          </span>
+        </div>
+
+        <div
+          style={{
+            padding: "7px 16px",
+            borderRadius: 999,
+            background: `rgba(${mood.scrimRgb}, 0.44)`,
+            border: "1px solid rgba(242, 242, 240, 0.16)",
+            fontSize: 16,
+            fontWeight: 700,
+            letterSpacing: "0.02em",
+            color: "rgba(245, 245, 242, 0.92)",
+          }}
+        >
+          {pathLabel}
+        </div>
+      </div>
+
+      {/* Spacious focal headline + quiet eyebrow pill */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: 16,
+          maxWidth: 920,
+        }}
+      >
+        <div
+          style={{
+            padding: "5px 14px",
+            borderRadius: 999,
+            background: `rgba(${mood.scrimRgb}, 0.44)`,
+            border: "1px solid rgba(242, 242, 240, 0.16)",
+            fontSize: 15,
+            fontWeight: 700,
+            letterSpacing: "0.04em",
+            color: "rgba(245, 245, 242, 0.90)",
+          }}
+        >
+          {eyebrow}
+        </div>
+
+        <div
+          style={{
+            fontSize: titleFontSize,
+            textWrap: "balance",
+            fontWeight: 700,
+            lineHeight: 1.14,
+            letterSpacing: "-0.015em",
+            color: "#f8f8f5",
+            textShadow: "0 4px 26px rgba(4, 8, 18, 0.80)",
+          }}
+        >
+          {title}
+        </div>
+
+        {subtitle ? (
+          <div
+            style={{
+              fontSize: 21,
+              lineHeight: 1.4,
+              maxWidth: 820,
+              textWrap: "balance",
+              color: "rgba(245, 245, 242, 0.86)",
+              textShadow: "0 2px 16px rgba(4, 8, 18, 0.88)",
+            }}
+          >
+            {subtitle}
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
 
   return (
     <AbsoluteFill
@@ -141,8 +324,7 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
         }}
       />
 
-      {isBackdrop ? null : isHero ? (
-        /* ── AIRY FULL-BLEED HERO LOCKUP (Homepage & Reusable Scene Loops) ── */
+      {variant !== "backdrop" && (
         <AbsoluteFill
           style={{
             padding: "46px 56px 42px",
@@ -151,222 +333,8 @@ export const OgSeascapeBanner: React.FC<OgSeascapeProps> = ({
             justifyContent: "space-between",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div
-              style={{
-                padding: "7px 16px",
-                borderRadius: 999,
-                background: `rgba(${mood.scrimRgb}, 0.42)`,
-                border: "1px solid rgba(242, 242, 240, 0.14)",
-                fontSize: 16,
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-                color: "rgba(245, 245, 242, 0.94)",
-              }}
-            >
-              {eyebrow}
-            </div>
+          {heading}
 
-            <div
-              style={{
-                padding: "7px 16px",
-                borderRadius: 999,
-                background: `rgba(${mood.scrimRgb}, 0.42)`,
-                border: "1px solid rgba(242, 242, 240, 0.14)",
-                fontSize: 16,
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-                color: "rgba(245, 245, 242, 0.90)",
-              }}
-            >
-              {pathLabel}
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              textAlign: "center",
-            }}
-          >
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 28,
-                filter: "drop-shadow(0 12px 32px rgba(4, 8, 18, 0.68))",
-              }}
-            >
-              <VaporMark
-                size={122}
-                color="#f7f7f4"
-                maskIdPrefix="og-hero-mark"
-              />
-              <span
-                style={{
-                  fontSize: 104,
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  lineHeight: 1,
-                  color: "#f7f7f4",
-                  textShadow: "0 6px 32px rgba(4, 8, 18, 0.65)",
-                }}
-              >
-                VAPOR
-              </span>
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              fontSize: 17,
-            }}
-          >
-            <span
-              style={{
-                color: "rgba(242, 242, 240, 0.86)",
-                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
-              }}
-            >
-              {footerLeft}
-            </span>
-            <span
-              style={{
-                fontWeight: 700,
-                color: "#f5f5f2",
-                textShadow: "0 2px 12px rgba(4, 8, 18, 0.90)",
-              }}
-            >
-              {footerRight}
-            </span>
-          </div>
-        </AbsoluteFill>
-      ) : (
-        /* ── AIRY FULL-BLEED LANDING / ESSAY BANNER (Zero Border Box, Zero Orange Dot) ── */
-        <AbsoluteFill
-          style={{
-            padding: "46px 56px 42px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
-          {/* Quiet floating top bar */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 14,
-                filter: "drop-shadow(0 4px 14px rgba(4, 8, 18, 0.62))",
-              }}
-            >
-              <VaporMark
-                size={46}
-                color="#f7f7f4"
-                maskIdPrefix="og-page-mark"
-              />
-              <span
-                style={{
-                  fontSize: 24,
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  color: "#f7f7f4",
-                }}
-              >
-                VAPOR
-              </span>
-            </div>
-
-            <div
-              style={{
-                padding: "7px 16px",
-                borderRadius: 999,
-                background: `rgba(${mood.scrimRgb}, 0.44)`,
-                border: "1px solid rgba(242, 242, 240, 0.16)",
-                fontSize: 16,
-                fontWeight: 700,
-                letterSpacing: "0.02em",
-                color: "rgba(245, 245, 242, 0.92)",
-              }}
-            >
-              {pathLabel}
-            </div>
-          </div>
-
-          {/* Spacious focal headline + quiet eyebrow pill */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 16,
-              maxWidth: 920,
-            }}
-          >
-            <div
-              style={{
-                padding: "5px 14px",
-                borderRadius: 999,
-                background: `rgba(${mood.scrimRgb}, 0.44)`,
-                border: "1px solid rgba(242, 242, 240, 0.16)",
-                fontSize: 15,
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-                color: "rgba(245, 245, 242, 0.90)",
-              }}
-            >
-              {eyebrow}
-            </div>
-
-            <div
-              style={{
-                fontSize: titleFontSize,
-                textWrap: "balance",
-                fontWeight: 700,
-                lineHeight: 1.14,
-                letterSpacing: "-0.015em",
-                color: "#f8f8f5",
-                textShadow: "0 4px 26px rgba(4, 8, 18, 0.80)",
-              }}
-            >
-              {title}
-            </div>
-
-            {subtitle ? (
-              <div
-                style={{
-                  fontSize: 21,
-                  lineHeight: 1.4,
-                  maxWidth: 820,
-                  textWrap: "balance",
-                  color: "rgba(245, 245, 242, 0.86)",
-                  textShadow: "0 2px 16px rgba(4, 8, 18, 0.88)",
-                }}
-              >
-                {subtitle}
-              </div>
-            ) : null}
-          </div>
-
-          {/* Quiet floating bottom rail */}
           <div
             style={{
               display: "flex",

@@ -1952,6 +1952,95 @@
       "after": "macOS · Linux · FSL-1.1-MIT or MIT",
       "expect": ["og.vapor.license"]
     },
+    "footer.schema": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "footerRight: z.string().default(HOMEPAGE_FOOTER),",
+      "after": "footerRight: z.string().default(\"\"),",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.default": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "footerRight: HOMEPAGE_FOOTER,",
+      "after": "footerRight: \"\",",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.visibility": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "{variant !== \"backdrop\" && (",
+      "after": "{false && (",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.label": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "{footerRight}",
+      "after": "{footerLeft}",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.span": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "color: \"#f5f5f2\",",
+      "after": "color: \"#f5f5f2\", display: \"none\",",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.row": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "fontSize: 17,",
+      "after": "fontSize: 17, opacity: 0,",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.foreground": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "padding: \"46px 56px 42px\",",
+      "after": "padding: \"46px 56px 42px\", visibility: \"hidden\",",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.canvas": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "overflow: \"hidden\",",
+      "after": "overflow: \"hidden\", opacity: 0,",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.heading-control": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "fontSize: 104,",
+      "after": "fontSize: 108,",
+      "expect": []
+    },
+    "footer.ocean-control": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "loopT={loopT}",
+      "after": "loopT={0}",
+      "expect": []
+    },
+    "footer.component": {
+      "path": "src/Root.tsx",
+      "before": "component={OgSeascapeBanner}",
+      "after": "component={OtherBanner}",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.composition": {
+      "path": "src/Root.tsx",
+      "before": "defaultProps={DEFAULT_HOMEPAGE_OG_PROPS}",
+      "after": "defaultProps={{...DEFAULT_HOMEPAGE_OG_PROPS, footerRight: \"\"}}",
+      "expect": ["og.vapor.license"],
+      "expectBroken": ["og.vapor.license"]
+    },
+    "footer.title-control": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "title.length > 56",
+      "after": "title.length > 55",
+      "expect": []
+    },
+    "footer.duration-control": {
+      "path": "src/Root.tsx",
+      "before": "durationInFrames={OG_LOOP_FRAMES}",
+      "after": "durationInFrames={180}",
+      "expect": []
+    },
     "footer.duration": {
       "kind": "document",
       "path": "src/og/OgSeascapeBanner.tsx",

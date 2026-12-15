@@ -575,12 +575,41 @@ test("the card generator uses the vlint URL for new and legacy filenames", () =>
   assert.deepEqual(cards("--only=vapor-ra"), [{ ...current, id: "vapor-ra" }]);
 });
 
-test("the homepage uses the default license and the CLI uses Vapor’s abbreviation", () => {
-  const pages = cards("--group=pages");
+test("the homepage uses the default license and the CLI uses Vapor’s abbreviation", t => {
+  const cwd = fixture(t);
+  // Capture both render calls without installing Remotion, starting Chrome, or running FFmpeg.
+  for (const [name, source] of Object.entries({
+    bundler: 'exports.bundle = () => "fixture";',
+    renderer: `
+      const { writeFileSync } = require("node:fs");
+      exports.selectComposition = ({ id, inputProps }) => ({ id, inputProps });
+      exports.renderStill = ({ output, composition, inputProps }) =>
+        writeFileSync(output, JSON.stringify({ composition, inputProps }));
+      exports.renderMedia = ({ outputLocation, composition, inputProps }) =>
+        writeFileSync(outputLocation, JSON.stringify({ composition, inputProps }));
+    `,
+  })) {
+    const dir = join(cwd, "node_modules/@remotion", name);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "index.js"), source);
+  }
+  // An empty search path exercises the renderer's fallback to the original MP4.
+  execFileSync(process.execPath, ["scripts/render-og.mjs", "--group=pages", "--only=vapor-default,vapor-cli"], {
+    cwd, env: { ...process.env, PATH: join(cwd, "no-tools") },
+  });
   const license = read("../vapor/LICENSE").match(/## Abbreviation\s+(\S+)/)[1];
-  assert.equal(pages.find(p => p.id === "vapor-default").footerRight, undefined);
-  assert.ok(read("src/og/OgSeascapeBanner.tsx").includes("footerRight: z.string().default(HOMEPAGE_FOOTER)"));
-  assert.ok(pages.find(p => p.id === "vapor-cli").footerRight.endsWith(" · " + license));
+  for (const id of ["vapor-default", "vapor-cli"]) {
+    for (const ext of ["png", "mp4"]) {
+      const label = id + "." + ext;
+      const { composition, inputProps } = JSON.parse(readFileSync(join(cwd, "out/og", label), "utf8"));
+      assert.equal(composition.id, "OgSeascape-1200x630", label);
+      for (const props of [composition.inputProps, inputProps]) {
+        assert.notEqual(props.variant, "backdrop", label);
+        if (id === "vapor-default") assert.equal(props.footerRight, undefined, label);
+        else assert.ok(props.footerRight?.endsWith(" · " + license), label);
+      }
+    }
+  }
   const footers = chunks(root).filter(row => row.claim === "og.vapor.license");
   assert.deepEqual(footers.map(row => row.scene).sort(), ["vapor-cli", "vapor-default"]);
   for (const row of footers) assert.ok(row.text.includes(license));
