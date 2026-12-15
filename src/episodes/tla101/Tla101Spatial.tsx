@@ -428,6 +428,8 @@ export const Tla101SpatialComposition: React.FC = () => {
             fps={fps}
             tStart={tStateMachine + 0.2}
             tAcquire={getWordTime(NARRATION, "state_machine", "acquires", 4.0)}
+            tRenew={getWordTime(NARRATION, "state_machine", "renews", 7.2)}
+            tExpire={getWordTime(NARRATION, "state_machine", "reaped", 9.4)}
             tStale={getWordTime(NARRATION, "state_machine", "rejectstaletoken", 12.0)}
           />
         </div>

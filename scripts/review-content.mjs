@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const script = "src/episodes/tla101/script.json";
 const generated = "src/episodes/tla101/narration.generated.json";
 const example = "src/episodes/tla101/Tla101Spatial.tsx";
-const diagram = "src/episodes/tla101/TlaFormalDiagrams.tsx";
+const diagram = "public/diagrams/pool-lease.svg";
 const ribbon = "src/engine/TemporalCaptions.tsx";
 const focus = "src/episodes/tla101/poolLeaseFocus.ts";
 const codeBlock = "src/engine/CodeBlock.tsx";
@@ -54,7 +54,7 @@ function fixture(t) {
     ...["measurements.ts", "sources.json", "script.json", "narration.generated.json",
       "Dates.tsx", "Charts.tsx", "Annual.tsx", "Ceiling.tsx", "Race.tsx", "Gap.tsx", "Tasks.tsx", "Stopwatches.tsx"].map(file => lesson + "/" + file),
     "scripts/perplexity-lab.html",
-    example, diagram, focus, codeBlock, ribbon, "src/engine/timing.ts", "src/Root.tsx", "src/og/OgSeascapeBanner.tsx",
+    example, diagram, "src/episodes/tla101/TlaFormalDiagrams.tsx", "src/engine/Diagram.tsx", focus, codeBlock, ribbon, "src/engine/timing.ts", "src/Root.tsx", "src/og/OgSeascapeBanner.tsx",
     "scripts/render-og.mjs", model, "../vapor/LICENSE",
   ]) {
     const dest = join(cwd, path);

@@ -5,6 +5,7 @@
     "src/episodes/tla101/narration.generated.json",
     "src/episodes/tla101/Tla101Spatial.tsx",
     "src/episodes/tla101/TlaFormalDiagrams.tsx",
+    "public/diagrams/pool-lease.svg",
     "src/episodes/absolute-shtuka/script.json",
     "src/episodes/absolute-shtuka/narration.generated.json",
     "src/episodes/absolute-shtuka/Archive.tsx",
@@ -671,7 +672,7 @@
     },
     "tla101.pool.stale": {
       "statement": "RejectStaleToken leaves every variable unchanged for a previously issued token with no active lease.",
-      "review": "Read the guards and vars tuple in RejectStaleToken, then verify the call in Next. Compare the last cue of state_machine with its generated words and both diagram labels. Check when the label appears. The diagram abbreviates the guard. A lower token can belong to an active lease.",
+      "review": "Read the guards and vars tuple in RejectStaleToken, then verify the call in Next. Compare the last cue of state_machine with its generated words and both diagram labels. Check when the label appears. Confirm that token 1 was issued and expired before the delayed message arrives.",
       "maxAgeDays": 180,
       "dependsOn": [
         "tla101.captions"
@@ -746,11 +747,23 @@
         },
         {
           "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
-          "line": "frame: Math.max(0, (timeSec - (tStale - 0.1)) * fps),"
+          "line": "frame: Math.max(0, (timeSec - at) * fps),"
         },
         {
           "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
-          "contains": "<g opacity={s3} transform="
+          "contains": "stale: reveal(tStale),"
+        },
+        {
+          "path": "src/engine/Diagram.tsx",
+          "contains": "--cue-"
+        },
+        {
+          "path": "public/diagrams/pool-lease.svg",
+          "contains": "var(--cue-stale, 1)"
+        },
+        {
+          "path": "public/diagrams/pool-lease.svg",
+          "contains": "No active lease for token 1"
         }
       ],
       "targets": [
@@ -773,14 +786,14 @@
           "quote": "RejectStaleToken"
         },
         {
-          "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+          "path": "public/diagrams/pool-lease.svg",
           "scene": "state_machine",
           "quote": "RejectStaleToken("
         },
         {
-          "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+          "path": "public/diagrams/pool-lease.svg",
           "scene": "state_machine",
-          "quote": "UNCHANGED vars"
+          "quote": "No state"
         }
       ]
     },

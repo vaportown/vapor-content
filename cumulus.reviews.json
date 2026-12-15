@@ -61,9 +61,9 @@
   },
   "tla101.pool.stale": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Vapor 56ec6ec requires a token from 1 through MaxToken below next_token with no matching lease. Next allows this step with all eight variables unchanged. Compared cue 2 at station index 4, spoken input, phrase 18, its 17 words, and both labels in frames 3590 and 3627 at 2acc1a4. The diagram shows the lower-token comparison alone. An active lower token does not meet the full guard.",
-    "fingerprint": "e8111afd81383160ca47e66940daed1c2acd8c652102530638bbcf128d9f5597"
+    "date": "2026-12-15",
+    "evidence": "Vapor 42922df8 specs/PoolLease.tla requires a previously issued token absent from all active leases. Inspected TLA-101 frames 3200, 3320, 3375, 3450, and 3625 with the recorded word timing. Token 1 expires before its delayed message. The last cue leaves state unchanged. All 292 edit cases passed.",
+    "fingerprint": "750b11b6f95195ad2a41d31e45e8edc5f9edd8ab889d5d360eb637a9f8e18e58"
   },
   "tla101.pool.steps": {
     "assessment": "supported",

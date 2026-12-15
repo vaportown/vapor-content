@@ -1,0 +1,209 @@
+{
+  "layout": "sketch",
+  "id": "pool-lease",
+  "width": 1500,
+  "height": 600,
+  "ariaLabel": "Release or renew a current lease. After expiry, RejectStaleToken leaves all variables unchanged for a previously issued token with no active lease.",
+  "items": [
+    {
+      "kind": "pill",
+      "cue": "ready",
+      "x": 36,
+      "y": 159,
+      "width": 270,
+      "height": 132,
+      "text": "Ready",
+      "color": "ink",
+      "size": 46
+    },
+    {
+      "kind": "arrow",
+      "cue": "acquire",
+      "points": [
+        [
+          325,
+          225
+        ],
+        [
+          548,
+          225
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "cue": "acquire",
+      "x": 438,
+      "y": 180,
+      "text": "AcquireLease",
+      "size": 28
+    },
+    {
+      "kind": "box",
+      "cue": "acquire",
+      "x": 568,
+      "y": 159,
+      "width": 370,
+      "height": 132,
+      "text": "Leased\nToken 1",
+      "color": "blue",
+      "size": 39
+    },
+    {
+      "kind": "arrow",
+      "cue": "renew",
+      "points": [
+        [
+          647,
+          141
+        ],
+        [
+          636,
+          5
+        ],
+        [
+          871,
+          5
+        ],
+        [
+          860,
+          141
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "cue": "renew",
+      "x": 754,
+      "y": 107,
+      "text": "RenewLease",
+      "size": 28
+    },
+    {
+      "kind": "arrow",
+      "cue": "expire",
+      "points": [
+        [
+          959,
+          225
+        ],
+        [
+          1180,
+          225
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "cue": "expire",
+      "x": 1070,
+      "y": 180,
+      "text": "TickAndExpire",
+      "size": 26
+    },
+    {
+      "kind": "box",
+      "cue": "expire",
+      "x": 1200,
+      "y": 159,
+      "width": 260,
+      "height": 132,
+      "text": "Expired",
+      "color": "orange",
+      "size": 42
+    },
+    {
+      "kind": "arrow",
+      "cue": "renew",
+      "points": [
+        [
+          619,
+          307
+        ],
+        [
+          518,
+          405
+        ],
+        [
+          266,
+          405
+        ],
+        [
+          177,
+          308
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "cue": "renew",
+      "x": 390,
+      "y": 319,
+      "text": "ReleaseLease(tok)",
+      "size": 27
+    },
+    {
+      "kind": "arrow",
+      "cue": "stale",
+      "points": [
+        [
+          1330,
+          310
+        ],
+        [
+          1330,
+          444
+        ],
+        [
+          1309,
+          506
+        ],
+        [
+          1179,
+          506
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "cue": "stale",
+      "x": 1180,
+      "y": 399,
+      "text": "Late token",
+      "size": 29
+    },
+    {
+      "kind": "box",
+      "cue": "stale",
+      "x": 339,
+      "y": 443,
+      "width": 815,
+      "height": 126,
+      "text": "RejectStaleToken(1)\nNo active lease for token 1",
+      "color": "orange",
+      "size": 32
+    },
+    {
+      "kind": "label",
+      "cue": "stale",
+      "x": 144,
+      "y": 506,
+      "text": "No state change",
+      "size": 26
+    },
+    {
+      "kind": "arrow",
+      "cue": "stale",
+      "points": [
+        [
+          317,
+          506
+        ],
+        [
+          279,
+          506
+        ]
+      ]
+    }
+  ]
+}

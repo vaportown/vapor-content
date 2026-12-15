@@ -267,21 +267,21 @@
     },
     "stale.diagram": {
       "kind": "document",
-      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
-      "before": "tok &lt; next_token",
-      "after": "tok &lt;= next_token",
+      "path": "public/diagrams/pool-lease.svg",
+      "before": "RejectStaleToken(1)",
+      "after": "RejectStaleToken(2)",
       "expect": ["tla101.pool.stale"]
     },
     "stale.diagram-state": {
       "kind": "document",
-      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
-      "before": "zero mutation",
-      "after": "one mutation",
+      "path": "public/diagrams/pool-lease.svg",
+      "before": "No state change",
+      "after": "No state preserved",
       "expect": ["tla101.pool.stale"]
     },
     "stale.diagram-neighbor": {
       "kind": "document",
-      "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
+      "path": "public/diagrams/pool-lease.svg",
       "before": "ReleaseLease(tok)",
       "after": "ReleaseLease(other)",
       "expect": []
@@ -309,22 +309,22 @@
     },
     "stale.hidden": {
       "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
-      "before": "<g opacity={s3} transform=",
-      "after": "<g opacity={0} transform=",
+      "before": "stale: reveal(tStale),",
+      "after": "stale: 0,",
       "expect": ["tla101.pool.stale"],
       "expectBroken": ["tla101.pool.stale"]
     },
     "stale.reveal": {
       "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
-      "before": "timeSec - (tStale - 0.1)",
-      "after": "timeSec - (tStale + 8)",
+      "before": "timeSec - at",
+      "after": "timeSec - (at + 8)",
       "expect": ["tla101.pool.stale"],
       "expectBroken": ["tla101.pool.stale"]
     },
     "stale.style": {
       "path": "src/episodes/tla101/TlaFormalDiagrams.tsx",
-      "before": "translate(450, 445)",
-      "after": "translate(455, 445)",
+      "before": "height={600}",
+      "after": "height={601}",
       "expect": [],
       "expectBroken": []
     },
