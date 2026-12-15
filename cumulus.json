@@ -1768,15 +1768,17 @@
         },
         {
           "path": "src/og/OgSeascapeBanner.tsx",
-          "line": "const foreground = variant === \"backdrop\" ? null : ("
+          "range": {
+            "start": "return (",
+            "end": "<SeamlessOceanShader"
+          }
         },
         {
           "path": "src/og/OgSeascapeBanner.tsx",
-          "line": "{footerRight}"
-        },
-        {
-          "path": "src/og/OgSeascapeBanner.tsx",
-          "line": "{foreground}"
+          "range": {
+            "start": "{variant !== \"backdrop\" && (",
+            "end": "{footerRight}"
+          }
         },
         {
           "path": "src/Root.tsx",

@@ -8,8 +8,8 @@
   "og.vapor.license": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "Vapor 9438f5c LICENSE lines 3 to 5 give FSL-1.1-MIT. Rendered the homepage and CLI PNGs and both six-second videos with banner blob aa7574a and render script 404a161. Both stills and all 360 single-tab source frames matched vapor-content 2d88d52. The parallel homepage MP4 differed from the previous export. Inspected the first, middle, and last frames of both exports. OCR read the abbreviation in all 360 video frames.",
-    "fingerprint": "1625e9f135dd71044922cc36a9f286a18226708815af806c8d4ad2b6770e3f9d"
+    "evidence": "Vapor af55811 LICENSE lines 3 to 5 give FSL-1.1-MIT. Rendered the homepage and CLI PNGs and both six-second videos with banner blob 8017d6b and render script 404a161. Both stills and all 360 single-tab source frames matched vapor-content 2d88d52. Both parallel MP4s differed from the earlier exports. Inspected the first, middle, and last frames of both exports. OCR read the abbreviation in all 360 video frames.",
+    "fingerprint": "70990e4f2859aa299fcb0ab3b8d898e4955d11cc27cb28f301375f3d2d7e36ea"
   },
   "perplexity.loss": {
     "assessment": "supported",

@@ -1968,8 +1968,8 @@
     },
     "footer.visibility": {
       "path": "src/og/OgSeascapeBanner.tsx",
-      "before": "const foreground = variant === \"backdrop\" ? null : (",
-      "after": "const foreground = true ? null : (",
+      "before": "{variant !== \"backdrop\" && (",
+      "after": "{false && (",
       "expect": ["og.vapor.license"],
       "expectBroken": ["og.vapor.license"]
     },
@@ -1980,12 +1980,41 @@
       "expect": ["og.vapor.license"],
       "expectBroken": ["og.vapor.license"]
     },
+    "footer.span": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "color: \"#f5f5f2\",",
+      "after": "color: \"#f5f5f2\", display: \"none\",",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.row": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "fontSize: 17,",
+      "after": "fontSize: 17, opacity: 0,",
+      "expect": ["og.vapor.license"]
+    },
     "footer.foreground": {
       "path": "src/og/OgSeascapeBanner.tsx",
-      "before": "{foreground}",
-      "after": "{null}",
-      "expect": ["og.vapor.license"],
-      "expectBroken": ["og.vapor.license"]
+      "before": "padding: \"46px 56px 42px\",",
+      "after": "padding: \"46px 56px 42px\", visibility: \"hidden\",",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.canvas": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "overflow: \"hidden\",",
+      "after": "overflow: \"hidden\", opacity: 0,",
+      "expect": ["og.vapor.license"]
+    },
+    "footer.heading-control": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "fontSize: 104,",
+      "after": "fontSize: 108,",
+      "expect": []
+    },
+    "footer.ocean-control": {
+      "path": "src/og/OgSeascapeBanner.tsx",
+      "before": "loopT={loopT}",
+      "after": "loopT={0}",
+      "expect": []
     },
     "footer.component": {
       "path": "src/Root.tsx",
