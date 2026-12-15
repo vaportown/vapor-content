@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600" role="img" aria-label="Release or renew a current lease. After expiry, RejectStaleToken leaves all variables unchanged for a previously issued token with no active lease.">
+<style>
+@media (prefers-color-scheme: dark) {
+  :root { --ink-dark:#efede8; --paper:#23221f; --accent:#f2784b; --ok:#4cc38a; --warn:#e6b34b }
+}
+</style>
+<rect width="100%" height="100%" fill="var(--paper, #f3f2ee)"/>
+<svg id="drawing" viewBox="0 0 1500 600" fill="none" stroke="var(--ink-dark, #171614)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" font-family="var(--font-mono, &#39;OpenMono Nerd&#39;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace)" font-weight="700">
+<g opacity="var(--cue-ready, 1)">
+<path data-layer="0" transform="translate(36 159)" d="M66 0Q135 -1.5 204 0a66 66 0 0 1 66 66V66a66 66 0 0 1 -66 66Q135 133.5 66 132a66 66 0 0 1 -66 -66V66a66 66 0 0 1 66 -66Z" stroke="var(--ink-dark, #171614)" stroke-width="6" fill="var(--paper, #f3f2ee)"/>
+<text x="171" y="238.892" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="46">Ready</text>
+</g>
+<g opacity="var(--cue-acquire, 1)">
+<path d="M325 225L548 225" stroke-dasharray="11 12"/><path transform="translate(548 225) rotate(0.000)" d="M-15 -9L0 0 -15 9"/>
+<text x="438" y="188.456" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="28">AcquireLease</text>
+<path data-layer="0" transform="translate(568 159)" d="M12 0Q185 -1.5 358 0a12 12 0 0 1 12 12V120a12 12 0 0 1 -12 12Q185 133.5 12 132a12 12 0 0 1 -12 -12V12a12 12 0 0 1 12 -12Z" stroke="var(--ok, #16643d)" stroke-width="6" fill="var(--paper, #f3f2ee)"/>
+<text x="753" y="212.208" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="39">Leased</text>
+<text x="753" y="261.348" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="39">Token 1</text>
+</g>
+<g opacity="var(--cue-renew, 1)">
+<path d="M647 141C636 5 871 5 860 141" stroke-dasharray="11 12"/><path transform="translate(860 141) rotate(94.624)" d="M-15 -9L0 0 -15 9"/>
+<text x="754" y="115.456" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="28">RenewLease</text>
+</g>
+<g opacity="var(--cue-expire, 1)">
+<path d="M959 225L1180 225" stroke-dasharray="11 12"/><path transform="translate(1180 225) rotate(0.000)" d="M-15 -9L0 0 -15 9"/>
+<text x="1070" y="187.852" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="26">TickAndExpire</text>
+<path data-layer="0" transform="translate(1200 159)" d="M12 0Q130 -1.5 248 0a12 12 0 0 1 12 12V120a12 12 0 0 1 -12 12Q130 133.5 12 132a12 12 0 0 1 -12 -12V12a12 12 0 0 1 12 -12Z" stroke="var(--accent, #aa3910)" stroke-width="6" fill="var(--paper, #f3f2ee)"/>
+<text x="1330" y="237.684" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="42">Expired</text>
+</g>
+<g opacity="var(--cue-renew, 1)">
+<path d="M619 307C518 405 266 405 177 308" stroke-dasharray="11 12"/><path transform="translate(177 308) rotate(-132.537)" d="M-15 -9L0 0 -15 9"/>
+<text x="390" y="327.154" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="27">ReleaseLease(tok)</text>
+</g>
+<g opacity="var(--cue-stale, 1)">
+<path d="M1330 310C1330 444 1309 506 1179 506" stroke-dasharray="11 12"/><path transform="translate(1179 506) rotate(180.000)" d="M-15 -9L0 0 -15 9"/>
+<text x="1180" y="407.758" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="29">Late token</text>
+<path data-layer="0" transform="translate(339 443)" d="M12 0Q407.5 -1.5 803 0a12 12 0 0 1 12 12V114a12 12 0 0 1 -12 12Q407.5 127.5 12 126a12 12 0 0 1 -12 -12V12a12 12 0 0 1 12 -12Z" stroke="var(--accent, #aa3910)" stroke-width="6" fill="var(--paper, #f3f2ee)"/>
+<text x="746.5" y="495.504" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="32">RejectStaleToken(1)</text>
+<text x="746.5" y="535.824" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="32">No active lease for token 1</text>
+<text x="144" y="513.852" fill="var(--ink-dark, #171614)" stroke="none" text-anchor="middle" font-size="26">No state change</text>
+<path d="M317 506L279 506" stroke-dasharray="11 12"/><path transform="translate(279 506) rotate(180.000)" d="M-15 -9L0 0 -15 9"/>
+</g>
+</svg>
+</svg>

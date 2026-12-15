@@ -1,4 +1,5 @@
 import React from "react";
+import { Diagram } from "../../engine/Diagram";
 import { Img, interpolate, spring, staticFile } from "remotion";
 import { NerdIcon } from "../../engine/brand";
 import { VAPOR_COLORS, VAPOR_SPRINGS } from "../../engine/tokens";
@@ -471,238 +472,33 @@ export const TlaStateMachineDiagram: React.FC<{
   fps: number;
   tStart: number;
   tAcquire: number;
+  tRenew: number;
+  tExpire: number;
   tStale: number;
-}> = ({ timeSec, fps, tStart, tAcquire, tStale }) => {
-  const s1 = spring({
-    frame: Math.max(0, (timeSec - tStart) * fps),
-    fps,
-    config: VAPOR_SPRINGS.editorial,
-  });
-  const s2 = spring({
-    frame: Math.max(0, (timeSec - (tAcquire - 0.1)) * fps),
+}> = ({ timeSec, fps, tStart, tAcquire, tRenew, tExpire, tStale }) => {
+  const reveal = (at: number) => spring({
+    frame: Math.max(0, (timeSec - at) * fps),
     fps,
     config: VAPOR_SPRINGS.snappy,
   });
-  const s3 = spring({
-    frame: Math.max(0, (timeSec - (tStale - 0.1)) * fps),
-    fps,
-    config: VAPOR_SPRINGS.punchy,
-  });
 
   return (
-    <svg width={1500} height={600} viewBox="0 0 1500 600" style={{ overflow: "visible" }}>
-      <defs>
-        <marker
-          id="sm-arr-accent"
-          viewBox="0 0 10 10"
-          refX="8"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto"
-        >
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={VAPOR_COLORS.accent} />
-        </marker>
-        <marker
-          id="sm-arr-ok"
-          viewBox="0 0 10 10"
-          refX="8"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto"
-        >
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={VAPOR_COLORS.ok} />
-        </marker>
-        <marker
-          id="sm-arr-warn"
-          viewBox="0 0 10 10"
-          refX="8"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto"
-        >
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={VAPOR_COLORS.warn} />
-        </marker>
-        <marker
-          id="sm-arr-err"
-          viewBox="0 0 10 10"
-          refX="8"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto"
-        >
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={VAPOR_COLORS.err} />
-        </marker>
-      </defs>
-
-      {/* Initial entry arrow into Ready */}
-      <g opacity={s1}>
-        <circle cx={60} cy={270} r={8} fill={VAPOR_COLORS.inkLight} />
-        <line
-          x1={68}
-          y1={270}
-          x2={148}
-          y2={270}
-          stroke={VAPOR_COLORS.inkLight}
-          strokeWidth={2.5}
-        />
-        <text x={108} y={248} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={18}>
-          Init
-        </text>
-      </g>
-
-      {/* State 1: Ready */}
-      <g opacity={s1} transform="translate(155, 200)">
-        <rect
-          width={270}
-          height={140}
-          rx={24}
-          fill="#161616"
-          stroke={VAPOR_COLORS.inkLight}
-          strokeWidth={2.5}
-        />
-        <text x={135} y={56} textAnchor="middle" fill={VAPOR_COLORS.inkLight} fontSize={28} fontWeight={700}>
-          Ready
-        </text>
-        <text x={135} y={96} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={18}>
-          leases = {"{}"}
-        </text>
-      </g>
-
-      {/* Transition: Ready -> Leased (AcquireLease) */}
-      <g opacity={s2}>
-        <path
-          d="M 425 245 Q 570 195 708 245"
-          fill="none"
-          stroke={VAPOR_COLORS.accent}
-          strokeWidth={3}
-          markerEnd="url(#sm-arr-accent)"
-        />
-        <text x={568} y={168} textAnchor="middle" fill={VAPOR_COLORS.accent} fontSize={21} fontWeight={700}>
-          AcquireLease(s, a)
-        </text>
-        <text x={568} y={196} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={16}>
-          [readiness[a]="ready"]
-        </text>
-      </g>
-
-      {/* State 2: Leased */}
-      <g opacity={s2} transform="translate(715, 195)">
-        <rect
-          width={310}
-          height={150}
-          rx={24}
-          fill="#151b18"
-          stroke={VAPOR_COLORS.ok}
-          strokeWidth={3}
-        />
-        <text x={155} y={56} textAnchor="middle" fill={VAPOR_COLORS.ok} fontSize={30} fontWeight={700}>
-          Leased
-        </text>
-        <text x={155} y={94} textAnchor="middle" fill={VAPOR_COLORS.inkLight} fontSize={18}>
-          tok = 1 · TTL active
-        </text>
-        <text x={155} y={122} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={16}>
-          NoDoubleLease ✓
-        </text>
-      </g>
-
-      {/* Self-loop: RenewLease(tok) on top of Leased */}
-      <g opacity={s2}>
-        <path
-          d="M 805 195 C 795 85, 945 85, 935 188"
-          fill="none"
-          stroke={VAPOR_COLORS.ok}
-          strokeWidth={2.5}
-          markerEnd="url(#sm-arr-ok)"
-        />
-        <text x={870} y={76} textAnchor="middle" fill={VAPOR_COLORS.ok} fontSize={20} fontWeight={700}>
-          RenewLease(tok)
-        </text>
-        <text x={870} y={102} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={16}>
-          [expires_at &gt; now] / expires_at' = now + TTL
-        </text>
-      </g>
-
-      {/* Transition: Leased -> Expired (TickAndExpire) */}
-      <g opacity={s2}>
-        <line
-          x1={1025}
-          y1={270}
-          x2={1210}
-          y2={270}
-          stroke={VAPOR_COLORS.warn}
-          strokeWidth={3}
-          markerEnd="url(#sm-arr-warn)"
-        />
-        <text x={1118} y={242} textAnchor="middle" fill={VAPOR_COLORS.warn} fontSize={19} fontWeight={700}>
-          TickAndExpire
-        </text>
-        <text x={1118} y={298} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={16}>
-          now' &gt;= expires_at
-        </text>
-      </g>
-
-      {/* State 3: Reaped / Released */}
-      <g opacity={s2} transform="translate(1218, 200)">
-        <rect
-          width={245}
-          height={140}
-          rx={24}
-          fill="#1b1812"
-          stroke={VAPOR_COLORS.warn}
-          strokeWidth={2.5}
-        />
-        <text x={122} y={58} textAnchor="middle" fill={VAPOR_COLORS.warn} fontSize={26} fontWeight={700}>
-          Reaped
-        </text>
-        <text x={122} y={96} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={17}>
-          leases' = leases \ exp
-        </text>
-      </g>
-
-      {/* Return arc: ReleaseLease -> Ready */}
-      <g opacity={s2}>
-        <path
-          d="M 715 315 Q 570 385 432 315"
-          fill="none"
-          stroke="rgba(242,242,240,0.42)"
-          strokeWidth={2}
-          strokeDasharray="8 6"
-          markerEnd="url(#sm-arr-warn)"
-        />
-        <text x={570} y={382} textAnchor="middle" fill={VAPOR_COLORS.inkLightMuted} fontSize={17}>
-          ReleaseLease(tok)
-        </text>
-      </g>
-
-      {/* Guarded Stale Token Rejection box at bottom */}
-      <g opacity={s3} transform={`translate(450, 445) scale(${0.92 + s3 * 0.08})`}>
-        <rect
-          width={620}
-          height={102}
-          rx={14}
-          fill="#1d1414"
-          stroke={VAPOR_COLORS.err}
-          strokeWidth={2.5}
-        />
-        <text x={310} y={42} textAnchor="middle" fill={VAPOR_COLORS.err} fontSize={23} fontWeight={700}>
-          RejectStaleToken(tok &lt; next_token)
-        </text>
-        <text x={310} y={76} textAnchor="middle" fill={VAPOR_COLORS.inkLight} fontSize={19}>
-          blocked on sight · UNCHANGED vars (zero mutation)
-        </text>
-      </g>
-    </svg>
+    <Diagram
+      name="pool-lease"
+      width={1500}
+      height={600}
+      label="A session renews or releases a lease. Once it expires, a late token for that lease leaves the state unchanged."
+      cues={{
+        ready: reveal(tStart),
+        acquire: reveal(tAcquire),
+        renew: reveal(tRenew),
+        expire: reveal(tExpire),
+        stale: reveal(tStale),
+      }}
+    />
   );
 };
 
-/* ============================================================================
-   4. PRACTICAL VERIFICATION STACK (TLA+ + Trace Validation + DST + Unit Tests)
-   ============================================================================ */
 export const TlaPracticeStack: React.FC<{
   timeSec: number;
   fps: number;

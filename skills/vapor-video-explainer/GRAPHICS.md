@@ -160,3 +160,16 @@ To refresh the [C++ index](../../scripts/cpp-references.mjs), pin a revision and
 5. Render the poster, an earlier frame, and the poster again. Check that a backwards seek preserves shape and light. Inspect the contact sheet and cutout, then watch the clip. Run `npm run typecheck` and `node --test scripts/graphics.test.mjs scripts/graphic-references.test.mjs`. Refresh the documented counts if the collection changes.
 
 For an upstream refresh, update the pinned revisions in `scripts/graphic-references.mjs`. Save the corresponding recursive GitHub trees as `glsl.tree.json`, `skills.tree.json`, and `cloud.tree.json` alongside the pinned `glsl-studies-README.md` in a temporary directory. Pass that directory to `node scripts/graphic-references.mjs`. Inspect the path diff and released preview links, resolve any renamed references, and check the upstream terms again.
+
+## Draw a decision or a state transition
+
+Use the [Vapor drawing guide](https://github.com/vaportown/vapor-diagrams/blob/main/DIAGRAMS.md) and [Diagram](../../src/engine/Diagram.tsx) for process diagrams. Start with one event, keep the shared path in view, and reveal each transition when the narrator names it. A viewer who pauses at the end should be able to trace the entire example. Keep the caption band free.
+
+The [lease example](../../diagrams/pool-lease.json) gives the acquire, renew, expire, and stale-token paths separate cues. Regenerate its SVG from the content checkout with a sibling clone of Vapor Diagrams.
+
+```sh
+node ../vapor-diagrams/src/cli.ts export diagrams/pool-lease.json --out public/diagrams/pool-lease.svg --adaptive
+npm run render -- --episode=tla101 --stills-only --frames=3200,3320,3375,3450,3625
+```
+
+Pass the SVG basename, canvas dimensions, accessible description, and cue opacities to `Diagram`. Set `theme="light"` on paper. Use the dark default on the spatial stage. Check that a late token has no active lease before labeling it stale.
